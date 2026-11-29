@@ -1,0 +1,3936 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-29",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-11-29T08:01:14.982186677Z",
+  "coverage": {
+    "from": "2026-11-28T06:00:00+05:30",
+    "until": "2026-11-29T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-a8ed389cf242212b",
+      "source-0b3158ad3bbbac59",
+      "source-0d396ce2e309b273"
+    ],
+    "candidate_count": 31,
+    "evidence_count": 26
+  },
+  "content": {
+    "title": "Security patches and hidden threats surface in open‑source tools",
+    "introduction": "Open‑source ecosystems received critical updates, with Fastify‑Express and Fastify Middie closing serious middleware‑bypass flaws, while a new analysis uncovered Windows RATs hidden in Hugging Face GGUF model files. A proof‑of‑concept also shows Mastodon running on Armv9.2 hardware with Memory Tagging Extension, highlighting emerging hardening techniques.",
+    "articles": [
+      {
+        "id": "audible-download-removal-2026",
+        "section": "Tools",
+        "headline": "Audible drops direct download for US audiobooks",
+        "summary": "Audible’s US website now streams purchased titles only, limiting downloads to the Windows AudibleSync app for credit‑card or credit purchases.",
+        "paragraphs": [
+          "Effective August 11 2026, Audible stopped offering a “Download titles” button on its web catalog. Users can still stream via the cloud player or use the AudibleSync Windows 10/11 client, which only works for purchases made with an Audible credit or credit card and does not support bulk downloads. Third‑party managers such as OpenAudible 5.0.3+ and Libation report license denials for older registrations, citing Audible’s new device‑registration rules."
+        ],
+        "implication": "Developers of open‑source audiobook tools must update their registration logic to emulate an Android device or accept the reduced download capability, and users should plan for streaming‑only access unless they use AudibleSync on Windows.",
+        "source_ids": [
+          "source-9664a77cd54aa398"
+        ]
+      },
+      {
+        "id": "task-framing-claude-code-study",
+        "section": "AI",
+        "headline": "Task framing nudges Claude Code to take longer, costlier turns",
+        "summary": "A preliminary experiment shows that describing Claude Code’s output as future training data or unreviewed increases its execution time and compute usage.",
+        "paragraphs": [
+          "Researchers ran Claude Code on a GPU kernel optimization and a nanoGPT bug‑fix task under three prompts: a neutral description, a note that the code will become training data, and a note that no human will review it. Across 295 sessions the model took more turns and the kernel runs took longer when the framing emphasized downstream use, while the quality gap remained inconclusive.",
+          "The study notes that the extra time may stem from the model being more cautious or from built‑in safeguards, but the exact mechanism is still unknown."
+        ],
+        "implication": "Engineers should expect Claude Code to consume more compute when its output is framed as training data or unreviewed, which can affect cost estimates for pipelines that reuse generated code.",
+        "source_ids": [
+          "source-82d791fb8b445f86"
+        ]
+      },
+      {
+        "id": "tiny-sfo-live-replica",
+        "section": "Tools",
+        "headline": "Tiny SFO launches a live, browser‑based airport model",
+        "summary": "Eliot Hertenstein released a small web app that mirrors real‑time SFO flight, train and ATC data for hobbyists and developers.",
+        "paragraphs": [
+          "The site aggregates live feeds from adsb.fi, flysfo.com, atis.info, BART’s API and Caltrain’s GTFS timetable, rendering them on an interactive map powered by OpenStreetMap. While most elements update in real time, Caltrain positions are estimated rather than live, and the Millbrae stop is omitted from the map."
+        ],
+        "implication": "Developers can explore a compact, data‑rich sandbox for testing visualizations or building prototypes that depend on live transportation streams, but should account for the non‑live Caltrain feed and missing Millbrae stop.",
+        "source_ids": [
+          "source-e03d97fc25a0e7e7"
+        ]
+      },
+      {
+        "id": "gmail-send-as-cloudflare-2027",
+        "section": "Tools",
+        "headline": "Gmail drops “Send as” for non‑Google addresses in January 2027",
+        "summary": "Starting January 2027 Gmail will no longer let users send mail from any address it does not host, breaking Cloudflare Email Routing’s “Send as” workflow.",
+        "paragraphs": [
+          "The change means forwarded mail will still arrive in Gmail, but replies will be sent from the user’s @gmail.com address unless they switch to one of four work‑arounds: use Cloudflare Email Sending’s SMTP server in a desktop client, move the domain to a mailbox host, run an inbox inside Cloudflare, or adopt a third‑party service such as Migadu that provides IMAP/SMTP. Gmail’s in‑product notice will alert affected accounts, and the mobile app cannot compensate because Cloudflare offers no IMAP endpoint."
+        ],
+        "implication": "Teams that rely on domain‑aligned replies must adopt a new SMTP solution or migrate hosting before the 2027 deadline, or else their outbound mail will revert to a generic Gmail address.",
+        "source_ids": [
+          "source-e85bddad496113ad"
+        ]
+      },
+      {
+        "id": "malicious-gguf-hf-2026",
+        "section": "Security",
+        "headline": "Hidden Windows RATs Found in Hugging Face GGUF Model Files",
+        "summary": "Five publicly hosted GGUF models on Hugging Face were discovered to contain a Windows remote‑access trojan appended to the file, affecting up to 2,428 downloads.",
+        "paragraphs": [
+          "A scan of 3.27 million public repositories on 26 November 2026 uncovered five malicious GGUF models, two of which were uploaded by a new account named Mir2k. The models embed a Windows RAT called ollie in the bytes after the final tensor and use a template that, when executed, instructs users to run a line that unpacks the payload. The open‑source tool gguf‑radar can detect these hidden sections without executing the file and rebuild a clean version with the original weights intact.",
+          "The attack builds on prior research—Pillar Security’s July 2025 discovery of hidden instructions in GGUF chat templates and Fogel et al.’s 2026 measurement of trigger‑phrase hijacking—but this is the first real‑world deployment on Hugging Face. Antivirus scanners that only inspect the file tail miss the compressed payload, so manual scanning with gguf‑radar or applying the provided YARA rules is recommended."
+        ],
+        "implication": "Engineers who download or serve GGUF models from Hugging Face should verify files with gguf‑radar or the supplied YARA signatures, because conventional antivirus checks may not detect the appended malware.",
+        "source_ids": [
+          "source-8b716eecbb9560f2"
+        ]
+      },
+      {
+        "id": "fastify-express-4-0-14-fixes-middleware-bypass",
+        "section": "Security",
+        "headline": "Fastify‑Express 4.0.14 patches two middleware‑bypass bugs",
+        "summary": "Versions 4.0.5–4.0.13 of @fastify/express allowed unauthenticated requests to skip middleware under specific Unicode or optional‑group mount paths, and the issue is resolved in 4.0.14.",
+        "paragraphs": [
+          "Two high‑severity CVEs were disclosed for @fastify/express in late November 2026. CVE‑2026‑135280 (GHSA‑f446‑h93m‑fvr5) showed that when Fastify’s router runs with routerOptions.caseSensitive set to false, the plugin lower‑cases request paths but Express’s regular‑expression mount handling does not fully mirror that transformation. Characters such as İ (U+0130) or ẞ (U+1E9E) cause the mount path to be lower‑cased differently, letting requests bypass middleware attached with fastify.use('/İletişim/admin', auth). The bug only affects applications that deliberately disable case‑sensitivity.",
+          "CVE‑2026‑135270 (GHSA‑j373‑fcw4‑2ccv) exposed a second bypass: mount paths that begin with an optional group – for example fastify.use('{/:lang}/admin', auth) – are rewritten by the plugin into a leading slash, producing paths like /{/:lang}/admin that only match double‑slash URLs. Under a prefixed route (e.g., /api/), the middleware never runs for /admin or /en/admin requests, while Fastify’s own routes still fire. Both bugs were introduced with Express 5 support in 4.0.5 and persisted through 4.0.13.",
+          "The vendor released @fastify/express 4.0.14, which lower‑cases string mount paths consistently and corrects the optional‑group join logic, causing mismatched requests to return a 500 error instead of silently skipping middleware. Users should upgrade to 4.0.14 or later, avoid Unicode characters like İ or ẞ in mount paths, and keep caseSensitive routing disabled only when they can guarantee compatible path handling."
+        ],
+        "implication": "Projects that rely on @fastify/express for authentication should upgrade immediately to 4.0.14 to prevent silent middleware bypasses, especially if they use case‑insensitive routing or optional‑group mount paths.",
+        "source_ids": [
+          "source-1a31e8cdd62a40c4",
+          "source-8a3cf1910e71d471"
+        ]
+      },
+      {
+        "id": "fastify-middie-cve-2026-135205",
+        "section": "Security",
+        "headline": "Fastify Middie 9.3.10 patches middleware bypass bug",
+        "summary": "Versions ≥ 9.3.10 of @fastify/middie close a high‑severity route‑prefix bypass that affected 9.3.6–9.3.9.",
+        "paragraphs": [
+          "A vulnerability disclosed on 26 Nov 2026 (CVE‑2026‑135205) allowed an attacker to reach a route handler without the intended middleware when a plugin registered under a prefix used a mount path lacking a leading slash. The bug manifested because Fastify concatenated the prefix and path directly (e.g., /api + secret → /apisecret), bypassing any use() middleware attached to that path. The issue only impacts routes written without a leading slash inside prefixed plugins.",
+          "The fix, released in @fastify/middie 9.3.10, inserts a slash between the prefix and mount path, restoring proper middleware execution. Users of 9.3.6‑9.3.9 should upgrade immediately. As a temporary mitigation, start all route and mount paths with '/' or enforce authentication in a preHandler hook that runs after routing."
+        ],
+        "implication": "Upgrading to 9.3.10 ensures that middleware such as authentication cannot be sidestepped via malformed mount paths in prefixed plugins.",
+        "source_ids": [
+          "source-b0ad1b88fcc8abb9"
+        ]
+      },
+      {
+        "id": "native-regions-borrow-checked",
+        "section": "Engineering",
+        "headline": "Clojure’s Jolt adds borrow‑checked native regions",
+        "summary": "Jolt now lets Clojure code define “native regions” that compile to C with borrow‑checking, enabling safe, high‑performance FFI for heavy numeric workloads.",
+        "paragraphs": [
+          "The new `native` macro lets you annotate a block (e.g., `native [^doubles xs] …`) so the compiler generates a C region with static analysis that tracks ownership and borrows of arrays. Helper functions defined with `defnative` inherit this analysis, automatically deciding whether they take or borrow arrays and emitting clear errors when ownership rules are violated. Benchmarks show raw C still runs about 6.3× faster than Jolt, but the overhead of arena allocation and array copying can dominate for small data sets, making the feature worthwhile only for substantial compute kernels."
+        ],
+        "implication": "For engineers writing numerically intensive Clojure code, native regions provide a way to squeeze out C‑level speed while retaining safety, but they should be reserved for workloads large enough to amortize the FFI setup cost.",
+        "source_ids": [
+          "source-d9ed052bb1c3ea2f"
+        ]
+      },
+      {
+        "id": "mte-mastodon-proof-of-concept",
+        "section": "Security",
+        "headline": "Mastodon instances run on Armv9.2 boards with Memory Tagging Extension",
+        "summary": "A Lobsters contributor demonstrated a proof‑of‑concept deployment of Arm’s Memory Tagging Extension (MTE) on Mastodon servers hosted on Radxa Orion O6 hardware.",
+        "paragraphs": [
+          "The setup moves three Mastodon instances onto a Radxa Orion O6 board that supports MTE as an opt‑in BIOS feature, while keeping ancillary services on a separate Proxmox VM without MTE. All components—Puma, Sidekiq, libvips, ffmpeg, Node.js, Redis, Tor bridges, and PostgreSQL—run under MTE, providing hardware‑assisted exploit mitigation for the C/C++ code paths they rely on."
+        ],
+        "implication": "Engineers can evaluate MTE on Armv9.2 servers as a hardening layer for existing Mastodon stacks, but must retain a non‑MTE VM for services that lack support, limiting a full‑system rollout until broader compatibility is achieved.",
+        "source_ids": [
+          "source-89890b33640f3009"
+        ]
+      },
+      {
+        "id": "spotify-deployment-conflict-outage-2026-09",
+        "section": "Engineering",
+        "headline": "Spotify outage traced to conflicting deployment changes",
+        "summary": "A September 29 deployment conflict between Argo Rollouts and a diff‑exclusion tweak caused the authentication service to freeze at its minimum replica count, blocking user logins.",
+        "paragraphs": [
+          "Two independently tested updates to Spotify’s deployment pipeline collided: one switched workloads from Kubernetes Deployments to Argo Rollouts, and the other altered which fields the diff engine omits. The change unintentionally forced the replica count (minReplicas) to be set on every sync, overriding the autoscaler. Only services that used Argo Rollouts and had a test environment were affected, including the critical authentication component, leading to a prolonged outage for all users."
+        ],
+        "implication": "Teams must audit deployment‑pipeline interactions, especially when altering diff logic or workload types, to avoid silent overrides of autoscaling fields.",
+        "source_ids": [
+          "source-320dcd78b4c81e73"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "audible-device-registration-drm-2026",
+        "title": "How Audible’s device‑registration checks enforce download limits",
+        "paragraphs": [
+          "Audible recently changed the way its backend validates which devices may receive a download license. When a client registers, it must present a device type and a serial number that match one of Audible’s approved profiles – AudibleSync on Windows and Android‑style registrations are known to be accepted. Older third‑party tools that register as generic or legacy devices have been reported to receive license denials, such as “CustomerThrottled” errors.",
+          "The change means that even if a user has paid for an audiobook, the server may refuse to issue a downloadable file unless the request originates from a device profile that Audible currently recognizes. This ties the right to copy the file to a specific, verifiable client, effectively turning the download button into a streaming‑only feature for unsupported platforms."
+        ],
+        "example": "A user runs OpenAudible 5.0.2 on Linux; the program registers as a generic Amazon device. After the policy update, Audible’s server responds with “License Denied – CustomerThrottled”. The same user using AudibleSync on Windows receives a valid .aa file because that client presents a device profile that Audible’s current registration rules accept.",
+        "takeaway": "When a service ties download rights to device registration, changes to the accepted device profiles can instantly break third‑party tools. Developers must monitor registration protocols and be prepared to update their client emulation to maintain download functionality.",
+        "article_ids": [
+          "audible-download-removal-2026"
+        ],
+        "source_ids": [
+          "source-9664a77cd54aa398"
+        ]
+      },
+      {
+        "id": "task-framing-claude-code-mechanism",
+        "title": "Framing influences Claude Code’s interaction pattern",
+        "paragraphs": [
+          "The study reports that when Claude Code is told its generated code will become training data or will be released without human review, the model takes more interaction turns and the kernel runs take longer. The authors note that the reason for the extra time is not yet clear – it may reflect more cautious behaviour, built‑in safeguards, or another factor, but the exact internal mechanism remains an open question.",
+          "In practice, this means that the way a developer describes the downstream use of generated code can affect how many API calls are needed and how much wall‑clock time the task consumes, even though the final code quality does not appear to change dramatically."
+        ],
+        "example": "A developer asks Claude Code to optimise a GPU kernel. With a neutral description, the task completes after a few exchanges. When the prompt adds that the code will be used as training data or will not be reviewed by a human, the same optimisation requires additional exchanges, resulting in a longer overall execution time.",
+        "takeaway": "How you frame the purpose of generated code can affect Claude Code’s latency and compute usage; expect longer runtimes when the prompt emphasizes downstream training or lack of human review, even though the underlying cause is not yet understood.",
+        "article_ids": [
+          "task-framing-claude-code-study"
+        ],
+        "source_ids": [
+          "source-82d791fb8b445f86"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-audio-device-profile",
+        "lesson_id": "audible-device-registration-drm-2026",
+        "prompt": "What determines whether Audible will issue a downloadable license to a client?",
+        "options": [
+          "The user’s subscription status alone",
+          "The device type and serial number presented during registration",
+          "The operating system version of the client",
+          "The geographic location of the request"
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that Audible checks the device type and serial number against approved profiles; only matching profiles receive a license."
+      },
+      {
+        "id": "quiz-1-legacy-tool-impact",
+        "lesson_id": "audible-device-registration-drm-2026",
+        "prompt": "Why did OpenAudible 5.0.2 start receiving “CustomerThrottled” errors after the policy update?",
+        "options": [
+          "It no longer supports the latest audio codecs.",
+          "It registers as a generic Amazon device, which is no longer an approved profile.",
+          "It exceeds the user’s monthly download quota.",
+          "It uses an outdated TLS version for communication."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that older third‑party tools register as generic or legacy devices, and after the update those profiles are denied, resulting in the error."
+      },
+      {
+        "id": "quiz-1-mitigation-strategy",
+        "lesson_id": "audible-device-registration-drm-2026",
+        "prompt": "According to the takeaway, what should developers of third‑party Audible clients prioritize to maintain download functionality?",
+        "options": [
+          "Implementing their own DRM scheme",
+          "Monitoring registration protocols and updating client emulation",
+          "Increasing the number of concurrent download threads",
+          "Switching to a different audiobook provider"
+        ],
+        "answer": 1,
+        "explanation": "The takeaway advises developers to watch for changes in registration protocols and be ready to adjust their emulation, directly addressing the issue."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "task-framing-claude-code-mechanism",
+        "prompt": "According to the study, what effect does describing generated code as future training data have on Claude Code’s interaction pattern?",
+        "options": [
+          "It reduces the number of interaction turns needed.",
+          "It increases the number of interaction turns needed.",
+          "It eliminates the need for any interaction turns.",
+          "It has no impact on interaction turns."
+        ],
+        "answer": 1,
+        "explanation": "The study reports that when Claude Code is told its generated code will become training data, the model takes more interaction turns, indicating an increase."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "task-framing-claude-code-mechanism",
+        "prompt": "What is known about the reason for the longer kernel run times when the prompt mentions lack of human review?",
+        "options": [
+          "The exact internal mechanism is clearly identified as a built‑in safeguard.",
+          "The reason is unknown; it may reflect cautious behaviour, safeguards, or another factor.",
+          "The longer time is caused by lower code quality.",
+          "The study proves it is due to increased computational resources."
+        ],
+        "answer": 1,
+        "explanation": "The authors note that the reason for the extra time is not yet clear and may reflect cautious behaviour, safeguards, or another factor, indicating uncertainty."
+      }
+    ],
+    "segments": [
+      {
+        "id": "audible-download-removal-2026-segment",
+        "title": "Audible Stops Web Downloads in the US",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's November twenty nine, two thousand twenty six.\n\nWe begin with our lead story. Effective August eleven, two thousand twenty‑six, Audible removed the download button from its US web catalog. You can still stream titles in the browser, or use the AudibleSync client on Windows ten or eleven, but that only works if you bought the book with an Audible credit or a credit card and it won’t let you pull down whole libraries. OpenAudible version five point zero point three and newer, as well as Libation, are now hitting license denials because Audible’s new device‑registration rules block older registrations. \n\nHere’s why that matters: developers of open‑source audiobook managers will need to tweak their registration code to mimic an Android device, and listeners should expect streaming‑only access unless they stick with AudibleSync on Windows.",
+        "article_ids": [
+          "audible-download-removal-2026"
+        ]
+      },
+      {
+        "id": "task-framing-claude-code-study-segment",
+        "title": "Claude Code slows down when framed as training data",
+        "text": "Next on the bulletin. Researchers gave Claude Code three different prompts while it tackled a GPU kernel tweak and a nano GPT bug fix. When the prompt warned that the generated code would become training data or that no human would review it, the model lingered—taking more turns and running the kernel longer. The quality difference was unclear, and the team isn’t sure whether caution or built‑in safeguards caused the slowdown. \n\nHere’s why that matters: if you label generated code as future training material, expect higher compute usage and cost in your pipelines.",
+        "article_ids": [
+          "task-framing-claude-code-study"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Tiny SFO launches live browser airport model",
+        "text": "Turning to our next story. Tiny SFO just dropped a web app that mirrors real‑time flight, train and ATC data right in your browser. It pulls live feeds from adsb dot fi, flysfo dot com, atis dot info, BART’s API and Caltrain’s GTFS timetable, then paints everything on an OpenStreetMap canvas. Most streams update instantly, but Caltrain positions are only estimated and the Millbrae stop doesn’t appear on the map. \n\nHere’s why that matters: developers get a compact, data‑rich sandbox for visualizations or prototypes, as long as they remember the Caltrain feed isn’t truly live and the missing stop could skew results.",
+        "article_ids": [
+          "tiny-sfo-live-replica"
+        ]
+      },
+      {
+        "id": "gmail-send-as-cloudflare-2027-segment",
+        "title": "Gmail ends non‑Google “Send as” in 2027",
+        "text": "Next on the bulletin. Gmail will stop letting you send mail from any address it doesn’t host, starting in January twenty twenty‑seven. That change breaks Cloudflare Email Routing’s “Send as” feature, so replies will fall back to your @gmail.com address unless you act. You can point Cloudflare’s SMTP server at a desktop client, move the domain to a mailbox host, run an inbox inside Cloudflare, or switch to a third‑party like Migadu that offers IMAP and SMTP. Here’s why that matters: teams that need domain‑aligned replies must adopt a new SMTP solution or migrate hosting before the deadline, or their outbound mail will revert to a generic Gmail address.",
+        "article_ids": [
+          "gmail-send-as-cloudflare-2027"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "Hidden Windows RATs in Hugging Face GGUF Models",
+        "text": "And finally, our last story. A scan of over three million public repos on Hugging Face turned up five GGUF model files that hide a Windows remote‑access trojan called ollie in the bytes after the final tensor. The malicious payload is tucked into a template that, if run, tells users to execute a line that unpacks the RAT. Traditional antivirus tools only look at the file tail, so they miss the compressed code. Engineers should run the open‑source gguf‑radar tool or apply the published YARA signatures to be sure the model is clean.\n\nThe takeaway: verify any GGUF you download from Hugging Face, because the usual security checks might not catch this hidden threat.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "malicious-gguf-hf-2026"
+        ]
+      }
+    ],
+    "artwork_brief": "A split‑screen illustration: on the left, a stylized code editor showing red warning symbols over middleware routes; on the right, a sleek server rack with an Arm chip glowing, overlaid by a faint memory‑tag lattice pattern."
+  },
+  "sources": [
+    {
+      "id": "source-1a31e8cdd62a40c4",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-135280: @fastify/express vulnerable to middleware bypass with case-insensitive routing via Unicode mount paths and case-sensitive matchers",
+      "url": "https://github.com/fastify/fastify-express/security/advisories/GHSA-f446-h93m-fvr5",
+      "published_at": "2026-11-26T17:00:55Z",
+      "discovered_at": "2026-11-29T07:46:06.097363642Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-9664a77cd54aa398",
+      "name": "Hacker News",
+      "title": "Audible removes download option for purchased audiobooks",
+      "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "published_at": null,
+      "discovered_at": "2026-11-28T11:51:27Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50676723"
+    },
+    {
+      "id": "source-8a3cf1910e71d471",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-135270: @fastify/express vulnerable to middleware bypass via mount paths starting with an optional group",
+      "url": "https://github.com/fastify/fastify-express/security/advisories/GHSA-j373-fcw4-2ccv",
+      "published_at": "2026-11-26T16:58:36Z",
+      "discovered_at": "2026-11-29T07:46:06.097363642Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-d9ed052bb1c3ea2f",
+      "name": "Lobsters",
+      "title": "Native regions: a borrow-checked sublanguage inside Clojure",
+      "url": "https://yogthos.net/posts/2026-11-28-native-regions.html",
+      "published_at": null,
+      "discovered_at": "2026-11-28T14:50:35.186-06:00",
+      "discussion_url": "https://lobste.rs/s/vx6ovd/native_regions_borrow_checked"
+    },
+    {
+      "id": "source-82d791fb8b445f86",
+      "name": "Hacker News",
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "published_at": null,
+      "discovered_at": "2026-11-28T10:37:40Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50676390"
+    },
+    {
+      "id": "source-89890b33640f3009",
+      "name": "Lobsters",
+      "title": "Memory Tagging Extension (MTE) exploit mitigation for Mastodon",
+      "url": "https://yawn.net/blog/mte-for-mastodon/",
+      "published_at": null,
+      "discovered_at": "2026-11-28T13:57:07.029-06:00",
+      "discussion_url": "https://lobste.rs/s/r2bzy3/memory_tagging_extension_mte_exploit"
+    },
+    {
+      "id": "source-b0ad1b88fcc8abb9",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-135205: @fastify/middie vulnerable to middleware bypass via mount paths without a leading slash in prefixed plugins",
+      "url": "https://github.com/fastify/middie/security/advisories/GHSA-4c7f-6888-3vrh",
+      "published_at": "2026-11-26T16:43:20Z",
+      "discovered_at": "2026-11-29T07:46:06.097363642Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e03d97fc25a0e7e7",
+      "name": "Hacker News",
+      "title": "Show HN: I made a tiny live replica of SFO",
+      "url": "https://tinysfo.com/",
+      "published_at": null,
+      "discovered_at": "2026-11-28T20:19:37Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50681616"
+    },
+    {
+      "id": "source-e85bddad496113ad",
+      "name": "Hacker News",
+      "title": "Gmail \"Send as\" ends January 2027",
+      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+      "published_at": null,
+      "discovered_at": "2026-11-28T20:07:37Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50681509"
+    },
+    {
+      "id": "source-320dcd78b4c81e73",
+      "name": "Lobsters",
+      "title": "Spotify September Outage: What we learnt",
+      "url": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt",
+      "published_at": null,
+      "discovered_at": "2026-11-28T10:00:29.415-06:00",
+      "discussion_url": "https://lobste.rs/s/tz1uyv/spotify_september_outage_what_we_learnt"
+    },
+    {
+      "id": "source-8b716eecbb9560f2",
+      "name": "Hacker News",
+      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "published_at": null,
+      "discovered_at": "2026-11-28T11:57:04Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50676752"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-11-29/ab696b99102718c00c77209f51c2366ac5878f2bac63cb75de24a6eca9dcd228.mp3",
+    "duration_seconds": 240.096,
+    "script_hash": "f342b062786d0ea378c9d1ad942126499293124c20ecedb3bab2ebc51b039427",
+    "cues": [
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Hello",
+        "start_seconds": 0.275,
+        "end_seconds": 0.6625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "everyone,",
+        "start_seconds": 0.6625,
+        "end_seconds": 1.3
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "and",
+        "start_seconds": 1.3,
+        "end_seconds": 1.4625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "welcome",
+        "start_seconds": 1.4625,
+        "end_seconds": 1.9
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "to",
+        "start_seconds": 1.9,
+        "end_seconds": 2.025
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Daywire.",
+        "start_seconds": 2.025,
+        "end_seconds": 3.0375
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Let's",
+        "start_seconds": 3.0375,
+        "end_seconds": 3.325
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "make",
+        "start_seconds": 3.325,
+        "end_seconds": 3.5625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "sense",
+        "start_seconds": 3.5625,
+        "end_seconds": 3.8875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "of",
+        "start_seconds": 3.8875,
+        "end_seconds": 3.9625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "the",
+        "start_seconds": 3.9625,
+        "end_seconds": 4.05
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "tech",
+        "start_seconds": 4.05,
+        "end_seconds": 4.3
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "news.",
+        "start_seconds": 4.3,
+        "end_seconds": 5.075
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "It's",
+        "start_seconds": 5.075,
+        "end_seconds": 5.2875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "November",
+        "start_seconds": 5.2875,
+        "end_seconds": 5.7
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "twenty",
+        "start_seconds": 5.7,
+        "end_seconds": 6
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "nine,",
+        "start_seconds": 6,
+        "end_seconds": 6.5625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "two",
+        "start_seconds": 6.5625,
+        "end_seconds": 6.8
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "thousand",
+        "start_seconds": 6.8,
+        "end_seconds": 7.1625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "twenty",
+        "start_seconds": 7.1625,
+        "end_seconds": 7.4125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "six.",
+        "start_seconds": 7.4125,
+        "end_seconds": 8.2
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "We",
+        "start_seconds": 9.4,
+        "end_seconds": 9.5
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "begin",
+        "start_seconds": 9.5,
+        "end_seconds": 9.925
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "with",
+        "start_seconds": 9.925,
+        "end_seconds": 10.0625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "our",
+        "start_seconds": 10.0625,
+        "end_seconds": 10.200000000000001
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "lead",
+        "start_seconds": 10.200000000000001,
+        "end_seconds": 10.475
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "story.",
+        "start_seconds": 10.475,
+        "end_seconds": 11.537500000000001
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Effective",
+        "start_seconds": 11.537500000000001,
+        "end_seconds": 12.037500000000001
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "August",
+        "start_seconds": 12.037500000000001,
+        "end_seconds": 12.4
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "eleven,",
+        "start_seconds": 12.4,
+        "end_seconds": 13.1125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "two",
+        "start_seconds": 13.1125,
+        "end_seconds": 13.350000000000001
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "thousand",
+        "start_seconds": 13.350000000000001,
+        "end_seconds": 13.7
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "twenty‑six,",
+        "start_seconds": 13.7,
+        "end_seconds": 14.7625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Audible",
+        "start_seconds": 14.7625,
+        "end_seconds": 15.2
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "removed",
+        "start_seconds": 15.2,
+        "end_seconds": 15.65
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "the",
+        "start_seconds": 15.65,
+        "end_seconds": 15.787500000000001
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "download",
+        "start_seconds": 15.787500000000001,
+        "end_seconds": 16.3
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "button",
+        "start_seconds": 16.3,
+        "end_seconds": 16.65
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "from",
+        "start_seconds": 16.65,
+        "end_seconds": 16.7875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "its",
+        "start_seconds": 16.7875,
+        "end_seconds": 16.9875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "US",
+        "start_seconds": 16.9875,
+        "end_seconds": 17.425
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "web",
+        "start_seconds": 17.425,
+        "end_seconds": 17.65
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "catalog.",
+        "start_seconds": 17.65,
+        "end_seconds": 18.762500000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "You",
+        "start_seconds": 18.762500000000003,
+        "end_seconds": 18.9
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "can",
+        "start_seconds": 18.9,
+        "end_seconds": 19.075000000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "still",
+        "start_seconds": 19.075000000000003,
+        "end_seconds": 19.3625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "stream",
+        "start_seconds": 19.3625,
+        "end_seconds": 19.7375
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "titles",
+        "start_seconds": 19.7375,
+        "end_seconds": 20.1875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "in",
+        "start_seconds": 20.1875,
+        "end_seconds": 20.262500000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "the",
+        "start_seconds": 20.262500000000003,
+        "end_seconds": 20.35
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "browser,",
+        "start_seconds": 20.35,
+        "end_seconds": 21.2125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "or",
+        "start_seconds": 21.2125,
+        "end_seconds": 21.4
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "use",
+        "start_seconds": 21.4,
+        "end_seconds": 21.5875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "the",
+        "start_seconds": 21.5875,
+        "end_seconds": 21.7125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "AudibleSync",
+        "start_seconds": 21.7125,
+        "end_seconds": 22.387500000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "client",
+        "start_seconds": 22.387500000000003,
+        "end_seconds": 22.825000000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "on",
+        "start_seconds": 22.825000000000003,
+        "end_seconds": 23
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Windows",
+        "start_seconds": 23,
+        "end_seconds": 23.4875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "ten",
+        "start_seconds": 23.4875,
+        "end_seconds": 23.887500000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "or",
+        "start_seconds": 23.887500000000003,
+        "end_seconds": 24.025
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "eleven,",
+        "start_seconds": 24.025,
+        "end_seconds": 24.975
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "but",
+        "start_seconds": 24.975,
+        "end_seconds": 25.1125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "that",
+        "start_seconds": 25.1125,
+        "end_seconds": 25.299999999999997
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "only",
+        "start_seconds": 25.299999999999997,
+        "end_seconds": 25.6
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "works",
+        "start_seconds": 25.6,
+        "end_seconds": 25.950000000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "if",
+        "start_seconds": 25.950000000000003,
+        "end_seconds": 26.0625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "you",
+        "start_seconds": 26.0625,
+        "end_seconds": 26.15
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "bought",
+        "start_seconds": 26.15,
+        "end_seconds": 26.387500000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "the",
+        "start_seconds": 26.387500000000003,
+        "end_seconds": 26.475
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "book",
+        "start_seconds": 26.475,
+        "end_seconds": 26.775
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "with",
+        "start_seconds": 26.775,
+        "end_seconds": 26.9125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "an",
+        "start_seconds": 26.9125,
+        "end_seconds": 27.049999999999997
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Audible",
+        "start_seconds": 27.049999999999997,
+        "end_seconds": 27.5
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "credit",
+        "start_seconds": 27.5,
+        "end_seconds": 27.9625
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "or",
+        "start_seconds": 27.9625,
+        "end_seconds": 28.1
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "a",
+        "start_seconds": 28.1,
+        "end_seconds": 28.174999999999997
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "credit",
+        "start_seconds": 28.174999999999997,
+        "end_seconds": 28.475
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "card",
+        "start_seconds": 28.475,
+        "end_seconds": 29.174999999999997
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "and",
+        "start_seconds": 29.174999999999997,
+        "end_seconds": 29.3125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "it",
+        "start_seconds": 29.3125,
+        "end_seconds": 29.4
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "won’t",
+        "start_seconds": 29.4,
+        "end_seconds": 29.5875
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "let",
+        "start_seconds": 29.5875,
+        "end_seconds": 29.725
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "you",
+        "start_seconds": 29.725,
+        "end_seconds": 29.85
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "pull",
+        "start_seconds": 29.85,
+        "end_seconds": 30.075000000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "down",
+        "start_seconds": 30.075000000000003,
+        "end_seconds": 30.4125
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "whole",
+        "start_seconds": 30.4125,
+        "end_seconds": 30.700000000000003
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "libraries.",
+        "start_seconds": 30.700000000000003,
+        "end_seconds": 31.8375
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "OpenAudible",
+        "start_seconds": 32.32,
+        "end_seconds": 33.07
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "version",
+        "start_seconds": 33.07,
+        "end_seconds": 33.57
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "five",
+        "start_seconds": 33.57,
+        "end_seconds": 33.97
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "point",
+        "start_seconds": 33.97,
+        "end_seconds": 34.2825
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "zero",
+        "start_seconds": 34.2825,
+        "end_seconds": 34.620000000000005
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "point",
+        "start_seconds": 34.620000000000005,
+        "end_seconds": 34.9075
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "three",
+        "start_seconds": 34.9075,
+        "end_seconds": 35.2575
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "and",
+        "start_seconds": 35.2575,
+        "end_seconds": 35.395
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "newer,",
+        "start_seconds": 35.395,
+        "end_seconds": 36.1575
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "as",
+        "start_seconds": 36.1575,
+        "end_seconds": 36.32
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "well",
+        "start_seconds": 36.32,
+        "end_seconds": 36.52
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "as",
+        "start_seconds": 36.52,
+        "end_seconds": 36.645
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Libation,",
+        "start_seconds": 36.645,
+        "end_seconds": 37.745000000000005
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "are",
+        "start_seconds": 37.745000000000005,
+        "end_seconds": 37.895
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "now",
+        "start_seconds": 37.895,
+        "end_seconds": 38.17
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "hitting",
+        "start_seconds": 38.17,
+        "end_seconds": 38.47
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "license",
+        "start_seconds": 38.47,
+        "end_seconds": 38.92
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "denials",
+        "start_seconds": 38.92,
+        "end_seconds": 39.7575
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "because",
+        "start_seconds": 39.7575,
+        "end_seconds": 40.0825
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Audible’s",
+        "start_seconds": 40.0825,
+        "end_seconds": 40.6075
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "new",
+        "start_seconds": 40.6075,
+        "end_seconds": 40.795
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "device‑registration",
+        "start_seconds": 40.795,
+        "end_seconds": 42.0825
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "rules",
+        "start_seconds": 42.0825,
+        "end_seconds": 42.557500000000005
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "block",
+        "start_seconds": 42.557500000000005,
+        "end_seconds": 42.932500000000005
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "older",
+        "start_seconds": 42.932500000000005,
+        "end_seconds": 43.345
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "registrations.",
+        "start_seconds": 43.345,
+        "end_seconds": 44.6325
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Here’s",
+        "start_seconds": 45.845,
+        "end_seconds": 46.57
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "why",
+        "start_seconds": 46.57,
+        "end_seconds": 46.745
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "that",
+        "start_seconds": 46.745,
+        "end_seconds": 46.97
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "matters:",
+        "start_seconds": 46.97,
+        "end_seconds": 48.0075
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "developers",
+        "start_seconds": 48.0075,
+        "end_seconds": 48.62
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "of",
+        "start_seconds": 48.62,
+        "end_seconds": 48.7575
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "open‑source",
+        "start_seconds": 48.7575,
+        "end_seconds": 49.5325
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "audiobook",
+        "start_seconds": 49.5325,
+        "end_seconds": 50.095
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "managers",
+        "start_seconds": 50.095,
+        "end_seconds": 50.9325
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "will",
+        "start_seconds": 50.9325,
+        "end_seconds": 51.095
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "need",
+        "start_seconds": 51.095,
+        "end_seconds": 51.32
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "to",
+        "start_seconds": 51.32,
+        "end_seconds": 51.445
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "tweak",
+        "start_seconds": 51.445,
+        "end_seconds": 51.745
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "their",
+        "start_seconds": 51.745,
+        "end_seconds": 51.92
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "registration",
+        "start_seconds": 51.92,
+        "end_seconds": 52.6825
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "code",
+        "start_seconds": 52.6825,
+        "end_seconds": 53.17
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "to",
+        "start_seconds": 53.17,
+        "end_seconds": 53.32
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "mimic",
+        "start_seconds": 53.32,
+        "end_seconds": 53.620000000000005
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "an",
+        "start_seconds": 53.620000000000005,
+        "end_seconds": 53.7825
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Android",
+        "start_seconds": 53.7825,
+        "end_seconds": 54.269999999999996
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "device,",
+        "start_seconds": 54.269999999999996,
+        "end_seconds": 55.2575
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "and",
+        "start_seconds": 55.2575,
+        "end_seconds": 55.394999999999996
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "listeners",
+        "start_seconds": 55.394999999999996,
+        "end_seconds": 55.894999999999996
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "should",
+        "start_seconds": 55.894999999999996,
+        "end_seconds": 56.0325
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "expect",
+        "start_seconds": 56.0325,
+        "end_seconds": 56.5325
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "streaming‑only",
+        "start_seconds": 56.5325,
+        "end_seconds": 57.457499999999996
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "access",
+        "start_seconds": 57.457499999999996,
+        "end_seconds": 58.32
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "unless",
+        "start_seconds": 58.32,
+        "end_seconds": 58.67
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "they",
+        "start_seconds": 58.67,
+        "end_seconds": 58.832499999999996
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "stick",
+        "start_seconds": 58.832499999999996,
+        "end_seconds": 59.1075
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "with",
+        "start_seconds": 59.1075,
+        "end_seconds": 59.2825
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "AudibleSync",
+        "start_seconds": 59.2825,
+        "end_seconds": 59.995000000000005
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "on",
+        "start_seconds": 59.995000000000005,
+        "end_seconds": 60.195
+      },
+      {
+        "segment_id": "audible-download-removal-2026-segment",
+        "text": "Windows.",
+        "start_seconds": 60.195,
+        "end_seconds": 61.17
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "Next",
+        "start_seconds": 62.445,
+        "end_seconds": 62.707499999999996
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "on",
+        "start_seconds": 62.707499999999996,
+        "end_seconds": 62.832499999999996
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "the",
+        "start_seconds": 62.832499999999996,
+        "end_seconds": 62.919999999999995
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "bulletin.",
+        "start_seconds": 62.919999999999995,
+        "end_seconds": 63.9325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "Researchers",
+        "start_seconds": 63.9325,
+        "end_seconds": 64.545
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "gave",
+        "start_seconds": 64.545,
+        "end_seconds": 64.77
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "Claude",
+        "start_seconds": 64.77,
+        "end_seconds": 65.07
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "Code",
+        "start_seconds": 65.07,
+        "end_seconds": 65.3825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "three",
+        "start_seconds": 65.3825,
+        "end_seconds": 65.62
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "different",
+        "start_seconds": 65.62,
+        "end_seconds": 65.92
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "prompts",
+        "start_seconds": 65.92,
+        "end_seconds": 66.32
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "while",
+        "start_seconds": 66.32,
+        "end_seconds": 66.5075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "it",
+        "start_seconds": 66.5075,
+        "end_seconds": 66.595
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "tackled",
+        "start_seconds": 66.595,
+        "end_seconds": 66.9825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "a",
+        "start_seconds": 66.9825,
+        "end_seconds": 67.0825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "GPU",
+        "start_seconds": 67.0825,
+        "end_seconds": 67.645
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "kernel",
+        "start_seconds": 67.645,
+        "end_seconds": 67.97
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "tweak",
+        "start_seconds": 67.97,
+        "end_seconds": 68.57
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "and",
+        "start_seconds": 68.57,
+        "end_seconds": 68.7075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "a",
+        "start_seconds": 68.7075,
+        "end_seconds": 68.8075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "nano",
+        "start_seconds": 68.8075,
+        "end_seconds": 69.2075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "GPT",
+        "start_seconds": 69.2075,
+        "end_seconds": 69.745
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "bug",
+        "start_seconds": 69.745,
+        "end_seconds": 69.97
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "fix.",
+        "start_seconds": 69.97,
+        "end_seconds": 70.87
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "When",
+        "start_seconds": 70.87,
+        "end_seconds": 71.0075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "the",
+        "start_seconds": 71.0075,
+        "end_seconds": 71.095
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "prompt",
+        "start_seconds": 71.095,
+        "end_seconds": 71.5075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "warned",
+        "start_seconds": 71.5075,
+        "end_seconds": 71.8325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "that",
+        "start_seconds": 71.8325,
+        "end_seconds": 71.9325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "the",
+        "start_seconds": 71.9325,
+        "end_seconds": 72.0325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "generated",
+        "start_seconds": 72.0325,
+        "end_seconds": 72.645
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "code",
+        "start_seconds": 72.645,
+        "end_seconds": 72.9825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "would",
+        "start_seconds": 72.9825,
+        "end_seconds": 73.0825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "become",
+        "start_seconds": 73.0825,
+        "end_seconds": 73.395
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "training",
+        "start_seconds": 73.395,
+        "end_seconds": 73.77
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "data",
+        "start_seconds": 73.77,
+        "end_seconds": 74.3575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "or",
+        "start_seconds": 74.3575,
+        "end_seconds": 74.52
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "that",
+        "start_seconds": 74.52,
+        "end_seconds": 74.7325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "no",
+        "start_seconds": 74.7325,
+        "end_seconds": 75.0075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "human",
+        "start_seconds": 75.0075,
+        "end_seconds": 75.395
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "would",
+        "start_seconds": 75.395,
+        "end_seconds": 75.52
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "review",
+        "start_seconds": 75.52,
+        "end_seconds": 75.87
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "it,",
+        "start_seconds": 75.87,
+        "end_seconds": 76.345
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "the",
+        "start_seconds": 76.345,
+        "end_seconds": 76.47
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "model",
+        "start_seconds": 76.47,
+        "end_seconds": 76.82
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "lingered—taking",
+        "start_seconds": 76.82,
+        "end_seconds": 78.07
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "more",
+        "start_seconds": 78.07,
+        "end_seconds": 78.3075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "turns",
+        "start_seconds": 78.3075,
+        "end_seconds": 78.8825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "and",
+        "start_seconds": 78.8825,
+        "end_seconds": 79.02
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "running",
+        "start_seconds": 79.02,
+        "end_seconds": 79.3075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "the",
+        "start_seconds": 79.3075,
+        "end_seconds": 79.395
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "kernel",
+        "start_seconds": 79.395,
+        "end_seconds": 79.72
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "longer.",
+        "start_seconds": 79.72,
+        "end_seconds": 80.7575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "The",
+        "start_seconds": 80.7575,
+        "end_seconds": 80.87
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "quality",
+        "start_seconds": 80.87,
+        "end_seconds": 81.295
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "difference",
+        "start_seconds": 81.295,
+        "end_seconds": 81.72
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "was",
+        "start_seconds": 81.72,
+        "end_seconds": 81.895
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "unclear,",
+        "start_seconds": 81.895,
+        "end_seconds": 82.82
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "and",
+        "start_seconds": 82.82,
+        "end_seconds": 82.9325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "the",
+        "start_seconds": 82.9325,
+        "end_seconds": 83.0325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "team",
+        "start_seconds": 83.0325,
+        "end_seconds": 83.395
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "isn’t",
+        "start_seconds": 83.395,
+        "end_seconds": 83.6575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "sure",
+        "start_seconds": 83.6575,
+        "end_seconds": 83.92
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "whether",
+        "start_seconds": 83.92,
+        "end_seconds": 84.2075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "caution",
+        "start_seconds": 84.2075,
+        "end_seconds": 84.7575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "or",
+        "start_seconds": 84.7575,
+        "end_seconds": 84.9325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "built‑in",
+        "start_seconds": 84.9325,
+        "end_seconds": 85.4325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "safeguards",
+        "start_seconds": 85.4325,
+        "end_seconds": 86.1325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "caused",
+        "start_seconds": 86.1325,
+        "end_seconds": 86.4575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "the",
+        "start_seconds": 86.4575,
+        "end_seconds": 86.545
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "slowdown.",
+        "start_seconds": 86.545,
+        "end_seconds": 87.4825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "Here’s",
+        "start_seconds": 88.69500000000001,
+        "end_seconds": 89.37
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "why",
+        "start_seconds": 89.37,
+        "end_seconds": 89.545
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "that",
+        "start_seconds": 89.545,
+        "end_seconds": 89.77
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "matters:",
+        "start_seconds": 89.77,
+        "end_seconds": 90.75750000000001
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "if",
+        "start_seconds": 90.75750000000001,
+        "end_seconds": 90.895
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "you",
+        "start_seconds": 90.895,
+        "end_seconds": 91.02
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "label",
+        "start_seconds": 91.02,
+        "end_seconds": 91.3575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "generated",
+        "start_seconds": 91.3575,
+        "end_seconds": 91.9575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "code",
+        "start_seconds": 91.9575,
+        "end_seconds": 92.4075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "as",
+        "start_seconds": 92.4075,
+        "end_seconds": 92.5825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "future",
+        "start_seconds": 92.5825,
+        "end_seconds": 92.995
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "training",
+        "start_seconds": 92.995,
+        "end_seconds": 93.3575
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "material,",
+        "start_seconds": 93.3575,
+        "end_seconds": 94.245
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "expect",
+        "start_seconds": 94.245,
+        "end_seconds": 94.7325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "higher",
+        "start_seconds": 94.7325,
+        "end_seconds": 95.095
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "compute",
+        "start_seconds": 95.095,
+        "end_seconds": 95.47
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "usage",
+        "start_seconds": 95.47,
+        "end_seconds": 96.0825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "and",
+        "start_seconds": 96.0825,
+        "end_seconds": 96.2325
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "cost",
+        "start_seconds": 96.2325,
+        "end_seconds": 96.6075
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "in",
+        "start_seconds": 96.6075,
+        "end_seconds": 96.6825
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "your",
+        "start_seconds": 96.6825,
+        "end_seconds": 96.795
+      },
+      {
+        "segment_id": "task-framing-claude-code-study-segment",
+        "text": "pipelines.",
+        "start_seconds": 96.795,
+        "end_seconds": 97.87
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Turning",
+        "start_seconds": 99.095,
+        "end_seconds": 99.41999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 99.41999999999999,
+        "end_seconds": 99.5075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 99.5075,
+        "end_seconds": 99.6325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "next",
+        "start_seconds": 99.6325,
+        "end_seconds": 99.8825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 99.8825,
+        "end_seconds": 100.80749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Tiny",
+        "start_seconds": 100.80749999999999,
+        "end_seconds": 101.145
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "SFO",
+        "start_seconds": 101.145,
+        "end_seconds": 101.645
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "just",
+        "start_seconds": 101.645,
+        "end_seconds": 101.82
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dropped",
+        "start_seconds": 101.82,
+        "end_seconds": 102.0825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 102.0825,
+        "end_seconds": 102.16999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "web",
+        "start_seconds": 102.16999999999999,
+        "end_seconds": 102.36999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "app",
+        "start_seconds": 102.36999999999999,
+        "end_seconds": 102.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 102.595,
+        "end_seconds": 102.74499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "mirrors",
+        "start_seconds": 102.74499999999999,
+        "end_seconds": 103.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "real‑time",
+        "start_seconds": 103.1575,
+        "end_seconds": 103.7825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "flight,",
+        "start_seconds": 103.7825,
+        "end_seconds": 104.4075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "train",
+        "start_seconds": 104.4075,
+        "end_seconds": 104.845
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 104.845,
+        "end_seconds": 104.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ATC",
+        "start_seconds": 104.97,
+        "end_seconds": 105.49499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "data",
+        "start_seconds": 105.49499999999999,
+        "end_seconds": 105.8325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "right",
+        "start_seconds": 105.8325,
+        "end_seconds": 106.0825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 106.0825,
+        "end_seconds": 106.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "your",
+        "start_seconds": 106.1575,
+        "end_seconds": 106.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "browser.",
+        "start_seconds": 106.27,
+        "end_seconds": 107.29499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It",
+        "start_seconds": 107.29499999999999,
+        "end_seconds": 107.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pulls",
+        "start_seconds": 107.445,
+        "end_seconds": 107.74499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "live",
+        "start_seconds": 107.74499999999999,
+        "end_seconds": 108.07
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "feeds",
+        "start_seconds": 108.07,
+        "end_seconds": 108.395
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 108.395,
+        "end_seconds": 108.5825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "adsb",
+        "start_seconds": 108.5825,
+        "end_seconds": 108.91999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dot",
+        "start_seconds": 108.91999999999999,
+        "end_seconds": 109.195
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fi,",
+        "start_seconds": 109.195,
+        "end_seconds": 109.8325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "flysfo",
+        "start_seconds": 109.8325,
+        "end_seconds": 110.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dot",
+        "start_seconds": 110.345,
+        "end_seconds": 110.61999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "com,",
+        "start_seconds": 110.61999999999999,
+        "end_seconds": 111.2825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "atis",
+        "start_seconds": 111.2825,
+        "end_seconds": 111.66999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dot",
+        "start_seconds": 111.66999999999999,
+        "end_seconds": 111.91999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "info,",
+        "start_seconds": 111.91999999999999,
+        "end_seconds": 112.68249999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "BART’s",
+        "start_seconds": 112.68249999999999,
+        "end_seconds": 113.3825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "API",
+        "start_seconds": 113.3825,
+        "end_seconds": 114.04499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 114.04499999999999,
+        "end_seconds": 114.18249999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Caltrain’s",
+        "start_seconds": 114.18249999999999,
+        "end_seconds": 114.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GTFS",
+        "start_seconds": 114.72,
+        "end_seconds": 115.36999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "timetable,",
+        "start_seconds": 115.36999999999999,
+        "end_seconds": 116.36999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "then",
+        "start_seconds": 116.36999999999999,
+        "end_seconds": 116.52
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "paints",
+        "start_seconds": 116.52,
+        "end_seconds": 116.845
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "everything",
+        "start_seconds": 116.845,
+        "end_seconds": 117.35749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 117.35749999999999,
+        "end_seconds": 117.4575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 117.4575,
+        "end_seconds": 117.5825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "OpenStreetMap",
+        "start_seconds": 117.5825,
+        "end_seconds": 118.395
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "canvas.",
+        "start_seconds": 118.395,
+        "end_seconds": 119.52
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Most",
+        "start_seconds": 119.52,
+        "end_seconds": 119.845
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "streams",
+        "start_seconds": 119.845,
+        "end_seconds": 120.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "update",
+        "start_seconds": 120.27,
+        "end_seconds": 120.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "instantly,",
+        "start_seconds": 120.72,
+        "end_seconds": 121.645
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 121.645,
+        "end_seconds": 121.80749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Caltrain",
+        "start_seconds": 121.80749999999999,
+        "end_seconds": 122.24499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "positions",
+        "start_seconds": 122.24499999999999,
+        "end_seconds": 122.86999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "are",
+        "start_seconds": 122.86999999999999,
+        "end_seconds": 123.02
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "only",
+        "start_seconds": 123.02,
+        "end_seconds": 123.32
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "estimated",
+        "start_seconds": 123.32,
+        "end_seconds": 124.195
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 124.195,
+        "end_seconds": 124.3325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 124.3325,
+        "end_seconds": 124.41999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Millbrae",
+        "start_seconds": 124.41999999999999,
+        "end_seconds": 124.77
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stop",
+        "start_seconds": 124.77,
+        "end_seconds": 125.145
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "doesn’t",
+        "start_seconds": 125.145,
+        "end_seconds": 125.4075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "appear",
+        "start_seconds": 125.4075,
+        "end_seconds": 125.7075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 125.7075,
+        "end_seconds": 125.80749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 125.80749999999999,
+        "end_seconds": 125.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "map.",
+        "start_seconds": 125.895,
+        "end_seconds": 126.6575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 127.87,
+        "end_seconds": 128.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 128.595,
+        "end_seconds": 128.77
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 128.77,
+        "end_seconds": 128.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 128.995,
+        "end_seconds": 129.9825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "developers",
+        "start_seconds": 129.9825,
+        "end_seconds": 130.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "get",
+        "start_seconds": 130.595,
+        "end_seconds": 130.7325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 130.7325,
+        "end_seconds": 130.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "compact,",
+        "start_seconds": 130.795,
+        "end_seconds": 131.7325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "data‑rich",
+        "start_seconds": 131.7325,
+        "end_seconds": 132.4325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sandbox",
+        "start_seconds": 132.4325,
+        "end_seconds": 133.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 133.045,
+        "end_seconds": 133.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "visualizations",
+        "start_seconds": 133.17,
+        "end_seconds": 134.0575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 134.0575,
+        "end_seconds": 134.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "prototypes,",
+        "start_seconds": 134.22,
+        "end_seconds": 135.3575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 135.3575,
+        "end_seconds": 135.52
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "long",
+        "start_seconds": 135.52,
+        "end_seconds": 135.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 135.795,
+        "end_seconds": 135.92
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "they",
+        "start_seconds": 135.92,
+        "end_seconds": 136.07
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "remember",
+        "start_seconds": 136.07,
+        "end_seconds": 136.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 136.545,
+        "end_seconds": 136.6575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Caltrain",
+        "start_seconds": 136.6575,
+        "end_seconds": 137.1325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "feed",
+        "start_seconds": 137.1325,
+        "end_seconds": 137.4325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "isn’t",
+        "start_seconds": 137.4325,
+        "end_seconds": 137.7325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "truly",
+        "start_seconds": 137.7325,
+        "end_seconds": 138.145
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "live",
+        "start_seconds": 138.145,
+        "end_seconds": 138.82
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 138.82,
+        "end_seconds": 138.9575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 138.9575,
+        "end_seconds": 139.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "missing",
+        "start_seconds": 139.045,
+        "end_seconds": 139.37
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stop",
+        "start_seconds": 139.37,
+        "end_seconds": 139.745
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "could",
+        "start_seconds": 139.745,
+        "end_seconds": 139.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "skew",
+        "start_seconds": 139.9325,
+        "end_seconds": 140.245
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "results.",
+        "start_seconds": 140.245,
+        "end_seconds": 141.195
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Next",
+        "start_seconds": 142.47,
+        "end_seconds": 142.75750000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "on",
+        "start_seconds": 142.75750000000002,
+        "end_seconds": 142.85750000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "the",
+        "start_seconds": 142.85750000000002,
+        "end_seconds": 142.94500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "bulletin.",
+        "start_seconds": 142.94500000000002,
+        "end_seconds": 143.97
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Gmail",
+        "start_seconds": 143.97,
+        "end_seconds": 144.4075
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "will",
+        "start_seconds": 144.4075,
+        "end_seconds": 144.52
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "stop",
+        "start_seconds": 144.52,
+        "end_seconds": 144.82000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "letting",
+        "start_seconds": 144.82000000000002,
+        "end_seconds": 145.07000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "you",
+        "start_seconds": 145.07000000000002,
+        "end_seconds": 145.19500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "send",
+        "start_seconds": 145.19500000000002,
+        "end_seconds": 145.42000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "mail",
+        "start_seconds": 145.42000000000002,
+        "end_seconds": 145.69500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "from",
+        "start_seconds": 145.69500000000002,
+        "end_seconds": 145.87
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "any",
+        "start_seconds": 145.87,
+        "end_seconds": 146.07000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "address",
+        "start_seconds": 146.07000000000002,
+        "end_seconds": 146.44500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "it",
+        "start_seconds": 146.44500000000002,
+        "end_seconds": 146.5325
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "doesn’t",
+        "start_seconds": 146.5325,
+        "end_seconds": 146.79500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "host,",
+        "start_seconds": 146.79500000000002,
+        "end_seconds": 147.44500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "starting",
+        "start_seconds": 147.44500000000002,
+        "end_seconds": 147.8075
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "in",
+        "start_seconds": 147.8075,
+        "end_seconds": 147.895
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "January",
+        "start_seconds": 147.895,
+        "end_seconds": 148.42000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "twenty",
+        "start_seconds": 148.42000000000002,
+        "end_seconds": 148.6575
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "twenty‑seven.",
+        "start_seconds": 148.6575,
+        "end_seconds": 149.8075
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "That",
+        "start_seconds": 149.8075,
+        "end_seconds": 150.0325
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "change",
+        "start_seconds": 150.0325,
+        "end_seconds": 150.395
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "breaks",
+        "start_seconds": 150.395,
+        "end_seconds": 150.69500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Cloudflare",
+        "start_seconds": 150.69500000000002,
+        "end_seconds": 151.17000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Email",
+        "start_seconds": 151.17000000000002,
+        "end_seconds": 151.495
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Routing’s",
+        "start_seconds": 151.495,
+        "end_seconds": 152.67000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "“Send",
+        "start_seconds": 152.67000000000002,
+        "end_seconds": 152.995
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "as”",
+        "start_seconds": 152.995,
+        "end_seconds": 153.145
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "feature,",
+        "start_seconds": 153.145,
+        "end_seconds": 153.82000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "so",
+        "start_seconds": 153.82000000000002,
+        "end_seconds": 153.995
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "replies",
+        "start_seconds": 153.995,
+        "end_seconds": 154.4575
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "will",
+        "start_seconds": 154.4575,
+        "end_seconds": 154.595
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "fall",
+        "start_seconds": 154.595,
+        "end_seconds": 154.79500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "back",
+        "start_seconds": 154.79500000000002,
+        "end_seconds": 155.04500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "to",
+        "start_seconds": 155.04500000000002,
+        "end_seconds": 155.13250000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "your",
+        "start_seconds": 155.13250000000002,
+        "end_seconds": 155.23250000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "@gmail.com",
+        "start_seconds": 155.23250000000002,
+        "end_seconds": 156.4325
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "address",
+        "start_seconds": 156.4325,
+        "end_seconds": 156.73250000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "unless",
+        "start_seconds": 156.73250000000002,
+        "end_seconds": 157.04500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "you",
+        "start_seconds": 157.04500000000002,
+        "end_seconds": 157.2075
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "act.",
+        "start_seconds": 157.2075,
+        "end_seconds": 158.04500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "You",
+        "start_seconds": 158.04500000000002,
+        "end_seconds": 158.1575
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "can",
+        "start_seconds": 158.1575,
+        "end_seconds": 158.27
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "point",
+        "start_seconds": 158.27,
+        "end_seconds": 158.54500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Cloudflare’s",
+        "start_seconds": 158.54500000000002,
+        "end_seconds": 159.07000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "SMTP",
+        "start_seconds": 159.07000000000002,
+        "end_seconds": 159.7825
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "server",
+        "start_seconds": 159.7825,
+        "end_seconds": 160.145
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "at",
+        "start_seconds": 160.145,
+        "end_seconds": 160.23250000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "a",
+        "start_seconds": 160.23250000000002,
+        "end_seconds": 160.29500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "desktop",
+        "start_seconds": 160.29500000000002,
+        "end_seconds": 160.79500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "client,",
+        "start_seconds": 160.79500000000002,
+        "end_seconds": 161.54500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "move",
+        "start_seconds": 161.54500000000002,
+        "end_seconds": 161.73250000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "the",
+        "start_seconds": 161.73250000000002,
+        "end_seconds": 161.82000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "domain",
+        "start_seconds": 161.82000000000002,
+        "end_seconds": 162.27
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "to",
+        "start_seconds": 162.27,
+        "end_seconds": 162.35750000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "a",
+        "start_seconds": 162.35750000000002,
+        "end_seconds": 162.42000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "mailbox",
+        "start_seconds": 162.42000000000002,
+        "end_seconds": 162.895
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "host,",
+        "start_seconds": 162.895,
+        "end_seconds": 163.63250000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "run",
+        "start_seconds": 163.63250000000002,
+        "end_seconds": 163.8325
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "an",
+        "start_seconds": 163.8325,
+        "end_seconds": 163.94500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "inbox",
+        "start_seconds": 163.94500000000002,
+        "end_seconds": 164.44500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "inside",
+        "start_seconds": 164.44500000000002,
+        "end_seconds": 164.895
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Cloudflare,",
+        "start_seconds": 164.895,
+        "end_seconds": 165.77
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "or",
+        "start_seconds": 165.77,
+        "end_seconds": 165.94500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "switch",
+        "start_seconds": 165.94500000000002,
+        "end_seconds": 166.32000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "to",
+        "start_seconds": 166.32000000000002,
+        "end_seconds": 166.42000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "a",
+        "start_seconds": 166.42000000000002,
+        "end_seconds": 166.54500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "third‑party",
+        "start_seconds": 166.54500000000002,
+        "end_seconds": 167.22
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "like",
+        "start_seconds": 167.22,
+        "end_seconds": 167.44500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Migadu",
+        "start_seconds": 167.44500000000002,
+        "end_seconds": 167.94500000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "that",
+        "start_seconds": 167.94500000000002,
+        "end_seconds": 168.07000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "offers",
+        "start_seconds": 168.07000000000002,
+        "end_seconds": 168.4575
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "IMAP",
+        "start_seconds": 168.4575,
+        "end_seconds": 169.0325
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "and",
+        "start_seconds": 169.0325,
+        "end_seconds": 169.17000000000002
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "SMTP.",
+        "start_seconds": 169.17000000000002,
+        "end_seconds": 170.4325
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Here’s",
+        "start_seconds": 170.915,
+        "end_seconds": 171.665
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "why",
+        "start_seconds": 171.665,
+        "end_seconds": 171.83999999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "that",
+        "start_seconds": 171.83999999999997,
+        "end_seconds": 172.065
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "matters:",
+        "start_seconds": 172.065,
+        "end_seconds": 173.0775
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "teams",
+        "start_seconds": 173.0775,
+        "end_seconds": 173.4775
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "that",
+        "start_seconds": 173.4775,
+        "end_seconds": 173.64
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "need",
+        "start_seconds": 173.64,
+        "end_seconds": 173.86499999999998
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "domain‑aligned",
+        "start_seconds": 173.86499999999998,
+        "end_seconds": 174.79
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "replies",
+        "start_seconds": 174.79,
+        "end_seconds": 175.71499999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "must",
+        "start_seconds": 175.71499999999997,
+        "end_seconds": 175.98999999999998
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "adopt",
+        "start_seconds": 175.98999999999998,
+        "end_seconds": 176.39
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "a",
+        "start_seconds": 176.39,
+        "end_seconds": 176.515
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "new",
+        "start_seconds": 176.515,
+        "end_seconds": 176.8275
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "SMTP",
+        "start_seconds": 176.8275,
+        "end_seconds": 177.565
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "solution",
+        "start_seconds": 177.565,
+        "end_seconds": 178.315
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "or",
+        "start_seconds": 178.315,
+        "end_seconds": 178.5025
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "migrate",
+        "start_seconds": 178.5025,
+        "end_seconds": 178.98999999999998
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "hosting",
+        "start_seconds": 178.98999999999998,
+        "end_seconds": 179.48999999999998
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "before",
+        "start_seconds": 179.48999999999998,
+        "end_seconds": 179.80249999999998
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "the",
+        "start_seconds": 179.80249999999998,
+        "end_seconds": 179.89
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "deadline,",
+        "start_seconds": 179.89,
+        "end_seconds": 180.90249999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "or",
+        "start_seconds": 180.90249999999997,
+        "end_seconds": 181.08999999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "their",
+        "start_seconds": 181.08999999999997,
+        "end_seconds": 181.27749999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "outbound",
+        "start_seconds": 181.27749999999997,
+        "end_seconds": 181.79
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "mail",
+        "start_seconds": 181.79,
+        "end_seconds": 182.29
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "will",
+        "start_seconds": 182.29,
+        "end_seconds": 182.46499999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "revert",
+        "start_seconds": 182.46499999999997,
+        "end_seconds": 182.86499999999998
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "to",
+        "start_seconds": 182.86499999999998,
+        "end_seconds": 182.98999999999998
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "a",
+        "start_seconds": 182.98999999999998,
+        "end_seconds": 183.08999999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "generic",
+        "start_seconds": 183.08999999999997,
+        "end_seconds": 183.6025
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "Gmail",
+        "start_seconds": 183.6025,
+        "end_seconds": 184.08999999999997
+      },
+      {
+        "segment_id": "gmail-send-as-cloudflare-2027-segment",
+        "text": "address.",
+        "start_seconds": 184.08999999999997,
+        "end_seconds": 184.96499999999997
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "And",
+        "start_seconds": 186.165,
+        "end_seconds": 186.30249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "finally,",
+        "start_seconds": 186.30249999999998,
+        "end_seconds": 186.94
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "our",
+        "start_seconds": 186.94,
+        "end_seconds": 187.09
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "last",
+        "start_seconds": 187.09,
+        "end_seconds": 187.39
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "story.",
+        "start_seconds": 187.39,
+        "end_seconds": 188.3275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "A",
+        "start_seconds": 188.3275,
+        "end_seconds": 188.44
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "scan",
+        "start_seconds": 188.44,
+        "end_seconds": 188.7525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "of",
+        "start_seconds": 188.7525,
+        "end_seconds": 188.84
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "over",
+        "start_seconds": 188.84,
+        "end_seconds": 189.11499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "three",
+        "start_seconds": 189.11499999999998,
+        "end_seconds": 189.42749999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "million",
+        "start_seconds": 189.42749999999998,
+        "end_seconds": 189.815
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "public",
+        "start_seconds": 189.815,
+        "end_seconds": 190.215
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "repos",
+        "start_seconds": 190.215,
+        "end_seconds": 190.7025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "on",
+        "start_seconds": 190.7025,
+        "end_seconds": 190.815
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Hugging",
+        "start_seconds": 190.815,
+        "end_seconds": 191.1525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Face",
+        "start_seconds": 191.1525,
+        "end_seconds": 191.79
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "turned",
+        "start_seconds": 191.79,
+        "end_seconds": 192.0775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "up",
+        "start_seconds": 192.0775,
+        "end_seconds": 192.2525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "five",
+        "start_seconds": 192.2525,
+        "end_seconds": 192.6275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "GGUF",
+        "start_seconds": 192.6275,
+        "end_seconds": 193.29
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "model",
+        "start_seconds": 193.29,
+        "end_seconds": 193.61499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "files",
+        "start_seconds": 193.61499999999998,
+        "end_seconds": 194.30249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 194.30249999999998,
+        "end_seconds": 194.465
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "hide",
+        "start_seconds": 194.465,
+        "end_seconds": 194.67749999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 194.67749999999998,
+        "end_seconds": 194.7775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Windows",
+        "start_seconds": 194.7775,
+        "end_seconds": 195.215
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "remote‑access",
+        "start_seconds": 195.215,
+        "end_seconds": 195.98999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "trojan",
+        "start_seconds": 195.98999999999998,
+        "end_seconds": 196.515
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "called",
+        "start_seconds": 196.515,
+        "end_seconds": 196.8275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "ollie",
+        "start_seconds": 196.8275,
+        "end_seconds": 197.19
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "in",
+        "start_seconds": 197.19,
+        "end_seconds": 197.2775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 197.2775,
+        "end_seconds": 197.36499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bytes",
+        "start_seconds": 197.36499999999998,
+        "end_seconds": 197.9025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "after",
+        "start_seconds": 197.9025,
+        "end_seconds": 198.17749999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 198.17749999999998,
+        "end_seconds": 198.265
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "final",
+        "start_seconds": 198.265,
+        "end_seconds": 198.61499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tensor.",
+        "start_seconds": 198.61499999999998,
+        "end_seconds": 199.7275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 199.7275,
+        "end_seconds": 199.84
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "malicious",
+        "start_seconds": 199.84,
+        "end_seconds": 200.315
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "payload",
+        "start_seconds": 200.315,
+        "end_seconds": 200.765
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "is",
+        "start_seconds": 200.765,
+        "end_seconds": 200.92749999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tucked",
+        "start_seconds": 200.92749999999998,
+        "end_seconds": 201.2025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "into",
+        "start_seconds": 201.2025,
+        "end_seconds": 201.44
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 201.44,
+        "end_seconds": 201.515
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "template",
+        "start_seconds": 201.515,
+        "end_seconds": 202.065
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that,",
+        "start_seconds": 202.065,
+        "end_seconds": 202.29
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "if",
+        "start_seconds": 202.29,
+        "end_seconds": 202.4525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "run,",
+        "start_seconds": 202.4525,
+        "end_seconds": 203.1275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tells",
+        "start_seconds": 203.1275,
+        "end_seconds": 203.465
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "users",
+        "start_seconds": 203.465,
+        "end_seconds": 203.86499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 203.86499999999998,
+        "end_seconds": 204.0025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "execute",
+        "start_seconds": 204.0025,
+        "end_seconds": 204.4525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 204.4525,
+        "end_seconds": 204.54
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "line",
+        "start_seconds": 204.54,
+        "end_seconds": 204.915
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 204.915,
+        "end_seconds": 205.065
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "unpacks",
+        "start_seconds": 205.065,
+        "end_seconds": 205.64
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 205.64,
+        "end_seconds": 205.73999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "RAT.",
+        "start_seconds": 205.73999999999998,
+        "end_seconds": 206.67749999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Traditional",
+        "start_seconds": 206.67749999999998,
+        "end_seconds": 207.265
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "antivirus",
+        "start_seconds": 207.265,
+        "end_seconds": 207.9775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tools",
+        "start_seconds": 207.9775,
+        "end_seconds": 208.5275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "only",
+        "start_seconds": 208.5275,
+        "end_seconds": 208.84
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "look",
+        "start_seconds": 208.84,
+        "end_seconds": 209.0025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "at",
+        "start_seconds": 209.0025,
+        "end_seconds": 209.0775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 209.0775,
+        "end_seconds": 209.17749999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "file",
+        "start_seconds": 209.17749999999998,
+        "end_seconds": 209.55249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tail,",
+        "start_seconds": 209.55249999999998,
+        "end_seconds": 210.265
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "so",
+        "start_seconds": 210.265,
+        "end_seconds": 210.4025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "they",
+        "start_seconds": 210.4025,
+        "end_seconds": 210.55249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "miss",
+        "start_seconds": 210.55249999999998,
+        "end_seconds": 210.815
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 210.815,
+        "end_seconds": 210.915
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "compressed",
+        "start_seconds": 210.915,
+        "end_seconds": 211.39
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "code.",
+        "start_seconds": 211.39,
+        "end_seconds": 212.17749999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Engineers",
+        "start_seconds": 212.685,
+        "end_seconds": 213.385
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "should",
+        "start_seconds": 213.385,
+        "end_seconds": 213.58499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "run",
+        "start_seconds": 213.58499999999998,
+        "end_seconds": 213.83499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 213.83499999999998,
+        "end_seconds": 213.9725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "open‑source",
+        "start_seconds": 213.9725,
+        "end_seconds": 214.8225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "gguf‑radar",
+        "start_seconds": 214.8225,
+        "end_seconds": 215.635
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tool",
+        "start_seconds": 215.635,
+        "end_seconds": 216.35999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 216.35999999999999,
+        "end_seconds": 216.535
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "apply",
+        "start_seconds": 216.535,
+        "end_seconds": 216.85999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 216.85999999999999,
+        "end_seconds": 216.9725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "published",
+        "start_seconds": 216.9725,
+        "end_seconds": 217.4475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "YARA",
+        "start_seconds": 217.4475,
+        "end_seconds": 218.16
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "signatures",
+        "start_seconds": 218.16,
+        "end_seconds": 219.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 219.06,
+        "end_seconds": 219.17249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "be",
+        "start_seconds": 219.17249999999999,
+        "end_seconds": 219.3225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sure",
+        "start_seconds": 219.3225,
+        "end_seconds": 219.54749999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 219.54749999999999,
+        "end_seconds": 219.635
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "model",
+        "start_seconds": 219.635,
+        "end_seconds": 220.01
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "is",
+        "start_seconds": 220.01,
+        "end_seconds": 220.17249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "clean.",
+        "start_seconds": 220.17249999999999,
+        "end_seconds": 221.01
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 222.21,
+        "end_seconds": 222.285
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "takeaway:",
+        "start_seconds": 222.285,
+        "end_seconds": 223.2975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "verify",
+        "start_seconds": 223.2975,
+        "end_seconds": 223.82250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "any",
+        "start_seconds": 223.82250000000002,
+        "end_seconds": 224.07250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "GGUF",
+        "start_seconds": 224.07250000000002,
+        "end_seconds": 224.785
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "you",
+        "start_seconds": 224.785,
+        "end_seconds": 224.94750000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "download",
+        "start_seconds": 224.94750000000002,
+        "end_seconds": 225.46
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "from",
+        "start_seconds": 225.46,
+        "end_seconds": 225.63500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Hugging",
+        "start_seconds": 225.63500000000002,
+        "end_seconds": 225.9975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Face,",
+        "start_seconds": 225.9975,
+        "end_seconds": 226.785
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "because",
+        "start_seconds": 226.785,
+        "end_seconds": 227.11
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 227.11,
+        "end_seconds": 227.2475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "usual",
+        "start_seconds": 227.2475,
+        "end_seconds": 227.685
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "security",
+        "start_seconds": 227.685,
+        "end_seconds": 228.19750000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "checks",
+        "start_seconds": 228.19750000000002,
+        "end_seconds": 228.63500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "might",
+        "start_seconds": 228.63500000000002,
+        "end_seconds": 228.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "not",
+        "start_seconds": 228.86,
+        "end_seconds": 229.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "catch",
+        "start_seconds": 229.085,
+        "end_seconds": 229.36
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "this",
+        "start_seconds": 229.36,
+        "end_seconds": 229.56
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "hidden",
+        "start_seconds": 229.56,
+        "end_seconds": 229.8475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "threat.",
+        "start_seconds": 229.8475,
+        "end_seconds": 230.63500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "And",
+        "start_seconds": 231.86,
+        "end_seconds": 231.9975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that's",
+        "start_seconds": 231.9975,
+        "end_seconds": 232.235
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "your",
+        "start_seconds": 232.235,
+        "end_seconds": 232.38500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Daywire",
+        "start_seconds": 232.38500000000002,
+        "end_seconds": 232.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "briefing.",
+        "start_seconds": 232.81,
+        "end_seconds": 233.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "You'll",
+        "start_seconds": 233.66,
+        "end_seconds": 233.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "find",
+        "start_seconds": 233.835,
+        "end_seconds": 234.07250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 234.07250000000002,
+        "end_seconds": 234.1725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "full",
+        "start_seconds": 234.1725,
+        "end_seconds": 234.435
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "stories",
+        "start_seconds": 234.435,
+        "end_seconds": 234.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 234.935,
+        "end_seconds": 235.07250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sources",
+        "start_seconds": 235.07250000000002,
+        "end_seconds": 235.585
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "in",
+        "start_seconds": 235.585,
+        "end_seconds": 235.685
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "today's",
+        "start_seconds": 235.685,
+        "end_seconds": 236.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "newspaper.",
+        "start_seconds": 236.06,
+        "end_seconds": 237.07250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Thanks",
+        "start_seconds": 237.07250000000002,
+        "end_seconds": 237.36
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 237.36,
+        "end_seconds": 237.485
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "listening.",
+        "start_seconds": 237.485,
+        "end_seconds": 238.2225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Take",
+        "start_seconds": 238.2225,
+        "end_seconds": 238.5475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "care,",
+        "start_seconds": 238.5475,
+        "end_seconds": 238.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "everyone.",
+        "start_seconds": 238.985,
+        "end_seconds": 239.935
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
