@@ -160,8 +160,8 @@ func TestRejectedReviewCannotPublish(t *testing.T) {
 	if _, err := Run(context.Background(), o); err == nil {
 		t.Fatal("cached rejection accepted")
 	}
-	if model.calls != 33 {
-		t.Fatalf("expected one bounded repair and verification, got %d calls", model.calls)
+	if model.calls != 34 {
+		t.Fatalf("expected one bounded repair and a final fallback review, got %d calls", model.calls)
 	}
 }
 func TestWindowUsesIST(t *testing.T) {

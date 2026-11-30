@@ -258,7 +258,27 @@ func generateDraft(ctx context.Context, model Model, input Input, draft *content
 	}
 	d.Title, d.Introduction, d.ArtworkBrief = heading.Title, heading.Introduction, heading.ArtworkBrief
 	if err := gate("edition"); err != nil {
-		return total, err
+		var exhausted *exhaustedTarget
+		if !errors.As(err, &exhausted) || exhausted.id != "edition" {
+			return total, err
+		}
+		if logf != nil {
+			logf("Checking fallback edition heading after factual rejection: %s", exhausted.reason)
+		}
+		d.Title = d.Articles[0].Headline
+		// Article headlines allow 200 bytes, but edition titles allow 180.
+		if len(d.Title) > 180 {
+			d.Title = "Daywire edition for " + input.Date
+		}
+		d.Introduction = "Explore this edition’s technology stories, with sources alongside each article."
+		d.ArtworkBrief = "An abstract editorial illustration of a folded newspaper, without text or logos."
+		_, used, reviewErr := reviewTarget(ctx, model, reviewSubset(input, d, []string{"edition"}))
+		total.PromptTokens += used.PromptTokens
+		total.CompletionTokens += used.CompletionTokens
+		total.TotalTokens += used.TotalTokens
+		if reviewErr != nil {
+			return total, fmt.Errorf("review fallback edition heading: %w", reviewErr)
+		}
 	}
 	*draft = d
 	return total, nil

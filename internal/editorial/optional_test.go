@@ -11,11 +11,12 @@ import (
 
 type optionalWriter struct {
 	stagedWriter
-	rejected    map[string]bool
-	reviews     int
-	failID      string
-	failErr     error
-	quizLessons []string
+	rejected           map[string]bool
+	acceptEditionTitle string
+	reviews            int
+	failID             string
+	failErr            error
+	quizLessons        []string
 }
 
 func (m *optionalWriter) Generate(ctx context.Context, prompt string, in, out any) (Usage, error) {
@@ -27,7 +28,7 @@ func (m *optionalWriter) Generate(ctx context.Context, prompt string, in, out an
 			return Usage{}, m.failErr
 		}
 		verdict := "supported"
-		if m.rejected[id] {
+		if m.rejected[id] && !(id == "edition" && m.acceptEditionTitle != "" && packet.Draft.Title == m.acceptEditionTitle) {
 			verdict = "contradicted"
 		}
 		review.Verdicts = []Verdict{{id, verdict, "fixture: multiple valid answers or unsupported teaching claim"}}
@@ -171,8 +172,30 @@ func TestMandatoryHeadingRejectionStillStops(t *testing.T) {
 	m := &optionalWriter{stagedWriter: stagedWriter{draft: e.Content}, rejected: map[string]bool{"edition": true}}
 	var draft content.Draft
 	_, report, err := GenerateDraftWithReport(context.Background(), m, input, &draft, nil)
-	var rejection *exhaustedTarget
-	if !errors.As(err, &rejection) || report.Status != "incomplete" || report.Error == "" || len(report.Omissions) != 0 {
+	var rejection *Rejection
+	if !errors.As(err, &rejection) || !strings.Contains(err.Error(), "fallback edition heading") || report.Status != "incomplete" || report.Error == "" || len(report.Omissions) != 0 {
 		t.Fatalf("mandatory rejection was ignored: %v %+v", err, report)
+	}
+}
+
+func TestRejectedHeadingRecoversFromCachedVerdicts(t *testing.T) {
+	e, input, _ := repairFixture(t)
+	m := &optionalWriter{stagedWriter: stagedWriter{draft: e.Content}, rejected: map[string]bool{"edition": true}, acceptEditionTitle: e.Content.Articles[0].Headline}
+	cache := &CachedModel{Model: m, Directory: t.TempDir(), Identity: "heading"}
+	var draft content.Draft
+	for attempt := 0; attempt < 2; attempt++ {
+		calls, reviews := m.calls, m.reviews
+		if _, _, err := GenerateDraftWithReport(context.Background(), cache, input, &draft, nil); err != nil {
+			t.Fatal(err)
+		}
+		if draft.Title != m.acceptEditionTitle || draft.ArtworkBrief == "A conceptual illustration." {
+			t.Fatal("rejected heading survived")
+		}
+		if err := content.ValidateDraft(draft, e.Sources); err != nil {
+			t.Fatal(err)
+		}
+		if attempt == 1 && (m.calls != calls || m.reviews != reviews) {
+			t.Fatal("resume repeated a completed stage")
+		}
 	}
 }
