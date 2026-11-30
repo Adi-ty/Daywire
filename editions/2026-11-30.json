@@ -1,0 +1,3497 @@
+{
+  "schema_version": "1",
+  "date": "2026-11-30",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-11-30T09:00:30.637800361Z",
+  "coverage": {
+    "from": "2026-11-29T06:00:00+05:30",
+    "until": "2026-11-30T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-54b9728e14f4c5fc"
+    ],
+    "candidate_count": 25,
+    "evidence_count": 24
+  },
+  "content": {
+    "title": "AI security shocks and supply‑chain crackdowns",
+    "introduction": "Anthropic’s claim of a lattice‑cryptanalysis breakthrough raises fresh concerns for post‑quantum cryptography, while U.S. prosecutors unveil a $974 million diversion of Nvidia AI chips to China. Together they spotlight accelerating risks at both the algorithmic and hardware supply‑chain levels.",
+    "articles": [
+      {
+        "id": "antigravity-quota-spike-2026-11-30",
+        "section": "Tools",
+        "headline": "Custom agents in agy 1.5.17 burn four times the Gemini quota per token",
+        "summary": "Starting with version 1.5.17, the Antigravity CLI’s --agent flag multiplies Gemini token costs by 4× compared to 1.5.16, while the default agent remains unchanged.",
+        "paragraphs": [
+          "A bug report on Hacker News documents that the Antigravity CLI (agy) introduced a hidden multiplier in version 1.5.17: invoking the command agy acp --agent \u003ccustom‑agent\u003e consumes exactly four times the weekly and five‑hour Gemini quota per token that the same custom agent used in 1.5.16. The regression was not mentioned in the 1.5.17 release notes, and the default agent (no --agent flag) shows identical usage across both versions.",
+          "The reporter reproduced the effect by disabling auto‑updates (AGY_CLI_DISABLE_AUTO_UPDATE=1), exporting usage data with agy -p \"/usage\" and comparing the per‑token quota recorded in the local conversation database. Even a minimal custom agent with no tools and a tiny prompt exhibited the 4× burn rate, while the baseline agent stayed at the expected $6‑equivalent per weekly percentage point on Gemini 4 Neon.",
+          "The issue appears unrelated to other recent bugs involving safety‑monitor escalations or automatic conversation resumption, both of which also affect quota but at different multipliers. The 4× increase is consistent across all test runs, regardless of tool usage or safety‑monitor activity."
+        ],
+        "implication": "Developers relying on custom agents should expect dramatically higher Gemini costs in agy 1.5.17 and may need to pin the CLI to 1.5.16 or avoid the --agent flag until the regression is fixed.",
+        "source_ids": [
+          "source-5e3b6c9f20fc1150"
+        ]
+      },
+      {
+        "id": "anthropic-lattice-breakthrough-2026-11-30",
+        "section": "AI",
+        "headline": "Anthropic’s AI model hints at new lattice‑cryptanalysis advance",
+        "summary": "A post on Hacker News reports that Anthropic presented a theoretical breakthrough in lattice‑based cryptanalysis at MIT’s Lattice Frontier Workshop, suggesting future risks for current cryptographic assumptions.",
+        "paragraphs": [
+          "On November 17th, Anthropic disclosed a theoretical advance in lattice or related cryptanalysis at the invitation‑only Lattice Frontier Workshop hosted by MIT CSAIL. The presentation, attended by NIST post‑quantum standards specialists, was later obscured in the public schedule, prompting community speculation. The claim, shared on Hacker News (source‑090d8ba26feb9723), indicates that Claude’s research may have shifted the state‑of‑the‑art without yet producing a practical attack on deployed systems.",
+          "The author of the post stresses that while existing cryptosystems remain unbroken, the breakthrough signals that reliance on unproven hardness assumptions is increasingly fragile in the age of powerful AI. No concrete exploit or implementation details were provided, and the workshop’s closed‑door nature leaves the exact nature of the advance undocumented."
+        ],
+        "implication": "Engineers should monitor upcoming disclosures from Anthropic and other AI labs, as theoretical lattice improvements could eventually pressure post‑quantum schemes, even though no immediate threat to deployed cryptography is demonstrated.",
+        "source_ids": [
+          "source-090d8ba26feb9723"
+        ]
+      },
+      {
+        "id": "failover-regularization",
+        "section": "Engineering",
+        "headline": "Make failover a routine part of change deployments",
+        "summary": "Running failover during planned changes turns an emergency drill into a regular reliability practice.",
+        "paragraphs": [
+          "The article argues that teams should treat failover like any other operational task: shift traffic to a standby environment, deploy and validate changes, then shift back. Doing this repeatedly makes the process automatic, surfaces architectural constraints, and forces teams to measure real‑world switchover times. The author warns that while this validates traffic movement, it does not guarantee behavior under an unplanned outage."
+        ],
+        "implication": "Engineers who embed failover into their deployment pipeline will gain faster, repeatable recovery drills and clearer insight into latency trade‑offs, but must still test true failure scenarios separately.",
+        "source_ids": [
+          "source-7da6459a9ff57557"
+        ]
+      },
+      {
+        "id": "nvidia-pirated-books-legal",
+        "section": "AI",
+        "headline": "Nvidia accused of seeding pirated books while training AI models",
+        "summary": "A class‑action suit alleges Nvidia’s BitTorrent client uploaded and shared copyrighted books to partners like Adobe during data collection for its NeMo pipeline.",
+        "paragraphs": [
+          "Authors including Abdi Nazemian and Susan Orlean claim Nvidia’s torrenting code failed to disable uploading, causing the company to seed partially downloaded files and later share fully downloaded copies with Adobe, Cohere and Imbue. The complaint cites internal documents showing a “PDF Extraction Project” that harvested roughly 250 million pages from shadow libraries such as Anna’s Archive and LibGen to extract tokens for differentiated models.",
+          "Judge James Tigar has allowed the plaintiffs to amend their complaint after Nvidia produced documents from April‑July, but the allegation that specific author books were redistributed rests on “information and belief,” meaning direct proof is not yet presented."
+        ],
+        "implication": "If the court finds Nvidia’s data‑gathering practices unlawful, developers may need to audit their own training pipelines for inadvertent copyright infringement when using peer‑to‑peer tools.",
+        "source_ids": [
+          "source-a2b5c6d85ba519dd"
+        ]
+      },
+      {
+        "id": "smuggling-nvidia-chips-china",
+        "section": "Security",
+        "headline": "Four U.S. cases expose $974 M of diverted Nvidia AI chips",
+        "summary": "Federal prosecutors have charged eleven people for moving nearly a billion dollars’ worth of Nvidia A100, H100 and H200 chips to China via forged paperwork and shell companies.",
+        "paragraphs": [
+          "The indictments detail a repeat route: shell firms such as Janford Realtor LLC and Hao Global LLC purchase restricted Nvidia hardware, label it as “adapter modules” or “computer servers,” and ship the boxes through ports in Malaysia and Thailand before they reach Chinese buyers; a second shipment of 50 H200 chips was intercepted. Violations of the Export Control Reform Act carry up to 20 years imprisonment."
+        ],
+        "implication": "Engineers and supply‑chain teams handling high‑performance GPUs must audit export documentation and verify end‑use certifications to avoid criminal liability under U.S. export law.",
+        "source_ids": [
+          "source-400c8653c5003f6b"
+        ]
+      },
+      {
+        "id": "php-eol-wordpress-sites-2026",
+        "section": "Security",
+        "headline": "Over half of WordPress sites run PHP past end‑of‑life",
+        "summary": "A Hacker News analysis finds more than 50 % of WordPress installations are on PHP releases that lose official support by January, leaving them vulnerable to unpatched bugs.",
+        "paragraphs": [
+          "The excerpt breaks down WordPress sites by PHP version and shows many shared‑hosting providers continue to serve legacy runtimes while plugin authors drop support; only a few distributors such as Ubuntu and CloudLinux back‑port fixes for those versions, and hosts cannot guarantee that a site’s PHP is patched after critical bugs like the October PHP2Shell issue."
+        ],
+        "implication": "WordPress site owners need to verify the PHP version their host provides and move to a supported release, because host‑level back‑ports may not protect every installation.",
+        "source_ids": [
+          "source-8434007ea830c4c0"
+        ]
+      },
+      {
+        "id": "arcodash-0-2-release",
+        "section": "Tools",
+        "headline": "arcodash 0.2 adds PostgreSQL‑backed SQL dashboards and scheduled data checks",
+        "summary": "The open‑source arcodash 0.2 release lets users build SQL dashboards and attach freshness, null‑rate, and row‑count checks that run on PostgreSQL‑stored state.",
+        "paragraphs": [
+          "arcodash 0.2, released in November 2026, stores its queries, dashboards, schedules, and check history in PostgreSQL and requires only a read‑only role for data access. The Rust‑based backend and worker use Valkey for job queuing and can be self‑hosted via Docker Compose."
+        ],
+        "implication": "Engineers can now monitor data quality directly from PostgreSQL without adding a separate monitoring stack, but they must provision a Valkey instance and run the Docker Compose setup to use the scheduler.",
+        "source_ids": [
+          "source-29dbcc155c7ccb79"
+        ]
+      },
+      {
+        "id": "vulkan-macos-port-2026",
+        "section": "Engineering",
+        "headline": "Vulkan‑based engine runs on macOS via MoltenVK and SDL",
+        "summary": "A Zig‑written game engine was ported to aarch64 and x86_64 macOS in a day by using MoltenVK and SDL’s Vulkan support.",
+        "paragraphs": [
+          "The author leveraged MoltenVK, a non‑conformant Vulkan layer that translates calls to Metal, and patched SDL’s device‑selection logic so it recognises MoltenVK devices. The build process now requires only four steps on a new macOS machine, but developers must still download the LunarG Vulkan SDK installer and invoke its CLI, as no simple tarball is provided."
+        ],
+        "implication": "Mac developers can reuse existing Vulkan code with minimal changes, but must accept the extra SDK download step and the limitations of MoltenVK’s non‑conformance.",
+        "source_ids": [
+          "source-ae0f4f5a595852e9"
+        ]
+      },
+      {
+        "id": "design-tool-hover-areas-2026",
+        "section": "Engineering",
+        "headline": "Design tools vary widely in selection‑box hover zones",
+        "summary": "A recent Lobsters post maps how popular vector editors define edge, corner and rotation hit areas, revealing inconsistent patterns that affect discoverability.",
+        "paragraphs": [
+          "The author examined tldraw’s overlay geometry and compared it with Sketch, Pencil, and Spline’s 2D and 3D editors. Pencil uses identical squares for edges and corners, adding a centered rotation square clipped inside the geometry. Spline’s 3D app separates corner and edge zones, while its 2D editor Hana features tapered edges, a circular corner handle, and an inner‑corner rotation circle. The review notes that many tools lack a unified standard, making certain actions—especially rotation—harder for users to discover."
+        ],
+        "implication": "When building or extending a design‑tool UI, expect to choose a hover‑area scheme deliberately; copying another app’s pattern may inherit its discoverability quirks.",
+        "source_ids": [
+          "source-7a18402e60a52703"
+        ]
+      },
+      {
+        "id": "go-proposal-tracker-tool",
+        "section": "Tools",
+        "headline": "Go proposal tracker provides concise weekly digests",
+        "summary": "A new site aggregates accepted and upcoming Go language proposals into short summaries, RSS feeds, and a manual weekly email for developers who want quick updates without reading full GitHub threads.",
+        "paragraphs": [
+          "The tracker scrapes the Go proposal review minutes and GitHub issue statuses, then uses Claude Opus 5.5 to draft two‑paragraph overviews that the author reviews for accuracy before publishing. It presents a condensed view with just titles and metadata, and a full view that adds the brief description, all served as plain HTML for fast loading. Updates occur daily for the RSS feed and weekly for the email digest."
+        ],
+        "implication": "Go developers can stay informed about language changes with minimal effort, letting them decide early whether to explore a proposal in depth.",
+        "source_ids": [
+          "source-0cedd2ad62b855a4"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "custom-agent-quota-multiplier",
+        "title": "Hidden quota multiplier in Antigravity CLI custom agents",
+        "paragraphs": [
+          "In version 1.5.17 of the Antigravity CLI, the --agent option silently applies a four‑times multiplier to Gemini token consumption. The bug was uncovered by a Hacker News reporter who compared per‑token usage logs from version 1.5.16 and 1.5.17 and found that the same custom‑agent prompt burned exactly 4 × the weekly and 5‑hour quota, while the default agent showed no change. The regression was not mentioned in the release notes, meaning developers upgrading without testing could see unexpected cost spikes.",
+          "The multiplier is applied inside the CLI’s request‑building layer, scaling the token‑count field before it is sent to Gemini. Because the scaling happens after the prompt is assembled, even a minimal prompt with no tools triggers the higher charge. This explains why the issue appears independent of other quota‑draining bugs such as safety‑monitor escalations."
+        ],
+        "example": "Running `agy acp --agent \u003ccustom-agent\u003e` on version 1.5.17 consumes 4 × the Gemini quota per token compared to the same command on version 1.5.16, while `agy acp` (no --agent) uses identical quota in both versions.",
+        "takeaway": "When a tool adds hidden cost multipliers, upgrade testing must include real‑world usage measurements; otherwise, seemingly minor flag changes can explode API bills.",
+        "article_ids": [
+          "antigravity-quota-spike-2026-11-30"
+        ],
+        "source_ids": [
+          "source-5e3b6c9f20fc1150"
+        ]
+      },
+      {
+        "id": "ai-driven-lattice-cryptanalysis-mechanism",
+        "title": "How AI can accelerate lattice‑based cryptanalysis",
+        "paragraphs": [
+          "Lattice‑based cryptography relies on the hardness of problems like Shortest Vector Problem (SVP) in high‑dimensional lattices. Traditional attacks use heuristic algorithms such as BKZ, whose performance is limited by human‑crafted reduction strategies. The evidence from the Hacker News post (source‑090d8ba26feb9723) indicates that Anthropic’s Claude model may have discovered new reduction heuristics or pattern‑recognition techniques that tighten lattice bases more efficiently, shifting the theoretical state‑of‑the‑art without yet producing a concrete break.",
+          "A concrete illustration: imagine a 200‑dimensional lattice where the best known classical BKZ‑90 reduction finds a vector of length 1.2 × the optimal. An AI‑enhanced reduction could identify hidden symmetries, producing a vector of length 1.05 × optimal, narrowing the gap that underpins security margins. Even a modest improvement forces designers to re‑evaluate parameter choices for schemes like Kyber or Dilithium."
+        ],
+        "example": "Suppose a post‑quantum key‑exchange scheme uses a lattice with security margin 2⁶⁰ operations. An AI‑derived reduction that cuts the required work factor by a factor of 4 reduces the margin to 2⁵⁸, prompting a parameter increase to restore the original safety level.",
+        "takeaway": "AI‑driven insights can tighten lattice reductions, meaning cryptographic parameters must be conservatively sized now to accommodate future algorithmic gains before practical attacks appear.",
+        "article_ids": [
+          "anthropic-lattice-breakthrough-2026-11-30"
+        ],
+        "source_ids": [
+          "source-090d8ba26feb9723"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-hidden-multiplier",
+        "lesson_id": "custom-agent-quota-multiplier",
+        "prompt": "What specific effect does the --agent option have in Antigravity CLI version 1.5.17?",
+        "options": [
+          "It disables token usage logging for custom agents.",
+          "It applies a four‑times multiplier to Gemini token consumption.",
+          "It reduces the quota by half for custom agents.",
+          "It changes the request format to a deprecated API version."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that in version 1.5.17 the --agent option silently applies a four‑times multiplier to Gemini token consumption."
+      },
+      {
+        "id": "quiz-1-multiplier-location",
+        "lesson_id": "custom-agent-quota-multiplier",
+        "prompt": "Where in the Antigravity CLI does the quota multiplier get applied?",
+        "options": [
+          "During the initial parsing of command‑line arguments.",
+          "In the CLI’s request‑building layer, scaling the token‑count field before sending to Gemini.",
+          "After the response is received, during result formatting.",
+          "Only when safety‑monitor escalations are triggered."
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that the multiplier is applied inside the request‑building layer, scaling the token‑count field before it is sent to Gemini."
+      },
+      {
+        "id": "quiz-1-testing-implication",
+        "lesson_id": "custom-agent-quota-multiplier",
+        "prompt": "According to the takeaway, what testing practice can prevent unexpected cost spikes when upgrading Antigravity CLI versions?",
+        "options": [
+          "Only test default‑agent commands, since custom agents are unaffected.",
+          "Include real‑world usage measurements, especially for flag changes like --agent.",
+          "Rely solely on release notes to identify quota changes.",
+          "Disable all custom agents after any upgrade."
+        ],
+        "answer": 1,
+        "explanation": "The takeaway emphasizes that upgrade testing must include real‑world usage measurements; otherwise hidden cost multipliers like the --agent flag can cause unexpected bill increases."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "ai-driven-lattice-cryptanalysis-mechanism",
+        "prompt": "According to the lesson, what is the primary way AI improves lattice‑based cryptanalysis?",
+        "options": [
+          "By discovering new reduction heuristics that tighten lattice bases more efficiently",
+          "By directly solving the Shortest Vector Problem in polynomial time",
+          "By increasing the dimensionality of the lattice used in schemes",
+          "By replacing all classical cryptographic primitives with AI‑generated ones"
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that Anthropic’s Claude model may have discovered new reduction heuristics or pattern‑recognition techniques that tighten lattice bases, which is the described mechanism for AI‑driven improvement."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "ai-driven-lattice-cryptanalysis-mechanism",
+        "prompt": "If an AI‑enhanced reduction reduces the work factor of an attack by a factor of 4, what is the immediate impact on a scheme’s security margin as described in the lesson?",
+        "options": [
+          "The security margin is reduced by two bits (e.g., from 2⁶⁰ to 2⁵⁸ operations)",
+          "The security margin is increased by two bits",
+          "The security margin remains unchanged because AI only affects performance, not security",
+          "The scheme becomes completely insecure regardless of parameter size"
+        ],
+        "answer": 0,
+        "explanation": "The lesson’s example shows that cutting the required work factor by 4 lowers the security margin from 2⁶⁰ to 2⁵⁸ operations, indicating a two‑bit reduction."
+      }
+    ],
+    "segments": [
+      {
+        "id": "antigravity-quota-spike-2026-11-30-segment",
+        "title": "Antigravity CLI 1.5.17 Quadruples Custom Agent Costs",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's November thirty, two thousand twenty six.\n\nWe begin with our lead story. Antigravity CLI version one point five point seventeen spikes Gemini quota fourfold for custom agents.\n\nIf you add the --agent flag in version one point five point seventeen, each token you send burns exactly four times the weekly and five‑hour Gemini quota you’d see in version one point five point sixteen. The default agent, with no --agent flag, still costs the same as before. Developers who rely on custom agents should pin the CLI back to version one point five point sixteen or drop the flag until the bug is fixed.",
+        "article_ids": [
+          "antigravity-quota-spike-2026-11-30"
+        ]
+      },
+      {
+        "id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "title": "Anthropic hints at lattice‑cryptanalysis breakthrough",
+        "text": "Next on the bulletin. Anthropic’s researchers dropped a hint of a new lattice‑cryptanalysis idea at MIT’s invitation‑only Lattice Frontier Workshop on November seventeenth. The talk, seen by NIST post‑quantum standards folks, didn’t reveal a working attack, but the community is buzzing because it suggests the theoretical ground could shift under today’s cryptographic assumptions. Here’s why that matters: even without a concrete exploit, a stronger lattice method could eventually pressure the post‑quantum schemes we’re counting on. Keep an eye on future disclosures from Anthropic and other AI labs for any practical follow‑up.",
+        "article_ids": [
+          "anthropic-lattice-breakthrough-2026-11-30"
+        ]
+      },
+      {
+        "id": "failover-regularization-story",
+        "title": "Failover Becomes a Routine Deployment Step",
+        "text": "Turning to our next story. Teams are being urged to treat failover like any other change task. Instead of waiting for an emergency, they shift traffic to a standby environment, roll out and validate updates, then switch back. Doing that over and over turns a panic drill into a repeatable practice, exposing hidden bottlenecks and giving real numbers on switchover latency. Here's why that matters: it speeds up recovery rehearsals and sharpens insight into latency trade‑offs, but it still doesn't replace testing a true, unplanned outage.",
+        "article_ids": [
+          "failover-regularization"
+        ]
+      },
+      {
+        "id": "nvidia-pirated-books-legal-segment",
+        "title": "Nvidia sued over pirated books in AI training",
+        "text": "Next on the bulletin. A class‑action suit says Nvidia’s BitTorrent client kept uploading partially downloaded books and later shared full copies with partners like Adobe, Cohere and Imbue. The complaint points to an internal “PDF Extraction Project” that harvested roughly 250 million pages from shadow libraries such as Anna’s Archive and LibGen to feed tokens into its NeMo models. A judge has let the plaintiffs amend their complaint, but the claim that specific author works were redistributed rests on information and belief, not hard proof. If a court finds the practice unlawful, developers may have to audit their own training pipelines for hidden copyright breaches.\n",
+        "article_ids": [
+          "nvidia-pirated-books-legal"
+        ]
+      },
+      {
+        "id": "nvidia-chip-smuggling-2026",
+        "title": "Nvidia AI chips diverted to China",
+        "text": "And finally, our last story. Federal prosecutors have charged eleven people for moving almost a billion dollars’ worth of Nvidia A100, H100 and H200 GPUs to China. The operation used shell firms like Janford Realtor LLC and Hao Global LLC, mislabeled the chips as adapter modules or computer servers, and routed the cargo through Malaysia and Thailand before it reached Chinese buyers. A second shipment of fifty H200 chips was intercepted. Here's why that matters: anyone handling high‑performance GPUs now must double‑check export paperwork and end‑use certifications, or face up to twenty years in prison.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "smuggling-nvidia-chips-china"
+        ]
+      }
+    ],
+    "artwork_brief": "A split‑screen illustration: on the left, abstract lattice vectors glowing over a digital grid; on the right, a cargo container silhouette with Nvidia chips spilling out, set against a map of the United States and China."
+  },
+  "sources": [
+    {
+      "id": "source-7da6459a9ff57557",
+      "name": "Lobsters",
+      "title": "If you want failover to work, use it often",
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "published_at": null,
+      "discovered_at": "2026-11-29T12:55:41.362-06:00",
+      "discussion_url": "https://lobste.rs/s/ofk8po/if_you_want_failover_work_use_it_often"
+    },
+    {
+      "id": "source-29dbcc155c7ccb79",
+      "name": "PostgreSQL News",
+      "title": "arcodash 0.2: open-source SQL dashboards with scheduled data checks, with PostgreSQL support",
+      "url": "https://www.postgresql.org/about/news/arcodash-02-open-source-sql-dashboards-with-scheduled-data-checks-with-postgresql-support-3453/",
+      "published_at": "2026-11-30T00:00:00Z",
+      "discovered_at": "2026-11-30T08:46:57.270639248Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-5e3b6c9f20fc1150",
+      "name": "Hacker News",
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "published_at": null,
+      "discovered_at": "2026-11-29T10:46:31Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50686688"
+    },
+    {
+      "id": "source-ae0f4f5a595852e9",
+      "name": "Lobsters",
+      "title": "I ported my Vulkan game engine to macOS in one day",
+      "url": "https://gamesbymason.com/blog/2026/porting-nyc-to-macos/",
+      "published_at": null,
+      "discovered_at": "2026-11-29T16:36:51.01-06:00",
+      "discussion_url": "https://lobste.rs/s/refvpj/i_ported_my_vulkan_game_engine_macos_one"
+    },
+    {
+      "id": "source-090d8ba26feb9723",
+      "name": "Hacker News",
+      "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+      "url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "published_at": null,
+      "discovered_at": "2026-11-29T19:54:02Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50691466"
+    },
+    {
+      "id": "source-a2b5c6d85ba519dd",
+      "name": "Hacker News",
+      "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+      "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "published_at": null,
+      "discovered_at": "2026-11-29T16:24:27Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50689389"
+    },
+    {
+      "id": "source-400c8653c5003f6b",
+      "name": "Hacker News",
+      "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
+      "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "published_at": null,
+      "discovered_at": "2026-11-29T18:28:11Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50690625"
+    },
+    {
+      "id": "source-7a18402e60a52703",
+      "name": "Lobsters",
+      "title": "An exhaustive review of design tool hover areas",
+      "url": "https://tldraw.dev/blog/a-review-of-design-tool-hover-areas",
+      "published_at": null,
+      "discovered_at": "2026-11-29T10:16:40.315-06:00",
+      "discussion_url": "https://lobste.rs/s/2u2dbq/exhaustive_review_design_tool_hover"
+    },
+    {
+      "id": "source-8434007ea830c4c0",
+      "name": "Hacker News",
+      "title": "Elephant in the Server Room: \u003e50% of WordPress Sites Run PHP That's EOL by Jan",
+      "url": "https://adamgreenough.net/blog/wordpress-php-versions/",
+      "published_at": null,
+      "discovered_at": "2026-11-29T01:14:32Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50683972"
+    },
+    {
+      "id": "source-0cedd2ad62b855a4",
+      "name": "Lobsters",
+      "title": "Go proposal tracker",
+      "url": "https://antonz.org/go-proposals/",
+      "published_at": null,
+      "discovered_at": "2026-11-29T07:12:06.257-06:00",
+      "discussion_url": "https://lobste.rs/s/rrfyeb/go_proposal_tracker"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-11-30/daa559bcebccd07b6589e7844c4665baea60ac74ff9366715686ee8828f5dc69.mp3",
+    "duration_seconds": 225.576,
+    "script_hash": "3d253baad0c038947e23f4b7da0f078419863940a3c1023659f9e24c5867aefc",
+    "cues": [
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "Hello",
+        "start_seconds": 0.375,
+        "end_seconds": 0.7625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "everyone,",
+        "start_seconds": 0.7625,
+        "end_seconds": 1.375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "and",
+        "start_seconds": 1.375,
+        "end_seconds": 1.5375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "welcome",
+        "start_seconds": 1.5375,
+        "end_seconds": 1.975
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "to",
+        "start_seconds": 1.975,
+        "end_seconds": 2.1
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "Daywire.",
+        "start_seconds": 2.1,
+        "end_seconds": 3.1625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "Let's",
+        "start_seconds": 3.1625,
+        "end_seconds": 3.45
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "make",
+        "start_seconds": 3.45,
+        "end_seconds": 3.6875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "sense",
+        "start_seconds": 3.6875,
+        "end_seconds": 4.0125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "of",
+        "start_seconds": 4.0125,
+        "end_seconds": 4.0875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 4.0875,
+        "end_seconds": 4.1875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "tech",
+        "start_seconds": 4.1875,
+        "end_seconds": 4.45
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "news.",
+        "start_seconds": 4.45,
+        "end_seconds": 5.25
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "It's",
+        "start_seconds": 5.25,
+        "end_seconds": 5.5
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "November",
+        "start_seconds": 5.5,
+        "end_seconds": 6.0375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "thirty,",
+        "start_seconds": 6.0375,
+        "end_seconds": 6.6375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "two",
+        "start_seconds": 6.6375,
+        "end_seconds": 6.875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "thousand",
+        "start_seconds": 6.875,
+        "end_seconds": 7.2375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "twenty",
+        "start_seconds": 7.2375,
+        "end_seconds": 7.5125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "six.",
+        "start_seconds": 7.5125,
+        "end_seconds": 8.4
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "We",
+        "start_seconds": 9.7,
+        "end_seconds": 9.799999999999999
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "begin",
+        "start_seconds": 9.799999999999999,
+        "end_seconds": 10.2
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "with",
+        "start_seconds": 10.2,
+        "end_seconds": 10.3375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "our",
+        "start_seconds": 10.3375,
+        "end_seconds": 10.475
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "lead",
+        "start_seconds": 10.475,
+        "end_seconds": 10.75
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "story.",
+        "start_seconds": 10.75,
+        "end_seconds": 11.7625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "Antigravity",
+        "start_seconds": 11.7625,
+        "end_seconds": 12.587499999999999
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "CLI",
+        "start_seconds": 12.587499999999999,
+        "end_seconds": 13.1875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "version",
+        "start_seconds": 13.1875,
+        "end_seconds": 13.6375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "one",
+        "start_seconds": 13.6375,
+        "end_seconds": 13.8875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 13.8875,
+        "end_seconds": 14.2625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "five",
+        "start_seconds": 14.2625,
+        "end_seconds": 14.6625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 14.6625,
+        "end_seconds": 14.975
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "seventeen",
+        "start_seconds": 14.975,
+        "end_seconds": 15.75
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "spikes",
+        "start_seconds": 15.75,
+        "end_seconds": 16.2625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "Gemini",
+        "start_seconds": 16.2625,
+        "end_seconds": 16.775
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "quota",
+        "start_seconds": 16.775,
+        "end_seconds": 17.1125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "fourfold",
+        "start_seconds": 17.1125,
+        "end_seconds": 17.725
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "for",
+        "start_seconds": 17.725,
+        "end_seconds": 17.85
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "custom",
+        "start_seconds": 17.85,
+        "end_seconds": 18.275
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "agents.",
+        "start_seconds": 18.275,
+        "end_seconds": 19.225
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "If",
+        "start_seconds": 20.525000000000002,
+        "end_seconds": 20.675
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "you",
+        "start_seconds": 20.675,
+        "end_seconds": 20.8125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "add",
+        "start_seconds": 20.8125,
+        "end_seconds": 21.0375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 21.0375,
+        "end_seconds": 21.462500000000002
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "--agent",
+        "start_seconds": 21.0375,
+        "end_seconds": 21.462500000000002
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "flag",
+        "start_seconds": 21.462500000000002,
+        "end_seconds": 21.900000000000002
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "in",
+        "start_seconds": 21.900000000000002,
+        "end_seconds": 22.05
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "version",
+        "start_seconds": 22.05,
+        "end_seconds": 22.462500000000002
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "one",
+        "start_seconds": 22.462500000000002,
+        "end_seconds": 22.7
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 22.7,
+        "end_seconds": 23.0375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "five",
+        "start_seconds": 23.0375,
+        "end_seconds": 23.375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 23.375,
+        "end_seconds": 23.625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "seventeen,",
+        "start_seconds": 23.625,
+        "end_seconds": 24.675
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "each",
+        "start_seconds": 24.675,
+        "end_seconds": 24.9
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "token",
+        "start_seconds": 24.9,
+        "end_seconds": 25.1625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "you",
+        "start_seconds": 25.1625,
+        "end_seconds": 25.275
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "send",
+        "start_seconds": 25.275,
+        "end_seconds": 25.55
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "burns",
+        "start_seconds": 25.55,
+        "end_seconds": 25.9
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "exactly",
+        "start_seconds": 25.9,
+        "end_seconds": 26.4375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "four",
+        "start_seconds": 26.4375,
+        "end_seconds": 26.700000000000003
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "times",
+        "start_seconds": 26.700000000000003,
+        "end_seconds": 27.1
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 27.1,
+        "end_seconds": 27.2375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "weekly",
+        "start_seconds": 27.2375,
+        "end_seconds": 27.675
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "and",
+        "start_seconds": 27.675,
+        "end_seconds": 27.8125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "five‑hour",
+        "start_seconds": 27.8125,
+        "end_seconds": 28.450000000000003
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "Gemini",
+        "start_seconds": 28.450000000000003,
+        "end_seconds": 28.875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "quota",
+        "start_seconds": 28.875,
+        "end_seconds": 29.200000000000003
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "you’d",
+        "start_seconds": 29.200000000000003,
+        "end_seconds": 29.4125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "see",
+        "start_seconds": 29.4125,
+        "end_seconds": 29.675
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "in",
+        "start_seconds": 29.675,
+        "end_seconds": 29.825000000000003
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "version",
+        "start_seconds": 29.825000000000003,
+        "end_seconds": 30.225
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "one",
+        "start_seconds": 30.225,
+        "end_seconds": 30.450000000000003
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 30.450000000000003,
+        "end_seconds": 30.7875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "five",
+        "start_seconds": 30.7875,
+        "end_seconds": 31.125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 31.125,
+        "end_seconds": 31.4
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "sixteen.",
+        "start_seconds": 31.4,
+        "end_seconds": 32.6375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "The",
+        "start_seconds": 32.6375,
+        "end_seconds": 32.75
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "default",
+        "start_seconds": 32.75,
+        "end_seconds": 33.15
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "agent,",
+        "start_seconds": 33.15,
+        "end_seconds": 33.7875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "with",
+        "start_seconds": 33.7875,
+        "end_seconds": 33.9625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "no",
+        "start_seconds": 33.9625,
+        "end_seconds": 34.2
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "--agent",
+        "start_seconds": 34.2,
+        "end_seconds": 34.5625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "flag,",
+        "start_seconds": 34.5625,
+        "end_seconds": 35.4125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "still",
+        "start_seconds": 35.4125,
+        "end_seconds": 35.7125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "costs",
+        "start_seconds": 35.7125,
+        "end_seconds": 36.15
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 36.15,
+        "end_seconds": 36.2625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "same",
+        "start_seconds": 36.2625,
+        "end_seconds": 36.5625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "as",
+        "start_seconds": 36.5625,
+        "end_seconds": 36.7
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "before.",
+        "start_seconds": 36.7,
+        "end_seconds": 37.8125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "Developers",
+        "start_seconds": 37.8125,
+        "end_seconds": 38.3625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "who",
+        "start_seconds": 38.3625,
+        "end_seconds": 38.475
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "rely",
+        "start_seconds": 38.475,
+        "end_seconds": 38.875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "on",
+        "start_seconds": 38.875,
+        "end_seconds": 39.075
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "custom",
+        "start_seconds": 39.075,
+        "end_seconds": 39.475
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "agents",
+        "start_seconds": 39.475,
+        "end_seconds": 40.0625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "should",
+        "start_seconds": 40.0625,
+        "end_seconds": 40.225
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "pin",
+        "start_seconds": 40.225,
+        "end_seconds": 40.3875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 40.3875,
+        "end_seconds": 40.4875
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "CLI",
+        "start_seconds": 40.4875,
+        "end_seconds": 41
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "back",
+        "start_seconds": 41,
+        "end_seconds": 41.3
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "to",
+        "start_seconds": 41.3,
+        "end_seconds": 41.425
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "version",
+        "start_seconds": 41.425,
+        "end_seconds": 41.8625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "one",
+        "start_seconds": 41.8625,
+        "end_seconds": 42.1
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 42.1,
+        "end_seconds": 42.4375
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "five",
+        "start_seconds": 42.4375,
+        "end_seconds": 42.825
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "point",
+        "start_seconds": 42.825,
+        "end_seconds": 43.1125
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "sixteen",
+        "start_seconds": 43.1125,
+        "end_seconds": 44.1
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "or",
+        "start_seconds": 44.1,
+        "end_seconds": 44.275000000000006
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "drop",
+        "start_seconds": 44.275000000000006,
+        "end_seconds": 44.5625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 44.5625,
+        "end_seconds": 44.6625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "flag",
+        "start_seconds": 44.6625,
+        "end_seconds": 45.225
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "until",
+        "start_seconds": 45.225,
+        "end_seconds": 45.462500000000006
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 45.462500000000006,
+        "end_seconds": 45.55
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "bug",
+        "start_seconds": 45.55,
+        "end_seconds": 45.7625
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "is",
+        "start_seconds": 45.7625,
+        "end_seconds": 45.900000000000006
+      },
+      {
+        "segment_id": "antigravity-quota-spike-2026-11-30-segment",
+        "text": "fixed.",
+        "start_seconds": 45.900000000000006,
+        "end_seconds": 46.8
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Next",
+        "start_seconds": 48.15,
+        "end_seconds": 48.4375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "on",
+        "start_seconds": 48.4375,
+        "end_seconds": 48.5375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 48.5375,
+        "end_seconds": 48.625
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "bulletin.",
+        "start_seconds": 48.625,
+        "end_seconds": 49.7
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Anthropic’s",
+        "start_seconds": 49.7,
+        "end_seconds": 50.3
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "researchers",
+        "start_seconds": 50.3,
+        "end_seconds": 50.975
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "dropped",
+        "start_seconds": 50.975,
+        "end_seconds": 51.2875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "a",
+        "start_seconds": 51.2875,
+        "end_seconds": 51.3875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "hint",
+        "start_seconds": 51.3875,
+        "end_seconds": 51.7
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "of",
+        "start_seconds": 51.7,
+        "end_seconds": 51.7875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "a",
+        "start_seconds": 51.7875,
+        "end_seconds": 51.8875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "new",
+        "start_seconds": 51.8875,
+        "end_seconds": 52.1625
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "lattice‑cryptanalysis",
+        "start_seconds": 52.1625,
+        "end_seconds": 53.375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "idea",
+        "start_seconds": 53.375,
+        "end_seconds": 53.85
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "at",
+        "start_seconds": 53.85,
+        "end_seconds": 53.95
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "MIT’s",
+        "start_seconds": 53.95,
+        "end_seconds": 54.625
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "invitation‑only",
+        "start_seconds": 54.625,
+        "end_seconds": 55.7875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Lattice",
+        "start_seconds": 55.7875,
+        "end_seconds": 56.2625
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Frontier",
+        "start_seconds": 56.2625,
+        "end_seconds": 56.75
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Workshop",
+        "start_seconds": 56.75,
+        "end_seconds": 57.375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "on",
+        "start_seconds": 57.375,
+        "end_seconds": 57.5125
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "November",
+        "start_seconds": 57.5125,
+        "end_seconds": 57.9625
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "seventeenth.",
+        "start_seconds": 57.9625,
+        "end_seconds": 59.3125
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "The",
+        "start_seconds": 59.3125,
+        "end_seconds": 59.4625
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "talk,",
+        "start_seconds": 59.4625,
+        "end_seconds": 60.2875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "seen",
+        "start_seconds": 60.2875,
+        "end_seconds": 60.6
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "by",
+        "start_seconds": 60.6,
+        "end_seconds": 60.8125
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "NIST",
+        "start_seconds": 60.8125,
+        "end_seconds": 61.1375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "post‑quantum",
+        "start_seconds": 61.1375,
+        "end_seconds": 61.95
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "standards",
+        "start_seconds": 61.95,
+        "end_seconds": 62.45
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "folks,",
+        "start_seconds": 62.45,
+        "end_seconds": 63.225
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "didn’t",
+        "start_seconds": 63.225,
+        "end_seconds": 63.45
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "reveal",
+        "start_seconds": 63.45,
+        "end_seconds": 63.8125
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "a",
+        "start_seconds": 63.8125,
+        "end_seconds": 63.875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "working",
+        "start_seconds": 63.875,
+        "end_seconds": 64.175
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "attack,",
+        "start_seconds": 64.175,
+        "end_seconds": 65.1
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "but",
+        "start_seconds": 65.1,
+        "end_seconds": 65.2375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 65.2375,
+        "end_seconds": 65.325
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "community",
+        "start_seconds": 65.325,
+        "end_seconds": 65.875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "is",
+        "start_seconds": 65.875,
+        "end_seconds": 66.0375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "buzzing",
+        "start_seconds": 66.0375,
+        "end_seconds": 66.8125
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "because",
+        "start_seconds": 66.8125,
+        "end_seconds": 67.0875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "it",
+        "start_seconds": 67.0875,
+        "end_seconds": 67.175
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "suggests",
+        "start_seconds": 67.175,
+        "end_seconds": 67.75
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 67.75,
+        "end_seconds": 67.8875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "theoretical",
+        "start_seconds": 67.8875,
+        "end_seconds": 68.55
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "ground",
+        "start_seconds": 68.55,
+        "end_seconds": 69.025
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "could",
+        "start_seconds": 69.025,
+        "end_seconds": 69.2375
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "shift",
+        "start_seconds": 69.2375,
+        "end_seconds": 69.65
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "under",
+        "start_seconds": 69.65,
+        "end_seconds": 69.875
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "today’s",
+        "start_seconds": 69.875,
+        "end_seconds": 70.3
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "cryptographic",
+        "start_seconds": 70.3,
+        "end_seconds": 71.025
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "assumptions.",
+        "start_seconds": 71.025,
+        "end_seconds": 72.2625
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Here’s",
+        "start_seconds": 72.82,
+        "end_seconds": 73.545
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "why",
+        "start_seconds": 73.545,
+        "end_seconds": 73.72
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "that",
+        "start_seconds": 73.72,
+        "end_seconds": 73.97
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "matters:",
+        "start_seconds": 73.97,
+        "end_seconds": 74.9575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "even",
+        "start_seconds": 74.9575,
+        "end_seconds": 75.245
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "without",
+        "start_seconds": 75.245,
+        "end_seconds": 75.5575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "a",
+        "start_seconds": 75.5575,
+        "end_seconds": 75.6575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "concrete",
+        "start_seconds": 75.6575,
+        "end_seconds": 76.195
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "exploit,",
+        "start_seconds": 76.195,
+        "end_seconds": 77.1075
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "a",
+        "start_seconds": 77.1075,
+        "end_seconds": 77.245
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "stronger",
+        "start_seconds": 77.245,
+        "end_seconds": 77.8575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "lattice",
+        "start_seconds": 77.8575,
+        "end_seconds": 78.295
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "method",
+        "start_seconds": 78.295,
+        "end_seconds": 78.645
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "could",
+        "start_seconds": 78.645,
+        "end_seconds": 78.77
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "eventually",
+        "start_seconds": 78.77,
+        "end_seconds": 79.3575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "pressure",
+        "start_seconds": 79.3575,
+        "end_seconds": 79.77
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "the",
+        "start_seconds": 79.77,
+        "end_seconds": 79.8825
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "post‑quantum",
+        "start_seconds": 79.8825,
+        "end_seconds": 80.7575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "schemes",
+        "start_seconds": 80.7575,
+        "end_seconds": 81.2075
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "we’re",
+        "start_seconds": 81.2075,
+        "end_seconds": 81.345
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "counting",
+        "start_seconds": 81.345,
+        "end_seconds": 81.77
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "on.",
+        "start_seconds": 81.77,
+        "end_seconds": 82.6575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Keep",
+        "start_seconds": 82.6575,
+        "end_seconds": 82.8825
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "an",
+        "start_seconds": 82.8825,
+        "end_seconds": 83.0075
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "eye",
+        "start_seconds": 83.0075,
+        "end_seconds": 83.345
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "on",
+        "start_seconds": 83.345,
+        "end_seconds": 83.5575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "future",
+        "start_seconds": 83.5575,
+        "end_seconds": 83.97
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "disclosures",
+        "start_seconds": 83.97,
+        "end_seconds": 84.695
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "from",
+        "start_seconds": 84.695,
+        "end_seconds": 84.845
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "Anthropic",
+        "start_seconds": 84.845,
+        "end_seconds": 85.7075
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "and",
+        "start_seconds": 85.7075,
+        "end_seconds": 85.845
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "other",
+        "start_seconds": 85.845,
+        "end_seconds": 86.1575
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "AI",
+        "start_seconds": 86.1575,
+        "end_seconds": 86.595
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "labs",
+        "start_seconds": 86.595,
+        "end_seconds": 87.045
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "for",
+        "start_seconds": 87.045,
+        "end_seconds": 87.195
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "any",
+        "start_seconds": 87.195,
+        "end_seconds": 87.445
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "practical",
+        "start_seconds": 87.445,
+        "end_seconds": 87.995
+      },
+      {
+        "segment_id": "anthropic-lattice-breakthrough-2026-11-30-segment",
+        "text": "follow‑up.",
+        "start_seconds": 87.995,
+        "end_seconds": 89.07
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "Turning",
+        "start_seconds": 90.36999999999999,
+        "end_seconds": 90.72
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "to",
+        "start_seconds": 90.72,
+        "end_seconds": 90.80749999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "our",
+        "start_seconds": 90.80749999999999,
+        "end_seconds": 90.945
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "next",
+        "start_seconds": 90.945,
+        "end_seconds": 91.22
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "story.",
+        "start_seconds": 91.22,
+        "end_seconds": 92.18249999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "Teams",
+        "start_seconds": 92.18249999999999,
+        "end_seconds": 92.5075
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "are",
+        "start_seconds": 92.5075,
+        "end_seconds": 92.595
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "being",
+        "start_seconds": 92.595,
+        "end_seconds": 92.895
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "urged",
+        "start_seconds": 92.895,
+        "end_seconds": 93.22
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "to",
+        "start_seconds": 93.22,
+        "end_seconds": 93.32
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "treat",
+        "start_seconds": 93.32,
+        "end_seconds": 93.6075
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "failover",
+        "start_seconds": 93.6075,
+        "end_seconds": 94.17
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "like",
+        "start_seconds": 94.17,
+        "end_seconds": 94.36999999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "any",
+        "start_seconds": 94.36999999999999,
+        "end_seconds": 94.55749999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "other",
+        "start_seconds": 94.55749999999999,
+        "end_seconds": 94.7825
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "change",
+        "start_seconds": 94.7825,
+        "end_seconds": 95.145
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "task.",
+        "start_seconds": 95.145,
+        "end_seconds": 96.1075
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "Instead",
+        "start_seconds": 96.1075,
+        "end_seconds": 96.4075
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "of",
+        "start_seconds": 96.4075,
+        "end_seconds": 96.49499999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "waiting",
+        "start_seconds": 96.49499999999999,
+        "end_seconds": 96.845
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "for",
+        "start_seconds": 96.845,
+        "end_seconds": 96.9575
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "an",
+        "start_seconds": 96.9575,
+        "end_seconds": 97.045
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "emergency,",
+        "start_seconds": 97.045,
+        "end_seconds": 98.07
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "they",
+        "start_seconds": 98.07,
+        "end_seconds": 98.24499999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "shift",
+        "start_seconds": 98.24499999999999,
+        "end_seconds": 98.545
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "traffic",
+        "start_seconds": 98.545,
+        "end_seconds": 98.99499999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "to",
+        "start_seconds": 98.99499999999999,
+        "end_seconds": 99.095
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "a",
+        "start_seconds": 99.095,
+        "end_seconds": 99.2075
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "standby",
+        "start_seconds": 99.2075,
+        "end_seconds": 99.77
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "environment,",
+        "start_seconds": 99.77,
+        "end_seconds": 100.7825
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "roll",
+        "start_seconds": 100.7825,
+        "end_seconds": 101.11999999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "out",
+        "start_seconds": 101.11999999999999,
+        "end_seconds": 101.395
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "and",
+        "start_seconds": 101.395,
+        "end_seconds": 101.52
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "validate",
+        "start_seconds": 101.52,
+        "end_seconds": 102.02
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "updates,",
+        "start_seconds": 102.02,
+        "end_seconds": 102.92
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "then",
+        "start_seconds": 102.92,
+        "end_seconds": 103.195
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "switch",
+        "start_seconds": 103.195,
+        "end_seconds": 103.52
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "back.",
+        "start_seconds": 103.52,
+        "end_seconds": 104.57
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "Doing",
+        "start_seconds": 104.57,
+        "end_seconds": 104.845
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "that",
+        "start_seconds": 104.845,
+        "end_seconds": 105.0325
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "over",
+        "start_seconds": 105.0325,
+        "end_seconds": 105.3825
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "and",
+        "start_seconds": 105.3825,
+        "end_seconds": 105.49499999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "over",
+        "start_seconds": 105.49499999999999,
+        "end_seconds": 105.8575
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "turns",
+        "start_seconds": 105.8575,
+        "end_seconds": 106.29499999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "a",
+        "start_seconds": 106.29499999999999,
+        "end_seconds": 106.3825
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "panic",
+        "start_seconds": 106.3825,
+        "end_seconds": 106.8075
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "drill",
+        "start_seconds": 106.8075,
+        "end_seconds": 107.1825
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "into",
+        "start_seconds": 107.1825,
+        "end_seconds": 107.41999999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "a",
+        "start_seconds": 107.41999999999999,
+        "end_seconds": 107.495
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "repeatable",
+        "start_seconds": 107.495,
+        "end_seconds": 108.07
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "practice,",
+        "start_seconds": 108.07,
+        "end_seconds": 108.98249999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "exposing",
+        "start_seconds": 108.98249999999999,
+        "end_seconds": 109.62
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "hidden",
+        "start_seconds": 109.62,
+        "end_seconds": 109.91999999999999
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "bottlenecks",
+        "start_seconds": 109.91999999999999,
+        "end_seconds": 110.645
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "and",
+        "start_seconds": 110.645,
+        "end_seconds": 110.77
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "giving",
+        "start_seconds": 110.77,
+        "end_seconds": 111.0575
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "real",
+        "start_seconds": 111.0575,
+        "end_seconds": 111.345
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "numbers",
+        "start_seconds": 111.345,
+        "end_seconds": 111.7825
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "on",
+        "start_seconds": 111.7825,
+        "end_seconds": 111.995
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "switchover",
+        "start_seconds": 111.995,
+        "end_seconds": 112.595
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "latency.",
+        "start_seconds": 112.595,
+        "end_seconds": 113.7075
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "Here's",
+        "start_seconds": 114.265,
+        "end_seconds": 114.54
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "why",
+        "start_seconds": 114.54,
+        "end_seconds": 114.715
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "that",
+        "start_seconds": 114.715,
+        "end_seconds": 114.915
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "matters:",
+        "start_seconds": 114.915,
+        "end_seconds": 115.87750000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "it",
+        "start_seconds": 115.87750000000001,
+        "end_seconds": 116.05250000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "speeds",
+        "start_seconds": 116.05250000000001,
+        "end_seconds": 116.4525
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "up",
+        "start_seconds": 116.4525,
+        "end_seconds": 116.64
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "recovery",
+        "start_seconds": 116.64,
+        "end_seconds": 117.14
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "rehearsals",
+        "start_seconds": 117.14,
+        "end_seconds": 117.81500000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "and",
+        "start_seconds": 117.81500000000001,
+        "end_seconds": 117.965
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "sharpens",
+        "start_seconds": 117.965,
+        "end_seconds": 118.55250000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "insight",
+        "start_seconds": 118.55250000000001,
+        "end_seconds": 119.05250000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "into",
+        "start_seconds": 119.05250000000001,
+        "end_seconds": 119.30250000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "latency",
+        "start_seconds": 119.30250000000001,
+        "end_seconds": 119.86500000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "trade‑offs,",
+        "start_seconds": 119.86500000000001,
+        "end_seconds": 121.04
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "but",
+        "start_seconds": 121.04,
+        "end_seconds": 121.17750000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "it",
+        "start_seconds": 121.17750000000001,
+        "end_seconds": 121.265
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "still",
+        "start_seconds": 121.265,
+        "end_seconds": 121.54
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "doesn't",
+        "start_seconds": 121.54,
+        "end_seconds": 121.80250000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "replace",
+        "start_seconds": 121.80250000000001,
+        "end_seconds": 122.30250000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "testing",
+        "start_seconds": 122.30250000000001,
+        "end_seconds": 122.765
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "a",
+        "start_seconds": 122.765,
+        "end_seconds": 122.89
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "true,",
+        "start_seconds": 122.89,
+        "end_seconds": 123.56500000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "unplanned",
+        "start_seconds": 123.56500000000001,
+        "end_seconds": 124.19000000000001
+      },
+      {
+        "segment_id": "failover-regularization-story",
+        "text": "outage.",
+        "start_seconds": 124.19000000000001,
+        "end_seconds": 125.165
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Next",
+        "start_seconds": 126.515,
+        "end_seconds": 126.8025
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "on",
+        "start_seconds": 126.8025,
+        "end_seconds": 126.90249999999999
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "the",
+        "start_seconds": 126.90249999999999,
+        "end_seconds": 126.99
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "bulletin.",
+        "start_seconds": 126.99,
+        "end_seconds": 128.0775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "A",
+        "start_seconds": 128.0775,
+        "end_seconds": 128.19
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "class‑action",
+        "start_seconds": 128.19,
+        "end_seconds": 128.9525
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "suit",
+        "start_seconds": 128.9525,
+        "end_seconds": 129.265
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "says",
+        "start_seconds": 129.265,
+        "end_seconds": 129.49
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Nvidia’s",
+        "start_seconds": 129.49,
+        "end_seconds": 130.0775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "BitTorrent",
+        "start_seconds": 130.0775,
+        "end_seconds": 130.615
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "client",
+        "start_seconds": 130.615,
+        "end_seconds": 131.2775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "kept",
+        "start_seconds": 131.2775,
+        "end_seconds": 131.515
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "uploading",
+        "start_seconds": 131.515,
+        "end_seconds": 132.0275
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "partially",
+        "start_seconds": 132.0275,
+        "end_seconds": 132.515
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "downloaded",
+        "start_seconds": 132.515,
+        "end_seconds": 133.09
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "books",
+        "start_seconds": 133.09,
+        "end_seconds": 133.44
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "and",
+        "start_seconds": 133.44,
+        "end_seconds": 133.565
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "later",
+        "start_seconds": 133.565,
+        "end_seconds": 134.2025
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "shared",
+        "start_seconds": 134.2025,
+        "end_seconds": 134.5525
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "full",
+        "start_seconds": 134.5525,
+        "end_seconds": 134.8025
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "copies",
+        "start_seconds": 134.8025,
+        "end_seconds": 135.2775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "with",
+        "start_seconds": 135.2775,
+        "end_seconds": 135.44
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "partners",
+        "start_seconds": 135.44,
+        "end_seconds": 135.965
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "like",
+        "start_seconds": 135.965,
+        "end_seconds": 136.165
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Adobe,",
+        "start_seconds": 136.165,
+        "end_seconds": 137.0775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Cohere",
+        "start_seconds": 137.0775,
+        "end_seconds": 137.615
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "and",
+        "start_seconds": 137.615,
+        "end_seconds": 137.7275
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Imbue.",
+        "start_seconds": 137.7275,
+        "end_seconds": 138.9525
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "The",
+        "start_seconds": 138.9525,
+        "end_seconds": 139.065
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "complaint",
+        "start_seconds": 139.065,
+        "end_seconds": 139.5025
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "points",
+        "start_seconds": 139.5025,
+        "end_seconds": 139.865
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "to",
+        "start_seconds": 139.865,
+        "end_seconds": 139.9775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "an",
+        "start_seconds": 139.9775,
+        "end_seconds": 140.065
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "internal",
+        "start_seconds": 140.065,
+        "end_seconds": 140.9525
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "“PDF",
+        "start_seconds": 140.9525,
+        "end_seconds": 141.565
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Extraction",
+        "start_seconds": 141.565,
+        "end_seconds": 142.14
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Project”",
+        "start_seconds": 142.14,
+        "end_seconds": 143.065
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "that",
+        "start_seconds": 143.065,
+        "end_seconds": 143.215
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "harvested",
+        "start_seconds": 143.215,
+        "end_seconds": 143.7525
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "roughly",
+        "start_seconds": 143.7525,
+        "end_seconds": 144.2025
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "250",
+        "start_seconds": 144.2025,
+        "end_seconds": 145.54
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "million",
+        "start_seconds": 144.2025,
+        "end_seconds": 145.54
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "pages",
+        "start_seconds": 145.54,
+        "end_seconds": 145.99
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "from",
+        "start_seconds": 145.99,
+        "end_seconds": 146.215
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "shadow",
+        "start_seconds": 146.215,
+        "end_seconds": 146.59
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "libraries",
+        "start_seconds": 146.59,
+        "end_seconds": 147.4275
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "such",
+        "start_seconds": 147.4275,
+        "end_seconds": 147.6525
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "as",
+        "start_seconds": 147.6525,
+        "end_seconds": 147.8025
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Anna’s",
+        "start_seconds": 147.8025,
+        "end_seconds": 148.1775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "Archive",
+        "start_seconds": 148.1775,
+        "end_seconds": 148.865
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "and",
+        "start_seconds": 148.865,
+        "end_seconds": 148.99
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "LibGen",
+        "start_seconds": 148.99,
+        "end_seconds": 149.84
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "to",
+        "start_seconds": 149.84,
+        "end_seconds": 150.0025
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "feed",
+        "start_seconds": 150.0025,
+        "end_seconds": 150.3275
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "tokens",
+        "start_seconds": 150.3275,
+        "end_seconds": 150.8275
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "into",
+        "start_seconds": 150.8275,
+        "end_seconds": 151.065
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "its",
+        "start_seconds": 151.065,
+        "end_seconds": 151.2775
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "NeMo",
+        "start_seconds": 151.2775,
+        "end_seconds": 151.665
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "models.",
+        "start_seconds": 151.665,
+        "end_seconds": 152.6525
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "A",
+        "start_seconds": 153.235,
+        "end_seconds": 153.32250000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "judge",
+        "start_seconds": 153.32250000000002,
+        "end_seconds": 153.685
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "has",
+        "start_seconds": 153.685,
+        "end_seconds": 153.86
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "let",
+        "start_seconds": 153.86,
+        "end_seconds": 153.9975
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "the",
+        "start_seconds": 153.9975,
+        "end_seconds": 154.085
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "plaintiffs",
+        "start_seconds": 154.085,
+        "end_seconds": 154.585
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "amend",
+        "start_seconds": 154.585,
+        "end_seconds": 154.8975
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "their",
+        "start_seconds": 154.8975,
+        "end_seconds": 155.06
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "complaint,",
+        "start_seconds": 155.06,
+        "end_seconds": 156.03500000000003
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "but",
+        "start_seconds": 156.03500000000003,
+        "end_seconds": 156.1725
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "the",
+        "start_seconds": 156.1725,
+        "end_seconds": 156.26000000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "claim",
+        "start_seconds": 156.26000000000002,
+        "end_seconds": 156.6225
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "that",
+        "start_seconds": 156.6225,
+        "end_seconds": 156.78500000000003
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "specific",
+        "start_seconds": 156.78500000000003,
+        "end_seconds": 157.34750000000003
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "author",
+        "start_seconds": 157.34750000000003,
+        "end_seconds": 157.71
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "works",
+        "start_seconds": 157.71,
+        "end_seconds": 158.03500000000003
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "were",
+        "start_seconds": 158.03500000000003,
+        "end_seconds": 158.19750000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "redistributed",
+        "start_seconds": 158.19750000000002,
+        "end_seconds": 159.01000000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "rests",
+        "start_seconds": 159.01000000000002,
+        "end_seconds": 159.51000000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "on",
+        "start_seconds": 159.51000000000002,
+        "end_seconds": 159.685
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "information",
+        "start_seconds": 159.685,
+        "end_seconds": 160.435
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "and",
+        "start_seconds": 160.435,
+        "end_seconds": 160.56
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "belief,",
+        "start_seconds": 160.56,
+        "end_seconds": 161.44750000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "not",
+        "start_seconds": 161.44750000000002,
+        "end_seconds": 161.685
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "hard",
+        "start_seconds": 161.685,
+        "end_seconds": 161.9975
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "proof.",
+        "start_seconds": 161.9975,
+        "end_seconds": 163.01000000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "If",
+        "start_seconds": 163.01000000000002,
+        "end_seconds": 163.1725
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "a",
+        "start_seconds": 163.1725,
+        "end_seconds": 163.26000000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "court",
+        "start_seconds": 163.26000000000002,
+        "end_seconds": 163.56
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "finds",
+        "start_seconds": 163.56,
+        "end_seconds": 163.8725
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "the",
+        "start_seconds": 163.8725,
+        "end_seconds": 163.96
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "practice",
+        "start_seconds": 163.96,
+        "end_seconds": 164.46
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "unlawful,",
+        "start_seconds": 164.46,
+        "end_seconds": 165.435
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "developers",
+        "start_seconds": 165.435,
+        "end_seconds": 166.03500000000003
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "may",
+        "start_seconds": 166.03500000000003,
+        "end_seconds": 166.21
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "have",
+        "start_seconds": 166.21,
+        "end_seconds": 166.41000000000003
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "to",
+        "start_seconds": 166.41000000000003,
+        "end_seconds": 166.5475
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "audit",
+        "start_seconds": 166.5475,
+        "end_seconds": 166.86
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "their",
+        "start_seconds": 166.86,
+        "end_seconds": 167.0475
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "own",
+        "start_seconds": 167.0475,
+        "end_seconds": 167.34750000000003
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "training",
+        "start_seconds": 167.34750000000003,
+        "end_seconds": 167.76000000000002
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "pipelines",
+        "start_seconds": 167.76000000000002,
+        "end_seconds": 168.435
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "for",
+        "start_seconds": 168.435,
+        "end_seconds": 168.585
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "hidden",
+        "start_seconds": 168.585,
+        "end_seconds": 168.8975
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "copyright",
+        "start_seconds": 168.8975,
+        "end_seconds": 169.485
+      },
+      {
+        "segment_id": "nvidia-pirated-books-legal-segment",
+        "text": "breaches.",
+        "start_seconds": 169.485,
+        "end_seconds": 170.56
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "And",
+        "start_seconds": 171.85999999999999,
+        "end_seconds": 172.02249999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "finally,",
+        "start_seconds": 172.02249999999998,
+        "end_seconds": 172.73499999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "our",
+        "start_seconds": 172.73499999999999,
+        "end_seconds": 172.885
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "last",
+        "start_seconds": 172.885,
+        "end_seconds": 173.185
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "story.",
+        "start_seconds": 173.185,
+        "end_seconds": 174.23499999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Federal",
+        "start_seconds": 174.23499999999999,
+        "end_seconds": 174.56
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "prosecutors",
+        "start_seconds": 174.56,
+        "end_seconds": 175.2475
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "have",
+        "start_seconds": 175.2475,
+        "end_seconds": 175.39749999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "charged",
+        "start_seconds": 175.39749999999998,
+        "end_seconds": 175.81
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "eleven",
+        "start_seconds": 175.81,
+        "end_seconds": 176.20999999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "people",
+        "start_seconds": 176.20999999999998,
+        "end_seconds": 176.58499999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "for",
+        "start_seconds": 176.58499999999998,
+        "end_seconds": 176.70999999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "moving",
+        "start_seconds": 176.70999999999998,
+        "end_seconds": 177.035
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "almost",
+        "start_seconds": 177.035,
+        "end_seconds": 177.42249999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "a",
+        "start_seconds": 177.42249999999999,
+        "end_seconds": 177.52249999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "billion",
+        "start_seconds": 177.52249999999998,
+        "end_seconds": 177.935
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "dollars’",
+        "start_seconds": 177.935,
+        "end_seconds": 178.8725
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "worth",
+        "start_seconds": 178.8725,
+        "end_seconds": 179.17249999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "of",
+        "start_seconds": 179.17249999999999,
+        "end_seconds": 179.26
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Nvidia",
+        "start_seconds": 179.26,
+        "end_seconds": 179.77249999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "A100,",
+        "start_seconds": 179.77249999999998,
+        "end_seconds": 181.02249999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "H100",
+        "start_seconds": 181.02249999999998,
+        "end_seconds": 181.98499999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "and",
+        "start_seconds": 181.98499999999999,
+        "end_seconds": 182.10999999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "H200",
+        "start_seconds": 182.10999999999999,
+        "end_seconds": 182.85999999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "GPUs",
+        "start_seconds": 182.85999999999999,
+        "end_seconds": 183.48499999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "to",
+        "start_seconds": 183.48499999999999,
+        "end_seconds": 183.6225
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "China.",
+        "start_seconds": 183.6225,
+        "end_seconds": 184.67249999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "The",
+        "start_seconds": 184.67249999999999,
+        "end_seconds": 184.83499999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "operation",
+        "start_seconds": 184.83499999999998,
+        "end_seconds": 185.435
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "used",
+        "start_seconds": 185.435,
+        "end_seconds": 185.7475
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "shell",
+        "start_seconds": 185.7475,
+        "end_seconds": 186.02249999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "firms",
+        "start_seconds": 186.02249999999998,
+        "end_seconds": 186.385
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "like",
+        "start_seconds": 186.385,
+        "end_seconds": 186.6225
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Janford",
+        "start_seconds": 186.6225,
+        "end_seconds": 187.135
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Realtor",
+        "start_seconds": 187.135,
+        "end_seconds": 187.58499999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "LLC",
+        "start_seconds": 187.58499999999998,
+        "end_seconds": 188.58499999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "and",
+        "start_seconds": 188.58499999999998,
+        "end_seconds": 188.7475
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Hao",
+        "start_seconds": 188.7475,
+        "end_seconds": 189.04749999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Global",
+        "start_seconds": 189.04749999999999,
+        "end_seconds": 189.435
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "LLC,",
+        "start_seconds": 189.435,
+        "end_seconds": 190.54749999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "mislabeled",
+        "start_seconds": 190.54749999999999,
+        "end_seconds": 191.0975
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "the",
+        "start_seconds": 191.0975,
+        "end_seconds": 191.20999999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "chips",
+        "start_seconds": 191.20999999999998,
+        "end_seconds": 191.60999999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "as",
+        "start_seconds": 191.60999999999999,
+        "end_seconds": 191.73499999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "adapter",
+        "start_seconds": 191.73499999999999,
+        "end_seconds": 192.20999999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "modules",
+        "start_seconds": 192.20999999999998,
+        "end_seconds": 192.76
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "or",
+        "start_seconds": 192.76,
+        "end_seconds": 192.885
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "computer",
+        "start_seconds": 192.885,
+        "end_seconds": 193.3475
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "servers,",
+        "start_seconds": 193.3475,
+        "end_seconds": 194.23499999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "and",
+        "start_seconds": 194.23499999999999,
+        "end_seconds": 194.3725
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "routed",
+        "start_seconds": 194.3725,
+        "end_seconds": 194.67249999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "the",
+        "start_seconds": 194.67249999999999,
+        "end_seconds": 194.76
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "cargo",
+        "start_seconds": 194.76,
+        "end_seconds": 195.16
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "through",
+        "start_seconds": 195.16,
+        "end_seconds": 195.35999999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Malaysia",
+        "start_seconds": 195.35999999999999,
+        "end_seconds": 195.91
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "and",
+        "start_seconds": 195.91,
+        "end_seconds": 196.04749999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Thailand",
+        "start_seconds": 196.04749999999999,
+        "end_seconds": 196.66
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "before",
+        "start_seconds": 196.66,
+        "end_seconds": 196.9975
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "it",
+        "start_seconds": 196.9975,
+        "end_seconds": 197.08499999999998
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "reached",
+        "start_seconds": 197.08499999999998,
+        "end_seconds": 197.42249999999999
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Chinese",
+        "start_seconds": 197.42249999999999,
+        "end_seconds": 197.935
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "buyers.",
+        "start_seconds": 197.935,
+        "end_seconds": 198.9975
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "A",
+        "start_seconds": 199.555,
+        "end_seconds": 199.6425
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "second",
+        "start_seconds": 199.6425,
+        "end_seconds": 200.0175
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "shipment",
+        "start_seconds": 200.0175,
+        "end_seconds": 200.43
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "of",
+        "start_seconds": 200.43,
+        "end_seconds": 200.56750000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "fifty",
+        "start_seconds": 200.56750000000002,
+        "end_seconds": 200.9925
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "H200",
+        "start_seconds": 200.9925,
+        "end_seconds": 201.9675
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "chips",
+        "start_seconds": 201.9675,
+        "end_seconds": 202.38000000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "was",
+        "start_seconds": 202.38000000000002,
+        "end_seconds": 202.555
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "intercepted.",
+        "start_seconds": 202.555,
+        "end_seconds": 203.78
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Here's",
+        "start_seconds": 203.78,
+        "end_seconds": 204.13000000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "why",
+        "start_seconds": 204.13000000000002,
+        "end_seconds": 204.305
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "that",
+        "start_seconds": 204.305,
+        "end_seconds": 204.555
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "matters:",
+        "start_seconds": 204.555,
+        "end_seconds": 205.54250000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "anyone",
+        "start_seconds": 205.54250000000002,
+        "end_seconds": 206.03
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "handling",
+        "start_seconds": 206.03,
+        "end_seconds": 206.5175
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "high‑performance",
+        "start_seconds": 206.5175,
+        "end_seconds": 207.305
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "GPUs",
+        "start_seconds": 207.305,
+        "end_seconds": 208.205
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "now",
+        "start_seconds": 208.205,
+        "end_seconds": 208.58
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "must",
+        "start_seconds": 208.58,
+        "end_seconds": 208.8675
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "double‑check",
+        "start_seconds": 208.8675,
+        "end_seconds": 209.56750000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "export",
+        "start_seconds": 209.56750000000002,
+        "end_seconds": 210.10500000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "paperwork",
+        "start_seconds": 210.10500000000002,
+        "end_seconds": 210.8925
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "and",
+        "start_seconds": 210.8925,
+        "end_seconds": 211.06750000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "end‑use",
+        "start_seconds": 211.06750000000002,
+        "end_seconds": 211.555
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "certifications,",
+        "start_seconds": 211.555,
+        "end_seconds": 212.91750000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "or",
+        "start_seconds": 212.91750000000002,
+        "end_seconds": 213.0925
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "face",
+        "start_seconds": 213.0925,
+        "end_seconds": 213.4925
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "up",
+        "start_seconds": 213.4925,
+        "end_seconds": 213.655
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "to",
+        "start_seconds": 213.655,
+        "end_seconds": 213.75500000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "twenty",
+        "start_seconds": 213.75500000000002,
+        "end_seconds": 214.08
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "years",
+        "start_seconds": 214.08,
+        "end_seconds": 214.43
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "in",
+        "start_seconds": 214.43,
+        "end_seconds": 214.58
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "prison.",
+        "start_seconds": 214.58,
+        "end_seconds": 215.50500000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "And",
+        "start_seconds": 216.805,
+        "end_seconds": 216.94250000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "that's",
+        "start_seconds": 216.94250000000002,
+        "end_seconds": 217.18
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "your",
+        "start_seconds": 217.18,
+        "end_seconds": 217.33
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Daywire",
+        "start_seconds": 217.33,
+        "end_seconds": 217.78
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "briefing.",
+        "start_seconds": 217.78,
+        "end_seconds": 218.7425
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "You'll",
+        "start_seconds": 218.7425,
+        "end_seconds": 218.905
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "find",
+        "start_seconds": 218.905,
+        "end_seconds": 219.16750000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "the",
+        "start_seconds": 219.16750000000002,
+        "end_seconds": 219.28
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "full",
+        "start_seconds": 219.28,
+        "end_seconds": 219.6175
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "stories",
+        "start_seconds": 219.6175,
+        "end_seconds": 220.1425
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "and",
+        "start_seconds": 220.1425,
+        "end_seconds": 220.2675
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "sources",
+        "start_seconds": 220.2675,
+        "end_seconds": 220.75500000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "in",
+        "start_seconds": 220.75500000000002,
+        "end_seconds": 220.88000000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "today's",
+        "start_seconds": 220.88000000000002,
+        "end_seconds": 221.31750000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "newspaper.",
+        "start_seconds": 221.31750000000002,
+        "end_seconds": 222.3675
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Thanks",
+        "start_seconds": 222.3675,
+        "end_seconds": 222.655
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "for",
+        "start_seconds": 222.655,
+        "end_seconds": 222.78
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "listening.",
+        "start_seconds": 222.78,
+        "end_seconds": 223.5925
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "Take",
+        "start_seconds": 223.5925,
+        "end_seconds": 223.91750000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "care,",
+        "start_seconds": 223.91750000000002,
+        "end_seconds": 224.35500000000002
+      },
+      {
+        "segment_id": "nvidia-chip-smuggling-2026",
+        "text": "everyone.",
+        "start_seconds": 224.35500000000002,
+        "end_seconds": 225.405
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
