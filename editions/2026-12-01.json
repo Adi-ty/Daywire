@@ -1,0 +1,3760 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-01",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-01T16:36:32.527284644Z",
+  "coverage": {
+    "from": "2026-11-30T06:00:00+05:30",
+    "until": "2026-12-01T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-575b2a7012c773c1",
+      "source-3d119bcfdae1b182",
+      "source-1e39f626b171f378",
+      "source-90d3f8e03a2e3770",
+      "source-5de66b46d5342124"
+    ],
+    "candidate_count": 37,
+    "evidence_count": 32
+  },
+  "content": {
+    "title": "Rust Driver, Quantum Lattice Threat, and CrowdGPT Client",
+    "introduction": "Open‑source Rust replaces NVIDIA’s closed Linux driver, unlocking GPU features without proprietary code. At the same time, Anthropic flags a theoretical quantum‑scale lattice attack while CrowdGPT democratizes model training with a single‑file client.",
+    "articles": [
+      {
+        "id": "nvdriver-rust-linux-driver-2026",
+        "section": "Engineering",
+        "headline": "Open‑source Rust driver replaces NVIDIA’s proprietary kernel module",
+        "summary": "The nvdriver project delivers a clean‑room, no‑std Rust kernel driver that works as a drop‑in replacement for NVIDIA’s closed Linux driver, unlocking hardware features for a wide range of GPUs.",
+        "paragraphs": [
+          "The nvdriver repository (github.com/QuixiAI/nvdriver) provides a Rust‑written, no‑std Linux kernel module (nvidia_rs.ko) that aims to be a drop‑in replacement for NVIDIA’s proprietary driver. It claims to operate with unmodified NVIDIA userspace stacks—including CUDA, PyTorch, cuDNN, NCCL, llama.cpp, nvidia‑smi, and NVENC/NVDEC—while preserving compatibility with stock companion modules such as nvidia‑uvm.ko, nvidia‑modeset.ko, and nvidia‑drm.ko. By avoiding NVIDIA’s artificial software locks, the driver enables PCIe and BAR1 peer‑to‑peer across consumer and datacenter GPUs, resizable BAR1 by default, GPUDirect RDMA, and unrestricted NVENC sessions.",
+          "Beyond compatibility, nvdriver unlocks performance knobs on older architectures (Maxwell, Pascal, Volta) and newer GSP‑RM GPUs. On a Tesla V100 (GV100) it raises HBM2 memory clocks to 1107 MHz—a 26 % bandwidth gain—and exposes dynamic boost clocks up to 1425 MHz. Additional features include unprivileged hardware profiling, zero‑reboot ECC toggling, and the ability to run vGPU/SR‑IOV workloads without NVIDIA’s licensing timers."
+        ],
+        "implication": "Developers and researchers can now experiment with NVIDIA hardware on Linux without vendor‑imposed restrictions, gaining direct access to performance controls and advanced data‑path features that were previously locked behind proprietary drivers.",
+        "source_ids": [
+          "source-d4afb9e7ceab0894"
+        ]
+      },
+      {
+        "id": "anthropic-lattice-cryptography-2026-12-01",
+        "section": "Security",
+        "headline": "Anthropic reports new quantum‑scale attack on structured‑lattice PQC",
+        "summary": "Anthropic disclosed a theoretical quantum attack on NIST’s ML‑KEM and ML‑DSA that is far larger than existing attacks but still impractical, reinforcing the need to keep moving to post‑quantum cryptography.",
+        "paragraphs": [
+          "In a November 16 briefing, Anthropic presented mathematical results showing a quantum algorithm that can target the structured‑lattice schemes behind NIST’s ML‑KEM and ML‑DSA. The attack’s asymptotic cost is n·poly(k)·log(n) for module lattices of rank k, which for fixed k simplifies to n·O(log n). While this exceeds the best known classical attacks, the required quantum resources are described as “galactic” and far beyond any realistic deployment.",
+          "Anthropic emphasized that the new technique does not improve classical attacks and leaves unstructured‑lattice systems theoretically stronger. The authors recommend continuing the transition to post‑quantum cryptography, noting that the current standards remain safe from practical quantum threats."
+        ],
+        "implication": "Engineers should proceed with planned migrations to ML‑KEM and ML‑DSA, as the disclosed quantum attack, though theoretically stronger, does not yet pose a realistic risk to deployed systems.",
+        "source_ids": [
+          "source-e6ef8a218293403a"
+        ]
+      },
+      {
+        "id": "crowdgpt-datacenterless-client",
+        "section": "AI",
+        "headline": "CrowdGPT launches open-source, datacenter‑less training client",
+        "summary": "CrowdGPT released a single‑file Python client that lets anyone with an RTX‑class GPU train a shared model locally without new hardware or data‑center resources.",
+        "paragraphs": [
+          "The client streams 10 MB dataset chunks from HuggingFace, computes only the weight delta on the user’s machine, and uploads that delta for averaging into the global model on a fixed schedule; CPU‑only mode is supported but extremely slow, and the software requires roughly 4 GB of free disk space while keeping personal files inaccessible."
+        ],
+        "implication": "Engineers can contribute compute to a frontier model using idle gaming PCs, turning spare GPU cycles into collective training power without exposing local data.",
+        "source_ids": [
+          "source-7823fede14c0f4a5"
+        ]
+      },
+      {
+        "id": "roc-0-1-0-release",
+        "section": "Engineering",
+        "headline": "Roc 0.1.0 released after eight years of development",
+        "summary": "The functional language Roc reaches its first numbered release, offering fast compilation and near‑Rust performance for early adopters.",
+        "paragraphs": [
+          "Roc version 0.1.0 was announced on November 30, 2026 after eight years of work. The language is marketed as “fast, friendly, functional,” and its designers state that it builds faster than Go while emitting binaries that run close to native Rust speed. The standard library’s types remain largely as originally sketched in 2018, but the compiler and tooling have matured enough to merit a numbered release.",
+          "Benchmark data shared by the author compares a Roc implementation of deflate (roc‑deflate) against C’s libdeflate on 144 compression tests. On an M1 MacBook Pro the median slowdown was 2.6 %, and on a Ryzen 3900X it was 8.9 %, showing that pure functional code can approach C‑level efficiency in many workloads."
+        ],
+        "implication": "Early adopters can now assess Roc’s compilation speed and runtime efficiency, while anticipating API changes as the language progresses toward a stable 1.0 release.",
+        "source_ids": [
+          "source-ad568bb678795196"
+        ]
+      },
+      {
+        "id": "vercel-firewall-cli-2026-12-01",
+        "section": "Tools",
+        "headline": "Vercel CLI adds commands to inspect and manage Firewall",
+        "summary": "The Vercel command‑line interface now lets agents view firewall status, traffic logs, alerts, bot activity and toggle managed rulesets directly from a project folder.",
+        "paragraphs": [
+          "After upgrading the CLI (vercel upgrade) and installing the vercel-firewall skill (npx skills add vercel/vercel-plugin --skill vercel-firewall), agents can run commands such as `vercel firewall status`, `vercel firewall traffic list`, `vercel firewall alerts list`, and `vercel firewall bot-management`. Managed rulesets—including OWASP Core Ruleset, Bot Protection, and AI Bots—can be turned on or off and staged as drafts, with changes applied only after a `vercel firewall publish` approval. All commands accept a `--json` flag for machine‑readable output."
+        ],
+        "implication": "Developers can now script firewall diagnostics and rule changes, enabling faster incident response and automated policy testing without leaving the terminal.",
+        "source_ids": [
+          "source-ff2c26cf76143bb1"
+        ]
+      },
+      {
+        "id": "vercel-sandbox-desktop-streaming",
+        "section": "Tools",
+        "headline": "Vercel adds live desktop streaming to Sandbox CLI",
+        "summary": "Vercel’s Sandbox CLI 4.12.0+ now lets developers stream a full desktop environment to a browser via the open‑source screen‑relay tool.",
+        "paragraphs": [
+          "By installing Sandbox CLI version 4.12.0 or later, users can launch a sandbox with the pre‑built image vercel‑labs/screen‑relay/sandbox‑desktop:0.1.3, then run `screen‑relay up` to generate a private viewer link that streams the desktop—including browsers, Blender, games, or terminals—in real time. Only one viewer or agent may control input at a time, and control can be handed off with the “Release control” button."
+        ],
+        "implication": "Engineers can prototype GUI‑heavy workloads or remote demos without provisioning a separate VM, but must treat the viewer link as secret because anyone with it gains full control of the sandbox.",
+        "source_ids": [
+          "source-02e69830436c0dc4"
+        ]
+      },
+      {
+        "id": "bring-your-own-backend-vercel-board",
+        "section": "Engineering",
+        "headline": "Vercel Board now supports custom Postgres backend",
+        "summary": "The Vercel Board SDK (≥ 0.57.0) can be mounted on a user‑provided Postgres database, with optional Vercel Blob storage and Queues for files and scheduled tasks.",
+        "paragraphs": [
+          "Developers can import the @vercel/board SDK and the @vercel/board/backend‑postgres package, then mount a board on an API route using postgres() alongside vercelBlob() for up‑to‑100 MB file blobs and vercelQueues() for timer‑based messages. The backend reads DATABASE_URL or a supplied connection string, opens a pool of up to ten connections, and authenticates callers via OIDC by default; custom authentication can be supplied."
+        ],
+        "implication": "Teams can now self‑host board state in their own Postgres instance while still leveraging Vercel’s Blob and Queue services, giving tighter data control without abandoning Vercel’s collaborative features.",
+        "source_ids": [
+          "source-0109f7afc04f8bb8"
+        ]
+      },
+      {
+        "id": "glownet-production-hdr-2026",
+        "section": "AI",
+        "headline": "Netflix’s GlowNet converts low‑fidelity SDR to 4K HDR scene‑referred media",
+        "summary": "GlowNet, an image‑and‑video enhancement model, transforms compressed 8‑bit SDR footage into 16‑bit, wide‑gamut, 4K HDR data compatible with ACES pipelines.",
+        "paragraphs": [
+          "The model ingests display‑ready SDR clips, removes compression artifacts, expands bit depth from 8‑bit to 16‑bit, widens color gamut and dynamic range, then upscales to 4K, outputting scene‑referred ACES2065‑1 files that can be dropped directly into VFX and color‑grading workflows."
+        ],
+        "implication": "Production teams can reuse legacy or generative SDR assets without costly re‑shoots, because GlowNet delivers HDR‑ready media that fits existing ACES‑based pipelines.",
+        "source_ids": [
+          "source-e4bb327969468201"
+        ]
+      },
+      {
+        "id": "netomi-agentic-digital-experience-2026",
+        "section": "AI",
+        "headline": "Netomi launches Agentic Digital Experience Studio on OpenAI models",
+        "summary": "Netomi’s new ADX Studio lets enterprises apply OpenAI’s frontier models to shape every page of a digital experience in real time.",
+        "paragraphs": [
+          "The startup built a stream‑based, graph‑structured system that reasons across a visitor’s whole journey, generating interface elements that match brand voice and policies while keeping latency and cost low enough for billions of web visits."
+        ],
+        "implication": "Enterprises can now embed large‑language‑model reasoning directly into live web experiences, moving from isolated chatbot use cases to continuous, brand‑consistent UI adaptation.",
+        "source_ids": [
+          "source-c342853d324ffd16"
+        ]
+      },
+      {
+        "id": "granite-docling-v2-release",
+        "section": "Tools",
+        "headline": "IBM launches Granite Docling V2 vision‑language models for document conversion",
+        "summary": "IBM’s Docling team released two open‑source models, Granite Docling V2 2B and 500M, that convert full‑page PDFs into structured DocLang output in a single step.",
+        "paragraphs": [
+          "The 2B model achieves the highest accuracy across ten conversion benchmarks, handling dense text, tables, formulas and images, while the 500M model processes 18.49 pages per second on an H100 by focusing compute on complex regions, making it suited for large‑scale collections; both support a Flash variant for faster inference in watsonx environments."
+        ],
+        "implication": "Developers can now extract richly structured data—including layout and reading order—from diverse documents without custom pipelines, but must provision high‑end GPUs to reach the advertised speed for the 500M model.",
+        "source_ids": [
+          "source-d8ce1ccdf4ac4fcb"
+        ]
+      },
+      {
+        "id": "usb2shell-cve-2026-98232-brief",
+        "section": "Security",
+        "headline": "usb2shell exploit enables root on Linux via crafted USB",
+        "summary": "A physical USB device can trigger a kernel‑mode write primitive on Linux 6.5+ and gain root, fixed in kernel 7.2.8 (CVE‑2026‑98232).",
+        "paragraphs": [
+          "The Cynthion‑based usb2shell attacks the scsi_cdl_enable() path introduced in Linux 6.5, reading a mode page into a 64‑byte stack buffer and overwriting it to execute commands as root. The vulnerability affects stock Debian 6.12.22+bpo‑amd64 kernels and Android kernels 6.6+, though Android builds with compiler bounds checks only leak data. The upstream commit 3d676e458fe0 patches the length validation; the fix landed in the 7.2.y stable branch as 7.2.8."
+        ],
+        "implication": "Systems running Linux 6.5–7.2.7 should apply the 7.2.8 update or backport the commit to block physical‑USB privilege escalation.",
+        "source_ids": [
+          "source-622d15a0fafa0325"
+        ]
+      },
+      {
+        "id": "advent-of-proof-2026-competition",
+        "section": "Tools",
+        "headline": "TypeSig launches Advent of Proof 2026 theorem‑proving challenge",
+        "summary": "TypeSig’s Advent of Proof event runs Dec 12‑23, offering daily Lean or Agda problems scored via Discord‑linked leaderboards.",
+        "paragraphs": [
+          "Participants must authenticate with a Discord account to submit solutions and earn points; scores depend on speed and hint usage, with top University of Edinburgh students receiving prizes. The competition is open to newcomers and seasoned provers, and past 2023 problems are available for practice."
+        ],
+        "implication": "Engineers interested in formal methods can use the event as a low‑commitment way to sharpen Lean or Agda skills while comparing progress against peers on a public leaderboard.",
+        "source_ids": [
+          "source-6d3238ffdca63d1e"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "quantum-resource-scaling-lattice-attack",
+        "title": "Why a faster‑asymptotic quantum attack can still be impractical",
+        "paragraphs": [
+          "Anthropic’s new quantum algorithm for structured‑lattice schemes shows a better asymptotic running time—n·poly(k)·log(n) for module lattices of rank k, which collapses to n·O(log n) when k is fixed. In theory this improves on prior attacks, but the analysis also notes that the absolute cost grows “galactic” when instantiated for the parameters used in NIST’s ML‑KEM and ML‑DSA.",
+          "The key mechanism is that quantum resource requirements (qubits, gate depth, error‑correction overhead) scale far faster than the simple n·log n term suggests. Even if the algorithm reduces the exponent, the constant factors and the need for fault‑tolerant quantum computers make the attack far beyond any hardware that will exist in the near future."
+        ],
+        "example": "If n = 2^12 (the degree of a typical cyclotomic ring) and k = 4, the asymptotic cost is roughly 4096·log2(4096) ≈ 50 000 basic operations. A realistic quantum implementation would need millions of logical qubits and billions of error‑corrected gates for each operation, pushing the total resource count into the trillions—well beyond today’s projected quantum capacity.",
+        "takeaway": "An improvement in asymptotic complexity does not automatically translate into a practical threat; the absolute quantum resources required can still be prohibitive, so migration to post‑quantum standards remains justified.",
+        "article_ids": [
+          "anthropic-lattice-cryptography-2026-12-01"
+        ],
+        "source_ids": [
+          "source-e6ef8a218293403a"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-quantum-asymptotic-vs-practical",
+        "lesson_id": "quantum-resource-scaling-lattice-attack",
+        "prompt": "According to the lesson, why does a better asymptotic running time not guarantee a practical quantum attack on lattice schemes?",
+        "options": [
+          "Because the constant factors and fault‑tolerant overhead dominate the resource count.",
+          "Because the algorithm’s exponent actually increases for larger n.",
+          "Because quantum computers can already execute trillions of gates efficiently.",
+          "Because the algorithm only works for unstructured lattices."
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that quantum resource requirements (qubits, gate depth, error‑correction overhead) scale far faster than the simple n·log n term, so constant factors and fault‑tolerant overhead make the attack impractical despite improved asymptotics."
+      },
+      {
+        "id": "quiz-1-resource-scaling-mechanism",
+        "lesson_id": "quantum-resource-scaling-lattice-attack",
+        "prompt": "What is the primary mechanism that causes the quantum resource count to become \"galactic\" for the parameters used in NIST’s ML‑KEM and ML‑DSA?",
+        "options": [
+          "The need for millions of logical qubits and billions of error‑corrected gates per basic operation.",
+          "A linear increase in the degree n of the cyclotomic ring.",
+          "A reduction in the rank k of the module lattice.",
+          "An inherent limitation of classical computers that affects quantum simulations."
+        ],
+        "answer": 0,
+        "explanation": "The lesson’s example explains that even though the asymptotic cost is modest, a realistic quantum implementation would require millions of logical qubits and billions of error‑corrected gates, driving the total resource count to trillions."
+      },
+      {
+        "id": "quiz-1-migration-justification",
+        "lesson_id": "quantum-resource-scaling-lattice-attack",
+        "prompt": "Why does the lesson conclude that migration to post‑quantum standards remains justified despite the new algorithm?",
+        "options": [
+          "Because the absolute quantum resources required are still prohibitive for near‑future hardware.",
+          "Because the algorithm eliminates the need for error correction.",
+          "Because the algorithm only applies to outdated cryptographic schemes.",
+          "Because the asymptotic improvement reduces the required qubits to a few dozen."
+        ],
+        "answer": 0,
+        "explanation": "The takeaway emphasizes that even with improved asymptotic complexity, the absolute quantum resources needed are far beyond projected near‑term quantum capacity, so moving to post‑quantum standards is still warranted."
+      }
+    ],
+    "segments": [
+      {
+        "id": "nvdriver-rust-linux-driver-2026-segment",
+        "title": "Rust driver drops NVIDIA’s closed Linux module",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December one, two thousand twenty six.\n\nWe begin with our lead story. Open‑source nvdriver rolls out a Rust‑written, no‑std kernel module that plugs straight into the existing NVIDIA userspace stack. It works with CUDA, PyTorch, cuDNN and even nvidia‑smi, while sidestepping NVIDIA’s artificial software locks, so PCIe peer‑to‑peer and resizable BAR1 run out of the box. On a Tesla V100 it lifts HBM2 memory clocks to 1107 megahertz, a 26 percent bandwidth boost, and opens up unprivileged profiling and zero‑reboot ECC toggling. Here’s why that matters: developers can now tinker with NVIDIA GPUs on Linux without vendor‑imposed restrictions, gaining direct control over performance knobs that were previously hidden.",
+        "article_ids": [
+          "nvdriver-rust-linux-driver-2026"
+        ]
+      },
+      {
+        "id": "anthropic-quantum-attack",
+        "title": "Anthropic flags quantum attack on lattice PQC",
+        "text": "Next on the bulletin. Anthropic just unveiled a new quantum‑scale attack aimed at the structured‑lattice schemes behind NIST’s ML‑KEM and ML‑DSA. The math shows a quantum algorithm whose cost grows like n times a poly of k times log of n, which for fixed k simplifies to n times O of log n – a step up from classical attacks but still demanding \"galactic\" quantum resources far beyond anything we can build today. Here's why that matters: the standards remain safe, so engineers can keep moving forward with their planned migrations to these post‑quantum algorithms.",
+        "article_ids": [
+          "anthropic-lattice-cryptography-2026-12-01"
+        ]
+      },
+      {
+        "id": "crowdgpt-datacenterless-client-segment",
+        "title": "CrowdGPT rolls out datacenter‑less training client",
+        "text": "Turning to our next story. CrowdGPT just dropped a single‑file Python client that lets anyone with an RTX‑class GPU train a shared model on their own machine. It pulls 10 megabyte dataset chunks from HuggingFace, computes only the weight delta locally, then ships that delta back for global averaging. You need about four gigabytes of free disk space, and a CPU‑only mode exists but crawls. The big hook? You can turn idle gaming rigs into contributors without moving data out of your house. Here’s why that matters: it opens up collective compute without new data‑center spend.",
+        "article_ids": [
+          "crowdgpt-datacenterless-client"
+        ]
+      },
+      {
+        "id": "roc-0-1-0-release-segment",
+        "title": "Roc 0.1.0 hits first numbered release",
+        "text": "Next on the bulletin. Roc version zero point one point zero is out after eight years of work.\nThe team says it compiles faster than Go and produces binaries that run close to native Rust speed. On an M1 MacBook Pro the median slowdown against C's libdeflate was just two point six percent, and on a Ryzen three nine zero zero X it was eight point nine percent, showing pure functional code can be surprisingly efficient. Early adopters can now try the language, but they should expect API changes as Roc moves toward a stable one point zero release.",
+        "article_ids": [
+          "roc-0-1-0-release"
+        ]
+      },
+      {
+        "id": "vercel-firewall-cli-2026-12-01-segment",
+        "title": "Vercel CLI adds firewall commands",
+        "text": "And finally, our last story. Vercel's command line interface now lets you peek at and tweak your firewall without leaving the terminal.\nAfter you run a Vercel upgrade and add the vercel‑firewall skill with npx, you can type commands like vercel firewall status, vercel firewall traffic list, vercel firewall alerts list, or vercel firewall bot‑management. You can also turn managed rulesets such as the OWASP Core Ruleset, Bot Protection and AI Bots on or off, stage them as drafts, and push changes only after a vercel firewall publish approval. All of this works with a simple --json flag for machine‑readable output.\nHere's why that matters: you can now script diagnostics and policy changes, speeding up incident response and automating testing straight from your project folder.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "vercel-firewall-cli-2026-12-01"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized illustration showing a sleek Rust gear meshing with an NVIDIA GPU silhouette, a lattice grid glowing with quantum symbols behind it, and a laptop screen displaying a minimalist Python script with a tiny RTX GPU icon."
+  },
+  "sources": [
+    {
+      "id": "source-d4afb9e7ceab0894",
+      "name": "Hacker News",
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "published_at": null,
+      "discovered_at": "2026-11-30T12:24:47Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50698903"
+    },
+    {
+      "id": "source-ad568bb678795196",
+      "name": "Lobsters",
+      "title": "Roc version 0.1.0, eight years in the making",
+      "url": "https://rtfeldman.com/roc-0.1.0",
+      "published_at": null,
+      "discovered_at": "2026-11-30T06:52:37.778-06:00",
+      "discussion_url": "https://lobste.rs/s/bbo39t/roc_version_0_1_0_eight_years_making"
+    },
+    {
+      "id": "source-0109f7afc04f8bb8",
+      "name": "Vercel Blog",
+      "title": "Bring your own backend for Vercel Board",
+      "url": "https://vercel.com/changelog/bring-your-own-backend-for-vercel-board",
+      "published_at": "2026-11-30T21:03:00Z",
+      "discovered_at": "2026-12-01T16:20:38.692973296Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e4bb327969468201",
+      "name": "Netflix TechBlog",
+      "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
+      "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
+      "published_at": "2026-11-30T17:01:05Z",
+      "discovered_at": "2026-12-01T16:20:38.410381895Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-c342853d324ffd16",
+      "name": "OpenAI News",
+      "title": "Netomi unlocks the agentic web for the enterprise",
+      "url": "https://openai.com/business/customer-stories/netomi-2026",
+      "published_at": "2026-11-30T08:00:00Z",
+      "discovered_at": "2026-12-01T16:20:39.172437686Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e6ef8a218293403a",
+      "name": "Hacker News",
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "url": "https://cirg.org/statements/1/",
+      "published_at": null,
+      "discovered_at": "2026-11-30T22:55:32Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50707834"
+    },
+    {
+      "id": "source-d8ce1ccdf4ac4fcb",
+      "name": "Hugging Face",
+      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "published_at": "2026-11-30T15:10:01Z",
+      "discovered_at": "2026-12-01T16:20:38.473780322Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-ff2c26cf76143bb1",
+      "name": "Vercel Blog",
+      "title": "Agents can now investigate and manage Vercel Firewall from the CLI",
+      "url": "https://vercel.com/changelog/agents-can-now-investigate-and-manage-vercel-firewall-from-the-cli",
+      "published_at": "2026-11-30T05:00:00Z",
+      "discovered_at": "2026-12-01T16:20:38.692973296Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-02e69830436c0dc4",
+      "name": "Vercel Blog",
+      "title": "Stream a Vercel Sandbox desktop to your browser",
+      "url": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser",
+      "published_at": "2026-11-30T05:00:00Z",
+      "discovered_at": "2026-12-01T16:20:38.692973296Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-6d3238ffdca63d1e",
+      "name": "Lobsters",
+      "title": "Advent of Proof 2026 Edition",
+      "url": "https://typesig.pl/2026/11/21/advent-of-proof-2026.html",
+      "published_at": null,
+      "discovered_at": "2026-11-30T16:07:15.285-06:00",
+      "discussion_url": "https://lobste.rs/s/k2tzvi/advent_proof_2026_edition"
+    },
+    {
+      "id": "source-622d15a0fafa0325",
+      "name": "Lobsters",
+      "title": "usb2shell: Root on Linux from a USB Plug-In",
+      "url": "https://www.usb2shell.com/",
+      "published_at": null,
+      "discovered_at": "2026-11-30T11:34:10.111-06:00",
+      "discussion_url": "https://lobste.rs/s/mwpze1/usb2shell_root_on_linux_from_usb_plug"
+    },
+    {
+      "id": "source-7823fede14c0f4a5",
+      "name": "Hacker News",
+      "title": "CrowdGPT – A Collaboratively Trained AI",
+      "url": "https://www.crowdgpt.net/",
+      "published_at": null,
+      "discovered_at": "2026-11-30T19:48:01Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50705136"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-01/1a3e6e399a61b3486a2b1cbd9cc810102633c4a11c5830b4a25c27a0ce3b1f35.mp3",
+    "duration_seconds": 202.632,
+    "script_hash": "51d100a65829ca7868216a534e3493c6bd4215e2b9d9dddfbc3733747fa51729",
+    "cues": [
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Hello",
+        "start_seconds": 0.225,
+        "end_seconds": 0.5875
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "everyone,",
+        "start_seconds": 0.5875,
+        "end_seconds": 1.15
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 1.15,
+        "end_seconds": 1.275
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "welcome",
+        "start_seconds": 1.275,
+        "end_seconds": 1.675
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "to",
+        "start_seconds": 1.675,
+        "end_seconds": 1.8
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Daywire.",
+        "start_seconds": 1.8,
+        "end_seconds": 2.575
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Let's",
+        "start_seconds": 2.575,
+        "end_seconds": 2.85
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "make",
+        "start_seconds": 2.85,
+        "end_seconds": 3.0875
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "sense",
+        "start_seconds": 3.0875,
+        "end_seconds": 3.4125
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "of",
+        "start_seconds": 3.4125,
+        "end_seconds": 3.4875
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "the",
+        "start_seconds": 3.4875,
+        "end_seconds": 3.5875
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "tech",
+        "start_seconds": 3.5875,
+        "end_seconds": 3.85
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "news.",
+        "start_seconds": 3.85,
+        "end_seconds": 4.475
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "It's",
+        "start_seconds": 4.475,
+        "end_seconds": 4.675
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "December",
+        "start_seconds": 4.675,
+        "end_seconds": 5.2
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "one,",
+        "start_seconds": 5.2,
+        "end_seconds": 5.5625
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "two",
+        "start_seconds": 5.5625,
+        "end_seconds": 5.8
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "thousand",
+        "start_seconds": 5.8,
+        "end_seconds": 6.1625
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "twenty",
+        "start_seconds": 6.1625,
+        "end_seconds": 6.4375
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "six.",
+        "start_seconds": 6.4375,
+        "end_seconds": 7.5
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "We",
+        "start_seconds": 8.674999999999999,
+        "end_seconds": 8.774999999999999
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "begin",
+        "start_seconds": 8.774999999999999,
+        "end_seconds": 9.1375
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "with",
+        "start_seconds": 9.1375,
+        "end_seconds": 9.2625
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "our",
+        "start_seconds": 9.2625,
+        "end_seconds": 9.399999999999999
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "lead",
+        "start_seconds": 9.399999999999999,
+        "end_seconds": 9.625
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "story.",
+        "start_seconds": 9.625,
+        "end_seconds": 10.399999999999999
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Open‑source",
+        "start_seconds": 10.399999999999999,
+        "end_seconds": 11.0375
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "nvdriver",
+        "start_seconds": 11.0375,
+        "end_seconds": 11.7
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "rolls",
+        "start_seconds": 11.7,
+        "end_seconds": 12.0125
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "out",
+        "start_seconds": 12.0125,
+        "end_seconds": 12.1375
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "a",
+        "start_seconds": 12.1375,
+        "end_seconds": 12.225
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Rust‑written,",
+        "start_seconds": 12.225,
+        "end_seconds": 12.95
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "no‑std",
+        "start_seconds": 12.95,
+        "end_seconds": 13.7
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "kernel",
+        "start_seconds": 13.7,
+        "end_seconds": 14
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "module",
+        "start_seconds": 14,
+        "end_seconds": 14.362499999999999
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "that",
+        "start_seconds": 14.362499999999999,
+        "end_seconds": 14.475
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "plugs",
+        "start_seconds": 14.475,
+        "end_seconds": 14.774999999999999
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "straight",
+        "start_seconds": 14.774999999999999,
+        "end_seconds": 15.0625
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "into",
+        "start_seconds": 15.0625,
+        "end_seconds": 15.237499999999999
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "the",
+        "start_seconds": 15.237499999999999,
+        "end_seconds": 15.325
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "existing",
+        "start_seconds": 15.325,
+        "end_seconds": 15.737499999999999
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "NVIDIA",
+        "start_seconds": 15.737499999999999,
+        "end_seconds": 16.125
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "userspace",
+        "start_seconds": 16.125,
+        "end_seconds": 16.674999999999997
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "stack.",
+        "start_seconds": 16.674999999999997,
+        "end_seconds": 17.45
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "It",
+        "start_seconds": 17.45,
+        "end_seconds": 17.5625
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "works",
+        "start_seconds": 17.5625,
+        "end_seconds": 17.7875
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "with",
+        "start_seconds": 17.7875,
+        "end_seconds": 17.95
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "CUDA,",
+        "start_seconds": 17.95,
+        "end_seconds": 18.7
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "PyTorch,",
+        "start_seconds": 18.7,
+        "end_seconds": 19.299999999999997
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "cuDNN",
+        "start_seconds": 19.299999999999997,
+        "end_seconds": 19.975
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 19.975,
+        "end_seconds": 20.1
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "even",
+        "start_seconds": 20.1,
+        "end_seconds": 20.35
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "nvidia‑smi,",
+        "start_seconds": 20.35,
+        "end_seconds": 21.35
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "while",
+        "start_seconds": 21.35,
+        "end_seconds": 21.5625
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "sidestepping",
+        "start_seconds": 21.5625,
+        "end_seconds": 22.112499999999997
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "NVIDIA’s",
+        "start_seconds": 22.112499999999997,
+        "end_seconds": 22.549999999999997
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "artificial",
+        "start_seconds": 22.549999999999997,
+        "end_seconds": 23.125
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "software",
+        "start_seconds": 23.125,
+        "end_seconds": 23.6
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "locks,",
+        "start_seconds": 23.6,
+        "end_seconds": 24.2
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "so",
+        "start_seconds": 24.2,
+        "end_seconds": 24.3875
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "PCIe",
+        "start_seconds": 24.3875,
+        "end_seconds": 25.025
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "peer‑to‑peer",
+        "start_seconds": 25.025,
+        "end_seconds": 25.775
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 25.775,
+        "end_seconds": 25.8875
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "resizable",
+        "start_seconds": 25.8875,
+        "end_seconds": 26.5
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "BAR1",
+        "start_seconds": 26.5,
+        "end_seconds": 27.05
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "run",
+        "start_seconds": 27.05,
+        "end_seconds": 27.3
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "out",
+        "start_seconds": 27.3,
+        "end_seconds": 27.4375
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "of",
+        "start_seconds": 27.4375,
+        "end_seconds": 27.5125
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "the",
+        "start_seconds": 27.5125,
+        "end_seconds": 27.599999999999998
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "box.",
+        "start_seconds": 27.599999999999998,
+        "end_seconds": 28.7375
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "On",
+        "start_seconds": 29.17,
+        "end_seconds": 29.2825
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "a",
+        "start_seconds": 29.2825,
+        "end_seconds": 29.345
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Tesla",
+        "start_seconds": 29.345,
+        "end_seconds": 29.72
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "V100",
+        "start_seconds": 29.72,
+        "end_seconds": 30.4825
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "it",
+        "start_seconds": 30.4825,
+        "end_seconds": 30.62
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "lifts",
+        "start_seconds": 30.62,
+        "end_seconds": 30.9075
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "HBM2",
+        "start_seconds": 30.9075,
+        "end_seconds": 31.77
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "memory",
+        "start_seconds": 31.77,
+        "end_seconds": 32.12
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "clocks",
+        "start_seconds": 32.12,
+        "end_seconds": 32.495
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "to",
+        "start_seconds": 32.495,
+        "end_seconds": 32.62
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "1107",
+        "start_seconds": 32.62,
+        "end_seconds": 33.445
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "megahertz,",
+        "start_seconds": 33.445,
+        "end_seconds": 34.345
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "a",
+        "start_seconds": 34.345,
+        "end_seconds": 34.42
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "26",
+        "start_seconds": 34.42,
+        "end_seconds": 35.295
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "percent",
+        "start_seconds": 34.42,
+        "end_seconds": 35.295
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "bandwidth",
+        "start_seconds": 35.295,
+        "end_seconds": 35.72
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "boost,",
+        "start_seconds": 35.72,
+        "end_seconds": 36.195
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 36.195,
+        "end_seconds": 36.32
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "opens",
+        "start_seconds": 36.32,
+        "end_seconds": 36.6325
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "up",
+        "start_seconds": 36.6325,
+        "end_seconds": 36.795
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "unprivileged",
+        "start_seconds": 36.795,
+        "end_seconds": 37.42
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "profiling",
+        "start_seconds": 37.42,
+        "end_seconds": 37.995000000000005
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 37.995000000000005,
+        "end_seconds": 38.1325
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "zero‑reboot",
+        "start_seconds": 38.1325,
+        "end_seconds": 38.92
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "ECC",
+        "start_seconds": 38.92,
+        "end_seconds": 39.47
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "toggling.",
+        "start_seconds": 39.47,
+        "end_seconds": 40.3575
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Here’s",
+        "start_seconds": 40.3575,
+        "end_seconds": 40.82
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "why",
+        "start_seconds": 40.82,
+        "end_seconds": 40.995000000000005
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "that",
+        "start_seconds": 40.995000000000005,
+        "end_seconds": 41.195
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "matters:",
+        "start_seconds": 41.195,
+        "end_seconds": 41.870000000000005
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "developers",
+        "start_seconds": 41.870000000000005,
+        "end_seconds": 42.42
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "can",
+        "start_seconds": 42.42,
+        "end_seconds": 42.595
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "now",
+        "start_seconds": 42.595,
+        "end_seconds": 42.807500000000005
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "tinker",
+        "start_seconds": 42.807500000000005,
+        "end_seconds": 43.1575
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "with",
+        "start_seconds": 43.1575,
+        "end_seconds": 43.295
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "NVIDIA",
+        "start_seconds": 43.295,
+        "end_seconds": 43.695
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "GPUs",
+        "start_seconds": 43.695,
+        "end_seconds": 44.2575
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "on",
+        "start_seconds": 44.2575,
+        "end_seconds": 44.42
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "Linux",
+        "start_seconds": 44.42,
+        "end_seconds": 44.745000000000005
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "without",
+        "start_seconds": 44.745000000000005,
+        "end_seconds": 45.095
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "vendor‑imposed",
+        "start_seconds": 45.095,
+        "end_seconds": 45.957499999999996
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "restrictions,",
+        "start_seconds": 45.957499999999996,
+        "end_seconds": 46.894999999999996
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "gaining",
+        "start_seconds": 46.894999999999996,
+        "end_seconds": 47.269999999999996
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "direct",
+        "start_seconds": 47.269999999999996,
+        "end_seconds": 47.644999999999996
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "control",
+        "start_seconds": 47.644999999999996,
+        "end_seconds": 48.095
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "over",
+        "start_seconds": 48.095,
+        "end_seconds": 48.32
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "performance",
+        "start_seconds": 48.32,
+        "end_seconds": 48.870000000000005
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "knobs",
+        "start_seconds": 48.870000000000005,
+        "end_seconds": 49.245000000000005
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "that",
+        "start_seconds": 49.245000000000005,
+        "end_seconds": 49.3575
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "were",
+        "start_seconds": 49.3575,
+        "end_seconds": 49.47
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "previously",
+        "start_seconds": 49.47,
+        "end_seconds": 50.019999999999996
+      },
+      {
+        "segment_id": "nvdriver-rust-linux-driver-2026-segment",
+        "text": "hidden.",
+        "start_seconds": 50.019999999999996,
+        "end_seconds": 51.045
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "Next",
+        "start_seconds": 52.245,
+        "end_seconds": 52.5075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "on",
+        "start_seconds": 52.5075,
+        "end_seconds": 52.607499999999995
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "the",
+        "start_seconds": 52.607499999999995,
+        "end_seconds": 52.695
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "bulletin.",
+        "start_seconds": 52.695,
+        "end_seconds": 53.5075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "Anthropic",
+        "start_seconds": 53.5075,
+        "end_seconds": 54.019999999999996
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "just",
+        "start_seconds": 54.019999999999996,
+        "end_seconds": 54.22
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "unveiled",
+        "start_seconds": 54.22,
+        "end_seconds": 54.6825
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "a",
+        "start_seconds": 54.6825,
+        "end_seconds": 54.745
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "new",
+        "start_seconds": 54.745,
+        "end_seconds": 54.919999999999995
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "quantum‑scale",
+        "start_seconds": 54.919999999999995,
+        "end_seconds": 55.595
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "attack",
+        "start_seconds": 55.595,
+        "end_seconds": 55.919999999999995
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "aimed",
+        "start_seconds": 55.919999999999995,
+        "end_seconds": 56.1575
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "at",
+        "start_seconds": 56.1575,
+        "end_seconds": 56.232499999999995
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "the",
+        "start_seconds": 56.232499999999995,
+        "end_seconds": 56.32
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "structured‑lattice",
+        "start_seconds": 56.32,
+        "end_seconds": 57.095
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "schemes",
+        "start_seconds": 57.095,
+        "end_seconds": 57.495
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "behind",
+        "start_seconds": 57.495,
+        "end_seconds": 57.82
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "NIST’s",
+        "start_seconds": 57.82,
+        "end_seconds": 58.1325
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "ML‑KEM",
+        "start_seconds": 58.1325,
+        "end_seconds": 58.82
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "and",
+        "start_seconds": 58.82,
+        "end_seconds": 58.945
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "ML‑DSA.",
+        "start_seconds": 58.945,
+        "end_seconds": 60.345
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "The",
+        "start_seconds": 60.345,
+        "end_seconds": 60.44499999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "math",
+        "start_seconds": 60.44499999999999,
+        "end_seconds": 60.72
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "shows",
+        "start_seconds": 60.72,
+        "end_seconds": 60.9075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "a",
+        "start_seconds": 60.9075,
+        "end_seconds": 60.97
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "quantum",
+        "start_seconds": 60.97,
+        "end_seconds": 61.31999999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "algorithm",
+        "start_seconds": 61.31999999999999,
+        "end_seconds": 61.7825
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "whose",
+        "start_seconds": 61.7825,
+        "end_seconds": 61.97
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "cost",
+        "start_seconds": 61.97,
+        "end_seconds": 62.295
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "grows",
+        "start_seconds": 62.295,
+        "end_seconds": 62.6075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "like",
+        "start_seconds": 62.6075,
+        "end_seconds": 62.769999999999996
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "n",
+        "start_seconds": 62.769999999999996,
+        "end_seconds": 62.94499999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "times",
+        "start_seconds": 62.94499999999999,
+        "end_seconds": 63.2325
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "a",
+        "start_seconds": 63.2325,
+        "end_seconds": 63.295
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "poly",
+        "start_seconds": 63.295,
+        "end_seconds": 63.6075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "of",
+        "start_seconds": 63.6075,
+        "end_seconds": 63.72
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "k",
+        "start_seconds": 63.72,
+        "end_seconds": 63.94499999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "times",
+        "start_seconds": 63.94499999999999,
+        "end_seconds": 64.27
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "log",
+        "start_seconds": 64.27,
+        "end_seconds": 64.5075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "of",
+        "start_seconds": 64.5075,
+        "end_seconds": 64.595
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "n,",
+        "start_seconds": 64.595,
+        "end_seconds": 65.145
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "which",
+        "start_seconds": 65.145,
+        "end_seconds": 65.345
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "for",
+        "start_seconds": 65.345,
+        "end_seconds": 65.47
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "fixed",
+        "start_seconds": 65.47,
+        "end_seconds": 65.745
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "k",
+        "start_seconds": 65.745,
+        "end_seconds": 66.0075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "simplifies",
+        "start_seconds": 66.0075,
+        "end_seconds": 66.595
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "to",
+        "start_seconds": 66.595,
+        "end_seconds": 66.72
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "n",
+        "start_seconds": 66.72,
+        "end_seconds": 66.895
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "times",
+        "start_seconds": 66.895,
+        "end_seconds": 67.22
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "O",
+        "start_seconds": 67.22,
+        "end_seconds": 67.3825
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "of",
+        "start_seconds": 67.3825,
+        "end_seconds": 67.47
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "log",
+        "start_seconds": 67.47,
+        "end_seconds": 67.745
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "n",
+        "start_seconds": 67.745,
+        "end_seconds": 68.195
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "–",
+        "start_seconds": 68.195,
+        "end_seconds": 68.2575
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "a",
+        "start_seconds": 68.2575,
+        "end_seconds": 68.32
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "step",
+        "start_seconds": 68.32,
+        "end_seconds": 68.5575
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "up",
+        "start_seconds": 68.5575,
+        "end_seconds": 68.6825
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "from",
+        "start_seconds": 68.6825,
+        "end_seconds": 68.82
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "classical",
+        "start_seconds": 68.82,
+        "end_seconds": 69.2825
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "attacks",
+        "start_seconds": 69.2825,
+        "end_seconds": 69.745
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "but",
+        "start_seconds": 69.745,
+        "end_seconds": 69.895
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "still",
+        "start_seconds": 69.895,
+        "end_seconds": 70.17
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "demanding",
+        "start_seconds": 70.17,
+        "end_seconds": 70.695
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "\"galactic\"",
+        "start_seconds": 70.695,
+        "end_seconds": 71.27
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "quantum",
+        "start_seconds": 71.27,
+        "end_seconds": 71.67
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "resources",
+        "start_seconds": 71.67,
+        "end_seconds": 72.345
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "far",
+        "start_seconds": 72.345,
+        "end_seconds": 72.645
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "beyond",
+        "start_seconds": 72.645,
+        "end_seconds": 73.0575
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "anything",
+        "start_seconds": 73.0575,
+        "end_seconds": 73.4075
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "we",
+        "start_seconds": 73.4075,
+        "end_seconds": 73.495
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "can",
+        "start_seconds": 73.495,
+        "end_seconds": 73.645
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "build",
+        "start_seconds": 73.645,
+        "end_seconds": 73.895
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "today.",
+        "start_seconds": 73.895,
+        "end_seconds": 74.9825
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "Here's",
+        "start_seconds": 75.44,
+        "end_seconds": 75.715
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "why",
+        "start_seconds": 75.715,
+        "end_seconds": 75.89
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "that",
+        "start_seconds": 75.89,
+        "end_seconds": 76.09
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "matters:",
+        "start_seconds": 76.09,
+        "end_seconds": 76.815
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "the",
+        "start_seconds": 76.815,
+        "end_seconds": 76.91499999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "standards",
+        "start_seconds": 76.91499999999999,
+        "end_seconds": 77.44
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "remain",
+        "start_seconds": 77.44,
+        "end_seconds": 77.84
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "safe,",
+        "start_seconds": 77.84,
+        "end_seconds": 78.39
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "so",
+        "start_seconds": 78.39,
+        "end_seconds": 78.565
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "engineers",
+        "start_seconds": 78.565,
+        "end_seconds": 79.19
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "can",
+        "start_seconds": 79.19,
+        "end_seconds": 79.34
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "keep",
+        "start_seconds": 79.34,
+        "end_seconds": 79.59
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "moving",
+        "start_seconds": 79.59,
+        "end_seconds": 79.94
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "forward",
+        "start_seconds": 79.94,
+        "end_seconds": 80.35249999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "with",
+        "start_seconds": 80.35249999999999,
+        "end_seconds": 80.47749999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "their",
+        "start_seconds": 80.47749999999999,
+        "end_seconds": 80.6525
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "planned",
+        "start_seconds": 80.6525,
+        "end_seconds": 81.015
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "migrations",
+        "start_seconds": 81.015,
+        "end_seconds": 81.715
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "to",
+        "start_seconds": 81.715,
+        "end_seconds": 81.815
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "these",
+        "start_seconds": 81.815,
+        "end_seconds": 82.03999999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "post‑quantum",
+        "start_seconds": 82.03999999999999,
+        "end_seconds": 82.78999999999999
+      },
+      {
+        "segment_id": "anthropic-quantum-attack",
+        "text": "algorithms.",
+        "start_seconds": 82.78999999999999,
+        "end_seconds": 84.19
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "Turning",
+        "start_seconds": 85.365,
+        "end_seconds": 85.665
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "to",
+        "start_seconds": 85.665,
+        "end_seconds": 85.7525
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "our",
+        "start_seconds": 85.7525,
+        "end_seconds": 85.8775
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "next",
+        "start_seconds": 85.8775,
+        "end_seconds": 86.14
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "story.",
+        "start_seconds": 86.14,
+        "end_seconds": 86.915
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "CrowdGPT",
+        "start_seconds": 86.915,
+        "end_seconds": 87.74
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "just",
+        "start_seconds": 87.74,
+        "end_seconds": 87.94
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "dropped",
+        "start_seconds": 87.94,
+        "end_seconds": 88.2025
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "a",
+        "start_seconds": 88.2025,
+        "end_seconds": 88.3025
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "single‑file",
+        "start_seconds": 88.3025,
+        "end_seconds": 88.99
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "Python",
+        "start_seconds": 88.99,
+        "end_seconds": 89.44
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "client",
+        "start_seconds": 89.44,
+        "end_seconds": 89.79
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "that",
+        "start_seconds": 89.79,
+        "end_seconds": 89.9025
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "lets",
+        "start_seconds": 89.9025,
+        "end_seconds": 90.115
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "anyone",
+        "start_seconds": 90.115,
+        "end_seconds": 90.4275
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "with",
+        "start_seconds": 90.4275,
+        "end_seconds": 90.5275
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "an",
+        "start_seconds": 90.5275,
+        "end_seconds": 90.615
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "RTX‑class",
+        "start_seconds": 90.615,
+        "end_seconds": 91.49
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "GPU",
+        "start_seconds": 91.49,
+        "end_seconds": 92.015
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "train",
+        "start_seconds": 92.015,
+        "end_seconds": 92.2525
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "a",
+        "start_seconds": 92.2525,
+        "end_seconds": 92.3525
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "shared",
+        "start_seconds": 92.3525,
+        "end_seconds": 92.665
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "model",
+        "start_seconds": 92.665,
+        "end_seconds": 93.0025
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "on",
+        "start_seconds": 93.0025,
+        "end_seconds": 93.1025
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "their",
+        "start_seconds": 93.1025,
+        "end_seconds": 93.215
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "own",
+        "start_seconds": 93.215,
+        "end_seconds": 93.3775
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "machine.",
+        "start_seconds": 93.3775,
+        "end_seconds": 94.265
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "It",
+        "start_seconds": 94.265,
+        "end_seconds": 94.39
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "pulls",
+        "start_seconds": 94.39,
+        "end_seconds": 94.6525
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "10",
+        "start_seconds": 94.6525,
+        "end_seconds": 95.365
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "megabyte",
+        "start_seconds": 94.6525,
+        "end_seconds": 95.365
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "dataset",
+        "start_seconds": 95.365,
+        "end_seconds": 95.765
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "chunks",
+        "start_seconds": 95.765,
+        "end_seconds": 96.0275
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "from",
+        "start_seconds": 96.0275,
+        "end_seconds": 96.165
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "HuggingFace,",
+        "start_seconds": 96.165,
+        "end_seconds": 96.815
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "computes",
+        "start_seconds": 96.815,
+        "end_seconds": 97.215
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "only",
+        "start_seconds": 97.215,
+        "end_seconds": 97.4775
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "the",
+        "start_seconds": 97.4775,
+        "end_seconds": 97.565
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "weight",
+        "start_seconds": 97.565,
+        "end_seconds": 97.765
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "delta",
+        "start_seconds": 97.765,
+        "end_seconds": 98.065
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "locally,",
+        "start_seconds": 98.065,
+        "end_seconds": 98.515
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "then",
+        "start_seconds": 98.515,
+        "end_seconds": 98.74
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "ships",
+        "start_seconds": 98.74,
+        "end_seconds": 99.04
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "that",
+        "start_seconds": 99.04,
+        "end_seconds": 99.24
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "delta",
+        "start_seconds": 99.24,
+        "end_seconds": 99.565
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "back",
+        "start_seconds": 99.565,
+        "end_seconds": 99.84
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "for",
+        "start_seconds": 99.84,
+        "end_seconds": 99.965
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "global",
+        "start_seconds": 99.965,
+        "end_seconds": 100.34
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "averaging.",
+        "start_seconds": 100.34,
+        "end_seconds": 101.16499999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "You",
+        "start_seconds": 101.16499999999999,
+        "end_seconds": 101.2775
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "need",
+        "start_seconds": 101.2775,
+        "end_seconds": 101.42750000000001
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "about",
+        "start_seconds": 101.42750000000001,
+        "end_seconds": 101.67750000000001
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "four",
+        "start_seconds": 101.67750000000001,
+        "end_seconds": 101.91499999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "gigabytes",
+        "start_seconds": 101.91499999999999,
+        "end_seconds": 102.3775
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "of",
+        "start_seconds": 102.3775,
+        "end_seconds": 102.47749999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "free",
+        "start_seconds": 102.47749999999999,
+        "end_seconds": 102.715
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "disk",
+        "start_seconds": 102.715,
+        "end_seconds": 102.965
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "space,",
+        "start_seconds": 102.965,
+        "end_seconds": 103.3775
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "and",
+        "start_seconds": 103.3775,
+        "end_seconds": 103.47749999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "a",
+        "start_seconds": 103.47749999999999,
+        "end_seconds": 103.55250000000001
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "CPU‑only",
+        "start_seconds": 103.55250000000001,
+        "end_seconds": 104.36500000000001
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "mode",
+        "start_seconds": 104.36500000000001,
+        "end_seconds": 104.60249999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "exists",
+        "start_seconds": 104.60249999999999,
+        "end_seconds": 105.065
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "but",
+        "start_seconds": 105.065,
+        "end_seconds": 105.215
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "crawls.",
+        "start_seconds": 105.215,
+        "end_seconds": 105.99000000000001
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "The",
+        "start_seconds": 105.99000000000001,
+        "end_seconds": 106.09
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "big",
+        "start_seconds": 106.09,
+        "end_seconds": 106.315
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "hook?",
+        "start_seconds": 106.315,
+        "end_seconds": 107.2025
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "You",
+        "start_seconds": 107.63499999999999,
+        "end_seconds": 107.735
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "can",
+        "start_seconds": 107.735,
+        "end_seconds": 107.88499999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "turn",
+        "start_seconds": 107.88499999999999,
+        "end_seconds": 108.19749999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "idle",
+        "start_seconds": 108.19749999999999,
+        "end_seconds": 108.535
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "gaming",
+        "start_seconds": 108.535,
+        "end_seconds": 108.9725
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "rigs",
+        "start_seconds": 108.9725,
+        "end_seconds": 109.3475
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "into",
+        "start_seconds": 109.3475,
+        "end_seconds": 109.535
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "contributors",
+        "start_seconds": 109.535,
+        "end_seconds": 110.235
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "without",
+        "start_seconds": 110.235,
+        "end_seconds": 110.585
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "moving",
+        "start_seconds": 110.585,
+        "end_seconds": 110.91
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "data",
+        "start_seconds": 110.91,
+        "end_seconds": 111.235
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "out",
+        "start_seconds": 111.235,
+        "end_seconds": 111.3975
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "of",
+        "start_seconds": 111.3975,
+        "end_seconds": 111.4725
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "your",
+        "start_seconds": 111.4725,
+        "end_seconds": 111.585
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "house.",
+        "start_seconds": 111.585,
+        "end_seconds": 112.3975
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "Here’s",
+        "start_seconds": 112.3975,
+        "end_seconds": 113.035
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "why",
+        "start_seconds": 113.035,
+        "end_seconds": 113.21
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "that",
+        "start_seconds": 113.21,
+        "end_seconds": 113.435
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "matters:",
+        "start_seconds": 113.435,
+        "end_seconds": 114.085
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "it",
+        "start_seconds": 114.085,
+        "end_seconds": 114.185
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "opens",
+        "start_seconds": 114.185,
+        "end_seconds": 114.5225
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "up",
+        "start_seconds": 114.5225,
+        "end_seconds": 114.685
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "collective",
+        "start_seconds": 114.685,
+        "end_seconds": 115.185
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "compute",
+        "start_seconds": 115.185,
+        "end_seconds": 115.61
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "without",
+        "start_seconds": 115.61,
+        "end_seconds": 115.96
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "new",
+        "start_seconds": 115.96,
+        "end_seconds": 116.13499999999999
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "data‑center",
+        "start_seconds": 116.13499999999999,
+        "end_seconds": 116.785
+      },
+      {
+        "segment_id": "crowdgpt-datacenterless-client-segment",
+        "text": "spend.",
+        "start_seconds": 116.785,
+        "end_seconds": 117.86
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Next",
+        "start_seconds": 119.06,
+        "end_seconds": 119.2975
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "on",
+        "start_seconds": 119.2975,
+        "end_seconds": 119.39750000000001
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "the",
+        "start_seconds": 119.39750000000001,
+        "end_seconds": 119.485
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "bulletin.",
+        "start_seconds": 119.485,
+        "end_seconds": 120.235
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Roc",
+        "start_seconds": 120.235,
+        "end_seconds": 120.51
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "version",
+        "start_seconds": 120.51,
+        "end_seconds": 120.86
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "zero",
+        "start_seconds": 120.86,
+        "end_seconds": 121.185
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "point",
+        "start_seconds": 121.185,
+        "end_seconds": 121.46000000000001
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "one",
+        "start_seconds": 121.46000000000001,
+        "end_seconds": 121.635
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "point",
+        "start_seconds": 121.635,
+        "end_seconds": 121.91
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "zero",
+        "start_seconds": 121.91,
+        "end_seconds": 122.235
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "is",
+        "start_seconds": 122.235,
+        "end_seconds": 122.385
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "out",
+        "start_seconds": 122.385,
+        "end_seconds": 122.5725
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "after",
+        "start_seconds": 122.5725,
+        "end_seconds": 122.86
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "eight",
+        "start_seconds": 122.86,
+        "end_seconds": 123.035
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "years",
+        "start_seconds": 123.035,
+        "end_seconds": 123.2475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "of",
+        "start_seconds": 123.2475,
+        "end_seconds": 123.33500000000001
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "work.",
+        "start_seconds": 123.33500000000001,
+        "end_seconds": 123.96000000000001
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "The",
+        "start_seconds": 123.96000000000001,
+        "end_seconds": 124.035
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "team",
+        "start_seconds": 124.035,
+        "end_seconds": 124.31
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "says",
+        "start_seconds": 124.31,
+        "end_seconds": 124.4975
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "it",
+        "start_seconds": 124.4975,
+        "end_seconds": 124.58500000000001
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "compiles",
+        "start_seconds": 124.58500000000001,
+        "end_seconds": 125.035
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "faster",
+        "start_seconds": 125.035,
+        "end_seconds": 125.39750000000001
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "than",
+        "start_seconds": 125.39750000000001,
+        "end_seconds": 125.535
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Go",
+        "start_seconds": 125.535,
+        "end_seconds": 125.8475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "and",
+        "start_seconds": 125.8475,
+        "end_seconds": 125.9475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "produces",
+        "start_seconds": 125.9475,
+        "end_seconds": 126.36
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "binaries",
+        "start_seconds": 126.36,
+        "end_seconds": 126.885
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "that",
+        "start_seconds": 126.885,
+        "end_seconds": 127.01
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "run",
+        "start_seconds": 127.01,
+        "end_seconds": 127.235
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "close",
+        "start_seconds": 127.235,
+        "end_seconds": 127.51
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "to",
+        "start_seconds": 127.51,
+        "end_seconds": 127.635
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "native",
+        "start_seconds": 127.635,
+        "end_seconds": 127.985
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Rust",
+        "start_seconds": 127.985,
+        "end_seconds": 128.235
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "speed.",
+        "start_seconds": 128.235,
+        "end_seconds": 129.185
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "On",
+        "start_seconds": 129.185,
+        "end_seconds": 129.2975
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "an",
+        "start_seconds": 129.2975,
+        "end_seconds": 129.41
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "M1",
+        "start_seconds": 129.41,
+        "end_seconds": 129.7725
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "MacBook",
+        "start_seconds": 129.7725,
+        "end_seconds": 130.135
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Pro",
+        "start_seconds": 130.135,
+        "end_seconds": 130.41
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "the",
+        "start_seconds": 130.41,
+        "end_seconds": 130.51
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "median",
+        "start_seconds": 130.51,
+        "end_seconds": 130.8975
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "slowdown",
+        "start_seconds": 130.8975,
+        "end_seconds": 131.2975
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "against",
+        "start_seconds": 131.2975,
+        "end_seconds": 131.5725
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "C's",
+        "start_seconds": 131.5725,
+        "end_seconds": 131.885
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "libdeflate",
+        "start_seconds": 131.885,
+        "end_seconds": 132.3975
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "was",
+        "start_seconds": 132.3975,
+        "end_seconds": 132.51
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "just",
+        "start_seconds": 132.51,
+        "end_seconds": 132.7225
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "two",
+        "start_seconds": 132.7225,
+        "end_seconds": 132.935
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "point",
+        "start_seconds": 132.935,
+        "end_seconds": 133.185
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "six",
+        "start_seconds": 133.185,
+        "end_seconds": 133.435
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "percent,",
+        "start_seconds": 133.435,
+        "end_seconds": 134.135
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "and",
+        "start_seconds": 134.135,
+        "end_seconds": 134.2475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "on",
+        "start_seconds": 134.2475,
+        "end_seconds": 134.3475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "a",
+        "start_seconds": 134.3475,
+        "end_seconds": 134.41
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Ryzen",
+        "start_seconds": 134.41,
+        "end_seconds": 134.8225
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "three",
+        "start_seconds": 134.8225,
+        "end_seconds": 135.06
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "nine",
+        "start_seconds": 135.06,
+        "end_seconds": 135.31
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "zero",
+        "start_seconds": 135.31,
+        "end_seconds": 135.585
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "zero",
+        "start_seconds": 135.585,
+        "end_seconds": 135.885
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "X",
+        "start_seconds": 135.885,
+        "end_seconds": 136.16
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "it",
+        "start_seconds": 136.16,
+        "end_seconds": 136.2475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "was",
+        "start_seconds": 136.2475,
+        "end_seconds": 136.4225
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "eight",
+        "start_seconds": 136.4225,
+        "end_seconds": 136.66
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "point",
+        "start_seconds": 136.66,
+        "end_seconds": 136.935
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "nine",
+        "start_seconds": 136.935,
+        "end_seconds": 137.135
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "percent,",
+        "start_seconds": 137.135,
+        "end_seconds": 137.7475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "showing",
+        "start_seconds": 137.7475,
+        "end_seconds": 138.0975
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "pure",
+        "start_seconds": 138.0975,
+        "end_seconds": 138.385
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "functional",
+        "start_seconds": 138.385,
+        "end_seconds": 138.81
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "code",
+        "start_seconds": 138.81,
+        "end_seconds": 139.135
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "can",
+        "start_seconds": 139.135,
+        "end_seconds": 139.2475
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "be",
+        "start_seconds": 139.2475,
+        "end_seconds": 139.385
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "surprisingly",
+        "start_seconds": 139.385,
+        "end_seconds": 140.085
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "efficient.",
+        "start_seconds": 140.085,
+        "end_seconds": 141.2725
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Early",
+        "start_seconds": 141.70499999999998,
+        "end_seconds": 142.005
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "adopters",
+        "start_seconds": 142.005,
+        "end_seconds": 142.53
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "can",
+        "start_seconds": 142.53,
+        "end_seconds": 142.655
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "now",
+        "start_seconds": 142.655,
+        "end_seconds": 142.86749999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "try",
+        "start_seconds": 142.86749999999998,
+        "end_seconds": 143.155
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "the",
+        "start_seconds": 143.155,
+        "end_seconds": 143.255
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "language,",
+        "start_seconds": 143.255,
+        "end_seconds": 144.03
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "but",
+        "start_seconds": 144.03,
+        "end_seconds": 144.1675
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "they",
+        "start_seconds": 144.1675,
+        "end_seconds": 144.30499999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "should",
+        "start_seconds": 144.30499999999998,
+        "end_seconds": 144.4425
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "expect",
+        "start_seconds": 144.4425,
+        "end_seconds": 144.9175
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "API",
+        "start_seconds": 144.9175,
+        "end_seconds": 145.4675
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "changes",
+        "start_seconds": 145.4675,
+        "end_seconds": 146.11749999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "as",
+        "start_seconds": 146.11749999999998,
+        "end_seconds": 146.2925
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "Roc",
+        "start_seconds": 146.2925,
+        "end_seconds": 146.57999999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "moves",
+        "start_seconds": 146.57999999999998,
+        "end_seconds": 146.95499999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "toward",
+        "start_seconds": 146.95499999999998,
+        "end_seconds": 147.1925
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "a",
+        "start_seconds": 147.1925,
+        "end_seconds": 147.26749999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "stable",
+        "start_seconds": 147.26749999999998,
+        "end_seconds": 147.7175
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "one",
+        "start_seconds": 147.7175,
+        "end_seconds": 147.95499999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "point",
+        "start_seconds": 147.95499999999998,
+        "end_seconds": 148.24249999999998
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "zero",
+        "start_seconds": 148.24249999999998,
+        "end_seconds": 148.605
+      },
+      {
+        "segment_id": "roc-0-1-0-release-segment",
+        "text": "release.",
+        "start_seconds": 148.605,
+        "end_seconds": 149.80499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "And",
+        "start_seconds": 150.95499999999998,
+        "end_seconds": 151.0925
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "finally,",
+        "start_seconds": 151.0925,
+        "end_seconds": 151.5425
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "our",
+        "start_seconds": 151.5425,
+        "end_seconds": 151.68
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "last",
+        "start_seconds": 151.68,
+        "end_seconds": 151.95499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "story.",
+        "start_seconds": 151.95499999999998,
+        "end_seconds": 152.755
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Vercel's",
+        "start_seconds": 152.755,
+        "end_seconds": 153.13
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "command",
+        "start_seconds": 153.13,
+        "end_seconds": 153.505
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "line",
+        "start_seconds": 153.505,
+        "end_seconds": 153.7175
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "interface",
+        "start_seconds": 153.7175,
+        "end_seconds": 154.23
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "now",
+        "start_seconds": 154.23,
+        "end_seconds": 154.43
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "lets",
+        "start_seconds": 154.43,
+        "end_seconds": 154.5925
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "you",
+        "start_seconds": 154.5925,
+        "end_seconds": 154.70499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "peek",
+        "start_seconds": 154.70499999999998,
+        "end_seconds": 155.005
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "at",
+        "start_seconds": 155.005,
+        "end_seconds": 155.1925
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "and",
+        "start_seconds": 155.1925,
+        "end_seconds": 155.305
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "tweak",
+        "start_seconds": 155.305,
+        "end_seconds": 155.51749999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "your",
+        "start_seconds": 155.51749999999998,
+        "end_seconds": 155.655
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "firewall",
+        "start_seconds": 155.655,
+        "end_seconds": 156.20499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "without",
+        "start_seconds": 156.20499999999998,
+        "end_seconds": 156.53
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "leaving",
+        "start_seconds": 156.53,
+        "end_seconds": 156.8175
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "the",
+        "start_seconds": 156.8175,
+        "end_seconds": 156.905
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "terminal.",
+        "start_seconds": 156.905,
+        "end_seconds": 157.73
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "After",
+        "start_seconds": 157.73,
+        "end_seconds": 157.98
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "you",
+        "start_seconds": 157.98,
+        "end_seconds": 158.105
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "run",
+        "start_seconds": 158.105,
+        "end_seconds": 158.26749999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "a",
+        "start_seconds": 158.26749999999998,
+        "end_seconds": 158.32999999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Vercel",
+        "start_seconds": 158.32999999999998,
+        "end_seconds": 158.655
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "upgrade",
+        "start_seconds": 158.655,
+        "end_seconds": 159.14249999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "and",
+        "start_seconds": 159.14249999999998,
+        "end_seconds": 159.255
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "add",
+        "start_seconds": 159.255,
+        "end_seconds": 159.4425
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "the",
+        "start_seconds": 159.4425,
+        "end_seconds": 159.53
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "vercel‑firewall",
+        "start_seconds": 159.53,
+        "end_seconds": 160.32999999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "skill",
+        "start_seconds": 160.32999999999998,
+        "end_seconds": 160.6175
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "with",
+        "start_seconds": 160.6175,
+        "end_seconds": 160.755
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "npx,",
+        "start_seconds": 160.755,
+        "end_seconds": 161.70499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "you",
+        "start_seconds": 161.70499999999998,
+        "end_seconds": 161.805
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "can",
+        "start_seconds": 161.805,
+        "end_seconds": 161.95499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "type",
+        "start_seconds": 161.95499999999998,
+        "end_seconds": 162.20499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "commands",
+        "start_seconds": 162.20499999999998,
+        "end_seconds": 162.63
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "like",
+        "start_seconds": 162.63,
+        "end_seconds": 162.855
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "vercel",
+        "start_seconds": 162.855,
+        "end_seconds": 163.18
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "firewall",
+        "start_seconds": 163.18,
+        "end_seconds": 163.655
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "status,",
+        "start_seconds": 163.655,
+        "end_seconds": 164.28
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "vercel",
+        "start_seconds": 164.28,
+        "end_seconds": 164.605
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "firewall",
+        "start_seconds": 164.605,
+        "end_seconds": 165.055
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "traffic",
+        "start_seconds": 165.055,
+        "end_seconds": 165.45499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "list,",
+        "start_seconds": 165.45499999999998,
+        "end_seconds": 165.855
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "vercel",
+        "start_seconds": 165.855,
+        "end_seconds": 166.18
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "firewall",
+        "start_seconds": 166.18,
+        "end_seconds": 166.68
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "alerts",
+        "start_seconds": 166.68,
+        "end_seconds": 167.03
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "list,",
+        "start_seconds": 167.03,
+        "end_seconds": 167.45499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "or",
+        "start_seconds": 167.45499999999998,
+        "end_seconds": 167.605
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "vercel",
+        "start_seconds": 167.605,
+        "end_seconds": 167.9425
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "firewall",
+        "start_seconds": 167.9425,
+        "end_seconds": 168.45499999999998
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "bot‑management.",
+        "start_seconds": 168.45499999999998,
+        "end_seconds": 169.9175
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "You",
+        "start_seconds": 170.35,
+        "end_seconds": 170.4375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "can",
+        "start_seconds": 170.4375,
+        "end_seconds": 170.5375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "also",
+        "start_seconds": 170.5375,
+        "end_seconds": 170.85
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "turn",
+        "start_seconds": 170.85,
+        "end_seconds": 171.125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "managed",
+        "start_seconds": 171.125,
+        "end_seconds": 171.55
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "rulesets",
+        "start_seconds": 171.55,
+        "end_seconds": 172.025
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "such",
+        "start_seconds": 172.025,
+        "end_seconds": 172.2125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "as",
+        "start_seconds": 172.2125,
+        "end_seconds": 172.3125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "the",
+        "start_seconds": 172.3125,
+        "end_seconds": 172.425
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "OWASP",
+        "start_seconds": 172.425,
+        "end_seconds": 173.35
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Core",
+        "start_seconds": 173.35,
+        "end_seconds": 173.6
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Ruleset,",
+        "start_seconds": 173.6,
+        "end_seconds": 174.225
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Bot",
+        "start_seconds": 174.225,
+        "end_seconds": 174.45
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Protection",
+        "start_seconds": 174.45,
+        "end_seconds": 174.9375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "and",
+        "start_seconds": 174.9375,
+        "end_seconds": 175.0625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "AI",
+        "start_seconds": 175.0625,
+        "end_seconds": 175.425
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Bots",
+        "start_seconds": 175.425,
+        "end_seconds": 175.725
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "on",
+        "start_seconds": 175.725,
+        "end_seconds": 175.8625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "or",
+        "start_seconds": 175.8625,
+        "end_seconds": 175.975
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "off,",
+        "start_seconds": 175.975,
+        "end_seconds": 176.475
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "stage",
+        "start_seconds": 176.475,
+        "end_seconds": 176.8125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "them",
+        "start_seconds": 176.8125,
+        "end_seconds": 176.9375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "as",
+        "start_seconds": 176.9375,
+        "end_seconds": 177.075
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "drafts,",
+        "start_seconds": 177.075,
+        "end_seconds": 177.5625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "and",
+        "start_seconds": 177.5625,
+        "end_seconds": 177.675
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "push",
+        "start_seconds": 177.675,
+        "end_seconds": 177.9375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "changes",
+        "start_seconds": 177.9375,
+        "end_seconds": 178.3625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "only",
+        "start_seconds": 178.3625,
+        "end_seconds": 178.675
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "after",
+        "start_seconds": 178.675,
+        "end_seconds": 178.9375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "a",
+        "start_seconds": 178.9375,
+        "end_seconds": 179
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "vercel",
+        "start_seconds": 179,
+        "end_seconds": 179.3375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "firewall",
+        "start_seconds": 179.3375,
+        "end_seconds": 179.825
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "publish",
+        "start_seconds": 179.825,
+        "end_seconds": 180.2125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "approval.",
+        "start_seconds": 180.2125,
+        "end_seconds": 181.0875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "All",
+        "start_seconds": 181.0875,
+        "end_seconds": 181.2625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "of",
+        "start_seconds": 181.2625,
+        "end_seconds": 181.3375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "this",
+        "start_seconds": 181.3375,
+        "end_seconds": 181.5
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "works",
+        "start_seconds": 181.5,
+        "end_seconds": 181.7375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "with",
+        "start_seconds": 181.7375,
+        "end_seconds": 181.8625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "a",
+        "start_seconds": 181.8625,
+        "end_seconds": 181.9625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "simple",
+        "start_seconds": 181.9625,
+        "end_seconds": 182.3
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "--json",
+        "start_seconds": 182.3,
+        "end_seconds": 182.8
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "flag",
+        "start_seconds": 182.8,
+        "end_seconds": 183.175
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "for",
+        "start_seconds": 183.175,
+        "end_seconds": 183.2875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "machine‑readable",
+        "start_seconds": 183.2875,
+        "end_seconds": 184.1
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "output.",
+        "start_seconds": 184.1,
+        "end_seconds": 184.625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Here's",
+        "start_seconds": 184.625,
+        "end_seconds": 184.8875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "why",
+        "start_seconds": 184.8875,
+        "end_seconds": 185.0125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "that",
+        "start_seconds": 185.0125,
+        "end_seconds": 185.2
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "matters:",
+        "start_seconds": 185.2,
+        "end_seconds": 186
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "you",
+        "start_seconds": 186,
+        "end_seconds": 186.1
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "can",
+        "start_seconds": 186.1,
+        "end_seconds": 186.2125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "now",
+        "start_seconds": 186.2125,
+        "end_seconds": 186.3875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "script",
+        "start_seconds": 186.3875,
+        "end_seconds": 186.75
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "diagnostics",
+        "start_seconds": 186.75,
+        "end_seconds": 187.5125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "and",
+        "start_seconds": 187.5125,
+        "end_seconds": 187.625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "policy",
+        "start_seconds": 187.625,
+        "end_seconds": 188.05
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "changes,",
+        "start_seconds": 188.05,
+        "end_seconds": 188.7875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "speeding",
+        "start_seconds": 188.7875,
+        "end_seconds": 189.1625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "up",
+        "start_seconds": 189.1625,
+        "end_seconds": 189.325
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "incident",
+        "start_seconds": 189.325,
+        "end_seconds": 189.7125
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "response",
+        "start_seconds": 189.7125,
+        "end_seconds": 190.25
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "and",
+        "start_seconds": 190.25,
+        "end_seconds": 190.3875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "automating",
+        "start_seconds": 190.3875,
+        "end_seconds": 190.975
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "testing",
+        "start_seconds": 190.975,
+        "end_seconds": 191.4375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "straight",
+        "start_seconds": 191.4375,
+        "end_seconds": 191.8
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "from",
+        "start_seconds": 191.8,
+        "end_seconds": 191.9375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "your",
+        "start_seconds": 191.9375,
+        "end_seconds": 192.05
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "project",
+        "start_seconds": 192.05,
+        "end_seconds": 192.5
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "folder.",
+        "start_seconds": 192.5,
+        "end_seconds": 193.575
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "And",
+        "start_seconds": 194.75,
+        "end_seconds": 194.8625
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "that's",
+        "start_seconds": 194.8625,
+        "end_seconds": 195.1
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "your",
+        "start_seconds": 195.1,
+        "end_seconds": 195.25
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Daywire",
+        "start_seconds": 195.25,
+        "end_seconds": 195.70000000000002
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "briefing.",
+        "start_seconds": 195.70000000000002,
+        "end_seconds": 196.475
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "You'll",
+        "start_seconds": 196.475,
+        "end_seconds": 196.65
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "find",
+        "start_seconds": 196.65,
+        "end_seconds": 196.88750000000002
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "the",
+        "start_seconds": 196.88750000000002,
+        "end_seconds": 196.9875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "full",
+        "start_seconds": 196.9875,
+        "end_seconds": 197.2875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "stories",
+        "start_seconds": 197.2875,
+        "end_seconds": 197.76250000000002
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "and",
+        "start_seconds": 197.76250000000002,
+        "end_seconds": 197.88750000000002
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "sources",
+        "start_seconds": 197.88750000000002,
+        "end_seconds": 198.375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "in",
+        "start_seconds": 198.375,
+        "end_seconds": 198.475
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "today's",
+        "start_seconds": 198.475,
+        "end_seconds": 198.85
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "newspaper.",
+        "start_seconds": 198.85,
+        "end_seconds": 199.6875
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Thanks",
+        "start_seconds": 199.6875,
+        "end_seconds": 199.975
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "for",
+        "start_seconds": 199.975,
+        "end_seconds": 200.1
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "listening.",
+        "start_seconds": 200.1,
+        "end_seconds": 200.65
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "Take",
+        "start_seconds": 200.65,
+        "end_seconds": 200.9375
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "care,",
+        "start_seconds": 200.9375,
+        "end_seconds": 201.3
+      },
+      {
+        "segment_id": "vercel-firewall-cli-2026-12-01-segment",
+        "text": "everyone.",
+        "start_seconds": 201.3,
+        "end_seconds": 202.475
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
