@@ -1,0 +1,3231 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-04",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-04T01:34:39.904930947Z",
+  "coverage": {
+    "from": "2026-12-03T06:00:00+05:30",
+    "until": "2026-12-04T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-ccff3dda6733e645",
+      "source-647efbc1c87601d3"
+    ],
+    "candidate_count": 42,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "OpenEuroLLM Prelude 9B and Cloudflare’s Early Post‑Quantum Leap",
+    "introduction": "The OpenEuroLLM consortium released Prelude 9B, a fully open European language model under Apache 2.0, marking a major step for transparent, large‑scale AI. Meanwhile, Cloudflare announced it will finish its network‑wide post‑quantum encryption upgrade by early 2027, two years ahead of schedule, accelerating internet‑wide cryptographic resilience.",
+    "articles": [
+      {
+        "id": "prelude-9b-release",
+        "section": "AI",
+        "headline": "OpenEuroLLM unveils Prelude 9B, a fully open European language model",
+        "summary": "The OpenEuroLLM consortium released Prelude 9B, a dense decoder‑only model trained on the Leonardo supercomputer and published under Apache 2.0 with all data, code and logs.",
+        "paragraphs": [
+          "Prelude 9B follows the Qwen 3 architecture (36 layers, dense decoder‑only, untied embeddings, RoPE, WSD) and was trained on 1,024 GPUs for roughly 10 trillion tokens. The release includes base, pre‑anneal and post‑anneal checkpoints, a 256 k‑token SentencePiece BPE tokenizer (and a 128 k variant), and full training logs, all under an Apache 2.0 licence.",
+          "The training mix spans 35 languages, with 80 % English‑math‑code and the remaining 20 % covering other European languages. On multilingual benchmarks such as Belebele, Global MMLU, INCLUDE, MultiBLiMP and xHellaSwag, Prelude ranks consistently among the strongest open models evaluated.",
+          "Because the release provides every checkpoint and the complete training configuration, researchers can reproduce or extend the model without proprietary barriers, and developers can integrate it directly into existing inference stacks like Hugging Face transformers, vLLM and SGLang."
+        ],
+        "implication": "Engineers can now explore a truly open, European‑focused LLM with full reproducibility and multilingual coverage, without waiting for a downstream assistant wrapper.",
+        "source_ids": [
+          "source-30db554b6557e91b"
+        ]
+      },
+      {
+        "id": "cloudflare-post-quantum-2027",
+        "section": "Engineering",
+        "headline": "Cloudflare accelerates full post‑quantum rollout to 2027",
+        "summary": "Cloudflare announced it will complete its network‑wide post‑quantum encryption upgrade two years earlier than planned, targeting early 2027.",
+        "paragraphs": [
+          "In a blog post dated 2026‑12‑03, Cloudflare outlined a revised timeline that moves its goal of a fully post‑quantum Internet from 2029 to early 2027. The company traces its post‑quantum journey back to 2017, when it first released open‑source post‑quantum code, and notes successive milestones: experimental TLS work with Google, optional post‑quantum TLS for customers four years ago, and free universal post‑quantum encryption three years ago.",
+          "The accelerated plan includes issuing post‑quantum MTC (Multi‑Tree Certificate) certificates to the broader Internet and mandating critical vendors to adopt post‑quantum cryptography. All Cloudflare products and internal infrastructure are already post‑quantum, and the upcoming MTC rollout will protect traffic for any hostname proxied through Cloudflare at no extra cost.",
+          "For engineers relying on Cloudflare’s edge services, the shift means that by early 2027 their traffic will be secured with quantum‑resistant certificates without configuration changes, but they should watch for the MTC issuance schedule to ensure compatibility with any downstream systems that validate certificates."
+        ],
+        "implication": "Developers can expect quantum‑resistant protection for Cloudflare‑proxied traffic by early 2027 without additional fees, though they must verify that their own certificate validation stacks accept the forthcoming MTC format.",
+        "source_ids": [
+          "source-ec7310aae10d9a16"
+        ]
+      },
+      {
+        "id": "rex-open-to-all",
+        "section": "Tools",
+        "headline": "Rex terminal multiplexer leaves waitlist, opens to all platforms",
+        "summary": "The Rex terminal and multiplexer is now publicly available without invitation, with native apps for macOS, iOS, and server binaries for Linux, Windows and FreeBSD.",
+        "paragraphs": [
+          "After two months of beta testing that began on 5 October, the team behind Rex removed the waitlist and announced that anyone can download the product. The announcement notes that roughly 140 000 people signed up for early access and that the tool is already a daily driver for tens of thousands of users.",
+          "Rex ships as a native macOS app that runs its own server, iPhone/iPad clients that connect over SSH or Tailscale, and server binaries for Linux, Windows and FreeBSD. The macOS client requires macOS 15 or later; the iOS client runs on current iPhone and iPad devices. The developers stress that the terminal frontend and multiplexer backend are tightly integrated, offering instant keystroke response and proper APIs instead of screen‑scraping.",
+          "The rollout marks the first milestone toward the project's longer‑term goal of a universal multiplexer for all work environments."
+        ],
+        "implication": "Engineers can now replace existing terminal or tmux setups with Rex across desktop, mobile, and server contexts, but macOS users must be on version 15 or newer.",
+        "source_ids": [
+          "source-ca552eb61db1724e"
+        ]
+      },
+      {
+        "id": "minimax-m4-announcement",
+        "section": "AI",
+        "headline": "MiniMax‑M4 opens multimodal Mixture‑of‑Experts model with 2.74 T parameters",
+        "summary": "MiniMax‑AI released MiniMax‑M4, an open‑weight MoE model that scales to 2.74 trillion parameters, 66 B active per token, and a 1 M‑token context window.",
+        "paragraphs": [
+          "The technical report details hardware‑aware design choices such as MiniMax Sparse Attention 2 and MFlashKV, which offload KV caches to SSDs to bypass HBM limits. On Ascend 950DT accelerators the model delivers higher throughput and lower latency than smaller open‑weight rivals on GB300, and the team plans to publish the weights soon."
+        ],
+        "implication": "Engineers can experiment with a far larger active‑parameter budget on existing accelerator fleets, but must accommodate SSD‑backed KV caching and await the public weight release before full deployment.",
+        "source_ids": [
+          "source-5e91394e5e1853ad"
+        ]
+      },
+      {
+        "id": "visionpsy2-sub1b-leader",
+        "section": "AI",
+        "headline": "VisionPsy2‑850M tops sub‑1B vision‑language models",
+        "summary": "Tether AI’s new VisionPsy2‑850M model outperforms every evaluated VLM under 4 B parameters, setting a new Pareto frontier for on‑device multimodal AI.",
+        "paragraphs": [
+          "The 850‑million‑parameter flagship scores 69.30 across 26 benchmarks, beating models up to 5.3× larger and matching InternVL3.5‑4B while using quantized Q4/Q8 builds that run in llama.cpp and the QVAC SDK. It excels at document OCR (95.6 on DocVQA), chart reading (81.2 on ChartQA), and instruction following (58.4 on MM‑IFEval), with a low hallucination rate (88.1 on POPE)."
+        ],
+        "implication": "Engineers targeting low‑power devices can now deploy a single VLM that delivers near‑2B‑model accuracy without the memory or compute overhead of larger models.",
+        "source_ids": [
+          "source-cbe7fe7c43bf2c42"
+        ]
+      },
+      {
+        "id": "laravel-cobol-satire",
+        "section": "Tools",
+        "headline": "Laravel for COBOL launches as a parody framework",
+        "summary": "An unofficial, satirical project reimagines Laravel’s PHP API in COBOL and shares benchmark results from a $5 VPS.",
+        "paragraphs": [
+          "The GitHub repo “laravel‑cobol” pretends to bring Laravel’s expressive development model to COBOL, positioning the language as “AI‑first” and claiming that AI agents benefit from COBOL’s verbosity. Benchmarks run on a single‑vCPU, 1 GB VPS compare a minimal Laravel‑style app in COBOL against a PHP baseline, with the authors noting “promising results” on dedicated mainframe hardware.",
+          "The project is explicitly labeled a parody and carries no affiliation with Laravel or Laravel Holdings; it is intended for commentary rather than production use."
+        ],
+        "implication": "Readers should treat the repo as a humorous experiment, not a viable tool for building real COBOL services.",
+        "source_ids": [
+          "source-6a21788efd8db651"
+        ]
+      },
+      {
+        "id": "gemini-mid-conversation-preview",
+        "section": "AI",
+        "headline": "Gemini API adds mid‑conversation system instructions in preview",
+        "summary": "Google’s Gemini API now lets developers modify system instructions and function tools during a session while preserving the prompt cache.",
+        "paragraphs": [
+          "The Interactions API (v1beta) supports a new system_input step that can be sent just before user_input, allowing rule changes, dynamic permissions, or mode switches without re‑reading prior tokens. To keep cache reuse, the top‑level tools list must stay constant; only added_tools and removed_tools can be altered, and MCP server tools are not yet supported."
+        ],
+        "implication": "Teams can fine‑tune agent behavior on the fly and reduce latency, but must design their tool sets up front and use the limited added/removed tool mechanism for any later changes.",
+        "source_ids": [
+          "source-75e5dd0c4a7c72c1"
+        ]
+      },
+      {
+        "id": "molmo-3-3d-vision-language-model",
+        "section": "AI",
+        "headline": "Molmo 3 adds open‑weight 3D grounding to vision‑language models",
+        "summary": "AllenAI’s Molmo 3 family extends Molmo 2 with scene‑geometry understanding, improving depth and normal prediction for robotics and AR workloads.",
+        "paragraphs": [
+          "The new 4‑billion‑parameter Molmo 3 model outperforms closed competitors such as Gemini 4 Argon and GPT‑6 Astra on point‑to‑depth, point‑to‑normal, and multi‑view pointing benchmarks, and achieves 79.9 F1 on RefDepth‑Eval versus 64.1 for Gemini 4 Argon. It retains Molmo 2’s image and video capabilities while providing open weights, data, and code for 3D grounding, enabling direct object localisation and distance estimation."
+        ],
+        "implication": "Engineers working on robot perception or AR pipelines can experiment with a freely available model that predicts spatial depth, potentially simplifying system architectures.",
+        "source_ids": [
+          "source-c86dc9c84cf7f490"
+        ]
+      },
+      {
+        "id": "alpamayo-2-edge-robotics-fine-tuning",
+        "section": "AI",
+        "headline": "NVIDIA releases fine‑tuning recipes for Alpamayo 2 Edge robotics model",
+        "summary": "NVIDIA adds supervised fine‑tuning and mixture‑of‑experts training guides to help developers adapt the 2‑billion‑parameter Alpamayo 2 Edge model for custom robot camera setups and motion constraints.",
+        "paragraphs": [
+          "The new SFT recipe lets users refine waypoint prediction with task demonstrations, while the MoE recipe blends specialized driving experts via learned routers to balance performance across domains; both support up to four cameras and run in real‑time on Jetson Thor, as shown by higher success rates on VLN‑CE, room‑to‑room, and object‑goal benchmarks."
+        ],
+        "implication": "Engineers can now tailor Alpamayo 2 Edge to diverse robot platforms without rebuilding the model from scratch, but must supply representative demonstration data and configure the MoE routers for each driving domain.",
+        "source_ids": [
+          "source-b1ace0541b87b519"
+        ]
+      },
+      {
+        "id": "wax-syntax-wasm-tools",
+        "section": "Tools",
+        "headline": "Wax adds a Rust‑like syntax for hand‑written WebAssembly",
+        "summary": "Wax is an OCaml‑based tool that lets developers author WebAssembly modules in a Rust‑style language and convert them bidirectionally with the standard formats.",
+        "paragraphs": [
+          "Announced on Lobsters on 26 Nov 2026, Wax targets the 27 k‑line hand‑written runtime of wasm_of_ocaml. It provides a Rust‑like syntax, an OCaml toolchain that type‑checks Wax code, and converters that produce identical Wasm instructions in both text and binary forms."
+        ],
+        "implication": "Developers can use Wax to write Wasm modules in a more familiar syntax while preserving exact binary output, allowing integration with existing wasm_of_ocaml code without altering the runtime.",
+        "source_ids": [
+          "source-b4f4023fc4fa2c82"
+        ]
+      },
+      {
+        "id": "vercel-build-init-speedup",
+        "section": "Tools",
+        "headline": "Vercel cuts build initialization time by up to 14 seconds",
+        "summary": "Vercel’s latest platform update reduces the cache‑restore step from seconds to milliseconds, shaving 2.3 s on average from build start to command execution.",
+        "paragraphs": [
+          "Across all plans the cache‑restore phase now averages 2.3 s faster (6.5 s at the 90th percentile) and can be as much as 14 s quicker at the 99th percentile, with larger caches seeing the biggest gains; a small Python backend saw a 35 % reduction and a large Next.js docs site a 30 % reduction after the change."
+        ],
+        "implication": "Developers using Vercel can expect noticeably shorter feedback loops for both small and large projects, especially when their builds rely on sizable caches.",
+        "source_ids": [
+          "source-61d37d05af8a79ef"
+        ]
+      },
+      {
+        "id": "vercel-cdn-aftercachebypass-2026-12-04",
+        "section": "Engineering",
+        "headline": "Vercel CDN adds afterCacheBypass rules for frameworks",
+        "summary": "Vercel’s CDN now lets frameworks define afterCacheBypass rules that conditionally bypass cached pages based on request or response headers.",
+        "paragraphs": [
+          "Frameworks can emit an `afterCacheBypass` array in the Build Output API config (version 3) to specify header‑based conditions. Vercel evaluates the rules in order; a match triggers a cache bypass and the response carries `x-vercel-cache: BYPASS`. The feature currently applies only to prerendered pages, not API routes or server‑rendered pages. Next.js 16.5 is the first adopter, reducing unnecessary bypasses for HTML‑limited bots and raising cache‑hit rates above 70% on nextjs.org."
+        ],
+        "implication": "Developers can fine‑tune bot traffic handling without code changes, improving cache efficiency for prerendered sites that serve metadata‑dependent bots.",
+        "source_ids": [
+          "source-472454de2cb6121f"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "open-model-reproducibility",
+        "title": "Why publishing every checkpoint and training config matters",
+        "paragraphs": [
+          "Prelude 9B shows that when a model’s full training pipeline – architecture, data mix, tokeniser, hyper‑parameters and every intermediate checkpoint – is released under an open licence, anyone can verify the claimed performance or adapt the model for new tasks. This transparency removes the black‑box barrier that often hides hidden biases or undocumented optimisation tricks.",
+          "Because the model follows the well‑known Qwen 3 design (dense decoder‑only, RoPE, untied embeddings) and the training logs detail the 1,024‑GPU run on 10 trillion tokens, researchers can replay the exact experiment on a different supercomputer or prune checkpoints to explore scaling effects."
+        ],
+        "example": "A university lab downloads the prelude‑pre‑anneal checkpoint, swaps the 256k tokenizer for a 128k version, and re‑trains for an extra 500 billion tokens on a local cluster, then compares the new model’s BLEU score on a German translation benchmark to the original report.",
+        "takeaway": "Full reproducibility empowers the community to audit, extend, and trust open models, turning a single release into a shared research platform rather than a closed product.",
+        "article_ids": [
+          "prelude-9b-release"
+        ],
+        "source_ids": [
+          "source-30db554b6557e91b"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-open-model-reproducibility-1",
+        "lesson_id": "open-model-reproducibility",
+        "prompt": "According to the lesson, what is the primary benefit of releasing every intermediate checkpoint and training configuration under an open licence?",
+        "options": [
+          "It allows other researchers to verify performance and adapt the model for new tasks.",
+          "It reduces the computational cost of training the model for the original authors.",
+          "It guarantees that the model will have no hidden biases.",
+          "It enables the model to run faster on any hardware."
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that publishing the full training pipeline lets anyone verify claimed performance or adapt the model, removing the black‑box barrier that can hide biases or undocumented tricks."
+      },
+      {
+        "id": "quiz-1-open-model-reproducibility-2",
+        "lesson_id": "open-model-reproducibility",
+        "prompt": "Why does the lesson mention the Qwen 3 design (dense decoder‑only, RoPE, untied embeddings) in relation to reproducibility?",
+        "options": [
+          "Because knowing the architecture lets researchers replay the exact experiment on different hardware.",
+          "Because the Qwen 3 design automatically improves BLEU scores on translation tasks.",
+          "Because the design eliminates the need for tokeniser information.",
+          "Because it ensures the model will train faster on fewer GPUs."
+        ],
+        "answer": 0,
+        "explanation": "The lesson explains that the well‑known Qwen 3 design, together with detailed logs, enables researchers to replay the experiment on another supercomputer, supporting reproducibility."
+      },
+      {
+        "id": "quiz-1-open-model-reproducibility-3",
+        "lesson_id": "open-model-reproducibility",
+        "prompt": "In the provided example, what specific action demonstrates the value of full reproducibility?",
+        "options": [
+          "Swapping the tokenizer and extending training to compare BLEU scores.",
+          "Running the original model without any modifications on the same hardware.",
+          "Publishing a summary of the model’s performance without releasing checkpoints.",
+          "Using the model only for inference on a single benchmark."
+        ],
+        "answer": 0,
+        "explanation": "The example shows a lab downloading a checkpoint, changing the tokenizer, continuing training, and then comparing BLEU scores, illustrating how reproducibility enables auditing and extending the model."
+      }
+    ],
+    "segments": [
+      {
+        "id": "open-euro-llm-prelude-9b",
+        "title": "OpenEuroLLM releases Prelude 9B",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December four, two thousand twenty six.\n\nWe begin with our lead story. OpenEuroLLM drops Prelude 9B, a fully open European language model.\n\nThe model follows the Qwen three design, 36 layers of dense decoder‑only architecture, and was trained on 1,024 GPUs for about ten trillion tokens. It ships with base, pre‑anneal and post‑anneal checkpoints, plus a 256 k token SentencePiece tokenizer, all under an Apache two point zero licence. Because every checkpoint and the full training logs are public, researchers can reproduce the work and developers can drop it straight into Hugging Face transformers, vLLM or SGLang. Here's why that matters: you now have a truly open, multilingual LLM you can tinker with without waiting for a proprietary wrapper.",
+        "article_ids": [
+          "prelude-9b-release"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Cloudflare pushes post‑quantum rollout to early 2027",
+        "text": "Next on the bulletin. Cloudflare just announced it will finish its network‑wide post‑quantum encryption upgrade by early 2027, two years ahead of the original 2029 target.\n\nThe company says every edge product and its internal infrastructure are already quantum‑ready, and the next step is to issue Multi‑Tree Certificate, or MTC, certificates across the Internet at no extra cost. For developers using Cloudflare, that means traffic will be protected with quantum‑resistant keys without any configuration changes, but you’ll want to keep an eye on the MTC issuance schedule to make sure your own certificate validation stack can handle the new format.",
+        "article_ids": [
+          "cloudflare-post-quantum-2027"
+        ]
+      },
+      {
+        "id": "rex-open-to-all-seg",
+        "title": "Rex terminal multiplexer opens to all platforms",
+        "text": "Turning to our next story. Rex has lifted its waitlist and is now free for anyone to download. After a two‑month beta that started on October five, the team rolled out native macOS and iOS apps plus server binaries for Linux, Windows and FreeBSD. The macOS client runs on version fifteen or later, while the iPhone and iPad clients connect over SSH or Tailscale. Engineers can now swap out their old terminal or tmux setups with Rex on desktop, mobile and server machines, but macOS users need to be on version fifteen or newer.",
+        "article_ids": [
+          "rex-open-to-all"
+        ]
+      },
+      {
+        "id": "minimax-m4-announcement-segment",
+        "title": "MiniMax‑M4 launches 2.74 trillion‑parameter MoE model",
+        "text": "And finally, our last story. MiniMax‑AI just unveiled MiniMax‑M4, a multimodal mixture‑of‑experts model that tops out at 2 point 74 trillion parameters, with 66 billion active per token and a one‑million token context window.\n\nThe team built hardware‑aware tricks like MiniMax Sparse Attention 2 and MFlashKV, pushing KV caches onto SSDs to dodge HBM limits, and on Ascend 950DT chips it outpaces smaller open‑weight rivals on the GB300 benchmark. Engineers can now play with a far larger active‑parameter budget on their current accelerator fleets, but they’ll need SSD‑backed KV caching and must wait for the public weight release before full‑scale deployment.\n\nHere’s why that matters: it opens the door to more ambitious experiments without buying new hardware, yet the rollout is still pending.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "minimax-m4-announcement"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized split‑screen illustration: on the left, a sleek data center rack glowing with neon code strings representing an open‑source language model; on the right, a futuristic shield composed of quantum‑style lattice patterns overlaying a global network map, symbolizing the accelerated post‑quantum rollout."
+  },
+  "sources": [
+    {
+      "id": "source-ec7310aae10d9a16",
+      "name": "Cloudflare Blog",
+      "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "published_at": "2026-12-03T12:13:29Z",
+      "discovered_at": "2026-12-04T01:17:07.100810755Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-ca552eb61db1724e",
+      "name": "Lobsters",
+      "title": "Rex is now available to everyone",
+      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "published_at": null,
+      "discovered_at": "2026-12-03T12:37:43.094-06:00",
+      "discussion_url": "https://lobste.rs/s/hfgpx2/rex_is_now_available_everyone"
+    },
+    {
+      "id": "source-472454de2cb6121f",
+      "name": "Vercel Blog",
+      "title": "Vercel CDN adds cache bypass rules for frameworks",
+      "url": "https://vercel.com/changelog/vercel-cdn-adds-cache-bypass-rules-for-frameworks",
+      "published_at": "2026-12-03T18:08:00Z",
+      "discovered_at": "2026-12-04T01:17:07.397125833Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-75e5dd0c4a7c72c1",
+      "name": "Google AI",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "published_at": "2026-12-03T18:00:00Z",
+      "discovered_at": "2026-12-04T01:17:07.45903077Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-c86dc9c84cf7f490",
+      "name": "Hugging Face",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "published_at": "2026-12-03T15:55:32Z",
+      "discovered_at": "2026-12-04T01:17:07.229954281Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-30db554b6557e91b",
+      "name": "Hacker News",
+      "title": "Prelude 9B open European model",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "published_at": null,
+      "discovered_at": "2026-12-03T17:32:51Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50749376"
+    },
+    {
+      "id": "source-61d37d05af8a79ef",
+      "name": "Vercel Blog",
+      "title": "Builds now initialize up to 14s faster",
+      "url": "https://vercel.com/changelog/builds-now-initialize-up-to-14s-faster",
+      "published_at": "2026-12-03T11:52:44.606Z",
+      "discovered_at": "2026-12-04T01:17:07.397125833Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-cbe7fe7c43bf2c42",
+      "name": "Hugging Face",
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "published_at": "2026-12-03T05:01:31Z",
+      "discovered_at": "2026-12-04T01:17:07.229954281Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-b1ace0541b87b519",
+      "name": "NVIDIA Developer",
+      "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+      "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+      "published_at": "2026-12-03T15:00:00Z",
+      "discovered_at": "2026-12-04T01:17:07.715870489Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-b4f4023fc4fa2c82",
+      "name": "Lobsters",
+      "title": "Wax: A User-Friendly Syntax for WebAssembly",
+      "url": "https://tarides.com/blog/2026-11-26-wax/",
+      "published_at": null,
+      "discovered_at": "2026-12-03T16:42:18.208-06:00",
+      "discussion_url": "https://lobste.rs/s/qdmolf/wax_user_friendly_syntax_for_webassembly"
+    },
+    {
+      "id": "source-5e91394e5e1853ad",
+      "name": "Hacker News",
+      "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "published_at": null,
+      "discovered_at": "2026-12-03T15:52:34Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50747624"
+    },
+    {
+      "id": "source-6a21788efd8db651",
+      "name": "Hacker News",
+      "title": "Laravel for COBOL",
+      "url": "https://github.com/pihedy/laravel-cobol",
+      "published_at": null,
+      "discovered_at": "2026-12-03T16:37:44Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50748433"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-04/7f7748468971b04caff72662b37bfd070637826e9caceb06aaf06c431d9529b8.mp3",
+    "duration_seconds": 192.576,
+    "script_hash": "ddda0c0eb39a051a1a56eb127cd7edc7c3a355309371cb916c4cb62736e60223",
+    "cues": [
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Hello",
+        "start_seconds": 0.225,
+        "end_seconds": 0.6375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "everyone,",
+        "start_seconds": 0.6375,
+        "end_seconds": 1.325
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "and",
+        "start_seconds": 1.325,
+        "end_seconds": 1.5125
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "welcome",
+        "start_seconds": 1.5125,
+        "end_seconds": 1.95
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "to",
+        "start_seconds": 1.95,
+        "end_seconds": 2.075
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Daywire.",
+        "start_seconds": 2.075,
+        "end_seconds": 2.8375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Let's",
+        "start_seconds": 2.8375,
+        "end_seconds": 3.125
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "make",
+        "start_seconds": 3.125,
+        "end_seconds": 3.3625
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "sense",
+        "start_seconds": 3.3625,
+        "end_seconds": 3.7
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "of",
+        "start_seconds": 3.7,
+        "end_seconds": 3.7875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "the",
+        "start_seconds": 3.7875,
+        "end_seconds": 3.9125
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "tech",
+        "start_seconds": 3.9125,
+        "end_seconds": 4.225
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "news.",
+        "start_seconds": 4.225,
+        "end_seconds": 4.8
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "It's",
+        "start_seconds": 4.8,
+        "end_seconds": 5.05
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "December",
+        "start_seconds": 5.05,
+        "end_seconds": 5.6
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "four,",
+        "start_seconds": 5.6,
+        "end_seconds": 6.0375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "two",
+        "start_seconds": 6.0375,
+        "end_seconds": 6.2875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "thousand",
+        "start_seconds": 6.2875,
+        "end_seconds": 6.6875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "twenty",
+        "start_seconds": 6.6875,
+        "end_seconds": 6.9875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "six.",
+        "start_seconds": 6.9875,
+        "end_seconds": 8.15
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "We",
+        "start_seconds": 9.299999999999999,
+        "end_seconds": 9.45
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "begin",
+        "start_seconds": 9.45,
+        "end_seconds": 9.924999999999999
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "with",
+        "start_seconds": 9.924999999999999,
+        "end_seconds": 10.0875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "our",
+        "start_seconds": 10.0875,
+        "end_seconds": 10.275
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "lead",
+        "start_seconds": 10.275,
+        "end_seconds": 10.5625
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "story.",
+        "start_seconds": 10.5625,
+        "end_seconds": 11.3
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "OpenEuroLLM",
+        "start_seconds": 11.3,
+        "end_seconds": 12.6625
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "drops",
+        "start_seconds": 12.6625,
+        "end_seconds": 13.087499999999999
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Prelude",
+        "start_seconds": 13.087499999999999,
+        "end_seconds": 13.6
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "9B,",
+        "start_seconds": 13.6,
+        "end_seconds": 14.375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "a",
+        "start_seconds": 14.375,
+        "end_seconds": 14.5
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "fully",
+        "start_seconds": 14.5,
+        "end_seconds": 14.8875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "open",
+        "start_seconds": 14.8875,
+        "end_seconds": 15.2875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "European",
+        "start_seconds": 15.2875,
+        "end_seconds": 15.875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "language",
+        "start_seconds": 15.875,
+        "end_seconds": 16.275
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "model.",
+        "start_seconds": 16.275,
+        "end_seconds": 17.4
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "The",
+        "start_seconds": 18.55,
+        "end_seconds": 18.650000000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "model",
+        "start_seconds": 18.650000000000002,
+        "end_seconds": 19.0375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "follows",
+        "start_seconds": 19.0375,
+        "end_seconds": 19.425
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "the",
+        "start_seconds": 19.425,
+        "end_seconds": 19.5375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Qwen",
+        "start_seconds": 19.5375,
+        "end_seconds": 20.012500000000003
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "three",
+        "start_seconds": 20.012500000000003,
+        "end_seconds": 20.25
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "design,",
+        "start_seconds": 20.25,
+        "end_seconds": 20.85
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "36",
+        "start_seconds": 20.85,
+        "end_seconds": 21.475
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "layers",
+        "start_seconds": 21.475,
+        "end_seconds": 21.9125
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "of",
+        "start_seconds": 21.9125,
+        "end_seconds": 22.0375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "dense",
+        "start_seconds": 22.0375,
+        "end_seconds": 22.375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "decoder‑only",
+        "start_seconds": 22.375,
+        "end_seconds": 23.225
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "architecture,",
+        "start_seconds": 23.225,
+        "end_seconds": 24.025000000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "and",
+        "start_seconds": 24.025000000000002,
+        "end_seconds": 24.137500000000003
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "was",
+        "start_seconds": 24.137500000000003,
+        "end_seconds": 24.275000000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "trained",
+        "start_seconds": 24.275000000000002,
+        "end_seconds": 24.6125
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "on",
+        "start_seconds": 24.6125,
+        "end_seconds": 24.75
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "1,024",
+        "start_seconds": 24.75,
+        "end_seconds": 25.925
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "GPUs",
+        "start_seconds": 25.925,
+        "end_seconds": 26.575000000000003
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "for",
+        "start_seconds": 26.575000000000003,
+        "end_seconds": 26.6875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "about",
+        "start_seconds": 26.6875,
+        "end_seconds": 26.962500000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "ten",
+        "start_seconds": 26.962500000000002,
+        "end_seconds": 27.225
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "trillion",
+        "start_seconds": 27.225,
+        "end_seconds": 27.650000000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "tokens.",
+        "start_seconds": 27.650000000000002,
+        "end_seconds": 28.650000000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "It",
+        "start_seconds": 28.650000000000002,
+        "end_seconds": 28.8625
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "ships",
+        "start_seconds": 28.8625,
+        "end_seconds": 29.175
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "with",
+        "start_seconds": 29.175,
+        "end_seconds": 29.3625
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "base,",
+        "start_seconds": 29.3625,
+        "end_seconds": 29.837500000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "pre‑anneal",
+        "start_seconds": 29.837500000000002,
+        "end_seconds": 30.5
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "and",
+        "start_seconds": 30.5,
+        "end_seconds": 30.625
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "post‑anneal",
+        "start_seconds": 30.625,
+        "end_seconds": 31.275000000000002
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "checkpoints,",
+        "start_seconds": 31.275000000000002,
+        "end_seconds": 32
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "plus",
+        "start_seconds": 32,
+        "end_seconds": 32.2375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "a",
+        "start_seconds": 32.2375,
+        "end_seconds": 32.337500000000006
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "256",
+        "start_seconds": 32.337500000000006,
+        "end_seconds": 33.7875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "k",
+        "start_seconds": 32.337500000000006,
+        "end_seconds": 33.7875
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "token",
+        "start_seconds": 33.7875,
+        "end_seconds": 34.175
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "SentencePiece",
+        "start_seconds": 34.175,
+        "end_seconds": 34.825
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "tokenizer,",
+        "start_seconds": 34.825,
+        "end_seconds": 35.7
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "all",
+        "start_seconds": 35.7,
+        "end_seconds": 35.9375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "under",
+        "start_seconds": 35.9375,
+        "end_seconds": 36.1375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "an",
+        "start_seconds": 36.1375,
+        "end_seconds": 36.225
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Apache",
+        "start_seconds": 36.225,
+        "end_seconds": 36.7375
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "two",
+        "start_seconds": 36.7375,
+        "end_seconds": 36.962500000000006
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "point",
+        "start_seconds": 36.962500000000006,
+        "end_seconds": 37.275000000000006
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "zero",
+        "start_seconds": 37.275000000000006,
+        "end_seconds": 37.575
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "licence.",
+        "start_seconds": 37.575,
+        "end_seconds": 38.8125
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Because",
+        "start_seconds": 39.220000000000006,
+        "end_seconds": 39.532500000000006
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "every",
+        "start_seconds": 39.532500000000006,
+        "end_seconds": 39.8575
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "checkpoint",
+        "start_seconds": 39.8575,
+        "end_seconds": 40.445
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "and",
+        "start_seconds": 40.445,
+        "end_seconds": 40.557500000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "the",
+        "start_seconds": 40.557500000000005,
+        "end_seconds": 40.657500000000006
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "full",
+        "start_seconds": 40.657500000000006,
+        "end_seconds": 40.932500000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "training",
+        "start_seconds": 40.932500000000005,
+        "end_seconds": 41.345000000000006
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "logs",
+        "start_seconds": 41.345000000000006,
+        "end_seconds": 41.695
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "are",
+        "start_seconds": 41.695,
+        "end_seconds": 41.8325
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "public,",
+        "start_seconds": 41.8325,
+        "end_seconds": 42.42
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "researchers",
+        "start_seconds": 42.42,
+        "end_seconds": 43.07
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "can",
+        "start_seconds": 43.07,
+        "end_seconds": 43.27
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "reproduce",
+        "start_seconds": 43.27,
+        "end_seconds": 43.82
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "the",
+        "start_seconds": 43.82,
+        "end_seconds": 43.945
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "work",
+        "start_seconds": 43.945,
+        "end_seconds": 44.245000000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "and",
+        "start_seconds": 44.245000000000005,
+        "end_seconds": 44.3575
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "developers",
+        "start_seconds": 44.3575,
+        "end_seconds": 44.945
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "can",
+        "start_seconds": 44.945,
+        "end_seconds": 45.095000000000006
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "drop",
+        "start_seconds": 45.095000000000006,
+        "end_seconds": 45.3575
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "it",
+        "start_seconds": 45.3575,
+        "end_seconds": 45.5075
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "straight",
+        "start_seconds": 45.5075,
+        "end_seconds": 45.8325
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "into",
+        "start_seconds": 45.8325,
+        "end_seconds": 46.07
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Hugging",
+        "start_seconds": 46.07,
+        "end_seconds": 46.432500000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Face",
+        "start_seconds": 46.432500000000005,
+        "end_seconds": 46.745000000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "transformers,",
+        "start_seconds": 46.745000000000005,
+        "end_seconds": 47.63250000000001
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "vLLM",
+        "start_seconds": 47.63250000000001,
+        "end_seconds": 48.645
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "or",
+        "start_seconds": 48.645,
+        "end_seconds": 48.88250000000001
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "SGLang.",
+        "start_seconds": 48.88250000000001,
+        "end_seconds": 50.1075
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "Here's",
+        "start_seconds": 50.1075,
+        "end_seconds": 50.42
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "why",
+        "start_seconds": 50.42,
+        "end_seconds": 50.595
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "that",
+        "start_seconds": 50.595,
+        "end_seconds": 50.845
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "matters:",
+        "start_seconds": 50.845,
+        "end_seconds": 51.545
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "you",
+        "start_seconds": 51.545,
+        "end_seconds": 51.645
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "now",
+        "start_seconds": 51.645,
+        "end_seconds": 51.845
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "have",
+        "start_seconds": 51.845,
+        "end_seconds": 52.00750000000001
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "a",
+        "start_seconds": 52.00750000000001,
+        "end_seconds": 52.120000000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "truly",
+        "start_seconds": 52.120000000000005,
+        "end_seconds": 52.5825
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "open,",
+        "start_seconds": 52.5825,
+        "end_seconds": 53.1075
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "multilingual",
+        "start_seconds": 53.1075,
+        "end_seconds": 53.88250000000001
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "LLM",
+        "start_seconds": 53.88250000000001,
+        "end_seconds": 54.495000000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "you",
+        "start_seconds": 54.495000000000005,
+        "end_seconds": 54.645
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "can",
+        "start_seconds": 54.645,
+        "end_seconds": 54.8575
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "tinker",
+        "start_seconds": 54.8575,
+        "end_seconds": 55.27
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "with",
+        "start_seconds": 55.27,
+        "end_seconds": 55.4075
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "without",
+        "start_seconds": 55.4075,
+        "end_seconds": 55.745000000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "waiting",
+        "start_seconds": 55.745000000000005,
+        "end_seconds": 56.120000000000005
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "for",
+        "start_seconds": 56.120000000000005,
+        "end_seconds": 56.2325
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "a",
+        "start_seconds": 56.2325,
+        "end_seconds": 56.295
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "proprietary",
+        "start_seconds": 56.295,
+        "end_seconds": 57.045
+      },
+      {
+        "segment_id": "open-euro-llm-prelude-9b",
+        "text": "wrapper.",
+        "start_seconds": 57.045,
+        "end_seconds": 58.245000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Next",
+        "start_seconds": 59.545,
+        "end_seconds": 59.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 59.995,
+        "end_seconds": 60.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 60.1575,
+        "end_seconds": 60.245
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bulletin.",
+        "start_seconds": 60.245,
+        "end_seconds": 61.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Cloudflare",
+        "start_seconds": 61.1575,
+        "end_seconds": 61.7825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "just",
+        "start_seconds": 61.7825,
+        "end_seconds": 62.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "announced",
+        "start_seconds": 62.045,
+        "end_seconds": 62.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "it",
+        "start_seconds": 62.595,
+        "end_seconds": 62.695
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "will",
+        "start_seconds": 62.695,
+        "end_seconds": 62.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "finish",
+        "start_seconds": 62.895,
+        "end_seconds": 63.32
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "its",
+        "start_seconds": 63.32,
+        "end_seconds": 63.5325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "network‑wide",
+        "start_seconds": 63.5325,
+        "end_seconds": 64.3825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "post‑quantum",
+        "start_seconds": 64.3825,
+        "end_seconds": 65.245
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "encryption",
+        "start_seconds": 65.245,
+        "end_seconds": 65.8575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "upgrade",
+        "start_seconds": 65.8575,
+        "end_seconds": 66.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "by",
+        "start_seconds": 66.445,
+        "end_seconds": 66.6575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "early",
+        "start_seconds": 66.6575,
+        "end_seconds": 67.0575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "2027,",
+        "start_seconds": 67.0575,
+        "end_seconds": 68.3075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two",
+        "start_seconds": 68.3075,
+        "end_seconds": 68.5575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "years",
+        "start_seconds": 68.5575,
+        "end_seconds": 68.87
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ahead",
+        "start_seconds": 68.87,
+        "end_seconds": 69.245
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 69.245,
+        "end_seconds": 69.3325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 69.3325,
+        "end_seconds": 69.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "original",
+        "start_seconds": 69.47,
+        "end_seconds": 70.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "2029",
+        "start_seconds": 70.0325,
+        "end_seconds": 71.095
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "target.",
+        "start_seconds": 71.095,
+        "end_seconds": 72.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 73.47,
+        "end_seconds": 73.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "company",
+        "start_seconds": 73.545,
+        "end_seconds": 73.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "says",
+        "start_seconds": 73.895,
+        "end_seconds": 74.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "every",
+        "start_seconds": 74.1575,
+        "end_seconds": 74.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "edge",
+        "start_seconds": 74.47,
+        "end_seconds": 74.67
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "product",
+        "start_seconds": 74.67,
+        "end_seconds": 75.145
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 75.145,
+        "end_seconds": 75.25750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "its",
+        "start_seconds": 75.25750000000001,
+        "end_seconds": 75.3575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "internal",
+        "start_seconds": 75.3575,
+        "end_seconds": 75.7325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "infrastructure",
+        "start_seconds": 75.7325,
+        "end_seconds": 76.32000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "are",
+        "start_seconds": 76.32000000000001,
+        "end_seconds": 76.42
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "already",
+        "start_seconds": 76.42,
+        "end_seconds": 76.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "quantum‑ready,",
+        "start_seconds": 76.795,
+        "end_seconds": 77.82000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 77.82000000000001,
+        "end_seconds": 77.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 77.9325,
+        "end_seconds": 78.02
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "next",
+        "start_seconds": 78.02,
+        "end_seconds": 78.25750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "step",
+        "start_seconds": 78.25750000000001,
+        "end_seconds": 78.4825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 78.4825,
+        "end_seconds": 78.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 78.595,
+        "end_seconds": 78.69500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "issue",
+        "start_seconds": 78.69500000000001,
+        "end_seconds": 78.94500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Multi‑Tree",
+        "start_seconds": 78.94500000000001,
+        "end_seconds": 79.495
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Certificate,",
+        "start_seconds": 79.495,
+        "end_seconds": 80.245
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 80.245,
+        "end_seconds": 80.395
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "MTC,",
+        "start_seconds": 80.395,
+        "end_seconds": 81.095
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "certificates",
+        "start_seconds": 81.095,
+        "end_seconds": 81.63250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "across",
+        "start_seconds": 81.63250000000001,
+        "end_seconds": 81.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 81.9325,
+        "end_seconds": 82.00750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Internet",
+        "start_seconds": 82.00750000000001,
+        "end_seconds": 82.2825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "at",
+        "start_seconds": 82.2825,
+        "end_seconds": 82.37
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "no",
+        "start_seconds": 82.37,
+        "end_seconds": 82.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "extra",
+        "start_seconds": 82.545,
+        "end_seconds": 82.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "cost.",
+        "start_seconds": 82.895,
+        "end_seconds": 83.645
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "For",
+        "start_seconds": 83.645,
+        "end_seconds": 83.7825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "developers",
+        "start_seconds": 83.7825,
+        "end_seconds": 84.295
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "using",
+        "start_seconds": 84.295,
+        "end_seconds": 84.57000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Cloudflare,",
+        "start_seconds": 84.57000000000001,
+        "end_seconds": 85.0825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 85.0825,
+        "end_seconds": 85.2075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "means",
+        "start_seconds": 85.2075,
+        "end_seconds": 85.42
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "traffic",
+        "start_seconds": 85.42,
+        "end_seconds": 85.8075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "will",
+        "start_seconds": 85.8075,
+        "end_seconds": 85.9075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "be",
+        "start_seconds": 85.9075,
+        "end_seconds": 85.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "protected",
+        "start_seconds": 85.995,
+        "end_seconds": 86.4575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 86.4575,
+        "end_seconds": 86.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "quantum‑resistant",
+        "start_seconds": 86.595,
+        "end_seconds": 87.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keys",
+        "start_seconds": 87.345,
+        "end_seconds": 87.6075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "without",
+        "start_seconds": 87.6075,
+        "end_seconds": 87.87
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "any",
+        "start_seconds": 87.87,
+        "end_seconds": 88.07000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "configuration",
+        "start_seconds": 88.07000000000001,
+        "end_seconds": 88.67
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "changes,",
+        "start_seconds": 88.67,
+        "end_seconds": 89.495
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 89.495,
+        "end_seconds": 89.6325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you’ll",
+        "start_seconds": 89.6325,
+        "end_seconds": 89.7325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "want",
+        "start_seconds": 89.7325,
+        "end_seconds": 89.8825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 89.8825,
+        "end_seconds": 89.95750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keep",
+        "start_seconds": 89.95750000000001,
+        "end_seconds": 90.1075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 90.1075,
+        "end_seconds": 90.195
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "eye",
+        "start_seconds": 90.195,
+        "end_seconds": 90.3575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 90.3575,
+        "end_seconds": 90.45750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 90.45750000000001,
+        "end_seconds": 90.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "MTC",
+        "start_seconds": 90.545,
+        "end_seconds": 91.1075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "issuance",
+        "start_seconds": 91.1075,
+        "end_seconds": 91.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "schedule",
+        "start_seconds": 91.445,
+        "end_seconds": 91.92
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 91.92,
+        "end_seconds": 92.0075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "make",
+        "start_seconds": 92.0075,
+        "end_seconds": 92.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sure",
+        "start_seconds": 92.17,
+        "end_seconds": 92.3075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "your",
+        "start_seconds": 92.3075,
+        "end_seconds": 92.45750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "own",
+        "start_seconds": 92.45750000000001,
+        "end_seconds": 92.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "certificate",
+        "start_seconds": 92.72,
+        "end_seconds": 93.1825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "validation",
+        "start_seconds": 93.1825,
+        "end_seconds": 93.77000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stack",
+        "start_seconds": 93.77000000000001,
+        "end_seconds": 94.12
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 94.12,
+        "end_seconds": 94.245
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "handle",
+        "start_seconds": 94.245,
+        "end_seconds": 94.4825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 94.4825,
+        "end_seconds": 94.57
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "new",
+        "start_seconds": 94.57,
+        "end_seconds": 94.745
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "format.",
+        "start_seconds": 94.745,
+        "end_seconds": 95.745
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "Turning",
+        "start_seconds": 96.895,
+        "end_seconds": 97.22
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "to",
+        "start_seconds": 97.22,
+        "end_seconds": 97.30749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "our",
+        "start_seconds": 97.30749999999999,
+        "end_seconds": 97.445
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "next",
+        "start_seconds": 97.445,
+        "end_seconds": 97.72
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "story.",
+        "start_seconds": 97.72,
+        "end_seconds": 98.48249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "Rex",
+        "start_seconds": 98.48249999999999,
+        "end_seconds": 98.7575
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "has",
+        "start_seconds": 98.7575,
+        "end_seconds": 98.91999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "lifted",
+        "start_seconds": 98.91999999999999,
+        "end_seconds": 99.23249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "its",
+        "start_seconds": 99.23249999999999,
+        "end_seconds": 99.36999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "waitlist",
+        "start_seconds": 99.36999999999999,
+        "end_seconds": 99.86999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "and",
+        "start_seconds": 99.86999999999999,
+        "end_seconds": 99.98249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "is",
+        "start_seconds": 99.98249999999999,
+        "end_seconds": 100.095
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "now",
+        "start_seconds": 100.095,
+        "end_seconds": 100.30749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "free",
+        "start_seconds": 100.30749999999999,
+        "end_seconds": 100.54499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "for",
+        "start_seconds": 100.54499999999999,
+        "end_seconds": 100.695
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "anyone",
+        "start_seconds": 100.695,
+        "end_seconds": 101.02
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "to",
+        "start_seconds": 101.02,
+        "end_seconds": 101.11999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "download.",
+        "start_seconds": 101.11999999999999,
+        "end_seconds": 101.895
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "After",
+        "start_seconds": 101.895,
+        "end_seconds": 102.1575
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "a",
+        "start_seconds": 102.1575,
+        "end_seconds": 102.22
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "two‑month",
+        "start_seconds": 102.22,
+        "end_seconds": 102.61999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "beta",
+        "start_seconds": 102.61999999999999,
+        "end_seconds": 102.91999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "that",
+        "start_seconds": 102.91999999999999,
+        "end_seconds": 103.07
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "started",
+        "start_seconds": 103.07,
+        "end_seconds": 103.3825
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "on",
+        "start_seconds": 103.3825,
+        "end_seconds": 103.49499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "October",
+        "start_seconds": 103.49499999999999,
+        "end_seconds": 103.945
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "five,",
+        "start_seconds": 103.945,
+        "end_seconds": 104.345
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "the",
+        "start_seconds": 104.345,
+        "end_seconds": 104.445
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "team",
+        "start_seconds": 104.445,
+        "end_seconds": 104.74499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "rolled",
+        "start_seconds": 104.74499999999999,
+        "end_seconds": 104.98249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "out",
+        "start_seconds": 104.98249999999999,
+        "end_seconds": 105.145
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "native",
+        "start_seconds": 105.145,
+        "end_seconds": 105.445
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "macOS",
+        "start_seconds": 105.445,
+        "end_seconds": 106.04499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "and",
+        "start_seconds": 106.04499999999999,
+        "end_seconds": 106.16999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "iOS",
+        "start_seconds": 106.16999999999999,
+        "end_seconds": 106.595
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "apps",
+        "start_seconds": 106.595,
+        "end_seconds": 106.86999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "plus",
+        "start_seconds": 106.86999999999999,
+        "end_seconds": 107.11999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "server",
+        "start_seconds": 107.11999999999999,
+        "end_seconds": 107.395
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "binaries",
+        "start_seconds": 107.395,
+        "end_seconds": 107.86999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "for",
+        "start_seconds": 107.86999999999999,
+        "end_seconds": 108.02
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "Linux,",
+        "start_seconds": 108.02,
+        "end_seconds": 108.36999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "Windows",
+        "start_seconds": 108.36999999999999,
+        "end_seconds": 108.845
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "and",
+        "start_seconds": 108.845,
+        "end_seconds": 108.97
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "FreeBSD.",
+        "start_seconds": 108.97,
+        "end_seconds": 110.07
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "The",
+        "start_seconds": 110.07,
+        "end_seconds": 110.16999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "macOS",
+        "start_seconds": 110.16999999999999,
+        "end_seconds": 110.695
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "client",
+        "start_seconds": 110.695,
+        "end_seconds": 111.04499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "runs",
+        "start_seconds": 111.04499999999999,
+        "end_seconds": 111.2825
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "on",
+        "start_seconds": 111.2825,
+        "end_seconds": 111.445
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "version",
+        "start_seconds": 111.445,
+        "end_seconds": 111.79499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "fifteen",
+        "start_seconds": 111.79499999999999,
+        "end_seconds": 112.27
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "or",
+        "start_seconds": 112.27,
+        "end_seconds": 112.41999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "later,",
+        "start_seconds": 112.41999999999999,
+        "end_seconds": 112.895
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "while",
+        "start_seconds": 112.895,
+        "end_seconds": 113.05749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "the",
+        "start_seconds": 113.05749999999999,
+        "end_seconds": 113.18249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "iPhone",
+        "start_seconds": 113.18249999999999,
+        "end_seconds": 113.6575
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "and",
+        "start_seconds": 113.6575,
+        "end_seconds": 113.77
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "iPad",
+        "start_seconds": 113.77,
+        "end_seconds": 114.22
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "clients",
+        "start_seconds": 114.22,
+        "end_seconds": 114.695
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "connect",
+        "start_seconds": 114.695,
+        "end_seconds": 115.05749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "over",
+        "start_seconds": 115.05749999999999,
+        "end_seconds": 115.29499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "SSH",
+        "start_seconds": 115.29499999999999,
+        "end_seconds": 116.02
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "or",
+        "start_seconds": 116.02,
+        "end_seconds": 116.16999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "Tailscale.",
+        "start_seconds": 116.16999999999999,
+        "end_seconds": 117.4075
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "Engineers",
+        "start_seconds": 117.91499999999999,
+        "end_seconds": 118.58999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "can",
+        "start_seconds": 118.58999999999999,
+        "end_seconds": 118.765
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "now",
+        "start_seconds": 118.765,
+        "end_seconds": 119.02749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "swap",
+        "start_seconds": 119.02749999999999,
+        "end_seconds": 119.40249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "out",
+        "start_seconds": 119.40249999999999,
+        "end_seconds": 119.58999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "their",
+        "start_seconds": 119.58999999999999,
+        "end_seconds": 119.8025
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "old",
+        "start_seconds": 119.8025,
+        "end_seconds": 120.1275
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "terminal",
+        "start_seconds": 120.1275,
+        "end_seconds": 120.7025
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "or",
+        "start_seconds": 120.7025,
+        "end_seconds": 120.89
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "tmux",
+        "start_seconds": 120.89,
+        "end_seconds": 121.47749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "setups",
+        "start_seconds": 121.47749999999999,
+        "end_seconds": 121.96499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "with",
+        "start_seconds": 121.96499999999999,
+        "end_seconds": 122.15249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "Rex",
+        "start_seconds": 122.15249999999999,
+        "end_seconds": 122.53999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "on",
+        "start_seconds": 122.53999999999999,
+        "end_seconds": 122.7525
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "desktop,",
+        "start_seconds": 122.7525,
+        "end_seconds": 123.47749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "mobile",
+        "start_seconds": 123.47749999999999,
+        "end_seconds": 123.91499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "and",
+        "start_seconds": 123.91499999999999,
+        "end_seconds": 124.0775
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "server",
+        "start_seconds": 124.0775,
+        "end_seconds": 124.49
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "machines,",
+        "start_seconds": 124.49,
+        "end_seconds": 125.315
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "but",
+        "start_seconds": 125.315,
+        "end_seconds": 125.46499999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "macOS",
+        "start_seconds": 125.46499999999999,
+        "end_seconds": 126.10249999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "users",
+        "start_seconds": 126.10249999999999,
+        "end_seconds": 126.565
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "need",
+        "start_seconds": 126.565,
+        "end_seconds": 126.78999999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "to",
+        "start_seconds": 126.78999999999999,
+        "end_seconds": 126.89
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "be",
+        "start_seconds": 126.89,
+        "end_seconds": 127.065
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "on",
+        "start_seconds": 127.065,
+        "end_seconds": 127.27749999999999
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "version",
+        "start_seconds": 127.27749999999999,
+        "end_seconds": 127.7025
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "fifteen",
+        "start_seconds": 127.7025,
+        "end_seconds": 128.415
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "or",
+        "start_seconds": 128.415,
+        "end_seconds": 128.6275
+      },
+      {
+        "segment_id": "rex-open-to-all-seg",
+        "text": "newer.",
+        "start_seconds": 128.6275,
+        "end_seconds": 129.865
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "And",
+        "start_seconds": 131.04,
+        "end_seconds": 131.1775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "finally,",
+        "start_seconds": 131.1775,
+        "end_seconds": 131.865
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "our",
+        "start_seconds": 131.865,
+        "end_seconds": 132.065
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "last",
+        "start_seconds": 132.065,
+        "end_seconds": 132.415
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "story.",
+        "start_seconds": 132.415,
+        "end_seconds": 133.2525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "MiniMax‑AI",
+        "start_seconds": 133.2525,
+        "end_seconds": 134.4775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "just",
+        "start_seconds": 134.4775,
+        "end_seconds": 134.7525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "unveiled",
+        "start_seconds": 134.7525,
+        "end_seconds": 135.4025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "MiniMax‑M4,",
+        "start_seconds": 135.4025,
+        "end_seconds": 136.965
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "a",
+        "start_seconds": 136.965,
+        "end_seconds": 137.0775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "multimodal",
+        "start_seconds": 137.0775,
+        "end_seconds": 137.8025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "mixture‑of‑experts",
+        "start_seconds": 137.8025,
+        "end_seconds": 139.0275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "model",
+        "start_seconds": 139.0275,
+        "end_seconds": 139.415
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "that",
+        "start_seconds": 139.415,
+        "end_seconds": 139.6025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "tops",
+        "start_seconds": 139.6025,
+        "end_seconds": 139.99
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "out",
+        "start_seconds": 139.99,
+        "end_seconds": 140.19
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "at",
+        "start_seconds": 140.19,
+        "end_seconds": 140.3525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "2",
+        "start_seconds": 140.3525,
+        "end_seconds": 140.6275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "point",
+        "start_seconds": 140.6275,
+        "end_seconds": 141.0025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "74",
+        "start_seconds": 141.0025,
+        "end_seconds": 141.6775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "trillion",
+        "start_seconds": 141.6775,
+        "end_seconds": 142.115
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "parameters,",
+        "start_seconds": 142.115,
+        "end_seconds": 142.8775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "with",
+        "start_seconds": 142.8775,
+        "end_seconds": 143.0525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "66",
+        "start_seconds": 143.0525,
+        "end_seconds": 144.1775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "billion",
+        "start_seconds": 143.0525,
+        "end_seconds": 144.1775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "active",
+        "start_seconds": 144.1775,
+        "end_seconds": 144.59
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "per",
+        "start_seconds": 144.59,
+        "end_seconds": 144.74
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "token",
+        "start_seconds": 144.74,
+        "end_seconds": 145.215
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "and",
+        "start_seconds": 145.215,
+        "end_seconds": 145.3275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "a",
+        "start_seconds": 145.3275,
+        "end_seconds": 145.4275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "one‑million",
+        "start_seconds": 145.4275,
+        "end_seconds": 146.1275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "token",
+        "start_seconds": 146.1275,
+        "end_seconds": 146.54
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "context",
+        "start_seconds": 146.54,
+        "end_seconds": 147.165
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "window.",
+        "start_seconds": 147.165,
+        "end_seconds": 148.44
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "The",
+        "start_seconds": 149.54,
+        "end_seconds": 149.61499999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "team",
+        "start_seconds": 149.61499999999998,
+        "end_seconds": 149.86499999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "built",
+        "start_seconds": 149.86499999999998,
+        "end_seconds": 150.04
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "hardware‑aware",
+        "start_seconds": 150.04,
+        "end_seconds": 150.69
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "tricks",
+        "start_seconds": 150.69,
+        "end_seconds": 150.9525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "like",
+        "start_seconds": 150.9525,
+        "end_seconds": 151.11499999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "MiniMax",
+        "start_seconds": 151.11499999999998,
+        "end_seconds": 151.55249999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Sparse",
+        "start_seconds": 151.55249999999998,
+        "end_seconds": 151.8525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Attention",
+        "start_seconds": 151.8525,
+        "end_seconds": 152.54
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "2",
+        "start_seconds": 151.8525,
+        "end_seconds": 152.54
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "and",
+        "start_seconds": 152.54,
+        "end_seconds": 152.65249999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "MFlashKV,",
+        "start_seconds": 152.65249999999997,
+        "end_seconds": 153.79
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "pushing",
+        "start_seconds": 153.79,
+        "end_seconds": 154.065
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "KV",
+        "start_seconds": 154.065,
+        "end_seconds": 154.39
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "caches",
+        "start_seconds": 154.39,
+        "end_seconds": 154.7275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "onto",
+        "start_seconds": 154.7275,
+        "end_seconds": 154.94
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "SSDs",
+        "start_seconds": 154.94,
+        "end_seconds": 155.565
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "to",
+        "start_seconds": 155.565,
+        "end_seconds": 155.665
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "dodge",
+        "start_seconds": 155.665,
+        "end_seconds": 155.96499999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "HBM",
+        "start_seconds": 155.96499999999997,
+        "end_seconds": 156.48999999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "limits,",
+        "start_seconds": 156.48999999999998,
+        "end_seconds": 157.23999999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "and",
+        "start_seconds": 157.23999999999998,
+        "end_seconds": 157.3525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "on",
+        "start_seconds": 157.3525,
+        "end_seconds": 157.4525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Ascend",
+        "start_seconds": 157.4525,
+        "end_seconds": 158.73999999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "950DT",
+        "start_seconds": 157.4525,
+        "end_seconds": 158.73999999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "chips",
+        "start_seconds": 158.73999999999998,
+        "end_seconds": 159.015
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "it",
+        "start_seconds": 159.015,
+        "end_seconds": 159.1025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "outpaces",
+        "start_seconds": 159.1025,
+        "end_seconds": 159.58999999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "smaller",
+        "start_seconds": 159.58999999999997,
+        "end_seconds": 159.94
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "open‑weight",
+        "start_seconds": 159.94,
+        "end_seconds": 160.40249999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "rivals",
+        "start_seconds": 160.40249999999997,
+        "end_seconds": 160.7525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "on",
+        "start_seconds": 160.7525,
+        "end_seconds": 160.8525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "the",
+        "start_seconds": 160.8525,
+        "end_seconds": 160.94
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "GB300",
+        "start_seconds": 160.94,
+        "end_seconds": 161.69
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "benchmark.",
+        "start_seconds": 161.69,
+        "end_seconds": 162.54
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Engineers",
+        "start_seconds": 162.54,
+        "end_seconds": 163.04
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "can",
+        "start_seconds": 163.04,
+        "end_seconds": 163.15249999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "now",
+        "start_seconds": 163.15249999999997,
+        "end_seconds": 163.315
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "play",
+        "start_seconds": 163.315,
+        "end_seconds": 163.52749999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "with",
+        "start_seconds": 163.52749999999997,
+        "end_seconds": 163.6275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "a",
+        "start_seconds": 163.6275,
+        "end_seconds": 163.7025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "far",
+        "start_seconds": 163.7025,
+        "end_seconds": 163.98999999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "larger",
+        "start_seconds": 163.98999999999998,
+        "end_seconds": 164.29
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "active‑parameter",
+        "start_seconds": 164.29,
+        "end_seconds": 165.04
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "budget",
+        "start_seconds": 165.04,
+        "end_seconds": 165.27749999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "on",
+        "start_seconds": 165.27749999999997,
+        "end_seconds": 165.3775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "their",
+        "start_seconds": 165.3775,
+        "end_seconds": 165.48999999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "current",
+        "start_seconds": 165.48999999999998,
+        "end_seconds": 165.7275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "accelerator",
+        "start_seconds": 165.7275,
+        "end_seconds": 166.265
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "fleets,",
+        "start_seconds": 166.265,
+        "end_seconds": 166.94
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "but",
+        "start_seconds": 166.94,
+        "end_seconds": 167.0775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "they’ll",
+        "start_seconds": 167.0775,
+        "end_seconds": 167.23999999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "need",
+        "start_seconds": 167.23999999999998,
+        "end_seconds": 167.44
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "SSD‑backed",
+        "start_seconds": 167.44,
+        "end_seconds": 168.265
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "KV",
+        "start_seconds": 168.265,
+        "end_seconds": 168.58999999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "caching",
+        "start_seconds": 168.58999999999997,
+        "end_seconds": 169.08999999999997
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "and",
+        "start_seconds": 169.08999999999997,
+        "end_seconds": 169.2025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "must",
+        "start_seconds": 169.2025,
+        "end_seconds": 169.39
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "wait",
+        "start_seconds": 169.39,
+        "end_seconds": 169.5775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "for",
+        "start_seconds": 169.5775,
+        "end_seconds": 169.67749999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "the",
+        "start_seconds": 169.67749999999998,
+        "end_seconds": 169.765
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "public",
+        "start_seconds": 169.765,
+        "end_seconds": 170.14
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "weight",
+        "start_seconds": 170.14,
+        "end_seconds": 170.3275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "release",
+        "start_seconds": 170.3275,
+        "end_seconds": 170.69
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "before",
+        "start_seconds": 170.69,
+        "end_seconds": 171.05249999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "full‑scale",
+        "start_seconds": 171.05249999999998,
+        "end_seconds": 171.67749999999998
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "deployment.",
+        "start_seconds": 171.67749999999998,
+        "end_seconds": 172.765
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Here’s",
+        "start_seconds": 173.94,
+        "end_seconds": 174.54
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "why",
+        "start_seconds": 174.54,
+        "end_seconds": 174.74
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "that",
+        "start_seconds": 174.74,
+        "end_seconds": 174.99
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "matters:",
+        "start_seconds": 174.99,
+        "end_seconds": 175.70250000000001
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "it",
+        "start_seconds": 175.70250000000001,
+        "end_seconds": 175.8775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "opens",
+        "start_seconds": 175.8775,
+        "end_seconds": 176.315
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "the",
+        "start_seconds": 176.315,
+        "end_seconds": 176.45250000000001
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "door",
+        "start_seconds": 176.45250000000001,
+        "end_seconds": 176.79
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "to",
+        "start_seconds": 176.79,
+        "end_seconds": 176.9275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "more",
+        "start_seconds": 176.9275,
+        "end_seconds": 177.24
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "ambitious",
+        "start_seconds": 177.24,
+        "end_seconds": 177.84
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "experiments",
+        "start_seconds": 177.84,
+        "end_seconds": 178.59
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "without",
+        "start_seconds": 178.59,
+        "end_seconds": 178.94
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "buying",
+        "start_seconds": 178.94,
+        "end_seconds": 179.26500000000001
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "new",
+        "start_seconds": 179.26500000000001,
+        "end_seconds": 179.44
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "hardware,",
+        "start_seconds": 179.44,
+        "end_seconds": 180.065
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "yet",
+        "start_seconds": 180.065,
+        "end_seconds": 180.315
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "the",
+        "start_seconds": 180.315,
+        "end_seconds": 180.45250000000001
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "rollout",
+        "start_seconds": 180.45250000000001,
+        "end_seconds": 180.94
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "is",
+        "start_seconds": 180.94,
+        "end_seconds": 181.065
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "still",
+        "start_seconds": 181.065,
+        "end_seconds": 181.3525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "pending.",
+        "start_seconds": 181.3525,
+        "end_seconds": 182.615
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "And",
+        "start_seconds": 183.765,
+        "end_seconds": 183.915
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "that's",
+        "start_seconds": 183.915,
+        "end_seconds": 184.215
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "your",
+        "start_seconds": 184.215,
+        "end_seconds": 184.4025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Daywire",
+        "start_seconds": 184.4025,
+        "end_seconds": 184.89
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "briefing.",
+        "start_seconds": 184.89,
+        "end_seconds": 185.615
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "You'll",
+        "start_seconds": 185.615,
+        "end_seconds": 185.8275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "find",
+        "start_seconds": 185.8275,
+        "end_seconds": 186.1275
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "the",
+        "start_seconds": 186.1275,
+        "end_seconds": 186.24
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "full",
+        "start_seconds": 186.24,
+        "end_seconds": 186.5775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "stories",
+        "start_seconds": 186.5775,
+        "end_seconds": 187.115
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "and",
+        "start_seconds": 187.115,
+        "end_seconds": 187.2525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "sources",
+        "start_seconds": 187.2525,
+        "end_seconds": 187.815
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "in",
+        "start_seconds": 187.815,
+        "end_seconds": 187.965
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "today's",
+        "start_seconds": 187.965,
+        "end_seconds": 188.4025
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "newspaper.",
+        "start_seconds": 188.4025,
+        "end_seconds": 189.2525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Thanks",
+        "start_seconds": 189.2525,
+        "end_seconds": 189.615
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "for",
+        "start_seconds": 189.615,
+        "end_seconds": 189.765
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "listening.",
+        "start_seconds": 189.765,
+        "end_seconds": 190.3525
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "Take",
+        "start_seconds": 190.3525,
+        "end_seconds": 190.6775
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "care,",
+        "start_seconds": 190.6775,
+        "end_seconds": 191.09
+      },
+      {
+        "segment_id": "minimax-m4-announcement-segment",
+        "text": "everyone.",
+        "start_seconds": 191.09,
+        "end_seconds": 192.415
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
