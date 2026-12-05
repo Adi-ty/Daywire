@@ -1,0 +1,3652 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-05",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-05T08:27:33.737137855Z",
+  "coverage": {
+    "from": "2026-12-04T06:00:00+05:30",
+    "until": "2026-12-05T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-9b1494fde5c4d1ea",
+      "source-4423846a976058ec",
+      "source-9f889141354f228f"
+    ],
+    "candidate_count": 35,
+    "evidence_count": 32
+  },
+  "content": {
+    "title": "AI uncovers legacy crypto flaw as browsers brace for change",
+    "introduction": "Large language models have independently resurfaced a decades‑old NSA‑known weakness in P‑256 elliptic‑curve cryptography, prompting fresh scrutiny of modern security practices. Meanwhile Chrome’s upcoming March 2027 policy to reject ECDSA P‑256 CA certificates signals a major shift in web trust infrastructure.",
+    "articles": [
+      {
+        "id": "ai-ecdsa-rediscovery-2026",
+        "section": "Security",
+        "headline": "LLMs reproduce an old NSA‑known weakness in 256‑bit elliptic curves",
+        "summary": "A recent Hacker News discussion notes that large language models have independently uncovered a cryptographic attack on P‑256‑type curves that the NSA has reportedly known since 2015.",
+        "paragraphs": [
+          "The thread cites an NSA advisory that describes an “expensive but feasible” attack on 256‑bit elliptic‑curve groups, a weakness that has been kept under wraps for years. According to the discussion, modern LLMs can now reproduce the attack steps, removing the secrecy advantage the agency once relied on. The post argues that this rediscovery does not extend to larger curves such as P‑384, which the NSA believes remain safe for the near term.",
+          "Because the vulnerability is limited to 256‑bit curves, the immediate practical impact is on TLS certificates and other protocols that still rely on P‑256 or Curve25519. The discussion notes Chrome’s plan to drop P‑256 certificates, suggesting a shift toward RSA‑3072 or higher‑bit ECC rather than a rapid move to post‑quantum algorithms.",
+          "The broader implication for engineers is that any system still using 256‑bit ECC should consider migrating to stronger curves or RSA while monitoring future research. The evidence does not indicate a new fix, only that the attack is now publicly reproducible."
+        ],
+        "implication": "Teams deploying TLS or other ECC‑based protocols should audit for P‑256 usage and plan migrations to P‑384, RSA‑3072, or post‑quantum schemes, as the attack is now openly reproducible.",
+        "source_ids": [
+          "source-98356b0beb3c783e"
+        ]
+      },
+      {
+        "id": "ai-build-with-agents-2026-12-05",
+        "section": "AI",
+        "headline": "One engineer builds a multi‑month engineering calculator using AI agents",
+        "summary": "A veteran product designer left a secure big‑tech role and, in five months, delivered a broad engineering calculator powered by AI agents, now being trialed by real teams.",
+        "paragraphs": [
+          "James Stryker, a 23‑year product design veteran, quit his big‑tech job in April 2026 to test how much a single person could achieve with AI‑driven coding agents. Over five months he assembled a calculator that transforms a hand sketch into engineering analyses that previously required days of MATLAB scripting.",
+          "The experiment revealed a stark trade‑off: agents eliminated the hard‑coding phase but introduced a new challenge—keeping their output aligned with a rigid vision. Unlike human engineers who can improvise, the agents tend to drift unless tightly constrained, so the system relies on strict goal definitions and guardrails.",
+          "Early adopters in engineering teams are already testing the tool, suggesting that AI‑embedded products can now deliver capabilities that were impossible even for well‑funded, multi‑person teams a few years ago."
+        ],
+        "implication": "For engineers, the story shows that AI agents can compress months of development into weeks, but success depends on precise problem framing and continuous oversight of the agents’ output.",
+        "source_ids": [
+          "source-7e2258c27f963b23"
+        ]
+      },
+      {
+        "id": "hashed-data-banks-2026",
+        "section": "Security",
+        "headline": "U.S. banks leak hashed personal data to X and Reddit",
+        "summary": "Eight banks and credit unions were found sending hashed identifiers—including SSNs, driver’s licenses and passports—to X/Twitter or Reddit before a user submits an application.",
+        "paragraphs": [
+          "Research published on 2026‑12‑04 shows that forms on eight U.S. financial institutions transmit hashes of email addresses, phone numbers, Social Security numbers, driver’s license numbers, passport numbers and military IDs to alb.reddit.com or X’s advertising endpoint while the user is still typing. The hashes can be reversed because the identifier space is small, meaning the data could be re‑identified by an attacker."
+        ],
+        "implication": "Customers of these institutions should assume that even pre‑submission data may be exposed to third‑party ad platforms and consider using disposable information or alternative channels for sensitive applications.",
+        "source_ids": [
+          "source-f303c6ece0a541bc"
+        ]
+      },
+      {
+        "id": "chrome-drop-ecdsa-p256-ca-trust-2027",
+        "section": "Security",
+        "headline": "Chrome will stop trusting ECDSA P‑256 CA keys in March 2027",
+        "summary": "Starting March 15 2027 Chrome will show a full‑page interstitial for sites whose certificate chain includes an ECDSA P‑256 CA, forcing operators to replace those certificates.",
+        "paragraphs": [
+          "The Chrome Security Team announced that any TLS certificate chaining to a CA that uses the secp256r1 (ECDSA P‑256) curve will be considered untrusted after March 15 2027. Site owners must obtain a new certificate from a CA with a non‑P‑256 key—ideally CNSA 1.0 compliant—and are urged to migrate server keys to hybrid ML‑KEM (X25519MLKEM768) for post‑quantum resilience. Chrome will display a full‑page warning to users who visit sites still using the deprecated chain."
+        ],
+        "implication": "Web operators who do not update their certificate chain before the deadline will see their sites blocked for Chrome users, potentially driving traffic loss and prompting a rapid shift toward post‑quantum‑ready key material.",
+        "source_ids": [
+          "source-e5f2440055eca3d2"
+        ]
+      },
+      {
+        "id": "cleanyourtv-debloat-tool",
+        "section": "Tools",
+        "headline": "CleanYourTV lets users strip ads and bloat from Android TV devices",
+        "summary": "The open‑source CleanYourTV script replaces the stock launcher and removes unwanted packages on Android TV and Google TV sets.",
+        "paragraphs": [
+          "The tool works over network ADB (default port 5555) or a custom port, pushing a minimal launcher and a curated list of Google‑owned packages to uninstall. It supports wireless debugging, falls back to base‑64 chunk transfers for large files, and includes a helper to close the ADB port after reboot. Non‑Android platforms must use a separate web‑based version."
+        ],
+        "implication": "Engineers can quickly harden a TV’s software surface without rebuilding firmware, but they must ensure ADB is reachable and close the port afterward to avoid leaving a plaintext debugging interface exposed.",
+        "source_ids": [
+          "source-003d659a673a4192"
+        ]
+      },
+      {
+        "id": "vercel-drives-named-snapshots-2026-12-05",
+        "section": "Tools",
+        "headline": "Vercel Drives adds named snapshots via CLI 68.3.0+",
+        "summary": "Vercel now lets you create persistent, read‑only named snapshots of a Drive that survive sandbox lifetimes and can be forked into new writable drives.",
+        "paragraphs": [
+          "With Vercel CLI 68.3.0 or later you can run `vercel drives snapshot \u003cdrive\u003e \u003cname\u003e` to capture a point‑in‑time copy, list it with `vercel drives snapshots list`, and fork it with `vercel drives snapshots fork`. The TypeScript and Python SDKs expose matching `snapshot` and `fork` methods, letting you mount the snapshot in multiple sandboxes or turn it into a fresh drive. Each snapshot is billed as storage for its size and is available on Hobby, Pro, and Enterprise plans."
+        ],
+        "implication": "Engineers can now version Drive contents as immutable artifacts, making reproducible builds and cross‑sandbox data sharing straightforward without relying on temporary sandbox snapshots.",
+        "source_ids": [
+          "source-7e364262e384a928"
+        ]
+      },
+      {
+        "id": "vercel-cli-wif-2026-12-04",
+        "section": "Tools",
+        "headline": "Vercel CLI adds OIDC token exchange for CI/CD",
+        "summary": "The Vercel CLI now supports Workload Identity Federation, letting GitHub workflow OIDC tokens be swapped for short‑lived CLI access tokens.",
+        "paragraphs": [
+          "Developers can add an OIDC policy in Settings → Build and Deployment → OIDC Policies or use the new `vercel oidc-policies` command; the CLI will then accept tokens issued by trusted workloads such as GitHub Actions. This replaces long‑lived Personal Access Tokens with per‑policy, short‑lived tokens, though a few commands still require a user token."
+        ],
+        "implication": "CI pipelines can tighten security by eliminating PATs, but teams must update any CLI calls that still depend on user tokens.",
+        "source_ids": [
+          "source-ffb2cf49aadd70c9"
+        ]
+      },
+      {
+        "id": "nvidia-nim-tuning-throughput-boost",
+        "section": "AI",
+        "headline": "NVIDIA NIM tuning lifts token throughput up to 2× on select models",
+        "summary": "NVIDIA’s NIM 2.1.6 service can increase output‑token throughput by as much as two‑fold for some open‑source LLMs on Blackwell B200 and Hopper H200 GPUs, while a broader benchmark shows a 1.39× geometric‑mean gain.",
+        "paragraphs": [
+          "Using an agentic, measurement‑gated workflow, NIM 2.1.6 automatically optimizes KV cache, batch size, CUDA graphs and speculative decoding for a fixed checkpoint, precision, GPU type and context length. In production‑style traffic the tuned microservice achieved up to 2× throughput for four tested models and a 1.39× geometric mean across 58 model‑GPU pairs, all meeting mean ITL ≤ 20 ms and TTFT ≤ 10 s."
+        ],
+        "implication": "Teams can obtain noticeable throughput gains without altering model weights, but the improvements depend on keeping checkpoint, precision, GPU count and context length unchanged.",
+        "source_ids": [
+          "source-eb1ca91dabc016f8"
+        ]
+      },
+      {
+        "id": "meta-long-memory-search-2026",
+        "section": "AI",
+        "headline": "Meta introduces long‑memory search modeling for ads recommendation",
+        "summary": "Meta’s new Long Memory Search Modeling treats user engagement history as a retrievable document corpus, boosting ad click‑through and conversion rates while cutting compute cost.",
+        "paragraphs": [
+          "The system adapts the four‑step retrieval‑augmented generation pipeline—query, index, retrieval, augmentation—to pull relevant past signals for each ad request, delivering a 1 % lift in click‑through rate on Feed and Reels and a 1.2 % lift in conversion rate, with 5‑10× lower compute than naïve linear history scaling."
+        ],
+        "implication": "Engineers building large‑scale recommendation pipelines can achieve richer user context without proportional compute growth by indexing historic engagement as retrievable documents.",
+        "source_ids": [
+          "source-7efeb26cbc2e98f2"
+        ]
+      },
+      {
+        "id": "os-actor-model-dbgos",
+        "section": "Engineering",
+        "headline": "DbgOS uses Rust macros to generate actor metadata",
+        "summary": "DbgOS compiles ELF modules with automatically generated type and actor descriptors, simplifying the OS’s message‑passing infrastructure.",
+        "paragraphs": [
+          "In a Lobsters post, the DbgOS author explains that each module is an ELF binary whose type IDs, actor definitions, and serialization schemas are produced by a single Rust macro. This macro‑driven approach removes hand‑written boilerplate and provides the kernel with a uniform description of actors, their messages, and state, which the scheduler can use for message‑based concurrency."
+        ],
+        "implication": "Developers can prototype OS‑level actor systems more quickly by relying on Rust’s macro system to emit the required metadata, lowering the risk of bugs that stem from manually maintained concurrency specifications.",
+        "source_ids": [
+          "source-2520017ce5d2915b"
+        ]
+      },
+      {
+        "id": "lynx-formal-verification-2026",
+        "section": "Engineering",
+        "headline": "Lynx adds Lean‑backed formal verification for Erlang/Elixir",
+        "summary": "The open‑source Lynx tool translates Erlang/Elixir code into Lean so developers can prove properties directly against the source.",
+        "paragraphs": [
+          "Lynx embeds Erlang/Elixir functions as shallow Lean definitions and models processes with a deep transition system, letting proofs run against the actual code rather than a model. The project is early‑stage: it currently lacks support for many built‑in Erlang functions, so users will encounter translation gaps and must file bug reports for missing features."
+        ],
+        "implication": "Engineers can begin experimenting with mathematically verified Erlang/Elixir components, but they need to audit the supported function set and be prepared to work around incomplete coverage.",
+        "source_ids": [
+          "source-8b4ee814eacd9066"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "elliptic-curve-rediscovery-lesson",
+        "title": "Why 256‑bit ECC is no longer a safe hide‑away",
+        "paragraphs": [
+          "A discussion on Hacker News references an NSA advisory from 2015 that mentioned a potential “expensive but feasible” attack on 256‑bit elliptic‑curve groups such as P‑256 and Curve25519. The discussion notes that large language models have now reproduced the general steps of that attack, removing the secrecy advantage the agency previously relied on and making the vulnerability publicly reproducible.",
+          "Because the publicly reproduced attack targets 256‑bit curves, any system still using P‑256 for TLS, code signing, or key exchange is exposed. Migrating to larger curves (e.g., P‑384), RSA‑3072, or post‑quantum schemes would avoid the specific weakness while the community monitors future research."
+        ],
+        "example": "Suppose a server uses a TLS certificate based on P‑256. An attacker who follows the publicly available description of the attack could recover the session key for a handshake with that server. Switching the certificate to use P‑384 would prevent that particular attack from succeeding.",
+        "takeaway": "Treat 256‑bit ECC as deprecated for new deployments; audit existing deployments and move to stronger curves or alternative algorithms before the attack matures.",
+        "article_ids": [
+          "ai-ecdsa-rediscovery-2026"
+        ],
+        "source_ids": [
+          "source-98356b0beb3c783e"
+        ]
+      },
+      {
+        "id": "precise-framing-for-ai-agents-2026-12-05",
+        "title": "Precise problem framing is the linchpin for reliable AI‑agent output",
+        "paragraphs": [
+          "James Stryker’s five‑month solo project shows that AI coding agents can replace weeks of manual implementation, but only when the developer supplies a crystal‑clear, immutable goal. Unlike human engineers who can explore ambiguous requirements and self‑correct, agents will faithfully pursue any vague instruction, often drifting into unhelpful code paths. The key mechanism is the agents’ deterministic optimization toward the objective they are given; without tight constraints they lack the intuition to backtrack or reinterpret intent."
+        ],
+        "example": "Suppose an agent is asked to \"create a calculator that turns a hand sketch into engineering analysis.\" If the developer only says \"accept a sketch\" without specifying the sketch format, the agent might produce code that expects a different file type or data structure, causing the system to fail. By first agreeing on a concrete description of the sketch input (for example, a defined image format and size) and checking that the agent’s code respects that description, the developer keeps the agent’s work aligned with the intended workflow.",
+        "takeaway": "When building with AI agents, invest time in writing exact, testable specifications and verify that the generated code adheres to them; the agents will then act as fast, reliable builders rather than unpredictable improvisers.",
+        "article_ids": [
+          "ai-build-with-agents-2026-12-05"
+        ],
+        "source_ids": [
+          "source-7e2258c27f963b23"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-curve-deprecation",
+        "lesson_id": "elliptic-curve-rediscovery-lesson",
+        "prompt": "According to the lesson, why is P‑256 considered deprecated for new deployments?",
+        "options": [
+          "Because a publicly reproduced attack can now target 256‑bit curves, removing the secrecy advantage.",
+          "Because P‑256 is mathematically weaker than RSA‑2048 in all scenarios.",
+          "Because post‑quantum algorithms are required for any secure communication.",
+          "Because the NSA advisory recommends only using RSA keys."
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that the attack described in the NSA advisory has been reproduced publicly, making 256‑bit ECC curves like P‑256 vulnerable and removing the secrecy advantage the agency relied on."
+      },
+      {
+        "id": "quiz-1-mitigation-choice",
+        "lesson_id": "elliptic-curve-rediscovery-lesson",
+        "prompt": "Which mitigation does the lesson specifically recommend to avoid the described vulnerability?",
+        "options": [
+          "Switching to larger curves such as P‑384.",
+          "Increasing the key length of P‑256 to 512 bits.",
+          "Disabling TLS entirely.",
+          "Using the same P‑256 curve but rotating keys daily."
+        ],
+        "answer": 0,
+        "explanation": "The lesson advises migrating to larger curves like P‑384, RSA‑3072, or post‑quantum schemes to avoid the specific weakness affecting 256‑bit curves."
+      },
+      {
+        "id": "quiz-1-attack-scope",
+        "lesson_id": "elliptic-curve-rediscovery-lesson",
+        "prompt": "What types of systems are explicitly mentioned as being exposed if they continue using P‑256?",
+        "options": [
+          "TLS, code signing, and key exchange systems.",
+          "Only blockchain smart contracts.",
+          "Only email encryption services.",
+          "Only legacy VPN implementations."
+        ],
+        "answer": 0,
+        "explanation": "The lesson lists TLS, code signing, and key exchange as examples of systems that would be exposed by the publicly reproduced attack on 256‑bit curves."
+      },
+      {
+        "id": "quiz-2-precise-goal",
+        "lesson_id": "precise-framing-for-ai-agents-2026-12-05",
+        "prompt": "According to the lesson, why do AI coding agents require crystal‑clear, immutable goals?",
+        "options": [
+          "Because they lack the intuition to reinterpret ambiguous instructions and will deterministically optimize toward the exact objective given.",
+          "Because they need more computational resources to handle vague requirements.",
+          "Because they can ask the developer for clarification when instructions are unclear.",
+          "Because they automatically generate multiple alternative solutions and select the best one."
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that agents deterministically optimize toward the objective they are given and lack intuition to backtrack or reinterpret intent, so clear, immutable goals are essential."
+      },
+      {
+        "id": "quiz-2-specification-impact",
+        "lesson_id": "precise-framing-for-ai-agents-2026-12-05",
+        "prompt": "What is the primary benefit of providing a concrete description of input specifications, such as sketch format, before an AI agent generates code?",
+        "options": [
+          "It ensures the generated code aligns with the intended workflow and avoids failures caused by mismatched expectations.",
+          "It reduces the amount of code the agent needs to write, making the project faster.",
+          "It allows the agent to explore creative alternatives to the specified format.",
+          "It eliminates the need for any testing after code generation."
+        ],
+        "answer": 0,
+        "explanation": "The lesson’s example shows that specifying the sketch format prevents the agent from producing code that expects a different file type, keeping the output aligned with the intended workflow."
+      }
+    ],
+    "segments": [
+      {
+        "id": "llm-ecdsa-rediscovery",
+        "title": "LLMs revive old NSA curve weakness",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December five, two thousand twenty six.\n\nWe begin with our lead story. LLMs have just reproduced an NSA‑known attack on 256‑bit elliptic curves, the same weakness the agency flagged back in 2015. The trick works on P‑256 and Curve25519, but it doesn’t stretch to larger curves like P‑384, which the NSA still deems safe for now. That means any TLS certificates or other systems still using those 256‑bit curves should be audited and migrated to stronger options—think P‑384, RSA‑3072, or even post‑quantum schemes. Here’s why that matters: the secrecy edge the NSA once had is gone, so the pressure to move off P‑256 is real.",
+        "article_ids": [
+          "ai-ecdsa-rediscovery-2026"
+        ]
+      },
+      {
+        "id": "ai-build-with-agents-2026-12-05-segment",
+        "title": "Engineer builds AI‑agent calculator in five months",
+        "text": "Next on the bulletin. A veteran product designer left a secure big‑tech role in April 2026 and, over five months, built a calculator that turns a hand sketch into engineering analyses that previously required days of MATLAB scripting.\n\nThe AI‑driven coding agents removed the hard‑coding step, but they tend to drift unless constrained by tight goal definitions and guardrails. Early engineering teams are now testing the tool, showing that precise problem framing and ongoing oversight are essential for success.",
+        "article_ids": [
+          "ai-build-with-agents-2026-12-05"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Banks leak hashed IDs to X and Reddit",
+        "text": "Turning to our next story. Eight U.S. banks and credit unions were found sending hashed personal identifiers to X and Reddit while a user is still typing a form. The hashes cover email addresses, phone numbers, Social Security numbers, driver’s licenses, passports and military IDs, and can be reversed because the identifier space is small. Here’s why that matters: attackers could re‑identify that data before the application is even submitted. If you’re applying for a loan or account, consider using disposable details or a different channel to protect your information.",
+        "article_ids": [
+          "hashed-data-banks-2026"
+        ]
+      },
+      {
+        "id": "chrome-ecdsa-p256-deprecation",
+        "title": "Chrome to drop ECDSA P‑256 trust in 2027",
+        "text": "Next on the bulletin. Chrome will stop trusting ECDSA P‑256 CA keys in March 2027.\nThe Chrome Security Team says any TLS certificate that chains to a CA using the secp256r1 curve will be treated as untrusted after March fifteen 2027. Site operators will need to get a new certificate from a CA with a non‑P‑256 key, preferably CNSA 1.0 compliant, and are urged to move server keys to hybrid ML‑KEM (X25519MLKEM768) for post‑quantum resilience. If you don’t update, Chrome will show a full‑page warning and block access for its users.\nThe practical takeaway: update your certificate chain before the deadline or risk losing traffic from Chrome browsers.",
+        "article_ids": [
+          "chrome-drop-ecdsa-p256-ca-trust-2027"
+        ]
+      },
+      {
+        "id": "cleanyourtv-debloat-tool-segment",
+        "title": "CleanYourTV strips ads and bloat from Android TV",
+        "text": "And finally, our last story. CleanYourTV is an open‑source script that lets you replace the stock launcher on Android TV and Google TV and yank out a curated set of Google‑owned packages. It talks to the box over network ADB on the default port five five five five, or you can point it at a custom port, and it even falls back to base‑64 chunk transfers for big files. After a reboot it can close the ADB port for you, so you don’t leave a plaintext debugging interface hanging around. Here’s why that matters: you can harden a TV’s software surface quickly without rebuilding firmware, but you still need to make sure ADB is reachable and shut the port afterward.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "cleanyourtv-debloat-tool"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized illustration showing a neural network diagram morphing into a cracked elliptic curve, with a Chrome logo in the background fading behind a warning sign."
+  },
+  "sources": [
+    {
+      "id": "source-2520017ce5d2915b",
+      "name": "Lobsters",
+      "title": "An OS with no threads - The Actor Model",
+      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+      "published_at": null,
+      "discovered_at": "2026-12-04T06:13:36.724-06:00",
+      "discussion_url": "https://lobste.rs/s/kr9sku/os_with_no_threads_actor_model"
+    },
+    {
+      "id": "source-7efeb26cbc2e98f2",
+      "name": "Meta Engineering",
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "published_at": "2026-12-04T18:56:54Z",
+      "discovered_at": "2026-12-05T08:09:47.781166144Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-eb1ca91dabc016f8",
+      "name": "NVIDIA Developer",
+      "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "published_at": "2026-12-04T17:49:23Z",
+      "discovered_at": "2026-12-05T08:09:47.675408115Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-98356b0beb3c783e",
+      "name": "Hacker News",
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "url": "https://an.dywa.ng/ecc.html",
+      "published_at": null,
+      "discovered_at": "2026-12-04T16:00:11Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50762585"
+    },
+    {
+      "id": "source-7e364262e384a928",
+      "name": "Vercel Blog",
+      "title": "Vercel Drives now supports named snapshots",
+      "url": "https://vercel.com/changelog/vercel-drives-now-supports-named-snapshots",
+      "published_at": "2026-12-04T20:00:00Z",
+      "discovered_at": "2026-12-05T08:09:47.287093925Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-7e2258c27f963b23",
+      "name": "Hacker News",
+      "title": "I quit big tech to build with AI",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "published_at": null,
+      "discovered_at": "2026-12-04T00:55:48Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50754860"
+    },
+    {
+      "id": "source-f303c6ece0a541bc",
+      "name": "Hacker News",
+      "title": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
+      "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+      "published_at": null,
+      "discovered_at": "2026-12-04T12:37:52Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50759957"
+    },
+    {
+      "id": "source-ffb2cf49aadd70c9",
+      "name": "Vercel Blog",
+      "title": "Vercel CLI supports OIDC token exchange",
+      "url": "https://vercel.com/changelog/vercel-cli-supports-oidc-token-exchange",
+      "published_at": "2026-12-04T14:50:00Z",
+      "discovered_at": "2026-12-05T08:09:47.287093925Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e5f2440055eca3d2",
+      "name": "Hacker News",
+      "title": "Keeping HTTPS Connections Safe in Chrome",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "published_at": null,
+      "discovered_at": "2026-12-04T05:16:56Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50756729"
+    },
+    {
+      "id": "source-003d659a673a4192",
+      "name": "Hacker News",
+      "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+      "url": "https://cleanyour.tv",
+      "published_at": null,
+      "discovered_at": "2026-12-04T15:44:29Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50762368"
+    },
+    {
+      "id": "source-8b4ee814eacd9066",
+      "name": "Lobsters",
+      "title": "Formally verifying Erlang/Elixir programs with embedded Lean proofs",
+      "url": "https://dashbit.co/blog/formally-verifying-erlang-elixir-programs-with-lean",
+      "published_at": null,
+      "discovered_at": "2026-12-03T22:33:51.569-06:00",
+      "discussion_url": "https://lobste.rs/s/xeu5xp/formally_verifying_erlang_elixir"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-05/31ede730b2face802afb59781f360df7ecd5b7a5d13193c902b653f811486e63.mp3",
+    "duration_seconds": 357.432,
+    "script_hash": "7a6f6fcb24d62cc55e1bb3b071c68b84ce3e2b467c9dfae4520cb07752250e4e",
+    "cues": [
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "Hello",
+        "start_seconds": 0.225,
+        "end_seconds": 0.75
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "everyone,",
+        "start_seconds": 0.75,
+        "end_seconds": 1.9375
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "and",
+        "start_seconds": 1.9375,
+        "end_seconds": 2.1125
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "welcome",
+        "start_seconds": 2.1125,
+        "end_seconds": 2.6
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "to",
+        "start_seconds": 2.6,
+        "end_seconds": 2.725
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "Daywire.",
+        "start_seconds": 2.725,
+        "end_seconds": 4.725
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "Let's",
+        "start_seconds": 4.725,
+        "end_seconds": 5.075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "make",
+        "start_seconds": 5.075,
+        "end_seconds": 5.3875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "sense",
+        "start_seconds": 5.3875,
+        "end_seconds": 5.9875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "of",
+        "start_seconds": 5.9875,
+        "end_seconds": 6.125
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "the",
+        "start_seconds": 6.125,
+        "end_seconds": 6.225
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "tech",
+        "start_seconds": 6.225,
+        "end_seconds": 6.525
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "news.",
+        "start_seconds": 6.525,
+        "end_seconds": 8.0625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "It's",
+        "start_seconds": 8.0625,
+        "end_seconds": 8.325
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "December",
+        "start_seconds": 8.325,
+        "end_seconds": 8.925
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "five,",
+        "start_seconds": 8.925,
+        "end_seconds": 9.9875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "two",
+        "start_seconds": 9.9875,
+        "end_seconds": 10.2875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "thousand",
+        "start_seconds": 10.2875,
+        "end_seconds": 10.75
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "twenty",
+        "start_seconds": 10.75,
+        "end_seconds": 11.0625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "six.",
+        "start_seconds": 11.0625,
+        "end_seconds": 12.2
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "We",
+        "start_seconds": 13.375,
+        "end_seconds": 13.475
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "begin",
+        "start_seconds": 13.475,
+        "end_seconds": 14.137500000000001
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "with",
+        "start_seconds": 14.137500000000001,
+        "end_seconds": 14.2875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "our",
+        "start_seconds": 14.2875,
+        "end_seconds": 14.425
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "lead",
+        "start_seconds": 14.425,
+        "end_seconds": 14.7125
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "story.",
+        "start_seconds": 14.7125,
+        "end_seconds": 16.5375
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "LLMs",
+        "start_seconds": 16.5375,
+        "end_seconds": 17.9
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "have",
+        "start_seconds": 17.9,
+        "end_seconds": 18.1375
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "just",
+        "start_seconds": 18.1375,
+        "end_seconds": 18.4125
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "reproduced",
+        "start_seconds": 18.4125,
+        "end_seconds": 19.2625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "an",
+        "start_seconds": 19.2625,
+        "end_seconds": 19.4
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "NSA‑known",
+        "start_seconds": 19.4,
+        "end_seconds": 20.3
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "attack",
+        "start_seconds": 20.3,
+        "end_seconds": 21.512500000000003
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "on",
+        "start_seconds": 21.512500000000003,
+        "end_seconds": 21.762500000000003
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "256‑bit",
+        "start_seconds": 21.762500000000003,
+        "end_seconds": 23.65
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "elliptic",
+        "start_seconds": 23.65,
+        "end_seconds": 24.137500000000003
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "curves,",
+        "start_seconds": 24.137500000000003,
+        "end_seconds": 25.7375
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "the",
+        "start_seconds": 25.7375,
+        "end_seconds": 25.9
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "same",
+        "start_seconds": 25.9,
+        "end_seconds": 26.2875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "weakness",
+        "start_seconds": 26.2875,
+        "end_seconds": 26.8
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "the",
+        "start_seconds": 26.8,
+        "end_seconds": 26.9625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "agency",
+        "start_seconds": 26.9625,
+        "end_seconds": 27.675
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "flagged",
+        "start_seconds": 27.675,
+        "end_seconds": 28.1875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "back",
+        "start_seconds": 28.1875,
+        "end_seconds": 29.1625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "in",
+        "start_seconds": 29.1625,
+        "end_seconds": 29.325000000000003
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "2015.",
+        "start_seconds": 29.325000000000003,
+        "end_seconds": 31.825000000000003
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "The",
+        "start_seconds": 31.825000000000003,
+        "end_seconds": 31.987499999999997
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "trick",
+        "start_seconds": 31.987499999999997,
+        "end_seconds": 32.45
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "works",
+        "start_seconds": 32.45,
+        "end_seconds": 32.875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "on",
+        "start_seconds": 32.875,
+        "end_seconds": 33.0875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "P‑256",
+        "start_seconds": 33.0875,
+        "end_seconds": 35.6
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "and",
+        "start_seconds": 35.6,
+        "end_seconds": 35.7875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "Curve25519,",
+        "start_seconds": 35.7875,
+        "end_seconds": 39.3375
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "but",
+        "start_seconds": 39.3375,
+        "end_seconds": 39.4875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "it",
+        "start_seconds": 39.4875,
+        "end_seconds": 39.575
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "doesn’t",
+        "start_seconds": 39.575,
+        "end_seconds": 39.9625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "stretch",
+        "start_seconds": 39.9625,
+        "end_seconds": 40.4375
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "to",
+        "start_seconds": 40.4375,
+        "end_seconds": 40.575
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "larger",
+        "start_seconds": 40.575,
+        "end_seconds": 40.9625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "curves",
+        "start_seconds": 40.9625,
+        "end_seconds": 42.1625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "like",
+        "start_seconds": 42.1625,
+        "end_seconds": 42.4625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "P‑384,",
+        "start_seconds": 42.4625,
+        "end_seconds": 45.25
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "which",
+        "start_seconds": 45.25,
+        "end_seconds": 45.449999999999996
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "the",
+        "start_seconds": 45.449999999999996,
+        "end_seconds": 45.6125
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "NSA",
+        "start_seconds": 45.6125,
+        "end_seconds": 46.7125
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "still",
+        "start_seconds": 46.7125,
+        "end_seconds": 47.1625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "deems",
+        "start_seconds": 47.1625,
+        "end_seconds": 47.6
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "safe",
+        "start_seconds": 47.6,
+        "end_seconds": 48.1625
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "for",
+        "start_seconds": 48.1625,
+        "end_seconds": 48.3
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "now.",
+        "start_seconds": 48.3,
+        "end_seconds": 49.2875
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "That",
+        "start_seconds": 49.745,
+        "end_seconds": 49.995
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "means",
+        "start_seconds": 49.995,
+        "end_seconds": 50.394999999999996
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "any",
+        "start_seconds": 50.394999999999996,
+        "end_seconds": 50.794999999999995
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "TLS",
+        "start_seconds": 50.794999999999995,
+        "end_seconds": 51.419999999999995
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "certificates",
+        "start_seconds": 51.419999999999995,
+        "end_seconds": 52.9075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "or",
+        "start_seconds": 52.9075,
+        "end_seconds": 53.095
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "other",
+        "start_seconds": 53.095,
+        "end_seconds": 53.3825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "systems",
+        "start_seconds": 53.3825,
+        "end_seconds": 54.707499999999996
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "still",
+        "start_seconds": 54.707499999999996,
+        "end_seconds": 55.245
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "using",
+        "start_seconds": 55.245,
+        "end_seconds": 55.669999999999995
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "those",
+        "start_seconds": 55.669999999999995,
+        "end_seconds": 56.0075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "256‑bit",
+        "start_seconds": 56.0075,
+        "end_seconds": 57.47
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "curves",
+        "start_seconds": 57.47,
+        "end_seconds": 58.745
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "should",
+        "start_seconds": 58.745,
+        "end_seconds": 58.94499999999999
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "be",
+        "start_seconds": 58.94499999999999,
+        "end_seconds": 59.144999999999996
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "audited",
+        "start_seconds": 59.144999999999996,
+        "end_seconds": 60.269999999999996
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "and",
+        "start_seconds": 60.269999999999996,
+        "end_seconds": 60.4825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "migrated",
+        "start_seconds": 60.4825,
+        "end_seconds": 61.25749999999999
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "to",
+        "start_seconds": 61.25749999999999,
+        "end_seconds": 61.4075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "stronger",
+        "start_seconds": 61.4075,
+        "end_seconds": 61.9825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "options—think",
+        "start_seconds": 61.9825,
+        "end_seconds": 64.07
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "P‑384,",
+        "start_seconds": 64.07,
+        "end_seconds": 66.7575
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "RSA‑3072,",
+        "start_seconds": 66.7575,
+        "end_seconds": 70.095
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "or",
+        "start_seconds": 70.095,
+        "end_seconds": 70.2825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "even",
+        "start_seconds": 70.2825,
+        "end_seconds": 70.6075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "post‑quantum",
+        "start_seconds": 70.6075,
+        "end_seconds": 71.745
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "schemes.",
+        "start_seconds": 71.745,
+        "end_seconds": 73.8325
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "Here’s",
+        "start_seconds": 73.8325,
+        "end_seconds": 75.2825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "why",
+        "start_seconds": 75.2825,
+        "end_seconds": 75.47
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "that",
+        "start_seconds": 75.47,
+        "end_seconds": 75.72
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "matters:",
+        "start_seconds": 75.72,
+        "end_seconds": 77.3075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "the",
+        "start_seconds": 77.3075,
+        "end_seconds": 77.4575
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "secrecy",
+        "start_seconds": 77.4575,
+        "end_seconds": 78.1575
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "edge",
+        "start_seconds": 78.1575,
+        "end_seconds": 78.42
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "the",
+        "start_seconds": 78.42,
+        "end_seconds": 78.5825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "NSA",
+        "start_seconds": 78.5825,
+        "end_seconds": 79.2075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "once",
+        "start_seconds": 79.2075,
+        "end_seconds": 79.7825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "had",
+        "start_seconds": 79.7825,
+        "end_seconds": 79.9825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "is",
+        "start_seconds": 79.9825,
+        "end_seconds": 80.12
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "gone,",
+        "start_seconds": 80.12,
+        "end_seconds": 81.5575
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "so",
+        "start_seconds": 81.5575,
+        "end_seconds": 81.77
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "the",
+        "start_seconds": 81.77,
+        "end_seconds": 81.895
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "pressure",
+        "start_seconds": 81.895,
+        "end_seconds": 82.32
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "to",
+        "start_seconds": 82.32,
+        "end_seconds": 82.445
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "move",
+        "start_seconds": 82.445,
+        "end_seconds": 82.66999999999999
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "off",
+        "start_seconds": 82.66999999999999,
+        "end_seconds": 83.0075
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "P‑256",
+        "start_seconds": 83.0075,
+        "end_seconds": 85.095
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "is",
+        "start_seconds": 85.095,
+        "end_seconds": 85.2825
+      },
+      {
+        "segment_id": "llm-ecdsa-rediscovery",
+        "text": "real.",
+        "start_seconds": 85.2825,
+        "end_seconds": 86.29499999999999
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "Next",
+        "start_seconds": 87.495,
+        "end_seconds": 88.12
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "on",
+        "start_seconds": 88.12,
+        "end_seconds": 88.2825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "the",
+        "start_seconds": 88.2825,
+        "end_seconds": 88.37
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "bulletin.",
+        "start_seconds": 88.37,
+        "end_seconds": 90.4825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "A",
+        "start_seconds": 90.4825,
+        "end_seconds": 90.63250000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "veteran",
+        "start_seconds": 90.63250000000001,
+        "end_seconds": 91.095
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "product",
+        "start_seconds": 91.095,
+        "end_seconds": 91.57000000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "designer",
+        "start_seconds": 91.57000000000001,
+        "end_seconds": 92.295
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "left",
+        "start_seconds": 92.295,
+        "end_seconds": 92.67
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "a",
+        "start_seconds": 92.67,
+        "end_seconds": 92.7825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "secure",
+        "start_seconds": 92.7825,
+        "end_seconds": 93.50750000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "big‑tech",
+        "start_seconds": 93.50750000000001,
+        "end_seconds": 94.27000000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "role",
+        "start_seconds": 94.27000000000001,
+        "end_seconds": 95.20750000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "in",
+        "start_seconds": 95.20750000000001,
+        "end_seconds": 95.4075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "April",
+        "start_seconds": 95.4075,
+        "end_seconds": 95.795
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "2026",
+        "start_seconds": 95.795,
+        "end_seconds": 98.14500000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "and,",
+        "start_seconds": 98.14500000000001,
+        "end_seconds": 98.545
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "over",
+        "start_seconds": 98.545,
+        "end_seconds": 98.83250000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "five",
+        "start_seconds": 98.83250000000001,
+        "end_seconds": 99.17
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "months,",
+        "start_seconds": 99.17,
+        "end_seconds": 100.50750000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "built",
+        "start_seconds": 100.50750000000001,
+        "end_seconds": 100.845
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "a",
+        "start_seconds": 100.845,
+        "end_seconds": 100.95750000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "calculator",
+        "start_seconds": 100.95750000000001,
+        "end_seconds": 102.38250000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "that",
+        "start_seconds": 102.38250000000001,
+        "end_seconds": 102.6075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "turns",
+        "start_seconds": 102.6075,
+        "end_seconds": 103.02000000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "a",
+        "start_seconds": 103.02000000000001,
+        "end_seconds": 103.13250000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "hand",
+        "start_seconds": 103.13250000000001,
+        "end_seconds": 103.5325
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "sketch",
+        "start_seconds": 103.5325,
+        "end_seconds": 104.7325
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "into",
+        "start_seconds": 104.7325,
+        "end_seconds": 105.0575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "engineering",
+        "start_seconds": 105.0575,
+        "end_seconds": 105.87
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "analyses",
+        "start_seconds": 105.87,
+        "end_seconds": 107.545
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "that",
+        "start_seconds": 107.545,
+        "end_seconds": 107.8075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "previously",
+        "start_seconds": 107.8075,
+        "end_seconds": 108.57000000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "required",
+        "start_seconds": 108.57000000000001,
+        "end_seconds": 109.25750000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "days",
+        "start_seconds": 109.25750000000001,
+        "end_seconds": 110.4075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "of",
+        "start_seconds": 110.4075,
+        "end_seconds": 110.6075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "MATLAB",
+        "start_seconds": 110.6075,
+        "end_seconds": 111.8075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "scripting.",
+        "start_seconds": 111.8075,
+        "end_seconds": 113.02000000000001
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "The",
+        "start_seconds": 114.22,
+        "end_seconds": 114.37
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "AI‑driven",
+        "start_seconds": 114.37,
+        "end_seconds": 115.4575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "coding",
+        "start_seconds": 115.4575,
+        "end_seconds": 115.9325
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "agents",
+        "start_seconds": 115.9325,
+        "end_seconds": 116.995
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "removed",
+        "start_seconds": 116.995,
+        "end_seconds": 117.645
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "the",
+        "start_seconds": 117.645,
+        "end_seconds": 117.7825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "hard‑coding",
+        "start_seconds": 117.7825,
+        "end_seconds": 118.5575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "step,",
+        "start_seconds": 118.5575,
+        "end_seconds": 120.2575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "but",
+        "start_seconds": 120.2575,
+        "end_seconds": 120.42
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "they",
+        "start_seconds": 120.42,
+        "end_seconds": 120.5825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "tend",
+        "start_seconds": 120.5825,
+        "end_seconds": 120.945
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "to",
+        "start_seconds": 120.945,
+        "end_seconds": 121.0825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "drift",
+        "start_seconds": 121.0825,
+        "end_seconds": 122.0325
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "unless",
+        "start_seconds": 122.0325,
+        "end_seconds": 123.12
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "constrained",
+        "start_seconds": 123.12,
+        "end_seconds": 123.9825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "by",
+        "start_seconds": 123.9825,
+        "end_seconds": 124.2075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "tight",
+        "start_seconds": 124.2075,
+        "end_seconds": 124.6325
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "goal",
+        "start_seconds": 124.6325,
+        "end_seconds": 124.97
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "definitions",
+        "start_seconds": 124.97,
+        "end_seconds": 126.4575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "and",
+        "start_seconds": 126.4575,
+        "end_seconds": 126.62
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "guardrails.",
+        "start_seconds": 126.62,
+        "end_seconds": 128.9575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "Early",
+        "start_seconds": 128.9575,
+        "end_seconds": 129.5075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "engineering",
+        "start_seconds": 129.5075,
+        "end_seconds": 130.2575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "teams",
+        "start_seconds": 130.2575,
+        "end_seconds": 131.4075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "are",
+        "start_seconds": 131.4075,
+        "end_seconds": 131.57
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "now",
+        "start_seconds": 131.57,
+        "end_seconds": 131.8325
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "testing",
+        "start_seconds": 131.8325,
+        "end_seconds": 132.295
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "the",
+        "start_seconds": 132.295,
+        "end_seconds": 132.4075
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "tool,",
+        "start_seconds": 132.4075,
+        "end_seconds": 133.995
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "showing",
+        "start_seconds": 133.995,
+        "end_seconds": 134.645
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "that",
+        "start_seconds": 134.645,
+        "end_seconds": 134.845
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "precise",
+        "start_seconds": 134.845,
+        "end_seconds": 135.5575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "problem",
+        "start_seconds": 135.5575,
+        "end_seconds": 136.0575
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "framing",
+        "start_seconds": 136.0575,
+        "end_seconds": 137.37
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "and",
+        "start_seconds": 137.37,
+        "end_seconds": 137.62
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "ongoing",
+        "start_seconds": 137.62,
+        "end_seconds": 138.3325
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "oversight",
+        "start_seconds": 138.3325,
+        "end_seconds": 139.5825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "are",
+        "start_seconds": 139.5825,
+        "end_seconds": 139.745
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "essential",
+        "start_seconds": 139.745,
+        "end_seconds": 140.5825
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "for",
+        "start_seconds": 140.5825,
+        "end_seconds": 140.745
+      },
+      {
+        "segment_id": "ai-build-with-agents-2026-12-05-segment",
+        "text": "success.",
+        "start_seconds": 140.745,
+        "end_seconds": 142.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Turning",
+        "start_seconds": 143.245,
+        "end_seconds": 143.7075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 143.7075,
+        "end_seconds": 143.8325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 143.8325,
+        "end_seconds": 143.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "next",
+        "start_seconds": 143.97,
+        "end_seconds": 144.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 144.27,
+        "end_seconds": 146.0075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Eight",
+        "start_seconds": 146.0075,
+        "end_seconds": 146.3325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "U.S.",
+        "start_seconds": 146.3325,
+        "end_seconds": 146.8075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "banks",
+        "start_seconds": 146.8075,
+        "end_seconds": 147.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 147.27,
+        "end_seconds": 147.395
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "credit",
+        "start_seconds": 147.395,
+        "end_seconds": 147.695
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "unions",
+        "start_seconds": 147.695,
+        "end_seconds": 148.4325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "were",
+        "start_seconds": 148.4325,
+        "end_seconds": 148.60750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "found",
+        "start_seconds": 148.60750000000002,
+        "end_seconds": 149.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sending",
+        "start_seconds": 149.0325,
+        "end_seconds": 149.4325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hashed",
+        "start_seconds": 149.4325,
+        "end_seconds": 149.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "personal",
+        "start_seconds": 149.9325,
+        "end_seconds": 150.4575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "identifiers",
+        "start_seconds": 150.4575,
+        "end_seconds": 151.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 151.27,
+        "end_seconds": 151.4325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "X",
+        "start_seconds": 151.4325,
+        "end_seconds": 151.77
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 151.77,
+        "end_seconds": 151.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Reddit",
+        "start_seconds": 151.895,
+        "end_seconds": 153.1325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "while",
+        "start_seconds": 153.1325,
+        "end_seconds": 153.3825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 153.3825,
+        "end_seconds": 153.48250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "user",
+        "start_seconds": 153.48250000000002,
+        "end_seconds": 153.92000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 153.92000000000002,
+        "end_seconds": 154.0575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "still",
+        "start_seconds": 154.0575,
+        "end_seconds": 154.37
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "typing",
+        "start_seconds": 154.37,
+        "end_seconds": 154.7075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 154.7075,
+        "end_seconds": 154.8075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "form.",
+        "start_seconds": 154.8075,
+        "end_seconds": 156.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 156.72,
+        "end_seconds": 156.8825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hashes",
+        "start_seconds": 156.8825,
+        "end_seconds": 157.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "cover",
+        "start_seconds": 157.445,
+        "end_seconds": 157.8075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "email",
+        "start_seconds": 157.8075,
+        "end_seconds": 158.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "addresses,",
+        "start_seconds": 158.27,
+        "end_seconds": 159.5075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "phone",
+        "start_seconds": 159.5075,
+        "end_seconds": 159.845
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "numbers,",
+        "start_seconds": 159.845,
+        "end_seconds": 160.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Social",
+        "start_seconds": 160.995,
+        "end_seconds": 161.42000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Security",
+        "start_seconds": 161.42000000000002,
+        "end_seconds": 161.945
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "numbers,",
+        "start_seconds": 161.945,
+        "end_seconds": 163.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "driver’s",
+        "start_seconds": 163.0325,
+        "end_seconds": 163.57
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "licenses,",
+        "start_seconds": 163.57,
+        "end_seconds": 164.8825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "passports",
+        "start_seconds": 164.8825,
+        "end_seconds": 165.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 165.895,
+        "end_seconds": 166.04500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "military",
+        "start_seconds": 166.04500000000002,
+        "end_seconds": 166.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "IDs,",
+        "start_seconds": 166.595,
+        "end_seconds": 168.2575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 168.2575,
+        "end_seconds": 168.395
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 168.395,
+        "end_seconds": 168.54500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "be",
+        "start_seconds": 168.54500000000002,
+        "end_seconds": 168.695
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "reversed",
+        "start_seconds": 168.695,
+        "end_seconds": 169.845
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "because",
+        "start_seconds": 169.845,
+        "end_seconds": 170.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 170.22,
+        "end_seconds": 170.3825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "identifier",
+        "start_seconds": 170.3825,
+        "end_seconds": 171.10750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "space",
+        "start_seconds": 171.10750000000002,
+        "end_seconds": 171.87
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 171.87,
+        "end_seconds": 172.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "small.",
+        "start_seconds": 172.0325,
+        "end_seconds": 173.98250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 173.98250000000002,
+        "end_seconds": 175.62
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 175.62,
+        "end_seconds": 175.82
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 175.82,
+        "end_seconds": 176.07
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 176.07,
+        "end_seconds": 177.79500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "attackers",
+        "start_seconds": 177.79500000000002,
+        "end_seconds": 178.52
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "could",
+        "start_seconds": 178.52,
+        "end_seconds": 178.695
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "re‑identify",
+        "start_seconds": 178.695,
+        "end_seconds": 179.73250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 179.73250000000002,
+        "end_seconds": 179.98250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "data",
+        "start_seconds": 179.98250000000002,
+        "end_seconds": 180.645
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "before",
+        "start_seconds": 180.645,
+        "end_seconds": 181.04500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 181.04500000000002,
+        "end_seconds": 181.195
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "application",
+        "start_seconds": 181.195,
+        "end_seconds": 182.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 182.22,
+        "end_seconds": 182.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "even",
+        "start_seconds": 182.47,
+        "end_seconds": 182.8825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "submitted.",
+        "start_seconds": 182.8825,
+        "end_seconds": 184.1325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "If",
+        "start_seconds": 184.565,
+        "end_seconds": 184.74
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you’re",
+        "start_seconds": 184.74,
+        "end_seconds": 184.89000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "applying",
+        "start_seconds": 184.89000000000001,
+        "end_seconds": 185.5275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 185.5275,
+        "end_seconds": 185.715
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 185.715,
+        "end_seconds": 185.82750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "loan",
+        "start_seconds": 185.82750000000001,
+        "end_seconds": 186.51500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 186.51500000000001,
+        "end_seconds": 186.665
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "account,",
+        "start_seconds": 186.665,
+        "end_seconds": 188.2525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "consider",
+        "start_seconds": 188.2525,
+        "end_seconds": 188.8775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "using",
+        "start_seconds": 188.8775,
+        "end_seconds": 189.365
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "disposable",
+        "start_seconds": 189.365,
+        "end_seconds": 190.1275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "details",
+        "start_seconds": 190.1275,
+        "end_seconds": 191.8025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 191.8025,
+        "end_seconds": 192.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 192.04,
+        "end_seconds": 192.1525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "different",
+        "start_seconds": 192.1525,
+        "end_seconds": 192.5525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "channel",
+        "start_seconds": 192.5525,
+        "end_seconds": 193.54
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 193.54,
+        "end_seconds": 193.665
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "protect",
+        "start_seconds": 193.665,
+        "end_seconds": 194.3025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "your",
+        "start_seconds": 194.3025,
+        "end_seconds": 194.4275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "information.",
+        "start_seconds": 194.4275,
+        "end_seconds": 195.815
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Next",
+        "start_seconds": 197.015,
+        "end_seconds": 197.64
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "on",
+        "start_seconds": 197.64,
+        "end_seconds": 197.80249999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "the",
+        "start_seconds": 197.80249999999998,
+        "end_seconds": 197.89
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "bulletin.",
+        "start_seconds": 197.89,
+        "end_seconds": 199.90249999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Chrome",
+        "start_seconds": 199.90249999999997,
+        "end_seconds": 200.48999999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "will",
+        "start_seconds": 200.48999999999998,
+        "end_seconds": 200.67749999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "stop",
+        "start_seconds": 200.67749999999998,
+        "end_seconds": 201.05249999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "trusting",
+        "start_seconds": 201.05249999999998,
+        "end_seconds": 201.665
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "ECDSA",
+        "start_seconds": 201.665,
+        "end_seconds": 203.815
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "P‑256",
+        "start_seconds": 201.665,
+        "end_seconds": 203.815
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "CA",
+        "start_seconds": 203.815,
+        "end_seconds": 204.27749999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "keys",
+        "start_seconds": 204.27749999999997,
+        "end_seconds": 205.5025
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "in",
+        "start_seconds": 205.5025,
+        "end_seconds": 205.69
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "March",
+        "start_seconds": 205.69,
+        "end_seconds": 208.64
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "2027.",
+        "start_seconds": 205.69,
+        "end_seconds": 209.315
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "The",
+        "start_seconds": 209.315,
+        "end_seconds": 209.4525
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Chrome",
+        "start_seconds": 209.4525,
+        "end_seconds": 209.94
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Security",
+        "start_seconds": 209.94,
+        "end_seconds": 210.55249999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Team",
+        "start_seconds": 210.55249999999998,
+        "end_seconds": 211.64
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "says",
+        "start_seconds": 211.64,
+        "end_seconds": 212.015
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "any",
+        "start_seconds": 212.015,
+        "end_seconds": 212.415
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "TLS",
+        "start_seconds": 212.415,
+        "end_seconds": 213.165
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "certificate",
+        "start_seconds": 213.165,
+        "end_seconds": 214.665
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "that",
+        "start_seconds": 214.665,
+        "end_seconds": 214.92749999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "chains",
+        "start_seconds": 214.92749999999998,
+        "end_seconds": 215.48999999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "to",
+        "start_seconds": 215.48999999999998,
+        "end_seconds": 215.61499999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "a",
+        "start_seconds": 215.61499999999998,
+        "end_seconds": 215.73999999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "CA",
+        "start_seconds": 215.73999999999998,
+        "end_seconds": 217.11499999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "using",
+        "start_seconds": 217.11499999999998,
+        "end_seconds": 217.64
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "the",
+        "start_seconds": 217.64,
+        "end_seconds": 217.79
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "secp256r1",
+        "start_seconds": 217.79,
+        "end_seconds": 220.8275
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "curve",
+        "start_seconds": 220.8275,
+        "end_seconds": 222.15249999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "will",
+        "start_seconds": 222.15249999999997,
+        "end_seconds": 222.315
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "be",
+        "start_seconds": 222.315,
+        "end_seconds": 222.4775
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "treated",
+        "start_seconds": 222.4775,
+        "end_seconds": 223.08999999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "as",
+        "start_seconds": 223.08999999999997,
+        "end_seconds": 223.33999999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "untrusted",
+        "start_seconds": 223.33999999999997,
+        "end_seconds": 224.7525
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "after",
+        "start_seconds": 224.7525,
+        "end_seconds": 225.2025
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "March",
+        "start_seconds": 225.2025,
+        "end_seconds": 225.73999999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "fifteen",
+        "start_seconds": 225.73999999999998,
+        "end_seconds": 226.665
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "2027.",
+        "start_seconds": 226.665,
+        "end_seconds": 228.42749999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Site",
+        "start_seconds": 228.935,
+        "end_seconds": 229.2225
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "operators",
+        "start_seconds": 229.2225,
+        "end_seconds": 229.98499999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "will",
+        "start_seconds": 229.98499999999999,
+        "end_seconds": 230.16
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "need",
+        "start_seconds": 230.16,
+        "end_seconds": 230.41
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "to",
+        "start_seconds": 230.41,
+        "end_seconds": 230.51
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "get",
+        "start_seconds": 230.51,
+        "end_seconds": 230.67249999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "a",
+        "start_seconds": 230.67249999999999,
+        "end_seconds": 230.76
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "new",
+        "start_seconds": 230.76,
+        "end_seconds": 230.95999999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "certificate",
+        "start_seconds": 230.95999999999998,
+        "end_seconds": 231.60999999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "from",
+        "start_seconds": 231.60999999999999,
+        "end_seconds": 231.7475
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "a",
+        "start_seconds": 231.7475,
+        "end_seconds": 231.8475
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "CA",
+        "start_seconds": 231.8475,
+        "end_seconds": 233.10999999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "with",
+        "start_seconds": 233.10999999999999,
+        "end_seconds": 233.35999999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "a",
+        "start_seconds": 233.35999999999999,
+        "end_seconds": 233.4725
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "non‑P‑256",
+        "start_seconds": 233.4725,
+        "end_seconds": 235.4725
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "key,",
+        "start_seconds": 235.4725,
+        "end_seconds": 236.885
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "preferably",
+        "start_seconds": 236.885,
+        "end_seconds": 237.56
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "CNSA",
+        "start_seconds": 237.56,
+        "end_seconds": 240.26
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "1.0",
+        "start_seconds": 237.56,
+        "end_seconds": 240.26
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "compliant,",
+        "start_seconds": 240.26,
+        "end_seconds": 241.9975
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "and",
+        "start_seconds": 241.9975,
+        "end_seconds": 242.135
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "are",
+        "start_seconds": 242.135,
+        "end_seconds": 242.29749999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "urged",
+        "start_seconds": 242.29749999999999,
+        "end_seconds": 242.8225
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "to",
+        "start_seconds": 242.8225,
+        "end_seconds": 242.95999999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "move",
+        "start_seconds": 242.95999999999998,
+        "end_seconds": 243.2475
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "server",
+        "start_seconds": 243.2475,
+        "end_seconds": 243.67249999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "keys",
+        "start_seconds": 243.67249999999999,
+        "end_seconds": 244.92249999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "to",
+        "start_seconds": 244.92249999999999,
+        "end_seconds": 245.08499999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "hybrid",
+        "start_seconds": 245.08499999999998,
+        "end_seconds": 245.7475
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "ML‑KEM",
+        "start_seconds": 245.7475,
+        "end_seconds": 247.58499999999998
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "(X25519MLKEM768)",
+        "start_seconds": 247.58499999999998,
+        "end_seconds": 254.29749999999999
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "for",
+        "start_seconds": 254.29749999999999,
+        "end_seconds": 254.4725
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "post‑quantum",
+        "start_seconds": 254.4725,
+        "end_seconds": 255.51
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "resilience.",
+        "start_seconds": 255.51,
+        "end_seconds": 257.47249999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "If",
+        "start_seconds": 257.47249999999997,
+        "end_seconds": 257.685
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "you",
+        "start_seconds": 257.685,
+        "end_seconds": 257.78499999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "don’t",
+        "start_seconds": 257.78499999999997,
+        "end_seconds": 258.0725
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "update,",
+        "start_seconds": 258.0725,
+        "end_seconds": 259.385
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Chrome",
+        "start_seconds": 259.385,
+        "end_seconds": 259.90999999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "will",
+        "start_seconds": 259.90999999999997,
+        "end_seconds": 260.11
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "show",
+        "start_seconds": 260.11,
+        "end_seconds": 260.435
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "a",
+        "start_seconds": 260.435,
+        "end_seconds": 260.5725
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "full‑page",
+        "start_seconds": 260.5725,
+        "end_seconds": 261.4475
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "warning",
+        "start_seconds": 261.4475,
+        "end_seconds": 262.51
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "and",
+        "start_seconds": 262.51,
+        "end_seconds": 262.65999999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "block",
+        "start_seconds": 262.65999999999997,
+        "end_seconds": 263.01
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "access",
+        "start_seconds": 263.01,
+        "end_seconds": 263.84749999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "for",
+        "start_seconds": 263.84749999999997,
+        "end_seconds": 264.01
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "its",
+        "start_seconds": 264.01,
+        "end_seconds": 264.21
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "users.",
+        "start_seconds": 264.21,
+        "end_seconds": 265.40999999999997
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "The",
+        "start_seconds": 265.855,
+        "end_seconds": 265.93
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "practical",
+        "start_seconds": 265.93,
+        "end_seconds": 266.505
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "takeaway:",
+        "start_seconds": 266.505,
+        "end_seconds": 268.355
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "update",
+        "start_seconds": 268.355,
+        "end_seconds": 268.955
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "your",
+        "start_seconds": 268.955,
+        "end_seconds": 269.105
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "certificate",
+        "start_seconds": 269.105,
+        "end_seconds": 269.7425
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "chain",
+        "start_seconds": 269.7425,
+        "end_seconds": 270.8925
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "before",
+        "start_seconds": 270.8925,
+        "end_seconds": 271.33
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "the",
+        "start_seconds": 271.33,
+        "end_seconds": 271.4675
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "deadline",
+        "start_seconds": 271.4675,
+        "end_seconds": 272.33
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "or",
+        "start_seconds": 272.33,
+        "end_seconds": 272.5175
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "risk",
+        "start_seconds": 272.5175,
+        "end_seconds": 273.7425
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "losing",
+        "start_seconds": 273.7425,
+        "end_seconds": 274.2175
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "traffic",
+        "start_seconds": 274.2175,
+        "end_seconds": 275.105
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "from",
+        "start_seconds": 275.105,
+        "end_seconds": 275.355
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "Chrome",
+        "start_seconds": 275.355,
+        "end_seconds": 275.73
+      },
+      {
+        "segment_id": "chrome-ecdsa-p256-deprecation",
+        "text": "browsers.",
+        "start_seconds": 275.73,
+        "end_seconds": 277.105
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "And",
+        "start_seconds": 278.28000000000003,
+        "end_seconds": 278.46750000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "finally,",
+        "start_seconds": 278.46750000000003,
+        "end_seconds": 279.40500000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "our",
+        "start_seconds": 279.40500000000003,
+        "end_seconds": 279.58
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "last",
+        "start_seconds": 279.58,
+        "end_seconds": 279.93
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "story.",
+        "start_seconds": 279.93,
+        "end_seconds": 281.7425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "CleanYourTV",
+        "start_seconds": 281.7425,
+        "end_seconds": 282.98
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "is",
+        "start_seconds": 282.98,
+        "end_seconds": 283.1425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "an",
+        "start_seconds": 283.1425,
+        "end_seconds": 283.2925
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "open‑source",
+        "start_seconds": 283.2925,
+        "end_seconds": 284.055
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "script",
+        "start_seconds": 284.055,
+        "end_seconds": 285.0675
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "that",
+        "start_seconds": 285.0675,
+        "end_seconds": 285.28000000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "lets",
+        "start_seconds": 285.28000000000003,
+        "end_seconds": 285.555
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "you",
+        "start_seconds": 285.555,
+        "end_seconds": 285.68
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "replace",
+        "start_seconds": 285.68,
+        "end_seconds": 286.23
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "the",
+        "start_seconds": 286.23,
+        "end_seconds": 286.33
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "stock",
+        "start_seconds": 286.33,
+        "end_seconds": 286.68
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "launcher",
+        "start_seconds": 286.68,
+        "end_seconds": 287.2925
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "on",
+        "start_seconds": 287.2925,
+        "end_seconds": 287.5175
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "Android",
+        "start_seconds": 287.5175,
+        "end_seconds": 288.0425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "TV",
+        "start_seconds": 288.0425,
+        "end_seconds": 289.23
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "and",
+        "start_seconds": 289.23,
+        "end_seconds": 289.4425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "Google",
+        "start_seconds": 289.4425,
+        "end_seconds": 289.8175
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "TV",
+        "start_seconds": 289.8175,
+        "end_seconds": 291.355
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "and",
+        "start_seconds": 291.355,
+        "end_seconds": 291.8175
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "yank",
+        "start_seconds": 291.8175,
+        "end_seconds": 292.15500000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "out",
+        "start_seconds": 292.15500000000003,
+        "end_seconds": 292.38
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "a",
+        "start_seconds": 292.38,
+        "end_seconds": 292.4925
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "curated",
+        "start_seconds": 292.4925,
+        "end_seconds": 293.08
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "set",
+        "start_seconds": 293.08,
+        "end_seconds": 293.855
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "of",
+        "start_seconds": 293.855,
+        "end_seconds": 294.0425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "Google‑owned",
+        "start_seconds": 294.0425,
+        "end_seconds": 294.755
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "packages.",
+        "start_seconds": 294.755,
+        "end_seconds": 296.9425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "It",
+        "start_seconds": 296.9425,
+        "end_seconds": 297.1425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "talks",
+        "start_seconds": 297.1425,
+        "end_seconds": 297.555
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "to",
+        "start_seconds": 297.555,
+        "end_seconds": 297.65500000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "the",
+        "start_seconds": 297.65500000000003,
+        "end_seconds": 297.755
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "box",
+        "start_seconds": 297.755,
+        "end_seconds": 298.5675
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "over",
+        "start_seconds": 298.5675,
+        "end_seconds": 298.83
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "network",
+        "start_seconds": 298.83,
+        "end_seconds": 299.355
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "ADB",
+        "start_seconds": 299.355,
+        "end_seconds": 300.6925
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "on",
+        "start_seconds": 300.6925,
+        "end_seconds": 300.8675
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "the",
+        "start_seconds": 300.8675,
+        "end_seconds": 300.955
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "default",
+        "start_seconds": 300.955,
+        "end_seconds": 301.40500000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "port",
+        "start_seconds": 301.40500000000003,
+        "end_seconds": 301.96750000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "five",
+        "start_seconds": 301.96750000000003,
+        "end_seconds": 302.3675
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "five",
+        "start_seconds": 302.3675,
+        "end_seconds": 302.7925
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "five",
+        "start_seconds": 302.7925,
+        "end_seconds": 303.1425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "five,",
+        "start_seconds": 303.1425,
+        "end_seconds": 304.6675
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "or",
+        "start_seconds": 304.6675,
+        "end_seconds": 304.805
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "you",
+        "start_seconds": 304.805,
+        "end_seconds": 304.93
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "can",
+        "start_seconds": 304.93,
+        "end_seconds": 305.13
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "point",
+        "start_seconds": 305.13,
+        "end_seconds": 305.48
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "it",
+        "start_seconds": 305.48,
+        "end_seconds": 305.90500000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "at",
+        "start_seconds": 305.90500000000003,
+        "end_seconds": 306.0175
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "a",
+        "start_seconds": 306.0175,
+        "end_seconds": 306.08
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "custom",
+        "start_seconds": 306.08,
+        "end_seconds": 306.505
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "port,",
+        "start_seconds": 306.505,
+        "end_seconds": 308.0425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "and",
+        "start_seconds": 308.0425,
+        "end_seconds": 308.1675
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "it",
+        "start_seconds": 308.1675,
+        "end_seconds": 308.255
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "even",
+        "start_seconds": 308.255,
+        "end_seconds": 308.58
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "falls",
+        "start_seconds": 308.58,
+        "end_seconds": 308.9925
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "back",
+        "start_seconds": 308.9925,
+        "end_seconds": 309.73
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "to",
+        "start_seconds": 309.73,
+        "end_seconds": 309.88
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "base‑64",
+        "start_seconds": 309.88,
+        "end_seconds": 311.18
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "chunk",
+        "start_seconds": 311.18,
+        "end_seconds": 311.505
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "transfers",
+        "start_seconds": 311.505,
+        "end_seconds": 312.555
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "for",
+        "start_seconds": 312.555,
+        "end_seconds": 312.705
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "big",
+        "start_seconds": 312.705,
+        "end_seconds": 312.9425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "files.",
+        "start_seconds": 312.9425,
+        "end_seconds": 314.1925
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "After",
+        "start_seconds": 314.65,
+        "end_seconds": 314.97499999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "a",
+        "start_seconds": 314.97499999999997,
+        "end_seconds": 315.075
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "reboot",
+        "start_seconds": 315.075,
+        "end_seconds": 315.79999999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "it",
+        "start_seconds": 315.79999999999995,
+        "end_seconds": 315.95
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "can",
+        "start_seconds": 315.95,
+        "end_seconds": 316.16249999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "close",
+        "start_seconds": 316.16249999999997,
+        "end_seconds": 316.59999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "the",
+        "start_seconds": 316.59999999999997,
+        "end_seconds": 316.7625
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "ADB",
+        "start_seconds": 316.7625,
+        "end_seconds": 317.29999999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "port",
+        "start_seconds": 317.29999999999995,
+        "end_seconds": 317.59999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "for",
+        "start_seconds": 317.59999999999997,
+        "end_seconds": 317.73749999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "you,",
+        "start_seconds": 317.73749999999995,
+        "end_seconds": 319.17499999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "so",
+        "start_seconds": 319.17499999999995,
+        "end_seconds": 319.34999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "you",
+        "start_seconds": 319.34999999999997,
+        "end_seconds": 319.45
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "don’t",
+        "start_seconds": 319.45,
+        "end_seconds": 319.7
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "leave",
+        "start_seconds": 319.7,
+        "end_seconds": 320
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "a",
+        "start_seconds": 320,
+        "end_seconds": 320.11249999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "plaintext",
+        "start_seconds": 320.11249999999995,
+        "end_seconds": 321.09999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "debugging",
+        "start_seconds": 321.09999999999997,
+        "end_seconds": 321.67499999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "interface",
+        "start_seconds": 321.67499999999995,
+        "end_seconds": 322.73749999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "hanging",
+        "start_seconds": 322.73749999999995,
+        "end_seconds": 323.125
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "around.",
+        "start_seconds": 323.125,
+        "end_seconds": 325.23749999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "Here’s",
+        "start_seconds": 325.23749999999995,
+        "end_seconds": 326.95
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "why",
+        "start_seconds": 326.95,
+        "end_seconds": 327.15
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "that",
+        "start_seconds": 327.15,
+        "end_seconds": 327.42499999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "matters:",
+        "start_seconds": 327.42499999999995,
+        "end_seconds": 329.34999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "you",
+        "start_seconds": 329.34999999999997,
+        "end_seconds": 329.525
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "can",
+        "start_seconds": 329.525,
+        "end_seconds": 329.72499999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "harden",
+        "start_seconds": 329.72499999999997,
+        "end_seconds": 330.09999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "a",
+        "start_seconds": 330.09999999999997,
+        "end_seconds": 330.2125
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "TV’s",
+        "start_seconds": 330.2125,
+        "end_seconds": 330.84999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "software",
+        "start_seconds": 330.84999999999997,
+        "end_seconds": 331.4375
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "surface",
+        "start_seconds": 331.4375,
+        "end_seconds": 332.5125
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "quickly",
+        "start_seconds": 332.5125,
+        "end_seconds": 333.7
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "without",
+        "start_seconds": 333.7,
+        "end_seconds": 334.125
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "rebuilding",
+        "start_seconds": 334.125,
+        "end_seconds": 334.7125
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "firmware,",
+        "start_seconds": 334.7125,
+        "end_seconds": 336.53749999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "but",
+        "start_seconds": 336.53749999999997,
+        "end_seconds": 336.7
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "you",
+        "start_seconds": 336.7,
+        "end_seconds": 336.875
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "still",
+        "start_seconds": 336.875,
+        "end_seconds": 337.25
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "need",
+        "start_seconds": 337.25,
+        "end_seconds": 337.61249999999995
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "to",
+        "start_seconds": 337.61249999999995,
+        "end_seconds": 337.72499999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "make",
+        "start_seconds": 337.72499999999997,
+        "end_seconds": 337.9625
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "sure",
+        "start_seconds": 337.9625,
+        "end_seconds": 338.4375
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "ADB",
+        "start_seconds": 338.4375,
+        "end_seconds": 339.45
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "is",
+        "start_seconds": 339.45,
+        "end_seconds": 339.6375
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "reachable",
+        "start_seconds": 339.6375,
+        "end_seconds": 340.8375
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "and",
+        "start_seconds": 340.8375,
+        "end_seconds": 341.0875
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "shut",
+        "start_seconds": 341.0875,
+        "end_seconds": 341.375
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "the",
+        "start_seconds": 341.375,
+        "end_seconds": 341.47499999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "port",
+        "start_seconds": 341.47499999999997,
+        "end_seconds": 341.78749999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "afterward.",
+        "start_seconds": 341.78749999999997,
+        "end_seconds": 343.09999999999997
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "And",
+        "start_seconds": 344.27500000000003,
+        "end_seconds": 344.425
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "that's",
+        "start_seconds": 344.425,
+        "end_seconds": 344.725
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "your",
+        "start_seconds": 344.725,
+        "end_seconds": 344.8875
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "Daywire",
+        "start_seconds": 344.8875,
+        "end_seconds": 345.35
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "briefing.",
+        "start_seconds": 345.35,
+        "end_seconds": 347.075
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "You'll",
+        "start_seconds": 347.075,
+        "end_seconds": 347.33750000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "find",
+        "start_seconds": 347.33750000000003,
+        "end_seconds": 347.725
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "the",
+        "start_seconds": 347.725,
+        "end_seconds": 347.875
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "full",
+        "start_seconds": 347.875,
+        "end_seconds": 348.21250000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "stories",
+        "start_seconds": 348.21250000000003,
+        "end_seconds": 348.9125
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "and",
+        "start_seconds": 348.9125,
+        "end_seconds": 349.08750000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "sources",
+        "start_seconds": 349.08750000000003,
+        "end_seconds": 350.15000000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "in",
+        "start_seconds": 350.15000000000003,
+        "end_seconds": 350.325
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "today's",
+        "start_seconds": 350.325,
+        "end_seconds": 350.83750000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "newspaper.",
+        "start_seconds": 350.83750000000003,
+        "end_seconds": 352.71250000000003
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "Thanks",
+        "start_seconds": 352.71250000000003,
+        "end_seconds": 353.175
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "for",
+        "start_seconds": 353.175,
+        "end_seconds": 353.3
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "listening.",
+        "start_seconds": 353.3,
+        "end_seconds": 354.875
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "Take",
+        "start_seconds": 354.875,
+        "end_seconds": 355.2375
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "care,",
+        "start_seconds": 355.2375,
+        "end_seconds": 356.0625
+      },
+      {
+        "segment_id": "cleanyourtv-debloat-tool-segment",
+        "text": "everyone.",
+        "start_seconds": 356.0625,
+        "end_seconds": 357.27500000000003
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
