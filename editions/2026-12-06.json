@@ -1,0 +1,3606 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-06T08:08:39.682907909Z",
+  "coverage": {
+    "from": "2026-12-05T06:00:00+05:30",
+    "until": "2026-12-06T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-094af780ed817171"
+    ],
+    "candidate_count": 37,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Crypto Flaws and Platform Lockdowns",
+    "introduction": "Researchers at OpenAI and Anthropic have uncovered deep mathematical weaknesses in widely deployed internet cryptography, prompting an accelerated shift toward post‑quantum algorithms. Meanwhile, Google’s Play Integrity API is now blocking apps on custom Android ROMs like GrapheneOS, raising new hurdles for privacy‑focused users and developers.",
+    "articles": [
+      {
+        "id": "paid-boost-x-viral-launches",
+        "section": "AI",
+        "headline": "Agencies can buy $100K‑plus boosts to seed AI product launches on X",
+        "summary": "Doomers AI charges upwards of $100 000 to seed AI startup announcements on X, turning cash into top‑of‑feed visibility.",
+        "paragraphs": [
+          "A recent Hacker News discussion uncovered how four AI product launches – TypeSafe AI (Jev), Griffin’s Tavus, Tacit, and Truffle – all appeared at the top of X feeds after a coordinated push by Doomers AI. The agency’s pricing guide, linked in the thread, shows that a single “organic” buzz campaign can cost between $100 000 and $200 000, depending on the number of seeded accounts and supplemental video production.",
+          "According to the Doomers AI launch page for TypeSafe AI, the post was seeded to 80‑100 accounts within the first hour. The agency bills a few hundred to a few thousand dollars per seeded post, plus an agency fee, to achieve the headline placement. The model relies on buying reach from accounts that the target audience already follows, sidestepping X Premium’s ad‑free environment and the limited organic reach of small accounts.",
+          "For AI startups with modest marketing budgets, the cost structure means that genuine viral traction may be purchasable rather than earned. Readers should treat any top‑of‑feed AI announcement on X with a healthy dose of skepticism, especially when the sponsor’s name appears on the agency’s client list."
+        ],
+        "implication": "The practice shows that X‑based AI buzz can be bought, so engineers evaluating product hype should verify organic engagement before assuming market traction.",
+        "source_ids": [
+          "source-b6aed71105f8cbd0"
+        ]
+      },
+      {
+        "id": "openai-anthropic-cryptography-weaknesses-2026",
+        "section": "Security",
+        "headline": "OpenAI and Anthropic flag longstanding cryptographic math flaws",
+        "summary": "Researchers at OpenAI and Anthropic discovered inherent mathematical weaknesses in current internet‑protecting cryptography and are accelerating migration to post‑quantum standards.",
+        "paragraphs": [
+          "While testing unreleased models, teams at both labs identified weaknesses in the underlying mathematics of widely used cryptographic schemes. The flaws have existed for years, do not affect NIST’s post‑quantum standards, and pose no immediate public risk, according to a joint statement released on December 5, 2026.",
+          "Both companies say they will bring forward their internal migration to post‑quantum cryptography, moving critical systems to the new standards in the first half of 2027. They have restricted access to the findings, tightened model safeguards, and are working with the U.S. government and the NSA on a coordinated response."
+        ],
+        "implication": "Engineers should expect accelerated deprecation of legacy algorithms in OpenAI and Anthropic services and plan to adopt post‑quantum primitives well before 2027 to stay compatible.",
+        "source_ids": [
+          "source-4f74d0be62886077",
+          "source-4dc1b7a8c0508de0"
+        ]
+      },
+      {
+        "id": "play-integrity-grapheneos-lockout",
+        "section": "Security",
+        "headline": "Google Play Integrity blocks GrapheneOS apps on Android 13+ devices",
+        "summary": "The Play Integrity API now rejects apps on custom Android ROMs such as GrapheneOS, affecting users of those OSes and developers relying on the API.",
+        "paragraphs": [
+          "Google’s Play Integrity API requires devices to present a Google‑certified integrity tier—MEETS_DEVICE_INTEGRITY or MEETS_STRONG_INTEGRITY—available only on Android 13 and later. Because the tier depends on Google’s device certification, any app that checks for these tiers will refuse to run on alternative operating systems that lack Google Mobile Services (GMS).",
+          "In late 2026, owners of GrapheneOS reported that Volkswagen’s official car‑control app stopped working, with the vendor citing “supported operating system versions” and a reliance on “security‑relevant system components and certified Android standards.” GrapheneOS notes that the same restriction could be avoided by using the standard Android hardware attestation API and whitelisting its release keys, a method it claims is stronger than Play Integrity."
+        ],
+        "implication": "Developers who depend on Play Integrity must either drop support for custom ROMs or switch to the hardware attestation API to maintain compatibility with privacy‑focused Android builds.",
+        "source_ids": [
+          "source-db4ff40ee9788d83"
+        ]
+      },
+      {
+        "id": "ssrf-metadata-leak-preview-service",
+        "section": "Security",
+        "headline": "Preview service SSRF can reach EC2 metadata endpoint",
+        "summary": "A document‑preview microservice that fetches user‑supplied URLs on EC2 can be abused to contact 169.254.169.254 and expose the instance’s IAM role credentials.",
+        "paragraphs": [
+          "The red‑team report shows the service’s server‑side request forgery (SSRF) lets an attacker supply a URL that resolves to the link‑local metadata address. The evidence advises checking CloudTrail for role sessions that originate outside the VPC and inspecting the service’s own logs for any fetch that contacted 169.254.0.0/16, since missing IP logging would itself be a gap."
+        ],
+        "implication": "Operators should verify egress controls block metadata‑service traffic and add logging of destination IPs to detect SSRF attempts before credentials can be exfiltrated.",
+        "source_ids": [
+          "source-ff9b767423a0040d"
+        ]
+      },
+      {
+        "id": "p256-security-reassessment-2026",
+        "section": "Security",
+        "headline": "P‑256 security may be far lower than 128‑bit claims",
+        "summary": "A Hacker News discussion cites emerging AI‑driven analysis that suggests the widely used P‑256 elliptic curve could provide only about 64 bits of security.",
+        "paragraphs": [
+          "The post, dated December 4 2026, reports that researchers using AI models (including internal OpenAI tools) have modeled attacks that effectively halve P‑256’s security margin, reducing the work factor from 2^128 to roughly 2^64. The author stresses the lack of a public paper and notes the uncertainty about whether the same weakness applies to other curves such as Curve25519, FROST, VOPRFs, VRFs, BLS signatures, or pairings."
+        ],
+        "implication": "Engineers relying on P‑256 for long‑term confidentiality should reassess threat models and consider migrating to post‑quantum schemes like ML‑KEM or ML‑DSA, especially for assets requiring more than 64‑bit security.",
+        "source_ids": [
+          "source-a8aec6065c8a02ef"
+        ]
+      },
+      {
+        "id": "router-tailscale-backdoor-2026",
+        "section": "Security",
+        "headline": "Second‑hand 5G router ships with persistent Tailscale backdoor",
+        "summary": "A used OpenWrt‑based 5G router was found pre‑configured as a Tailscale exit node that retained its settings across factory reset, exposing the buyer’s LAN to the original owner.",
+        "paragraphs": [
+          "The author bought a second‑hand router in late November 2026 and discovered a live Tailscale interface (tailscale0) advertising the home subnet 192.168.1.0/24. The Tailscale client is baked into the read‑only rootfs, so a factory reset only clears the writable overlay; the backdoor persists. Network traffic was limited to a brief 44‑minute window after reboot, but the INPUT chain’s first rule forwards all tailscale0 traffic, giving the original tailnet owner root‑level access to any Wi‑Fi client."
+        ],
+        "implication": "Buyers of used OpenWrt devices should verify and fully erase any pre‑installed VPN clients, as embedded software can survive resets and grant remote control of the local network.",
+        "source_ids": [
+          "source-0ae80a4bb91aafbd"
+        ]
+      },
+      {
+        "id": "undici-security-patch-2026",
+        "section": "Security",
+        "headline": "undici patches cache disclosure and DoS bugs",
+        "summary": "Versions 7.30.4 and 8.14.1 of the Node.js HTTP client undici close two vulnerabilities: cross‑user cache leakage via mismatched ETag revalidation and a denial‑of‑service crash in dump‑retry interceptors.",
+        "paragraphs": [
+          "The cache issue (CVE‑2026‑129981) affected shared‑cache stores from 7.17.0 through the vulnerable range and could expose one caller’s response body to another when a background 304 response carried a different ETag; the fix adds a validator check before reusing the body. The DoS flaw (CVE‑2026‑135194) impacted 7.29.1–7.30.3 and 8.10.2–8.14.0 when dump() and retry() interceptors were combined, allowing a malformed response to crash the process; the patch ensures the retry handler tolerates undefined abort reasons. Both issues are resolved in undici 7.30.4 and 8.14.1."
+        ],
+        "implication": "Projects that rely on shared caches or use dump and retry interceptors must upgrade to the patched releases or adjust their interceptor composition to avoid exposure and crashes.",
+        "source_ids": [
+          "source-d5535a20f9787fcd",
+          "source-5d9193bc6ddc11ef"
+        ]
+      },
+      {
+        "id": "colmena-0-6-0-release",
+        "section": "Tools",
+        "headline": "Colmena 0.6.0 released with bug fixes and legacy code removal",
+        "summary": "The NixOS deployment tool Colmena reaches version 0.6.0, focusing on stability and cleaning out old code paths.",
+        "paragraphs": [
+          "Version 0.6.0 of Colmena, the community‑maintained NixOS deployment utility, arrives with a batch of bug fixes and the removal of legacy code paths. The maintainers note they will remain on the 0.6.x series for the foreseeable future and expect all forthcoming changes to stay fully backward compatible, meaning existing deployment configurations should continue to work without modification."
+        ],
+        "implication": "Operators can upgrade to 0.6.0 confidently, gaining a cleaner code base while retaining compatibility with their current Colmena setups.",
+        "source_ids": [
+          "source-0fbb58f7bfd97de3"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "paid-boost-x-mechanism",
+        "title": "How paid seeding rigs X feeds for AI launches",
+        "paragraphs": [
+          "The evidence shows that agencies like Doomers AI can purchase reach by posting a launch announcement to dozens of pre‑selected accounts that already follow the target audience. By paying a few hundred to a few thousand dollars per seeded post and adding an agency fee, they can flood the top of X feeds within an hour, bypassing the limited organic reach of small accounts and the ad‑free environment of X Premium.",
+          "Because the cost is essentially a per‑post fee multiplied by the number of seeded accounts, the total spend quickly reaches six‑figure amounts. This creates the illusion of organic buzz, but the underlying mechanism is simply cash‑driven amplification rather than genuine user interest."
+        ],
+        "example": "For the TypeSafe AI launch, Doomers AI seeded the post to 80‑100 accounts in the first hour, and the agency’s pricing guide notes that a campaign of this scale costs at least $100 K.",
+        "takeaway": "When you see an AI product launch dominating X feeds, consider that the visibility may be bought; verify engagement through independent metrics before treating the hype as market validation.",
+        "article_ids": [
+          "paid-boost-x-viral-launches"
+        ],
+        "source_ids": [
+          "source-b6aed71105f8cbd0"
+        ]
+      },
+      {
+        "id": "proactive-crypto-migration-lesson-2026",
+        "title": "Why early cryptographic testing drives post‑quantum migration",
+        "paragraphs": [
+          "When unreleased AI models are evaluated, they can inadvertently expose mathematical flaws in the cryptographic algorithms that protect internet traffic. OpenAI and Anthropic discovered that some widely‑deployed schemes contain weaknesses that have existed for years, even though the flaws do not affect NIST’s post‑quantum standards. By surfacing these issues before product release, the labs gave defenders a window to act and avoided a sudden public‑facing crisis.",
+          "The joint statement explains that both companies will accelerate their internal migration to post‑quantum primitives, moving critical systems to the new standards in the first half of 2027. This proactive shift illustrates a core security principle: treat cryptographic components as evolving assets and schedule upgrades well ahead of any external deadline."
+        ],
+        "example": "Imagine a web service that still uses RSA‑2048 for TLS. If an AI model can generate novel factorisation attacks, the service could be compromised. By testing the model early, the provider discovers the risk and switches to a lattice‑based post‑quantum key exchange months before the vulnerability becomes exploitable.",
+        "takeaway": "Regularly stress‑test your cryptography with emerging tools and plan migration to post‑quantum algorithms well before external pressures force a rushed change.",
+        "article_ids": [
+          "openai-anthropic-cryptography-weaknesses-2026"
+        ],
+        "source_ids": [
+          "source-4f74d0be62886077",
+          "source-4dc1b7a8c0508de0"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-paid-boost-x-mechanism-1",
+        "lesson_id": "paid-boost-x-mechanism",
+        "prompt": "What is the primary factor that allows agencies to dominate X feeds during an AI launch?",
+        "options": [
+          "Organic virality from small accounts",
+          "Cash‑driven amplification via paid seeded posts",
+          "Algorithmic promotion of verified accounts",
+          "Exclusive access to X Premium ad slots"
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that agencies purchase reach by paying a fee per seeded post, flooding X feeds with cash‑driven amplification rather than relying on organic virality."
+      },
+      {
+        "id": "quiz-1-paid-boost-x-mechanism-2",
+        "lesson_id": "paid-boost-x-mechanism",
+        "prompt": "According to the evidence, why does a paid‑seeding campaign quickly reach six‑figure spending?",
+        "options": [
+          "Because each seeded post costs a few hundred to a few thousand dollars and the fee is multiplied by many accounts",
+          "Because X charges a premium fee for every impression on the platform",
+          "Because agencies must also pay for X Premium subscriptions for each account",
+          "Because the platform imposes a per‑hour surcharge on high‑traffic posts"
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that the cost is a per‑post fee multiplied by the number of seeded accounts, causing total spend to climb into six figures."
+      },
+      {
+        "id": "quiz-1-paid-boost-x-mechanism-3",
+        "lesson_id": "paid-boost-x-mechanism",
+        "prompt": "What verification step does the lesson recommend when an AI product launch appears to dominate X feeds?",
+        "options": [
+          "Check the number of likes on the original post",
+          "Confirm engagement through independent metrics before treating the hype as market validation",
+          "Contact the agency that posted the content for proof of authenticity",
+          "Assume the visibility reflects genuine user interest because X does not allow paid promotion"
+        ],
+        "answer": 1,
+        "explanation": "The takeaway advises verifying engagement with independent metrics to avoid mistaking bought visibility for real market validation."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "proactive-crypto-migration-lesson-2026",
+        "prompt": "According to the lesson, why does early testing of unreleased AI models help organizations avoid a sudden cryptographic crisis?",
+        "options": [
+          "It reveals existing weaknesses in widely‑deployed algorithms before they are exploited in the wild.",
+          "It forces immediate compliance with NIST post‑quantum standards.",
+          "It eliminates the need for any future cryptographic upgrades.",
+          "It proves that current algorithms are immune to quantum attacks."
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that early AI model evaluation can expose mathematical flaws in existing cryptographic schemes, giving defenders a window to act and preventing a sudden public‑facing crisis."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "proactive-crypto-migration-lesson-2026",
+        "prompt": "What core security principle is illustrated by OpenAI and Anthropic’s decision to move critical systems to post‑quantum primitives in the first half of 2027?",
+        "options": [
+          "Treat cryptographic components as static assets that never need updating.",
+          "Schedule cryptographic upgrades only after a public vulnerability is disclosed.",
+          "Treat cryptographic components as evolving assets and plan upgrades ahead of external deadlines.",
+          "Rely exclusively on NIST’s current standards without considering emerging threats."
+        ],
+        "answer": 2,
+        "explanation": "The lesson highlights that the proactive shift demonstrates the principle of treating cryptographic components as evolving assets and scheduling upgrades well before any external deadline."
+      }
+    ],
+    "segments": [
+      {
+        "id": "ai-boosts-x-cost",
+        "title": "AI Boosts on X Can Cost Six Figures",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December six, two thousand twenty six.\n\nWe begin with our lead story. Agencies are selling six‑figure boosts to push AI product launches to the top of X feeds.\nA Hacker News thread revealed that Doomers AI charged between one hundred thousand and two hundred thousand dollars to seed announcements for four startups, seeding each post to dozens of accounts and adding video production.\nThe model buys reach from accounts the target audience already follows, sidestepping X Premium’s ad‑free environment.\nHere's why that matters: any top‑of‑feed AI announcement may be purchased, so engineers should verify organic engagement before taking hype at face value.",
+        "article_ids": [
+          "paid-boost-x-viral-launches"
+        ]
+      },
+      {
+        "id": "openai-anthropic-crypto-flag-2026",
+        "title": "OpenAI, Anthropic flag cryptography flaws",
+        "text": "Next on the bulletin. OpenAI and Anthropic flag longstanding cryptographic math flaws.\n\nWhile testing unreleased models, researchers at both labs uncovered weaknesses in the mathematics behind widely used internet‑protecting schemes. The problems have been around for years, don’t touch NIST’s post‑quantum standards, and pose no immediate public risk, the joint statement said on December five, twenty twenty six. Both companies will fast‑track moving critical systems to post‑quantum cryptography in the first half of twenty twenty seven. Here’s why that matters: engineers should start planning for legacy algorithm deprecation now to stay compatible.",
+        "article_ids": [
+          "openai-anthropic-cryptography-weaknesses-2026"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Play Integrity blocks GrapheneOS apps",
+        "text": "Turning to our next story. Google’s Play Integrity API now blocks apps on custom Android ROMs like GrapheneOS for devices running Android thirteen or newer. The API only accepts a Google‑certified integrity tier, so any app that checks those tiers will refuse to launch on systems without Google Mobile Services. In late twenty twenty‑six, GrapheneOS users saw Volkswagen’s car‑control app stop working because the vendor required those certified tiers. Developers can avoid the lock‑out by switching to the standard Android hardware attestation API and whitelisting their release keys, which GrapheneOS says is even stronger. Here’s the takeaway: if your app relies on Play Integrity, you’ll need to either drop support for custom ROMs or migrate to hardware attestation to keep privacy‑focused users happy.",
+        "article_ids": [
+          "play-integrity-grapheneos-lockout"
+        ]
+      },
+      {
+        "id": "ssrf-metadata-leak-preview-service-segment",
+        "title": "Preview service SSRF can reach EC2 metadata",
+        "text": "Next on the bulletin. A document‑preview microservice on EC2 lets attackers feed it a URL that points at the link‑local metadata address, 169 dot 254 dot 169 dot 254. That server‑side request forgery can pull the instance’s IAM role credentials right out of the metadata service. Here’s why that matters: if your egress rules don’t block that address, you could leak privileged tokens. Operators should lock down outbound traffic to the metadata endpoint and start logging destination IPs so any suspicious fetch shows up in CloudTrail.\n",
+        "article_ids": [
+          "ssrf-metadata-leak-preview-service"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "P‑256 security may be far lower than 128‑bit claims",
+        "text": "And finally, our last story. P‑256’s security could be only about sixty‑four bits, not the touted one‑hundred‑twenty‑eight.\nResearchers using AI models, including internal OpenAI tools, say they’ve simulated attacks that cut the work factor from two to the one‑twenty‑eight down to roughly two to the sixty‑four. The post, dated December four, 2026, notes there’s no public paper yet and it’s unclear if the same weakness hits other curves like Curve25519 or BLS signatures. Here’s why that matters: anyone banking on P‑256 for long‑term confidentiality should rethink their threat model and look at post‑quantum options such as ML‑KEM or ML‑DSA.\n\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "p256-security-reassessment-2026"
+        ]
+      }
+    ],
+    "artwork_brief": "A split‑screen illustration: on the left, a stylized lattice of elliptic curves cracking open to reveal a glowing quantum key; on the right, a locked Android robot silhouette with a red barrier, symbolizing the Play Integrity block."
+  },
+  "sources": [
+    {
+      "id": "source-d5535a20f9787fcd",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-129981: undici vulnerable to cross-user cache disclosure via mismatched-ETag 304 revalidation",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-qpmw-hmf2-3j36",
+      "published_at": "2026-12-05T10:22:44Z",
+      "discovered_at": "2026-12-06T07:54:54.967622623Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-b6aed71105f8cbd0",
+      "name": "Hacker News",
+      "title": "Your Attention Costs $100k",
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "published_at": null,
+      "discovered_at": "2026-12-05T10:41:53Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50772169"
+    },
+    {
+      "id": "source-0ae80a4bb91aafbd",
+      "name": "Lobsters",
+      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
+      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
+      "published_at": null,
+      "discovered_at": "2026-12-05T07:59:52.498-06:00",
+      "discussion_url": "https://lobste.rs/s/zr7ndo/my_second_hand_5g_router_came_with"
+    },
+    {
+      "id": "source-4f74d0be62886077",
+      "name": "OpenAI News",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "published_at": "2026-12-05T09:00:00Z",
+      "discovered_at": "2026-12-06T07:54:55.745903416Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-4dc1b7a8c0508de0",
+      "name": "Hacker News",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "published_at": null,
+      "discovered_at": "2026-12-05T17:22:31Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50775641"
+    },
+    {
+      "id": "source-5d9193bc6ddc11ef",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-135194: undici vulnerable to Denial of Service via unhandled error in the dump and retry interceptors",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-pj2v-wx4q-45vc",
+      "published_at": "2026-12-05T10:16:39Z",
+      "discovered_at": "2026-12-06T07:54:54.967622623Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-db4ff40ee9788d83",
+      "name": "Hacker News",
+      "title": "Google Play Integrity locks out alternative operating systems",
+      "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "published_at": null,
+      "discovered_at": "2026-12-05T06:44:19Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50770970"
+    },
+    {
+      "id": "source-0fbb58f7bfd97de3",
+      "name": "Lobsters",
+      "title": "NixOS deployment tool Colmena 0.6.0 released",
+      "url": "https://discourse.nixos.org/t/colmena-0-6-0-released/81681",
+      "published_at": null,
+      "discovered_at": "2026-12-05T15:54:51.471-06:00",
+      "discussion_url": "https://lobste.rs/s/z7o2fl/nixos_deployment_tool_colmena_0_6_0"
+    },
+    {
+      "id": "source-ff9b767423a0040d",
+      "name": "Hacker News",
+      "title": "Mistral Vibe: The coding agent for chonky codebases",
+      "url": "https://mistral.ai/products/vibe/",
+      "published_at": null,
+      "discovered_at": "2026-12-05T15:38:36Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50774578"
+    },
+    {
+      "id": "source-a8aec6065c8a02ef",
+      "name": "Hacker News",
+      "title": "Yes, P-256 is probably cooked",
+      "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+      "published_at": null,
+      "discovered_at": "2026-12-05T17:37:21Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50775795"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-06/c8f36e49874e63041533125bcaaf4f8c84d98576784cf9f1a6232cec6e9845b8.mp3",
+    "duration_seconds": 211.128,
+    "script_hash": "0661619fbe9639a2ef986078d6cf820c2da941f925c7b6f4d16b7cee6bbbd8c1",
+    "cues": [
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Hello",
+        "start_seconds": 0.225,
+        "end_seconds": 0.575
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "everyone,",
+        "start_seconds": 0.575,
+        "end_seconds": 1.1125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "and",
+        "start_seconds": 1.1125,
+        "end_seconds": 1.225
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "welcome",
+        "start_seconds": 1.225,
+        "end_seconds": 1.65
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "to",
+        "start_seconds": 1.65,
+        "end_seconds": 1.775
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Daywire.",
+        "start_seconds": 1.775,
+        "end_seconds": 2.575
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Let's",
+        "start_seconds": 2.575,
+        "end_seconds": 2.825
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "make",
+        "start_seconds": 2.825,
+        "end_seconds": 3.0625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "sense",
+        "start_seconds": 3.0625,
+        "end_seconds": 3.3875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "of",
+        "start_seconds": 3.3875,
+        "end_seconds": 3.4625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "the",
+        "start_seconds": 3.4625,
+        "end_seconds": 3.5625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "tech",
+        "start_seconds": 3.5625,
+        "end_seconds": 3.825
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "news.",
+        "start_seconds": 3.825,
+        "end_seconds": 4.35
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "It's",
+        "start_seconds": 4.35,
+        "end_seconds": 4.575
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "December",
+        "start_seconds": 4.575,
+        "end_seconds": 5.05
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "six,",
+        "start_seconds": 5.05,
+        "end_seconds": 5.4875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "two",
+        "start_seconds": 5.4875,
+        "end_seconds": 5.725
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "thousand",
+        "start_seconds": 5.725,
+        "end_seconds": 6.0875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "twenty",
+        "start_seconds": 6.0875,
+        "end_seconds": 6.3375
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "six.",
+        "start_seconds": 6.3375,
+        "end_seconds": 7.4
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "We",
+        "start_seconds": 8.549999999999999,
+        "end_seconds": 8.65
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "begin",
+        "start_seconds": 8.65,
+        "end_seconds": 9.0125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "with",
+        "start_seconds": 9.0125,
+        "end_seconds": 9.1375
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "our",
+        "start_seconds": 9.1375,
+        "end_seconds": 9.275
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "lead",
+        "start_seconds": 9.275,
+        "end_seconds": 9.5
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "story.",
+        "start_seconds": 9.5,
+        "end_seconds": 10.2875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Agencies",
+        "start_seconds": 10.2875,
+        "end_seconds": 10.837499999999999
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "are",
+        "start_seconds": 10.837499999999999,
+        "end_seconds": 10.925
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "selling",
+        "start_seconds": 10.925,
+        "end_seconds": 11.2625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "six‑figure",
+        "start_seconds": 11.2625,
+        "end_seconds": 11.8
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "boosts",
+        "start_seconds": 11.8,
+        "end_seconds": 12.125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "to",
+        "start_seconds": 12.125,
+        "end_seconds": 12.225
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "push",
+        "start_seconds": 12.225,
+        "end_seconds": 12.462499999999999
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "AI",
+        "start_seconds": 12.462499999999999,
+        "end_seconds": 12.8
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "product",
+        "start_seconds": 12.8,
+        "end_seconds": 13.175
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "launches",
+        "start_seconds": 13.175,
+        "end_seconds": 13.6
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "to",
+        "start_seconds": 13.6,
+        "end_seconds": 13.6875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "the",
+        "start_seconds": 13.6875,
+        "end_seconds": 13.774999999999999
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "top",
+        "start_seconds": 13.774999999999999,
+        "end_seconds": 14.0125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "of",
+        "start_seconds": 14.0125,
+        "end_seconds": 14.1
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "X",
+        "start_seconds": 14.1,
+        "end_seconds": 14.35
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "feeds.",
+        "start_seconds": 14.35,
+        "end_seconds": 15.3
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "A",
+        "start_seconds": 15.3,
+        "end_seconds": 15.45
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Hacker",
+        "start_seconds": 15.45,
+        "end_seconds": 15.725
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "News",
+        "start_seconds": 15.725,
+        "end_seconds": 15.95
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "thread",
+        "start_seconds": 15.95,
+        "end_seconds": 16.2
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "revealed",
+        "start_seconds": 16.2,
+        "end_seconds": 16.5375
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "that",
+        "start_seconds": 16.5375,
+        "end_seconds": 16.65
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Doomers",
+        "start_seconds": 16.65,
+        "end_seconds": 17.0375
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "AI",
+        "start_seconds": 17.0375,
+        "end_seconds": 17.4375
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "charged",
+        "start_seconds": 17.4375,
+        "end_seconds": 17.7625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "between",
+        "start_seconds": 17.7625,
+        "end_seconds": 18.0125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "one",
+        "start_seconds": 18.0125,
+        "end_seconds": 18.15
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "hundred",
+        "start_seconds": 18.15,
+        "end_seconds": 18.475
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "thousand",
+        "start_seconds": 18.475,
+        "end_seconds": 18.862499999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "and",
+        "start_seconds": 18.862499999999997,
+        "end_seconds": 18.975
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "two",
+        "start_seconds": 18.975,
+        "end_seconds": 19.112499999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "hundred",
+        "start_seconds": 19.112499999999997,
+        "end_seconds": 19.35
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "thousand",
+        "start_seconds": 19.35,
+        "end_seconds": 19.7
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "dollars",
+        "start_seconds": 19.7,
+        "end_seconds": 20.075
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "to",
+        "start_seconds": 20.075,
+        "end_seconds": 20.2
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "seed",
+        "start_seconds": 20.2,
+        "end_seconds": 20.4125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "announcements",
+        "start_seconds": 20.4125,
+        "end_seconds": 20.924999999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "for",
+        "start_seconds": 20.924999999999997,
+        "end_seconds": 21.049999999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "four",
+        "start_seconds": 21.049999999999997,
+        "end_seconds": 21.275
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "startups,",
+        "start_seconds": 21.275,
+        "end_seconds": 22.0625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "seeding",
+        "start_seconds": 22.0625,
+        "end_seconds": 22.424999999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "each",
+        "start_seconds": 22.424999999999997,
+        "end_seconds": 22.65
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "post",
+        "start_seconds": 22.65,
+        "end_seconds": 22.9625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "to",
+        "start_seconds": 22.9625,
+        "end_seconds": 23.049999999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "dozens",
+        "start_seconds": 23.049999999999997,
+        "end_seconds": 23.3875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "of",
+        "start_seconds": 23.3875,
+        "end_seconds": 23.4625
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "accounts",
+        "start_seconds": 23.4625,
+        "end_seconds": 23.8875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "and",
+        "start_seconds": 23.8875,
+        "end_seconds": 24
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "adding",
+        "start_seconds": 24,
+        "end_seconds": 24.299999999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "video",
+        "start_seconds": 24.299999999999997,
+        "end_seconds": 24.6
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "production.",
+        "start_seconds": 24.6,
+        "end_seconds": 25.475
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "The",
+        "start_seconds": 25.475,
+        "end_seconds": 25.549999999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "model",
+        "start_seconds": 25.549999999999997,
+        "end_seconds": 25.85
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "buys",
+        "start_seconds": 25.85,
+        "end_seconds": 26.125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "reach",
+        "start_seconds": 26.125,
+        "end_seconds": 26.375
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "from",
+        "start_seconds": 26.375,
+        "end_seconds": 26.512500000000003
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "accounts",
+        "start_seconds": 26.512500000000003,
+        "end_seconds": 26.862499999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "the",
+        "start_seconds": 26.862499999999997,
+        "end_seconds": 26.950000000000003
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "target",
+        "start_seconds": 26.950000000000003,
+        "end_seconds": 27.299999999999997
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "audience",
+        "start_seconds": 27.299999999999997,
+        "end_seconds": 27.700000000000003
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "already",
+        "start_seconds": 27.700000000000003,
+        "end_seconds": 28.0875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "follows,",
+        "start_seconds": 28.0875,
+        "end_seconds": 28.762500000000003
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "sidestepping",
+        "start_seconds": 28.762500000000003,
+        "end_seconds": 29.35
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "X",
+        "start_seconds": 29.35,
+        "end_seconds": 29.6
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Premium’s",
+        "start_seconds": 29.6,
+        "end_seconds": 30.125
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "ad‑free",
+        "start_seconds": 30.125,
+        "end_seconds": 30.5875
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "environment.",
+        "start_seconds": 30.5875,
+        "end_seconds": 31.85
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "Here's",
+        "start_seconds": 32.295,
+        "end_seconds": 32.57
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "why",
+        "start_seconds": 32.57,
+        "end_seconds": 32.745
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "that",
+        "start_seconds": 32.745,
+        "end_seconds": 32.945
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "matters:",
+        "start_seconds": 32.945,
+        "end_seconds": 33.67
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "any",
+        "start_seconds": 33.67,
+        "end_seconds": 33.895
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "top‑of‑feed",
+        "start_seconds": 33.895,
+        "end_seconds": 34.5325
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "AI",
+        "start_seconds": 34.5325,
+        "end_seconds": 34.87
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "announcement",
+        "start_seconds": 34.87,
+        "end_seconds": 35.445
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "may",
+        "start_seconds": 35.445,
+        "end_seconds": 35.6075
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "be",
+        "start_seconds": 35.6075,
+        "end_seconds": 35.7575
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "purchased,",
+        "start_seconds": 35.7575,
+        "end_seconds": 36.67
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "so",
+        "start_seconds": 36.67,
+        "end_seconds": 36.845
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "engineers",
+        "start_seconds": 36.845,
+        "end_seconds": 37.47
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "should",
+        "start_seconds": 37.47,
+        "end_seconds": 37.645
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "verify",
+        "start_seconds": 37.645,
+        "end_seconds": 38.17
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "organic",
+        "start_seconds": 38.17,
+        "end_seconds": 38.6325
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "engagement",
+        "start_seconds": 38.6325,
+        "end_seconds": 39.27
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "before",
+        "start_seconds": 39.27,
+        "end_seconds": 39.62
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "taking",
+        "start_seconds": 39.62,
+        "end_seconds": 39.97
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "hype",
+        "start_seconds": 39.97,
+        "end_seconds": 40.207499999999996
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "at",
+        "start_seconds": 40.207499999999996,
+        "end_seconds": 40.345
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "face",
+        "start_seconds": 40.345,
+        "end_seconds": 40.644999999999996
+      },
+      {
+        "segment_id": "ai-boosts-x-cost",
+        "text": "value.",
+        "start_seconds": 40.644999999999996,
+        "end_seconds": 41.745000000000005
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "Next",
+        "start_seconds": 42.945,
+        "end_seconds": 43.2325
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "on",
+        "start_seconds": 43.2325,
+        "end_seconds": 43.3575
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "the",
+        "start_seconds": 43.3575,
+        "end_seconds": 43.445
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "bulletin.",
+        "start_seconds": 43.445,
+        "end_seconds": 44.245
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "OpenAI",
+        "start_seconds": 44.245,
+        "end_seconds": 44.92
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "and",
+        "start_seconds": 44.92,
+        "end_seconds": 45.045
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "Anthropic",
+        "start_seconds": 45.045,
+        "end_seconds": 45.5575
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "flag",
+        "start_seconds": 45.5575,
+        "end_seconds": 45.9825
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "longstanding",
+        "start_seconds": 45.9825,
+        "end_seconds": 46.645
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "cryptographic",
+        "start_seconds": 46.645,
+        "end_seconds": 47.37
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "math",
+        "start_seconds": 47.37,
+        "end_seconds": 47.645
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "flaws.",
+        "start_seconds": 47.645,
+        "end_seconds": 48.795
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "While",
+        "start_seconds": 49.945,
+        "end_seconds": 50.095
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "testing",
+        "start_seconds": 50.095,
+        "end_seconds": 50.495
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "unreleased",
+        "start_seconds": 50.495,
+        "end_seconds": 51.044999999999995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "models,",
+        "start_seconds": 51.044999999999995,
+        "end_seconds": 51.669999999999995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "researchers",
+        "start_seconds": 51.669999999999995,
+        "end_seconds": 52.232499999999995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "at",
+        "start_seconds": 52.232499999999995,
+        "end_seconds": 52.32
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "both",
+        "start_seconds": 52.32,
+        "end_seconds": 52.595
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "labs",
+        "start_seconds": 52.595,
+        "end_seconds": 52.945
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "uncovered",
+        "start_seconds": 52.945,
+        "end_seconds": 53.445
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "weaknesses",
+        "start_seconds": 53.445,
+        "end_seconds": 53.957499999999996
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "in",
+        "start_seconds": 53.957499999999996,
+        "end_seconds": 54.0325
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "the",
+        "start_seconds": 54.0325,
+        "end_seconds": 54.107499999999995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "mathematics",
+        "start_seconds": 54.107499999999995,
+        "end_seconds": 54.794999999999995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "behind",
+        "start_seconds": 54.794999999999995,
+        "end_seconds": 55.1575
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "widely",
+        "start_seconds": 55.1575,
+        "end_seconds": 55.57
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "used",
+        "start_seconds": 55.57,
+        "end_seconds": 55.82
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "internet‑protecting",
+        "start_seconds": 55.82,
+        "end_seconds": 56.669999999999995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "schemes.",
+        "start_seconds": 56.669999999999995,
+        "end_seconds": 57.62
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "The",
+        "start_seconds": 57.62,
+        "end_seconds": 57.72
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "problems",
+        "start_seconds": 57.72,
+        "end_seconds": 58.1825
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "have",
+        "start_seconds": 58.1825,
+        "end_seconds": 58.2825
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "been",
+        "start_seconds": 58.2825,
+        "end_seconds": 58.38249999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "around",
+        "start_seconds": 58.38249999999999,
+        "end_seconds": 58.69499999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "for",
+        "start_seconds": 58.69499999999999,
+        "end_seconds": 58.81999999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "years,",
+        "start_seconds": 58.81999999999999,
+        "end_seconds": 59.37
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "don’t",
+        "start_seconds": 59.37,
+        "end_seconds": 59.595
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "touch",
+        "start_seconds": 59.595,
+        "end_seconds": 59.845
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "NIST’s",
+        "start_seconds": 59.845,
+        "end_seconds": 60.144999999999996
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "post‑quantum",
+        "start_seconds": 60.144999999999996,
+        "end_seconds": 60.795
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "standards,",
+        "start_seconds": 60.795,
+        "end_seconds": 61.37
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "and",
+        "start_seconds": 61.37,
+        "end_seconds": 61.495
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "pose",
+        "start_seconds": 61.495,
+        "end_seconds": 61.795
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "no",
+        "start_seconds": 61.795,
+        "end_seconds": 61.995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "immediate",
+        "start_seconds": 61.995,
+        "end_seconds": 62.42
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "public",
+        "start_seconds": 62.42,
+        "end_seconds": 62.795
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "risk,",
+        "start_seconds": 62.795,
+        "end_seconds": 63.295
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "the",
+        "start_seconds": 63.295,
+        "end_seconds": 63.4075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "joint",
+        "start_seconds": 63.4075,
+        "end_seconds": 63.69499999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "statement",
+        "start_seconds": 63.69499999999999,
+        "end_seconds": 64.12
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "said",
+        "start_seconds": 64.12,
+        "end_seconds": 64.3075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "on",
+        "start_seconds": 64.3075,
+        "end_seconds": 64.4075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "December",
+        "start_seconds": 64.4075,
+        "end_seconds": 64.8325
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "five,",
+        "start_seconds": 64.8325,
+        "end_seconds": 65.27
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "twenty",
+        "start_seconds": 65.27,
+        "end_seconds": 65.57
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "twenty",
+        "start_seconds": 65.57,
+        "end_seconds": 65.8325
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "six.",
+        "start_seconds": 65.8325,
+        "end_seconds": 66.7075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "Both",
+        "start_seconds": 66.7075,
+        "end_seconds": 66.97
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "companies",
+        "start_seconds": 66.97,
+        "end_seconds": 67.4075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "will",
+        "start_seconds": 67.4075,
+        "end_seconds": 67.545
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "fast‑track",
+        "start_seconds": 67.545,
+        "end_seconds": 68.17
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "moving",
+        "start_seconds": 68.17,
+        "end_seconds": 68.495
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "critical",
+        "start_seconds": 68.495,
+        "end_seconds": 68.945
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "systems",
+        "start_seconds": 68.945,
+        "end_seconds": 69.47
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "to",
+        "start_seconds": 69.47,
+        "end_seconds": 69.57
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "post‑quantum",
+        "start_seconds": 69.57,
+        "end_seconds": 70.27
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "cryptography",
+        "start_seconds": 70.27,
+        "end_seconds": 70.995
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "in",
+        "start_seconds": 70.995,
+        "end_seconds": 71.0825
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "the",
+        "start_seconds": 71.0825,
+        "end_seconds": 71.1825
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "first",
+        "start_seconds": 71.1825,
+        "end_seconds": 71.47
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "half",
+        "start_seconds": 71.47,
+        "end_seconds": 71.7075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "of",
+        "start_seconds": 71.7075,
+        "end_seconds": 71.795
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "twenty",
+        "start_seconds": 71.795,
+        "end_seconds": 72.045
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "twenty",
+        "start_seconds": 72.045,
+        "end_seconds": 72.3075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "seven.",
+        "start_seconds": 72.3075,
+        "end_seconds": 73.4075
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "Here’s",
+        "start_seconds": 73.83999999999999,
+        "end_seconds": 74.49
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "why",
+        "start_seconds": 74.49,
+        "end_seconds": 74.66499999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "that",
+        "start_seconds": 74.66499999999999,
+        "end_seconds": 74.91499999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "matters:",
+        "start_seconds": 74.91499999999999,
+        "end_seconds": 75.71499999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "engineers",
+        "start_seconds": 75.71499999999999,
+        "end_seconds": 76.365
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "should",
+        "start_seconds": 76.365,
+        "end_seconds": 76.53999999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "start",
+        "start_seconds": 76.53999999999999,
+        "end_seconds": 76.83999999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "planning",
+        "start_seconds": 76.83999999999999,
+        "end_seconds": 77.24
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "for",
+        "start_seconds": 77.24,
+        "end_seconds": 77.39
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "legacy",
+        "start_seconds": 77.39,
+        "end_seconds": 77.8775
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "algorithm",
+        "start_seconds": 77.8775,
+        "end_seconds": 78.39
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "deprecation",
+        "start_seconds": 78.39,
+        "end_seconds": 79.08999999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "now",
+        "start_seconds": 79.08999999999999,
+        "end_seconds": 79.39
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "to",
+        "start_seconds": 79.39,
+        "end_seconds": 79.515
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "stay",
+        "start_seconds": 79.515,
+        "end_seconds": 79.78999999999999
+      },
+      {
+        "segment_id": "openai-anthropic-crypto-flag-2026",
+        "text": "compatible.",
+        "start_seconds": 79.78999999999999,
+        "end_seconds": 81.115
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Turning",
+        "start_seconds": 82.28999999999999,
+        "end_seconds": 82.59
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 82.59,
+        "end_seconds": 82.6775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 82.6775,
+        "end_seconds": 82.8025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "next",
+        "start_seconds": 82.8025,
+        "end_seconds": 83.0525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 83.0525,
+        "end_seconds": 83.8275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Google’s",
+        "start_seconds": 83.8275,
+        "end_seconds": 84.215
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Play",
+        "start_seconds": 84.215,
+        "end_seconds": 84.4275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Integrity",
+        "start_seconds": 84.4275,
+        "end_seconds": 84.91499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "API",
+        "start_seconds": 84.91499999999999,
+        "end_seconds": 85.365
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "now",
+        "start_seconds": 85.365,
+        "end_seconds": 85.53999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "blocks",
+        "start_seconds": 85.53999999999999,
+        "end_seconds": 85.89
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "apps",
+        "start_seconds": 85.89,
+        "end_seconds": 86.1275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 86.1275,
+        "end_seconds": 86.24
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "custom",
+        "start_seconds": 86.24,
+        "end_seconds": 86.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Android",
+        "start_seconds": 86.64,
+        "end_seconds": 87.015
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ROMs",
+        "start_seconds": 87.015,
+        "end_seconds": 87.3025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "like",
+        "start_seconds": 87.3025,
+        "end_seconds": 87.44
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GrapheneOS",
+        "start_seconds": 87.44,
+        "end_seconds": 88.065
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 88.065,
+        "end_seconds": 88.1775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "devices",
+        "start_seconds": 88.1775,
+        "end_seconds": 88.66499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "running",
+        "start_seconds": 88.66499999999999,
+        "end_seconds": 88.94
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Android",
+        "start_seconds": 88.94,
+        "end_seconds": 89.34
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "thirteen",
+        "start_seconds": 89.34,
+        "end_seconds": 89.815
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 89.815,
+        "end_seconds": 89.94
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "newer.",
+        "start_seconds": 89.94,
+        "end_seconds": 90.765
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 90.765,
+        "end_seconds": 90.91499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "API",
+        "start_seconds": 90.91499999999999,
+        "end_seconds": 91.39
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "only",
+        "start_seconds": 91.39,
+        "end_seconds": 91.6775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "accepts",
+        "start_seconds": 91.6775,
+        "end_seconds": 92.0275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 92.0275,
+        "end_seconds": 92.09
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Google‑certified",
+        "start_seconds": 92.09,
+        "end_seconds": 92.9025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "integrity",
+        "start_seconds": 92.9025,
+        "end_seconds": 93.4025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tier,",
+        "start_seconds": 93.4025,
+        "end_seconds": 93.965
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "so",
+        "start_seconds": 93.965,
+        "end_seconds": 94.14
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "any",
+        "start_seconds": 94.14,
+        "end_seconds": 94.34
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "app",
+        "start_seconds": 94.34,
+        "end_seconds": 94.5525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 94.5525,
+        "end_seconds": 94.6775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "checks",
+        "start_seconds": 94.6775,
+        "end_seconds": 94.99
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "those",
+        "start_seconds": 94.99,
+        "end_seconds": 95.215
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tiers",
+        "start_seconds": 95.215,
+        "end_seconds": 95.5275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "will",
+        "start_seconds": 95.5275,
+        "end_seconds": 95.6275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "refuse",
+        "start_seconds": 95.6275,
+        "end_seconds": 95.99
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 95.99,
+        "end_seconds": 96.115
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "launch",
+        "start_seconds": 96.115,
+        "end_seconds": 96.3775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 96.3775,
+        "end_seconds": 96.5775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "systems",
+        "start_seconds": 96.5775,
+        "end_seconds": 96.9525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "without",
+        "start_seconds": 96.9525,
+        "end_seconds": 97.265
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Google",
+        "start_seconds": 97.265,
+        "end_seconds": 97.5525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Mobile",
+        "start_seconds": 97.5525,
+        "end_seconds": 97.94
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Services.",
+        "start_seconds": 97.94,
+        "end_seconds": 99.0525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "In",
+        "start_seconds": 99.0525,
+        "end_seconds": 99.19
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "late",
+        "start_seconds": 99.19,
+        "end_seconds": 99.39
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 99.39,
+        "end_seconds": 99.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty‑six,",
+        "start_seconds": 99.64,
+        "end_seconds": 100.28999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GrapheneOS",
+        "start_seconds": 100.28999999999999,
+        "end_seconds": 100.94
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "users",
+        "start_seconds": 100.94,
+        "end_seconds": 101.28999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "saw",
+        "start_seconds": 101.28999999999999,
+        "end_seconds": 101.465
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Volkswagen’s",
+        "start_seconds": 101.465,
+        "end_seconds": 102.14
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "car‑control",
+        "start_seconds": 102.14,
+        "end_seconds": 102.78999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "app",
+        "start_seconds": 102.78999999999999,
+        "end_seconds": 102.99
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stop",
+        "start_seconds": 102.99,
+        "end_seconds": 103.315
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "working",
+        "start_seconds": 103.315,
+        "end_seconds": 103.8775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "because",
+        "start_seconds": 103.8775,
+        "end_seconds": 104.1775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 104.1775,
+        "end_seconds": 104.265
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "vendor",
+        "start_seconds": 104.265,
+        "end_seconds": 104.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "required",
+        "start_seconds": 104.64,
+        "end_seconds": 105.115
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "those",
+        "start_seconds": 105.115,
+        "end_seconds": 105.28999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "certified",
+        "start_seconds": 105.28999999999999,
+        "end_seconds": 105.8275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tiers.",
+        "start_seconds": 105.8275,
+        "end_seconds": 106.97749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Developers",
+        "start_seconds": 107.41,
+        "end_seconds": 107.96000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 107.96000000000001,
+        "end_seconds": 108.08500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "avoid",
+        "start_seconds": 108.08500000000001,
+        "end_seconds": 108.3725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 108.3725,
+        "end_seconds": 108.485
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lock‑out",
+        "start_seconds": 108.485,
+        "end_seconds": 108.96000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "by",
+        "start_seconds": 108.96000000000001,
+        "end_seconds": 109.14750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "switching",
+        "start_seconds": 109.14750000000001,
+        "end_seconds": 109.56
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 109.56,
+        "end_seconds": 109.64750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 109.64750000000001,
+        "end_seconds": 109.735
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "standard",
+        "start_seconds": 109.735,
+        "end_seconds": 110.2225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Android",
+        "start_seconds": 110.2225,
+        "end_seconds": 110.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hardware",
+        "start_seconds": 110.685,
+        "end_seconds": 111.11
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "attestation",
+        "start_seconds": 111.11,
+        "end_seconds": 111.785
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "API",
+        "start_seconds": 111.785,
+        "end_seconds": 112.5475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 112.5475,
+        "end_seconds": 112.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "whitelisting",
+        "start_seconds": 112.685,
+        "end_seconds": 113.1725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "their",
+        "start_seconds": 113.1725,
+        "end_seconds": 113.31
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "release",
+        "start_seconds": 113.31,
+        "end_seconds": 113.66
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keys,",
+        "start_seconds": 113.66,
+        "end_seconds": 113.9975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "which",
+        "start_seconds": 113.9975,
+        "end_seconds": 114.185
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GrapheneOS",
+        "start_seconds": 114.185,
+        "end_seconds": 114.8225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "says",
+        "start_seconds": 114.8225,
+        "end_seconds": 115.135
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 115.135,
+        "end_seconds": 115.285
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "even",
+        "start_seconds": 115.285,
+        "end_seconds": 115.58500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stronger.",
+        "start_seconds": 115.58500000000001,
+        "end_seconds": 116.77250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 116.77250000000001,
+        "end_seconds": 117.0725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 117.0725,
+        "end_seconds": 117.16
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "takeaway:",
+        "start_seconds": 117.16,
+        "end_seconds": 117.91
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "if",
+        "start_seconds": 117.91,
+        "end_seconds": 118.02250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "your",
+        "start_seconds": 118.02250000000001,
+        "end_seconds": 118.16
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "app",
+        "start_seconds": 118.16,
+        "end_seconds": 118.385
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "relies",
+        "start_seconds": 118.385,
+        "end_seconds": 118.7225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 118.7225,
+        "end_seconds": 118.86
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Play",
+        "start_seconds": 118.86,
+        "end_seconds": 119.0975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Integrity,",
+        "start_seconds": 119.0975,
+        "end_seconds": 119.91
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you’ll",
+        "start_seconds": 119.91,
+        "end_seconds": 120.035
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "need",
+        "start_seconds": 120.035,
+        "end_seconds": 120.235
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 120.235,
+        "end_seconds": 120.36
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "either",
+        "start_seconds": 120.36,
+        "end_seconds": 120.61
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "drop",
+        "start_seconds": 120.61,
+        "end_seconds": 120.91
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "support",
+        "start_seconds": 120.91,
+        "end_seconds": 121.33500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 121.33500000000001,
+        "end_seconds": 121.46000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "custom",
+        "start_seconds": 121.46000000000001,
+        "end_seconds": 121.86
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ROMs",
+        "start_seconds": 121.86,
+        "end_seconds": 122.3225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 122.3225,
+        "end_seconds": 122.485
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "migrate",
+        "start_seconds": 122.485,
+        "end_seconds": 122.91
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 122.91,
+        "end_seconds": 123.035
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hardware",
+        "start_seconds": 123.035,
+        "end_seconds": 123.435
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "attestation",
+        "start_seconds": 123.435,
+        "end_seconds": 124.235
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 124.235,
+        "end_seconds": 124.33500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keep",
+        "start_seconds": 124.33500000000001,
+        "end_seconds": 124.58500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "privacy‑focused",
+        "start_seconds": 124.58500000000001,
+        "end_seconds": 125.46000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "users",
+        "start_seconds": 125.46000000000001,
+        "end_seconds": 125.81
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "happy.",
+        "start_seconds": 125.81,
+        "end_seconds": 126.885
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "Next",
+        "start_seconds": 128.08499999999998,
+        "end_seconds": 128.3475
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "on",
+        "start_seconds": 128.3475,
+        "end_seconds": 128.4475
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "the",
+        "start_seconds": 128.4475,
+        "end_seconds": 128.535
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "bulletin.",
+        "start_seconds": 128.535,
+        "end_seconds": 129.31
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "A",
+        "start_seconds": 129.31,
+        "end_seconds": 129.41
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "document‑preview",
+        "start_seconds": 129.41,
+        "end_seconds": 130.1975
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "microservice",
+        "start_seconds": 130.1975,
+        "end_seconds": 130.89749999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "on",
+        "start_seconds": 130.89749999999998,
+        "end_seconds": 131.01
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "EC2",
+        "start_seconds": 131.01,
+        "end_seconds": 131.66
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "lets",
+        "start_seconds": 131.66,
+        "end_seconds": 131.8225
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "attackers",
+        "start_seconds": 131.8225,
+        "end_seconds": 132.31
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "feed",
+        "start_seconds": 132.31,
+        "end_seconds": 132.4975
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "it",
+        "start_seconds": 132.4975,
+        "end_seconds": 132.5725
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "a",
+        "start_seconds": 132.5725,
+        "end_seconds": 132.635
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "URL",
+        "start_seconds": 132.635,
+        "end_seconds": 133.0975
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "that",
+        "start_seconds": 133.0975,
+        "end_seconds": 133.20999999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "points",
+        "start_seconds": 133.20999999999998,
+        "end_seconds": 133.4725
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "at",
+        "start_seconds": 133.4725,
+        "end_seconds": 133.54749999999999
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "the",
+        "start_seconds": 133.54749999999999,
+        "end_seconds": 133.635
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "link‑local",
+        "start_seconds": 133.635,
+        "end_seconds": 134.135
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "metadata",
+        "start_seconds": 134.135,
+        "end_seconds": 134.66
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "address,",
+        "start_seconds": 134.66,
+        "end_seconds": 135.41
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "169",
+        "start_seconds": 135.41,
+        "end_seconds": 136.33499999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "dot",
+        "start_seconds": 136.33499999999998,
+        "end_seconds": 136.56
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "254",
+        "start_seconds": 136.56,
+        "end_seconds": 137.41
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "dot",
+        "start_seconds": 137.41,
+        "end_seconds": 137.6225
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "169",
+        "start_seconds": 137.6225,
+        "end_seconds": 138.56
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "dot",
+        "start_seconds": 138.56,
+        "end_seconds": 138.785
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "254.",
+        "start_seconds": 138.785,
+        "end_seconds": 140.26
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "That",
+        "start_seconds": 140.26,
+        "end_seconds": 140.45999999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "server‑side",
+        "start_seconds": 140.45999999999998,
+        "end_seconds": 140.9975
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "request",
+        "start_seconds": 140.9975,
+        "end_seconds": 141.35999999999999
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "forgery",
+        "start_seconds": 141.35999999999999,
+        "end_seconds": 141.76
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "can",
+        "start_seconds": 141.76,
+        "end_seconds": 141.885
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "pull",
+        "start_seconds": 141.885,
+        "end_seconds": 142.0725
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "the",
+        "start_seconds": 142.0725,
+        "end_seconds": 142.185
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "instance’s",
+        "start_seconds": 142.185,
+        "end_seconds": 142.77249999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "IAM",
+        "start_seconds": 142.77249999999998,
+        "end_seconds": 143.285
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "role",
+        "start_seconds": 143.285,
+        "end_seconds": 143.535
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "credentials",
+        "start_seconds": 143.535,
+        "end_seconds": 144.1225
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "right",
+        "start_seconds": 144.1225,
+        "end_seconds": 144.3475
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "out",
+        "start_seconds": 144.3475,
+        "end_seconds": 144.4725
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "of",
+        "start_seconds": 144.4725,
+        "end_seconds": 144.54749999999999
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "the",
+        "start_seconds": 144.54749999999999,
+        "end_seconds": 144.635
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "metadata",
+        "start_seconds": 144.635,
+        "end_seconds": 145.16
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "service.",
+        "start_seconds": 145.16,
+        "end_seconds": 146.0975
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "Here’s",
+        "start_seconds": 146.0975,
+        "end_seconds": 146.73499999999999
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "why",
+        "start_seconds": 146.73499999999999,
+        "end_seconds": 146.91
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "that",
+        "start_seconds": 146.91,
+        "end_seconds": 147.10999999999999
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "matters:",
+        "start_seconds": 147.10999999999999,
+        "end_seconds": 147.5725
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "if",
+        "start_seconds": 147.5725,
+        "end_seconds": 147.67249999999999
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "your",
+        "start_seconds": 147.67249999999999,
+        "end_seconds": 147.81
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "egress",
+        "start_seconds": 147.81,
+        "end_seconds": 148.16
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "rules",
+        "start_seconds": 148.16,
+        "end_seconds": 148.45999999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "don’t",
+        "start_seconds": 148.45999999999998,
+        "end_seconds": 148.66
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "block",
+        "start_seconds": 148.66,
+        "end_seconds": 148.95999999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "that",
+        "start_seconds": 148.95999999999998,
+        "end_seconds": 149.1225
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "address,",
+        "start_seconds": 149.1225,
+        "end_seconds": 149.60999999999999
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "you",
+        "start_seconds": 149.60999999999999,
+        "end_seconds": 149.70999999999998
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "could",
+        "start_seconds": 149.70999999999998,
+        "end_seconds": 149.8475
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "leak",
+        "start_seconds": 149.8475,
+        "end_seconds": 150.06
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "privileged",
+        "start_seconds": 150.06,
+        "end_seconds": 150.56
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "tokens.",
+        "start_seconds": 150.56,
+        "end_seconds": 151.8475
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "Operators",
+        "start_seconds": 152.305,
+        "end_seconds": 152.88
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "should",
+        "start_seconds": 152.88,
+        "end_seconds": 153.08
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "lock",
+        "start_seconds": 153.08,
+        "end_seconds": 153.33
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "down",
+        "start_seconds": 153.33,
+        "end_seconds": 153.6175
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "outbound",
+        "start_seconds": 153.6175,
+        "end_seconds": 154.055
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "traffic",
+        "start_seconds": 154.055,
+        "end_seconds": 154.53
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "to",
+        "start_seconds": 154.53,
+        "end_seconds": 154.6175
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "the",
+        "start_seconds": 154.6175,
+        "end_seconds": 154.705
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "metadata",
+        "start_seconds": 154.705,
+        "end_seconds": 155.23000000000002
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "endpoint",
+        "start_seconds": 155.23000000000002,
+        "end_seconds": 155.8925
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "and",
+        "start_seconds": 155.8925,
+        "end_seconds": 156.03
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "start",
+        "start_seconds": 156.03,
+        "end_seconds": 156.35500000000002
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "logging",
+        "start_seconds": 156.35500000000002,
+        "end_seconds": 156.755
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "destination",
+        "start_seconds": 156.755,
+        "end_seconds": 157.38
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "IPs",
+        "start_seconds": 157.38,
+        "end_seconds": 158.18
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "so",
+        "start_seconds": 158.18,
+        "end_seconds": 158.38
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "any",
+        "start_seconds": 158.38,
+        "end_seconds": 158.60500000000002
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "suspicious",
+        "start_seconds": 158.60500000000002,
+        "end_seconds": 159.18
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "fetch",
+        "start_seconds": 159.18,
+        "end_seconds": 159.5175
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "shows",
+        "start_seconds": 159.5175,
+        "end_seconds": 159.8175
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "up",
+        "start_seconds": 159.8175,
+        "end_seconds": 160.005
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "in",
+        "start_seconds": 160.005,
+        "end_seconds": 160.155
+      },
+      {
+        "segment_id": "ssrf-metadata-leak-preview-service-segment",
+        "text": "CloudTrail.",
+        "start_seconds": 160.155,
+        "end_seconds": 161.48000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "And",
+        "start_seconds": 162.63,
+        "end_seconds": 162.7675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "finally,",
+        "start_seconds": 162.7675,
+        "end_seconds": 163.2175
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "our",
+        "start_seconds": 163.2175,
+        "end_seconds": 163.35500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "last",
+        "start_seconds": 163.35500000000002,
+        "end_seconds": 163.6175
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "story.",
+        "start_seconds": 163.6175,
+        "end_seconds": 164.305
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "P‑256’s",
+        "start_seconds": 164.305,
+        "end_seconds": 165.655
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "security",
+        "start_seconds": 165.655,
+        "end_seconds": 166.205
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "could",
+        "start_seconds": 166.205,
+        "end_seconds": 166.3175
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "be",
+        "start_seconds": 166.3175,
+        "end_seconds": 166.4675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "only",
+        "start_seconds": 166.4675,
+        "end_seconds": 166.7675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "about",
+        "start_seconds": 166.7675,
+        "end_seconds": 167.0675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sixty‑four",
+        "start_seconds": 167.0675,
+        "end_seconds": 167.655
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bits,",
+        "start_seconds": 167.655,
+        "end_seconds": 168.08
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "not",
+        "start_seconds": 168.08,
+        "end_seconds": 168.29250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 168.29250000000002,
+        "end_seconds": 168.38
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "touted",
+        "start_seconds": 168.38,
+        "end_seconds": 168.73000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "one‑hundred‑twenty‑eight.",
+        "start_seconds": 168.73000000000002,
+        "end_seconds": 170.10500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Researchers",
+        "start_seconds": 170.10500000000002,
+        "end_seconds": 170.655
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "using",
+        "start_seconds": 170.655,
+        "end_seconds": 170.9675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "AI",
+        "start_seconds": 170.9675,
+        "end_seconds": 171.33
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "models,",
+        "start_seconds": 171.33,
+        "end_seconds": 171.88
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "including",
+        "start_seconds": 171.88,
+        "end_seconds": 172.38
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "internal",
+        "start_seconds": 172.38,
+        "end_seconds": 172.88
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "OpenAI",
+        "start_seconds": 172.88,
+        "end_seconds": 173.4675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tools,",
+        "start_seconds": 173.4675,
+        "end_seconds": 174.18
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "say",
+        "start_seconds": 174.18,
+        "end_seconds": 174.3675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "they’ve",
+        "start_seconds": 174.3675,
+        "end_seconds": 174.58
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "simulated",
+        "start_seconds": 174.58,
+        "end_seconds": 175.1175
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "attacks",
+        "start_seconds": 175.1175,
+        "end_seconds": 175.58
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 175.58,
+        "end_seconds": 175.73000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "cut",
+        "start_seconds": 175.73000000000002,
+        "end_seconds": 175.9425
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 175.9425,
+        "end_seconds": 176.03
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "work",
+        "start_seconds": 176.03,
+        "end_seconds": 176.255
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "factor",
+        "start_seconds": 176.255,
+        "end_seconds": 176.655
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "from",
+        "start_seconds": 176.655,
+        "end_seconds": 176.8675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "two",
+        "start_seconds": 176.8675,
+        "end_seconds": 177.18
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 177.18,
+        "end_seconds": 177.2675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 177.2675,
+        "end_seconds": 177.38
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "one‑twenty‑eight",
+        "start_seconds": 177.38,
+        "end_seconds": 178.13
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "down",
+        "start_seconds": 178.13,
+        "end_seconds": 178.405
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 178.405,
+        "end_seconds": 178.53
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "roughly",
+        "start_seconds": 178.53,
+        "end_seconds": 178.8675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "two",
+        "start_seconds": 178.8675,
+        "end_seconds": 179.13
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 179.13,
+        "end_seconds": 179.2175
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 179.2175,
+        "end_seconds": 179.305
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sixty‑four.",
+        "start_seconds": 179.305,
+        "end_seconds": 180.7675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 181.17499999999998,
+        "end_seconds": 181.25
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "post,",
+        "start_seconds": 181.25,
+        "end_seconds": 181.67499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "dated",
+        "start_seconds": 181.67499999999998,
+        "end_seconds": 182
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "December",
+        "start_seconds": 182,
+        "end_seconds": 182.4625
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "four,",
+        "start_seconds": 182.4625,
+        "end_seconds": 182.825
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "2026,",
+        "start_seconds": 182.825,
+        "end_seconds": 183.725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "notes",
+        "start_seconds": 183.725,
+        "end_seconds": 184
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "there’s",
+        "start_seconds": 184,
+        "end_seconds": 184.225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "no",
+        "start_seconds": 184.225,
+        "end_seconds": 184.4
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "public",
+        "start_seconds": 184.4,
+        "end_seconds": 184.775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "paper",
+        "start_seconds": 184.775,
+        "end_seconds": 185.15
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "yet",
+        "start_seconds": 185.15,
+        "end_seconds": 185.5
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 185.5,
+        "end_seconds": 185.61249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "it’s",
+        "start_seconds": 185.61249999999998,
+        "end_seconds": 185.7125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "unclear",
+        "start_seconds": 185.7125,
+        "end_seconds": 186.0875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "if",
+        "start_seconds": 186.0875,
+        "end_seconds": 186.1875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 186.1875,
+        "end_seconds": 186.3125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "same",
+        "start_seconds": 186.3125,
+        "end_seconds": 186.6
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "weakness",
+        "start_seconds": 186.6,
+        "end_seconds": 186.975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "hits",
+        "start_seconds": 186.975,
+        "end_seconds": 187.2
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "other",
+        "start_seconds": 187.2,
+        "end_seconds": 187.475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "curves",
+        "start_seconds": 187.475,
+        "end_seconds": 187.8125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "like",
+        "start_seconds": 187.8125,
+        "end_seconds": 187.975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Curve25519",
+        "start_seconds": 187.975,
+        "end_seconds": 189.54999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 189.54999999999998,
+        "end_seconds": 189.67499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "BLS",
+        "start_seconds": 189.67499999999998,
+        "end_seconds": 190.125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "signatures.",
+        "start_seconds": 190.125,
+        "end_seconds": 191.4125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Here’s",
+        "start_seconds": 191.4125,
+        "end_seconds": 191.8375
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "why",
+        "start_seconds": 191.8375,
+        "end_seconds": 191.9625
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 191.9625,
+        "end_seconds": 192.15
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "matters:",
+        "start_seconds": 192.15,
+        "end_seconds": 192.825
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "anyone",
+        "start_seconds": 192.825,
+        "end_seconds": 193.125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "banking",
+        "start_seconds": 193.125,
+        "end_seconds": 193.4375
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "on",
+        "start_seconds": 193.4375,
+        "end_seconds": 193.54999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "P‑256",
+        "start_seconds": 193.54999999999998,
+        "end_seconds": 194.775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 194.775,
+        "end_seconds": 194.9
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "long‑term",
+        "start_seconds": 194.9,
+        "end_seconds": 195.42499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "confidentiality",
+        "start_seconds": 195.42499999999998,
+        "end_seconds": 196.4125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "should",
+        "start_seconds": 196.4125,
+        "end_seconds": 196.5625
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "rethink",
+        "start_seconds": 196.5625,
+        "end_seconds": 196.86249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "their",
+        "start_seconds": 196.86249999999998,
+        "end_seconds": 197.0375
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "threat",
+        "start_seconds": 197.0375,
+        "end_seconds": 197.29999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "model",
+        "start_seconds": 197.29999999999998,
+        "end_seconds": 197.8375
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 197.8375,
+        "end_seconds": 197.9625
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "look",
+        "start_seconds": 197.9625,
+        "end_seconds": 198.11249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "at",
+        "start_seconds": 198.11249999999998,
+        "end_seconds": 198.2
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "post‑quantum",
+        "start_seconds": 198.2,
+        "end_seconds": 198.875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "options",
+        "start_seconds": 198.875,
+        "end_seconds": 199.325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "such",
+        "start_seconds": 199.325,
+        "end_seconds": 199.5375
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "as",
+        "start_seconds": 199.5375,
+        "end_seconds": 199.6875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "ML‑KEM",
+        "start_seconds": 199.6875,
+        "end_seconds": 200.4375
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 200.4375,
+        "end_seconds": 200.61249999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "ML‑DSA.",
+        "start_seconds": 200.61249999999998,
+        "end_seconds": 202.325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "And",
+        "start_seconds": 203.475,
+        "end_seconds": 203.5875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that's",
+        "start_seconds": 203.5875,
+        "end_seconds": 203.82500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "your",
+        "start_seconds": 203.82500000000002,
+        "end_seconds": 203.975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Daywire",
+        "start_seconds": 203.975,
+        "end_seconds": 204.425
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "briefing.",
+        "start_seconds": 204.425,
+        "end_seconds": 205.125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "You'll",
+        "start_seconds": 205.125,
+        "end_seconds": 205.275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "find",
+        "start_seconds": 205.275,
+        "end_seconds": 205.51250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 205.51250000000002,
+        "end_seconds": 205.6125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "full",
+        "start_seconds": 205.6125,
+        "end_seconds": 205.85
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "stories",
+        "start_seconds": 205.85,
+        "end_seconds": 206.2875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 206.2875,
+        "end_seconds": 206.4125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sources",
+        "start_seconds": 206.4125,
+        "end_seconds": 206.9
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "in",
+        "start_seconds": 206.9,
+        "end_seconds": 207
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "today's",
+        "start_seconds": 207,
+        "end_seconds": 207.375
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "newspaper.",
+        "start_seconds": 207.375,
+        "end_seconds": 208.2125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Thanks",
+        "start_seconds": 208.2125,
+        "end_seconds": 208.5
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 208.5,
+        "end_seconds": 208.625
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "listening.",
+        "start_seconds": 208.625,
+        "end_seconds": 209.1875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Take",
+        "start_seconds": 209.1875,
+        "end_seconds": 209.4875
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "care,",
+        "start_seconds": 209.4875,
+        "end_seconds": 209.8125
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "everyone.",
+        "start_seconds": 209.8125,
+        "end_seconds": 210.975
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
