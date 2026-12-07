@@ -1,0 +1,3430 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-07",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-07T08:56:21.38324273Z",
+  "coverage": {
+    "from": "2026-12-06T06:00:00+05:30",
+    "until": "2026-12-07T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-15836b6a47a7b08c",
+      "source-4481bd6f4d52146a",
+      "source-31b53a897dbe0ae5"
+    ],
+    "candidate_count": 37,
+    "evidence_count": 32
+  },
+  "content": {
+    "title": "Intel hyper‑threading flaw and OpenSSH’s new post‑quantum key type",
+    "introduction": "Intel has disclosed a timing defect in hyper‑threading that affects 12th‑ through 14th‑generation CPUs, with no firmware fix in sight. Meanwhile, OpenSSH adds support for the composite ML‑DSA87‑P384 key, marking a concrete step toward post‑quantum secure authentication.",
+    "articles": [
+      {
+        "id": "llm-ui-smells-2026-12-07",
+        "section": "Engineering",
+        "headline": "LLM‑generated interfaces show recurring visual “smells”",
+        "summary": "A community‑curated guide details how large language models produce UI patterns that look flashy but reduce usability, and offers concrete rules to avoid them.",
+        "paragraphs": [
+          "A recent Hacker News discussion highlighted a public gist titled “LLM UI Smells \u0026 How to Avoid Them,” which catalogs the most common visual artifacts that language models inject into generated user interfaces. The author notes that models often add animated gradient borders, glowing backdrops, pulsing dots, and unnecessary monospace text in an effort to mimic a trendy “indie‑hacker” aesthetic, even when such elements add no functional value.",
+          "The guide classifies these artifacts as “UI slop” and recommends restraint: only use monospace tags for genuine terminal output or serial numbers, and reserve badges or status pills for meaningful state indicators. By following the outlined taxonomy, developers can steer LLM‑generated code toward cleaner, human‑grade interfaces rather than the noisy designs the models tend to over‑correct.",
+          "The discussion attracted 929 points and 305 comments on Hacker News, indicating strong community interest in practical mitigation strategies for LLM‑driven UI design."
+        ],
+        "implication": "Engineers using LLMs for front‑end code should audit generated markup for unnecessary decorative elements and apply the guide’s rules to keep interfaces functional and accessible.",
+        "source_ids": [
+          "source-a433a1cb678b1666"
+        ]
+      },
+      {
+        "id": "local-models-good-enough-2026",
+        "section": "AI",
+        "headline": "Open‑weight models fit on a 24 GB consumer GPU",
+        "summary": "Qwen 3.8‑27B and Inkling 2 Mini run on a single 24 GB GPU, meeting the author’s private benchmark needs.",
+        "paragraphs": [
+          "In a Hacker News post the author reports that Qwen 3.8‑27B is the first open‑weight model that “solves nearly every task” they encounter, allowing them to stop using a Claude subscription. Their subsequent private tests found Inkling 2 Mini, an American‑origin model, to be “good enough” on the same benchmarks, performing comparably to Qwen 3.8‑27B.",
+          "Both models fit comfortably in the VRAM of a 24 GB consumer graphics card—specifically an AMD RX 7900 XTX, which the author cites as offering a favorable dollars‑per‑gigabyte‑per‑watt ratio. The community around 24 GB cards simplifies loading weights and context without needing RAM offload or workstation‑grade hardware."
+        ],
+        "implication": "Engineers can experiment with these open‑weight models on a single high‑end consumer GPU, avoiding the need for multi‑card setups or expensive workstation hardware.",
+        "source_ids": [
+          "source-619778b05e1ce62f"
+        ]
+      },
+      {
+        "id": "openssh-ml-dsa87-p384-support",
+        "section": "Engineering",
+        "headline": "OpenSSH adds composite ML‑DSA87‑P384 key type",
+        "summary": "The OpenSSH portable source now includes code paths for a new ML‑DSA87‑P384 key type.",
+        "paragraphs": [
+          "A commit to the OpenSSH portable repository adds new object files (libcrux-mlkem-mldsa.o, ssh-mldsa-eddsa.o, ssh-mldsa-ecdsa.o) and introduces the KEY_MLDSA87_P384 and KEY_MLDSA87_P384_CERT constants throughout the code base. Corresponding path macros for host and client keys (_PATH_HOST_MLDSA87_P384_KEY_FILE and _PATH_SSH_CLIENT_ID_MLDSA87_P384) are defined, and the command‑line help text now lists “mldsa87-p384” as an available key type.",
+          "The changes are limited to the source tree; they do not alter runtime behavior beyond recognizing the new key identifiers. Existing tooling will need to be rebuilt to expose the new key type, after which users can generate ML‑DSA87‑P384 keys alongside existing algorithms."
+        ],
+        "implication": "Engineers compiling OpenSSH from source can now produce and use ML‑DSA87‑P384 keys, expanding the project's post‑quantum cryptography options.",
+        "source_ids": [
+          "source-8716eaf93dc3ca3a"
+        ]
+      },
+      {
+        "id": "intel-ht-flaw-2026",
+        "section": "Security",
+        "headline": "Intel documents hyper‑threading timing flaw across 12th‑14th Gen CPUs",
+        "summary": "Intel confirms a hyper‑threading timing defect that can delay instruction execution on 12th‑, 13th‑ and 14th‑generation Core and select Xeon chips, and states no firmware fix is planned.",
+        "paragraphs": [
+          "The flaw, referenced as RPL081, appears only when hyper‑threading is enabled; one logical thread may suffer delayed instruction execution. Affected silicon includes all Alder Lake and Raptor Lake‑based products – 12th‑Gen (S, H, P, HX, U), 13th‑Gen (S, H, P, HX, U), 14th‑Gen (S Refresh, HX Refresh) as well as non‑Ultra Core Series 1/2 and Xeon E‑2400 and 6300 lines. Intel’s documentation does not provide a software or microcode patch, and the only practical mitigation is to disable hyper‑threading in the BIOS or OS settings."
+        ],
+        "implication": "Systems that rely on hyper‑threading for parallel workloads should plan to run with HT disabled or migrate to CPUs without the defect, as performance gains from HT will be unavailable until a future hardware revision.",
+        "source_ids": [
+          "source-10459c1a0e32a6ab"
+        ]
+      },
+      {
+        "id": "pgpool-ii-48-beta1-release",
+        "section": "Tools",
+        "headline": "Pgpool-II 4.8 beta1 released with PostgreSQL 19 parser and live SSL reload",
+        "summary": "Pgpool-II 4.8 beta1 introduces a PostgreSQL 19 SQL parser, load‑balancing write tracking, external replication‑delay queries, and the ability to reload SSL certificates without restarting.",
+        "paragraphs": [
+          "The beta, not intended for production, adds several enhancements: it imports the PostgreSQL 19 parser, tracks recent table writes to improve load‑balancing decisions, can query replication delay via an external command, and supports reloading SSL certificates on‑the‑fly. It also drops support for protocol version 2 and limits extended‑query Sync to participating backends."
+        ],
+        "implication": "Operators can test the new write‑tracking and SSL‑reload features now, but must treat the build as pre‑release and plan to upgrade once a stable 4.8 version is published.",
+        "source_ids": [
+          "source-6132a0f8b7a4101b"
+        ]
+      },
+      {
+        "id": "forester-6-multicore-speedup",
+        "section": "Tools",
+        "headline": "Forester 6 cuts attribution queries by 20× with caching",
+        "summary": "Forester 6 leverages OCaml 5 multicore and a new query cache to make deep‑transclusion attribution runs dramatically faster.",
+        "paragraphs": [
+          "The release adds a memoised datalog query for each tree, turning a previously repeated computation into a single cached lookup and delivering roughly a 20‑fold speedup on a 2 430‑tree forest. A separate tweak sets the OCaml minor‑heap size (s=2097152, about 16 MiB) via OCAMLRUNPARAM, which the author found optimal on a ThinkPad T14s Gen6; this only affects the process after a restart because Gc.set is domain‑local."
+        ],
+        "implication": "Users with large, deeply linked forests will see noticeably faster builds, but must restart Forester after adjusting OCAMLRUNPARAM to benefit from the new heap setting.",
+        "source_ids": [
+          "source-269e8d3a02d2d2ef"
+        ]
+      },
+      {
+        "id": "embedded-rust-no-std-no-main",
+        "section": "Engineering",
+        "headline": "Embedded Rust requires #![no_std] and #![no_main] for bare‑metal targets",
+        "summary": "When compiling Rust for a microcontroller without an OS, developers must disable the standard library and the default entry point.",
+        "paragraphs": [
+          "The Lobsters post explains that the Rust compiler defaults to the host ISA and links the full std library, which assumes OS services like file I/O. For a bare‑metal ARM Cortex‑M0 (thumbv6m-none-eabi) target, the code must include the #![no_std] attribute to use only the core crate and #![no_main] to replace the usual main function with a custom unsafe _start entry point marked no_mangle. This avoids link warnings and satisfies the linker’s expectation for an entry symbol."
+        ],
+        "implication": "Rust developers targeting microcontrollers should start projects with #![no_std] and #![no_main] and provide their own panic handler, otherwise the build will fail or produce binaries that expect unavailable OS facilities.",
+        "source_ids": [
+          "source-adc793e3014ada68"
+        ]
+      },
+      {
+        "id": "undici-cache-interceptor-dos-and-poisoning-2026",
+        "section": "Security",
+        "headline": "Undici cache interceptor vulnerable to DoS and cache poisoning",
+        "summary": "Versions 7.29.0–7.30.3 and 8.9.0–8.14.0 of the Node.js HTTP client library undici can stall the event loop or serve poisoned responses when the cache interceptor is used.",
+        "paragraphs": [
+          "A quadratic‑time regular expression in the cache interceptor’s Cache‑Control/Vary parsing lets a malicious server block the Node.js event loop for 100‑200 ms (up to seconds if maxHeaderSize is raised); the fix in undici 7.30.4 and 8.14.1 makes the trim linear. Separately, a protocol‑relative redirect bug lets an attacker cache a response under a trusted URL, exposing cached bodies to other users; the same versions correct the hop‑recording logic.",
+          "Both issues only affect applications that compose the cache interceptor (or combine redirect() with cache()) and use a shared MemoryCacheStore or SqliteCacheStore; the default fetch() path remains safe."
+        ],
+        "implication": "Projects that rely on undici’s cache interceptor should upgrade to 7.30.4 or 8.14.1 immediately, or disable shared caching for redirect‑capable requests to avoid denial‑of‑service stalls and cross‑origin cache poisoning.",
+        "source_ids": [
+          "source-2a64354c7772ee74",
+          "source-d593f8ff4addf491"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "avoid-llm-ui-slop",
+        "title": "Why LLMs add flashy UI “slop” and how to keep interfaces clean",
+        "paragraphs": [
+          "Large language models try to fill gaps in prompts by guessing what looks “modern” or “trendy.” When asked to generate a UI, they often insert decorative elements—gradient borders, glowing backdrops, pulsing dots, or monospace tags—because those patterns appear frequently in the training data, even if they serve no functional purpose. This over‑correction creates visual noise that distracts users and harms accessibility.",
+          "The guide in the cited gist calls this phenomenon “UI slop” and recommends a restraint‑first approach: only use monospace for genuine terminal output, reserve badges for real status, and avoid decorative flourishes unless they convey meaning. By treating the model’s output as a draft rather than a finished product, developers can prune unnecessary markup and enforce a human‑grade design language."
+        ],
+        "example": "A generated component includes `\u003cdiv class=\"bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl p-4\"\u003e\u003cspan class=\"font-mono\"\u003eVersion 1.2.3\u003c/span\u003e\u003c/div\u003e`. The gradient border is decorative only; the monospace tag is used for a version string that belongs in plain text. The cleaned version removes the gradient class and keeps the version label in a normal paragraph.",
+        "takeaway": "Treat LLM‑generated UI code as a rough sketch; systematically strip away decorative “slop” and keep only elements that convey real information to ensure usability and accessibility.",
+        "article_ids": [
+          "llm-ui-smells-2026-12-07"
+        ],
+        "source_ids": [
+          "source-a433a1cb678b1666"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-avoid-llm-ui-slop-1",
+        "lesson_id": "avoid-llm-ui-slop",
+        "prompt": "According to the lesson, why do large language models often add decorative UI elements such as gradient borders?",
+        "options": [
+          "Because they are required for accessibility compliance.",
+          "Because the training data contains many examples of such patterns, leading the model to assume they are standard.",
+          "Because the model detects user preference for bright colors.",
+          "Because the model is instructed to maximize visual appeal."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that LLMs fill gaps by guessing what looks “modern” or “trendy” based on frequent patterns in the training data, even when those elements have no functional purpose."
+      },
+      {
+        "id": "quiz-1-avoid-llm-ui-slop-2",
+        "lesson_id": "avoid-llm-ui-slop",
+        "prompt": "What is the recommended first step when handling LLM‑generated UI code?",
+        "options": [
+          "Apply a visual style guide to automatically add decorative flourishes.",
+          "Treat the output as a final product and deploy it directly.",
+          "Use a restraint‑first approach, stripping away non‑essential decorative markup.",
+          "Convert all text to monospace to ensure consistency."
+        ],
+        "answer": 2,
+        "explanation": "The guide advises a restraint‑first approach: treat the model’s output as a draft and prune unnecessary decorative elements, keeping only information‑bearing markup."
+      },
+      {
+        "id": "quiz-1-avoid-llm-ui-slop-3",
+        "lesson_id": "avoid-llm-ui-slop",
+        "prompt": "According to the lesson, which UI element should be kept because it conveys real information?",
+        "options": [
+          "A gradient background that adds visual flair but no meaning.",
+          "A pulsing dot animation indicating loading status.",
+          "A monospace tag used for a version string that conveys real information.",
+          "A decorative badge with no associated data."
+        ],
+        "answer": 2,
+        "explanation": "The lesson advises retaining only elements that convey real information. The monospace tag for a version string is an example of genuine information, while the gradient, pulsing dot, and decorative badge are considered decorative slop and should be removed."
+      }
+    ],
+    "segments": [
+      {
+        "id": "llm-ui-smells-2026-12-07-segment",
+        "title": "LLM UI smells and how to avoid them",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December seven, two thousand twenty six.\n\nWe begin with our lead story. LLM‑generated interfaces are spitting out flashy visual smells.\nA community‑curated guide that surfaced on Hacker News points out that language models love to sprinkle animated gradient borders, glowing backdrops, pulsing dots and unnecessary monospace text just to look indie‑hacker chic. Those elements rarely add any functional value and can actually hurt usability. The guide urges developers to keep monospace only for real terminal output or serial numbers, and to reserve badges for real state changes. Here's why that matters: audit any AI‑generated markup and trim the noise to keep your UI clean and accessible.",
+        "article_ids": [
+          "llm-ui-smells-2026-12-07"
+        ]
+      },
+      {
+        "id": "local-models-good-enough-2026-segment",
+        "title": "Open‑weight models run on a 24 GB GPU",
+        "text": "Next on the bulletin. Open‑weight models are finally fitting on a single 24 GB consumer graphics card. The author found Qwen 3.8‑27B handles almost every task they throw at it, letting them ditch a Claude subscription, and Inkling 2 Mini performed almost the same on the same private benchmarks. Both models sit comfortably in the VRAM of an AMD RX 7900 XTX, so you don’t need RAM offload or a multi‑card rig. Here’s why that matters: engineers can now experiment with powerful models without splurging on workstation‑grade hardware.",
+        "article_ids": [
+          "local-models-good-enough-2026"
+        ]
+      },
+      {
+        "id": "openssh-ml-dsa87-p384-story",
+        "title": "OpenSSH adds ML‑DSA87‑P384 key type",
+        "text": "Turning to our next story. OpenSSH now supports a new composite ML‑DSA87‑P384 key type.\n\nA recent commit dropped in object files and defined KEY_MLDSA87_P384 constants, plus path macros for host and client keys. The command‑line help now lists “mldsa87-p384” as an option. It’s just source‑level – nothing changes at runtime until you rebuild the OpenSSH binaries. Once rebuilt, you can generate and use ML‑DSA87‑P384 keys alongside the existing algorithms, giving engineers a post‑quantum option straight from the OpenSSH code base. Here’s the practical bit: you’ll need to recompile your OpenSSH suite to actually see the new key type in action.",
+        "article_ids": [
+          "openssh-ml-dsa87-p384-support"
+        ]
+      },
+      {
+        "id": "intel-ht-flaw-2026-segment",
+        "title": "Intel flags hyper‑threading timing flaw in 12th‑14th Gen CPUs",
+        "text": "Next on the bulletin. Intel has officially documented a timing defect, labeled R P L zero eight one, that shows up when hyper‑threading is turned on. It can cause one logical thread to lag behind on any 12th‑, 13th‑ or 14th‑generation Core chip and certain Xeon models. There’s no firmware or microcode fix on the horizon, so the only real work‑around is to turn hyper‑threading off in the BIOS or operating system. Here’s why that matters: workloads that depend on those parallel gains will lose the performance boost until a future hardware revision.\n",
+        "article_ids": [
+          "intel-ht-flaw-2026"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Pgpool-II 4.8 beta1 adds PostgreSQL 19 parser and live SSL reload",
+        "text": "And finally, our last story. Pgpool-II version four point eight beta one drops into the lab. It brings the brand‑new PostgreSQL nineteen SQL parser, lets the pool track recent table writes for smarter load‑balancing, and can pull replication‑delay numbers from an external command. The biggest convenience is the ability to reload SSL certificates on the fly, no restart needed. It does retire protocol version two and limits extended‑query Sync to participating backends. This is a pre‑release, so operators can experiment now but should wait for the stable four point eight before deploying in production.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "pgpool-ii-48-beta1-release"
+        ]
+      }
+    ],
+    "artwork_brief": "A split‑screen illustration: on the left, a stylized CPU die with highlighted hyper‑threading lanes emitting subtle timing ripples; on the right, an OpenSSH terminal window displaying a glowing, futuristic key icon beside the text “ML‑DSA87‑P384”."
+  },
+  "sources": [
+    {
+      "id": "source-a433a1cb678b1666",
+      "name": "Hacker News",
+      "title": "LLM UI smells and how to avoid them",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "published_at": null,
+      "discovered_at": "2026-12-06T13:36:11Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50783703"
+    },
+    {
+      "id": "source-6132a0f8b7a4101b",
+      "name": "PostgreSQL News",
+      "title": "Pgpool-II 4.8 beta1 released",
+      "url": "https://www.postgresql.org/about/news/pgpool-ii-48-beta1-released-3462/",
+      "published_at": "2026-12-07T00:00:00Z",
+      "discovered_at": "2026-12-07T08:41:40.629324994Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-2a64354c7772ee74",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-132045: undici vulnerable to Denial of Service via quadratic Cache-Control and Vary header parsing",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-gc94-vjfp-fm7x",
+      "published_at": "2026-12-05T10:20:06Z",
+      "discovered_at": "2026-12-07T08:41:39.877051376Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-d593f8ff4addf491",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-133890: undici vulnerable to cache poisoning and cross-user disclosure via a protocol-relative redirect path",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-v75p-g438-v7rr",
+      "published_at": "2026-12-05T10:13:46Z",
+      "discovered_at": "2026-12-07T08:41:39.877051376Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-619778b05e1ce62f",
+      "name": "Hacker News",
+      "title": "Local models are good enough now",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "published_at": null,
+      "discovered_at": "2026-12-06T12:32:50Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50783316"
+    },
+    {
+      "id": "source-8716eaf93dc3ca3a",
+      "name": "Hacker News",
+      "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+      "published_at": null,
+      "discovered_at": "2026-12-06T05:37:18Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50781297"
+    },
+    {
+      "id": "source-269e8d3a02d2d2ef",
+      "name": "Lobsters",
+      "title": "How we sped up Forester by 10x",
+      "url": "https://www.forester-notes.org/K9UX/",
+      "published_at": null,
+      "discovered_at": "2026-12-06T04:25:27.399-06:00",
+      "discussion_url": "https://lobste.rs/s/e8pig6/how_we_sped_up_forester_by_10x"
+    },
+    {
+      "id": "source-10459c1a0e32a6ab",
+      "name": "Hacker News",
+      "title": "Intel confirms hyper-threading flaw across multiple CPU generations",
+      "url": "https://www.techpowerup.com/355512/intel-confirms-hyper-threading-flaw-across-multiple-cpu-generations-no-fix-planned",
+      "published_at": null,
+      "discovered_at": "2026-12-06T07:53:47Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50781892"
+    },
+    {
+      "id": "source-adc793e3014ada68",
+      "name": "Lobsters",
+      "title": "Embedded Rust from Scratch",
+      "url": "https://rodrigodd.github.io/2026/12/05/rust-embedded-from-scratch.html",
+      "published_at": null,
+      "discovered_at": "2026-12-06T00:52:30.729-06:00",
+      "discussion_url": "https://lobste.rs/s/m5f4ly/embedded_rust_from_scratch"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-07/d8b551150c8442fc1f75f3b73de47cda3348983531c153a740ecf6810d33e248.mp3",
+    "duration_seconds": 195.336,
+    "script_hash": "d2eebc3403558f5051bee71ec2d3da5b085858ac28fdc9681d18da0bb8f99f73",
+    "cues": [
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.625
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "everyone,",
+        "start_seconds": 0.625,
+        "end_seconds": 1.1625
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "and",
+        "start_seconds": 1.1625,
+        "end_seconds": 1.275
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "welcome",
+        "start_seconds": 1.275,
+        "end_seconds": 1.65
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "to",
+        "start_seconds": 1.65,
+        "end_seconds": 1.775
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "Daywire.",
+        "start_seconds": 1.775,
+        "end_seconds": 2.5875
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "Let's",
+        "start_seconds": 2.5875,
+        "end_seconds": 2.8125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "make",
+        "start_seconds": 2.8125,
+        "end_seconds": 3.025
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "sense",
+        "start_seconds": 3.025,
+        "end_seconds": 3.3375
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "of",
+        "start_seconds": 3.3375,
+        "end_seconds": 3.4125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "the",
+        "start_seconds": 3.4125,
+        "end_seconds": 3.5
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "tech",
+        "start_seconds": 3.5,
+        "end_seconds": 3.75
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "news.",
+        "start_seconds": 3.75,
+        "end_seconds": 4.375
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "It's",
+        "start_seconds": 4.375,
+        "end_seconds": 4.575
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "December",
+        "start_seconds": 4.575,
+        "end_seconds": 5.0625
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "seven,",
+        "start_seconds": 5.0625,
+        "end_seconds": 5.475
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "two",
+        "start_seconds": 5.475,
+        "end_seconds": 5.675
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "thousand",
+        "start_seconds": 5.675,
+        "end_seconds": 6.0125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "twenty",
+        "start_seconds": 6.0125,
+        "end_seconds": 6.25
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "six.",
+        "start_seconds": 6.25,
+        "end_seconds": 7.075
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "We",
+        "start_seconds": 8.25,
+        "end_seconds": 8.3375
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "begin",
+        "start_seconds": 8.3375,
+        "end_seconds": 8.637500000000001
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "with",
+        "start_seconds": 8.637500000000001,
+        "end_seconds": 8.762500000000001
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "our",
+        "start_seconds": 8.762500000000001,
+        "end_seconds": 8.9
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "lead",
+        "start_seconds": 8.9,
+        "end_seconds": 9.125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "story.",
+        "start_seconds": 9.125,
+        "end_seconds": 9.9
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "LLM‑generated",
+        "start_seconds": 9.9,
+        "end_seconds": 10.8375
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "interfaces",
+        "start_seconds": 10.8375,
+        "end_seconds": 11.425
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "are",
+        "start_seconds": 11.425,
+        "end_seconds": 11.525
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "spitting",
+        "start_seconds": 11.525,
+        "end_seconds": 11.8125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "out",
+        "start_seconds": 11.8125,
+        "end_seconds": 11.9875
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "flashy",
+        "start_seconds": 11.9875,
+        "end_seconds": 12.425
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "visual",
+        "start_seconds": 12.425,
+        "end_seconds": 12.725000000000001
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "smells.",
+        "start_seconds": 12.725000000000001,
+        "end_seconds": 13.5
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "A",
+        "start_seconds": 13.5,
+        "end_seconds": 13.65
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "community‑curated",
+        "start_seconds": 13.65,
+        "end_seconds": 14.475000000000001
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "guide",
+        "start_seconds": 14.475000000000001,
+        "end_seconds": 14.7375
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "that",
+        "start_seconds": 14.7375,
+        "end_seconds": 14.875
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "surfaced",
+        "start_seconds": 14.875,
+        "end_seconds": 15.2125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "on",
+        "start_seconds": 15.2125,
+        "end_seconds": 15.325
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "Hacker",
+        "start_seconds": 15.325,
+        "end_seconds": 15.600000000000001
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "News",
+        "start_seconds": 15.600000000000001,
+        "end_seconds": 15.875
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "points",
+        "start_seconds": 15.875,
+        "end_seconds": 16.137500000000003
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "out",
+        "start_seconds": 16.137500000000003,
+        "end_seconds": 16.2875
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "that",
+        "start_seconds": 16.2875,
+        "end_seconds": 16.425
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "language",
+        "start_seconds": 16.425,
+        "end_seconds": 16.75
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "models",
+        "start_seconds": 16.75,
+        "end_seconds": 17.1
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "love",
+        "start_seconds": 17.1,
+        "end_seconds": 17.325000000000003
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "to",
+        "start_seconds": 17.325000000000003,
+        "end_seconds": 17.425
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "sprinkle",
+        "start_seconds": 17.425,
+        "end_seconds": 17.85
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "animated",
+        "start_seconds": 17.85,
+        "end_seconds": 18.3
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "gradient",
+        "start_seconds": 18.3,
+        "end_seconds": 18.700000000000003
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "borders,",
+        "start_seconds": 18.700000000000003,
+        "end_seconds": 19.275
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "glowing",
+        "start_seconds": 19.275,
+        "end_seconds": 19.6
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "backdrops,",
+        "start_seconds": 19.6,
+        "end_seconds": 20.225
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "pulsing",
+        "start_seconds": 20.225,
+        "end_seconds": 20.65
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "dots",
+        "start_seconds": 20.65,
+        "end_seconds": 21.012500000000003
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "and",
+        "start_seconds": 21.012500000000003,
+        "end_seconds": 21.125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "unnecessary",
+        "start_seconds": 21.125,
+        "end_seconds": 21.825000000000003
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "monospace",
+        "start_seconds": 21.825000000000003,
+        "end_seconds": 22.4
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "text",
+        "start_seconds": 22.4,
+        "end_seconds": 22.75
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "just",
+        "start_seconds": 22.75,
+        "end_seconds": 22.9625
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "to",
+        "start_seconds": 22.9625,
+        "end_seconds": 23.0375
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "look",
+        "start_seconds": 23.0375,
+        "end_seconds": 23.225
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "indie‑hacker",
+        "start_seconds": 23.225,
+        "end_seconds": 23.8625
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "chic.",
+        "start_seconds": 23.8625,
+        "end_seconds": 24.6
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "Those",
+        "start_seconds": 24.6,
+        "end_seconds": 24.85
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "elements",
+        "start_seconds": 24.85,
+        "end_seconds": 25.3125
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "rarely",
+        "start_seconds": 25.3125,
+        "end_seconds": 25.674999999999997
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "add",
+        "start_seconds": 25.674999999999997,
+        "end_seconds": 25.9
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "any",
+        "start_seconds": 25.9,
+        "end_seconds": 26.1
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "functional",
+        "start_seconds": 26.1,
+        "end_seconds": 26.5
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "value",
+        "start_seconds": 26.5,
+        "end_seconds": 26.950000000000003
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "and",
+        "start_seconds": 26.950000000000003,
+        "end_seconds": 27.0625
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "can",
+        "start_seconds": 27.0625,
+        "end_seconds": 27.200000000000003
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "actually",
+        "start_seconds": 27.200000000000003,
+        "end_seconds": 27.625
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "hurt",
+        "start_seconds": 27.625,
+        "end_seconds": 27.85
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "usability.",
+        "start_seconds": 27.85,
+        "end_seconds": 28.987499999999997
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "The",
+        "start_seconds": 29.42,
+        "end_seconds": 29.495
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "guide",
+        "start_seconds": 29.495,
+        "end_seconds": 29.77
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "urges",
+        "start_seconds": 29.77,
+        "end_seconds": 30.095
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "developers",
+        "start_seconds": 30.095,
+        "end_seconds": 30.67
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "to",
+        "start_seconds": 30.67,
+        "end_seconds": 30.77
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "keep",
+        "start_seconds": 30.77,
+        "end_seconds": 30.995
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "monospace",
+        "start_seconds": 30.995,
+        "end_seconds": 31.6325
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "only",
+        "start_seconds": 31.6325,
+        "end_seconds": 31.945
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "for",
+        "start_seconds": 31.945,
+        "end_seconds": 32.1075
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "real",
+        "start_seconds": 32.1075,
+        "end_seconds": 32.395
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "terminal",
+        "start_seconds": 32.395,
+        "end_seconds": 32.82
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "output",
+        "start_seconds": 32.82,
+        "end_seconds": 33.27
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "or",
+        "start_seconds": 33.27,
+        "end_seconds": 33.4325
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "serial",
+        "start_seconds": 33.4325,
+        "end_seconds": 33.845
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "numbers,",
+        "start_seconds": 33.845,
+        "end_seconds": 34.52
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "and",
+        "start_seconds": 34.52,
+        "end_seconds": 34.6325
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "to",
+        "start_seconds": 34.6325,
+        "end_seconds": 34.72
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "reserve",
+        "start_seconds": 34.72,
+        "end_seconds": 35.145
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "badges",
+        "start_seconds": 35.145,
+        "end_seconds": 35.545
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "for",
+        "start_seconds": 35.545,
+        "end_seconds": 35.695
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "real",
+        "start_seconds": 35.695,
+        "end_seconds": 35.97
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "state",
+        "start_seconds": 35.97,
+        "end_seconds": 36.22
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "changes.",
+        "start_seconds": 36.22,
+        "end_seconds": 37.1325
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "Here's",
+        "start_seconds": 37.1325,
+        "end_seconds": 37.42
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "why",
+        "start_seconds": 37.42,
+        "end_seconds": 37.582499999999996
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "that",
+        "start_seconds": 37.582499999999996,
+        "end_seconds": 37.769999999999996
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "matters:",
+        "start_seconds": 37.769999999999996,
+        "end_seconds": 38.6075
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "audit",
+        "start_seconds": 38.6075,
+        "end_seconds": 38.92
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "any",
+        "start_seconds": 38.92,
+        "end_seconds": 39.1325
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "AI‑generated",
+        "start_seconds": 39.1325,
+        "end_seconds": 40.120000000000005
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "markup",
+        "start_seconds": 40.120000000000005,
+        "end_seconds": 40.57
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "and",
+        "start_seconds": 40.57,
+        "end_seconds": 40.707499999999996
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "trim",
+        "start_seconds": 40.707499999999996,
+        "end_seconds": 40.957499999999996
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "the",
+        "start_seconds": 40.957499999999996,
+        "end_seconds": 41.045
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "noise",
+        "start_seconds": 41.045,
+        "end_seconds": 41.370000000000005
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "to",
+        "start_seconds": 41.370000000000005,
+        "end_seconds": 41.47
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "keep",
+        "start_seconds": 41.47,
+        "end_seconds": 41.6575
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "your",
+        "start_seconds": 41.6575,
+        "end_seconds": 41.769999999999996
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "UI",
+        "start_seconds": 41.769999999999996,
+        "end_seconds": 42.1325
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "clean",
+        "start_seconds": 42.1325,
+        "end_seconds": 42.495000000000005
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "and",
+        "start_seconds": 42.495000000000005,
+        "end_seconds": 42.6075
+      },
+      {
+        "segment_id": "llm-ui-smells-2026-12-07-segment",
+        "text": "accessible.",
+        "start_seconds": 42.6075,
+        "end_seconds": 43.67
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Next",
+        "start_seconds": 44.87,
+        "end_seconds": 45.107499999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "on",
+        "start_seconds": 45.107499999999995,
+        "end_seconds": 45.207499999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "the",
+        "start_seconds": 45.207499999999996,
+        "end_seconds": 45.294999999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "bulletin.",
+        "start_seconds": 45.294999999999995,
+        "end_seconds": 46.12
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Open‑weight",
+        "start_seconds": 46.12,
+        "end_seconds": 46.607499999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "models",
+        "start_seconds": 46.607499999999995,
+        "end_seconds": 46.957499999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "are",
+        "start_seconds": 46.957499999999996,
+        "end_seconds": 47.044999999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "finally",
+        "start_seconds": 47.044999999999995,
+        "end_seconds": 47.419999999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "fitting",
+        "start_seconds": 47.419999999999995,
+        "end_seconds": 47.6575
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "on",
+        "start_seconds": 47.6575,
+        "end_seconds": 47.7575
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "a",
+        "start_seconds": 47.7575,
+        "end_seconds": 47.82
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "single",
+        "start_seconds": 47.82,
+        "end_seconds": 48.07
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "24",
+        "start_seconds": 48.07,
+        "end_seconds": 48.919999999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "GB",
+        "start_seconds": 48.07,
+        "end_seconds": 48.919999999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "consumer",
+        "start_seconds": 48.919999999999995,
+        "end_seconds": 49.332499999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "graphics",
+        "start_seconds": 49.332499999999996,
+        "end_seconds": 49.769999999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "card.",
+        "start_seconds": 49.769999999999996,
+        "end_seconds": 50.37
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "The",
+        "start_seconds": 50.37,
+        "end_seconds": 50.519999999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "author",
+        "start_seconds": 50.519999999999996,
+        "end_seconds": 50.794999999999995
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "found",
+        "start_seconds": 50.794999999999995,
+        "end_seconds": 51.07
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Qwen",
+        "start_seconds": 51.07,
+        "end_seconds": 52.81999999999999
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "3.8‑27B",
+        "start_seconds": 51.07,
+        "end_seconds": 52.81999999999999
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "handles",
+        "start_seconds": 52.81999999999999,
+        "end_seconds": 53.17
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "almost",
+        "start_seconds": 53.17,
+        "end_seconds": 53.519999999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "every",
+        "start_seconds": 53.519999999999996,
+        "end_seconds": 53.745
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "task",
+        "start_seconds": 53.745,
+        "end_seconds": 54.0575
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "they",
+        "start_seconds": 54.0575,
+        "end_seconds": 54.19499999999999
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "throw",
+        "start_seconds": 54.19499999999999,
+        "end_seconds": 54.44499999999999
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "at",
+        "start_seconds": 54.44499999999999,
+        "end_seconds": 54.545
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "it,",
+        "start_seconds": 54.545,
+        "end_seconds": 54.69499999999999
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "letting",
+        "start_seconds": 54.69499999999999,
+        "end_seconds": 54.9325
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "them",
+        "start_seconds": 54.9325,
+        "end_seconds": 55.0575
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "ditch",
+        "start_seconds": 55.0575,
+        "end_seconds": 55.207499999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "a",
+        "start_seconds": 55.207499999999996,
+        "end_seconds": 55.269999999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Claude",
+        "start_seconds": 55.269999999999996,
+        "end_seconds": 55.545
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "subscription,",
+        "start_seconds": 55.545,
+        "end_seconds": 56.22
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "and",
+        "start_seconds": 56.22,
+        "end_seconds": 56.345
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Inkling",
+        "start_seconds": 56.345,
+        "end_seconds": 57.095
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "2",
+        "start_seconds": 56.345,
+        "end_seconds": 57.095
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Mini",
+        "start_seconds": 56.345,
+        "end_seconds": 57.095
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "performed",
+        "start_seconds": 57.095,
+        "end_seconds": 57.519999999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "almost",
+        "start_seconds": 57.519999999999996,
+        "end_seconds": 57.832499999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "the",
+        "start_seconds": 57.832499999999996,
+        "end_seconds": 57.92
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "same",
+        "start_seconds": 57.92,
+        "end_seconds": 58.1575
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "on",
+        "start_seconds": 58.1575,
+        "end_seconds": 58.25749999999999
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "the",
+        "start_seconds": 58.25749999999999,
+        "end_seconds": 58.345
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "same",
+        "start_seconds": 58.345,
+        "end_seconds": 58.595
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "private",
+        "start_seconds": 58.595,
+        "end_seconds": 58.9075
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "benchmarks.",
+        "start_seconds": 58.9075,
+        "end_seconds": 59.81999999999999
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Both",
+        "start_seconds": 59.81999999999999,
+        "end_seconds": 60.0325
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "models",
+        "start_seconds": 60.0325,
+        "end_seconds": 60.37
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "sit",
+        "start_seconds": 60.37,
+        "end_seconds": 60.519999999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "comfortably",
+        "start_seconds": 60.519999999999996,
+        "end_seconds": 60.957499999999996
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "in",
+        "start_seconds": 60.957499999999996,
+        "end_seconds": 61.0325
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "the",
+        "start_seconds": 61.0325,
+        "end_seconds": 61.12
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "VRAM",
+        "start_seconds": 61.12,
+        "end_seconds": 61.4825
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "of",
+        "start_seconds": 61.4825,
+        "end_seconds": 61.5575
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "an",
+        "start_seconds": 61.5575,
+        "end_seconds": 61.6825
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "AMD",
+        "start_seconds": 61.6825,
+        "end_seconds": 62.22
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "RX",
+        "start_seconds": 62.22,
+        "end_seconds": 64.42
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "7900",
+        "start_seconds": 62.22,
+        "end_seconds": 64.42
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "XTX,",
+        "start_seconds": 62.22,
+        "end_seconds": 64.495
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "so",
+        "start_seconds": 64.495,
+        "end_seconds": 64.62
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "you",
+        "start_seconds": 64.62,
+        "end_seconds": 64.72
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "don’t",
+        "start_seconds": 64.72,
+        "end_seconds": 64.9075
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "need",
+        "start_seconds": 64.9075,
+        "end_seconds": 65.12
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "RAM",
+        "start_seconds": 65.12,
+        "end_seconds": 65.395
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "offload",
+        "start_seconds": 65.395,
+        "end_seconds": 65.945
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "or",
+        "start_seconds": 65.945,
+        "end_seconds": 66.0575
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "a",
+        "start_seconds": 66.0575,
+        "end_seconds": 66.12
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "multi‑card",
+        "start_seconds": 66.12,
+        "end_seconds": 66.82
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "rig.",
+        "start_seconds": 66.82,
+        "end_seconds": 67.5825
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "Here’s",
+        "start_seconds": 68.04,
+        "end_seconds": 68.59
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "why",
+        "start_seconds": 68.59,
+        "end_seconds": 68.765
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "that",
+        "start_seconds": 68.765,
+        "end_seconds": 68.99000000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "matters:",
+        "start_seconds": 68.99000000000001,
+        "end_seconds": 69.79
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "engineers",
+        "start_seconds": 69.79,
+        "end_seconds": 70.44000000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "can",
+        "start_seconds": 70.44000000000001,
+        "end_seconds": 70.61500000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "now",
+        "start_seconds": 70.61500000000001,
+        "end_seconds": 70.81500000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "experiment",
+        "start_seconds": 70.81500000000001,
+        "end_seconds": 71.42750000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "with",
+        "start_seconds": 71.42750000000001,
+        "end_seconds": 71.6025
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "powerful",
+        "start_seconds": 71.6025,
+        "end_seconds": 72.14
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "models",
+        "start_seconds": 72.14,
+        "end_seconds": 72.54
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "without",
+        "start_seconds": 72.54,
+        "end_seconds": 72.86500000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "splurging",
+        "start_seconds": 72.86500000000001,
+        "end_seconds": 73.30250000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "on",
+        "start_seconds": 73.30250000000001,
+        "end_seconds": 73.44000000000001
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "workstation‑grade",
+        "start_seconds": 73.44000000000001,
+        "end_seconds": 74.34
+      },
+      {
+        "segment_id": "local-models-good-enough-2026-segment",
+        "text": "hardware.",
+        "start_seconds": 74.34,
+        "end_seconds": 75.36500000000001
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "Turning",
+        "start_seconds": 76.53999999999999,
+        "end_seconds": 76.815
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "to",
+        "start_seconds": 76.815,
+        "end_seconds": 76.9025
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "our",
+        "start_seconds": 76.9025,
+        "end_seconds": 77.0275
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "next",
+        "start_seconds": 77.0275,
+        "end_seconds": 77.2775
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "story.",
+        "start_seconds": 77.2775,
+        "end_seconds": 78.065
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "OpenSSH",
+        "start_seconds": 78.065,
+        "end_seconds": 78.89
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "now",
+        "start_seconds": 78.89,
+        "end_seconds": 79.09
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "supports",
+        "start_seconds": 79.09,
+        "end_seconds": 79.5025
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "a",
+        "start_seconds": 79.5025,
+        "end_seconds": 79.565
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "new",
+        "start_seconds": 79.565,
+        "end_seconds": 79.74
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "composite",
+        "start_seconds": 79.74,
+        "end_seconds": 80.2775
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "ML‑DSA87‑P384",
+        "start_seconds": 80.2775,
+        "end_seconds": 83.39
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "key",
+        "start_seconds": 83.39,
+        "end_seconds": 83.59
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "type.",
+        "start_seconds": 83.59,
+        "end_seconds": 84.39
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "A",
+        "start_seconds": 85.565,
+        "end_seconds": 85.64
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "recent",
+        "start_seconds": 85.64,
+        "end_seconds": 85.965
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "commit",
+        "start_seconds": 85.965,
+        "end_seconds": 86.215
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "dropped",
+        "start_seconds": 86.215,
+        "end_seconds": 86.55250000000001
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "in",
+        "start_seconds": 86.55250000000001,
+        "end_seconds": 86.665
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "object",
+        "start_seconds": 86.665,
+        "end_seconds": 87.015
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "files",
+        "start_seconds": 87.015,
+        "end_seconds": 87.44
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "and",
+        "start_seconds": 87.44,
+        "end_seconds": 87.55250000000001
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "defined",
+        "start_seconds": 87.55250000000001,
+        "end_seconds": 87.9525
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "KEY_MLDSA87_P384",
+        "start_seconds": 87.9525,
+        "end_seconds": 90.59
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "constants,",
+        "start_seconds": 90.59,
+        "end_seconds": 91.29
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "plus",
+        "start_seconds": 91.29,
+        "end_seconds": 91.54
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "path",
+        "start_seconds": 91.54,
+        "end_seconds": 91.84
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "macros",
+        "start_seconds": 91.84,
+        "end_seconds": 92.315
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "for",
+        "start_seconds": 92.315,
+        "end_seconds": 92.44
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "host",
+        "start_seconds": 92.44,
+        "end_seconds": 92.7275
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "and",
+        "start_seconds": 92.7275,
+        "end_seconds": 92.84
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "client",
+        "start_seconds": 92.84,
+        "end_seconds": 93.165
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "keys.",
+        "start_seconds": 93.165,
+        "end_seconds": 93.965
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "The",
+        "start_seconds": 93.965,
+        "end_seconds": 94.065
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "command‑line",
+        "start_seconds": 94.065,
+        "end_seconds": 94.6275
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "help",
+        "start_seconds": 94.6275,
+        "end_seconds": 94.815
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "now",
+        "start_seconds": 94.815,
+        "end_seconds": 95.015
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "lists",
+        "start_seconds": 95.015,
+        "end_seconds": 95.5275
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "“mldsa87-p384”",
+        "start_seconds": 95.5275,
+        "end_seconds": 98.34
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "as",
+        "start_seconds": 98.34,
+        "end_seconds": 98.4525
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "an",
+        "start_seconds": 98.4525,
+        "end_seconds": 98.54
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "option.",
+        "start_seconds": 98.54,
+        "end_seconds": 99.34
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "It’s",
+        "start_seconds": 99.34,
+        "end_seconds": 99.49000000000001
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "just",
+        "start_seconds": 99.49000000000001,
+        "end_seconds": 99.67750000000001
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "source‑level",
+        "start_seconds": 99.67750000000001,
+        "end_seconds": 100.2775
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "–",
+        "start_seconds": 100.2775,
+        "end_seconds": 100.34
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "nothing",
+        "start_seconds": 100.34,
+        "end_seconds": 100.7275
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "changes",
+        "start_seconds": 100.7275,
+        "end_seconds": 101.14
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "at",
+        "start_seconds": 101.14,
+        "end_seconds": 101.24000000000001
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "runtime",
+        "start_seconds": 101.24000000000001,
+        "end_seconds": 101.7025
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "until",
+        "start_seconds": 101.7025,
+        "end_seconds": 101.94
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "you",
+        "start_seconds": 101.94,
+        "end_seconds": 102.065
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "rebuild",
+        "start_seconds": 102.065,
+        "end_seconds": 102.4525
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "the",
+        "start_seconds": 102.4525,
+        "end_seconds": 102.565
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "OpenSSH",
+        "start_seconds": 102.565,
+        "end_seconds": 103.36500000000001
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "binaries.",
+        "start_seconds": 103.36500000000001,
+        "end_seconds": 104.3775
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "Once",
+        "start_seconds": 104.80999999999999,
+        "end_seconds": 105.035
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "rebuilt,",
+        "start_seconds": 105.035,
+        "end_seconds": 105.50999999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "you",
+        "start_seconds": 105.50999999999999,
+        "end_seconds": 105.61
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "can",
+        "start_seconds": 105.61,
+        "end_seconds": 105.7725
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "generate",
+        "start_seconds": 105.7725,
+        "end_seconds": 106.235
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "and",
+        "start_seconds": 106.235,
+        "end_seconds": 106.36
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "use",
+        "start_seconds": 106.36,
+        "end_seconds": 106.62249999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "ML‑DSA87‑P384",
+        "start_seconds": 106.62249999999999,
+        "end_seconds": 109.43499999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "keys",
+        "start_seconds": 109.43499999999999,
+        "end_seconds": 109.82249999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "alongside",
+        "start_seconds": 109.82249999999999,
+        "end_seconds": 110.37249999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "the",
+        "start_seconds": 110.37249999999999,
+        "end_seconds": 110.46
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "existing",
+        "start_seconds": 110.46,
+        "end_seconds": 110.88499999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "algorithms,",
+        "start_seconds": 110.88499999999999,
+        "end_seconds": 111.835
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "giving",
+        "start_seconds": 111.835,
+        "end_seconds": 112.11
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "engineers",
+        "start_seconds": 112.11,
+        "end_seconds": 112.5975
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "a",
+        "start_seconds": 112.5975,
+        "end_seconds": 112.66
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "post‑quantum",
+        "start_seconds": 112.66,
+        "end_seconds": 113.30999999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "option",
+        "start_seconds": 113.30999999999999,
+        "end_seconds": 113.68499999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "straight",
+        "start_seconds": 113.68499999999999,
+        "end_seconds": 113.9725
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "from",
+        "start_seconds": 113.9725,
+        "end_seconds": 114.0975
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "the",
+        "start_seconds": 114.0975,
+        "end_seconds": 114.21
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "OpenSSH",
+        "start_seconds": 114.21,
+        "end_seconds": 115.05999999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "code",
+        "start_seconds": 115.05999999999999,
+        "end_seconds": 115.30999999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "base.",
+        "start_seconds": 115.30999999999999,
+        "end_seconds": 116.12249999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "Here’s",
+        "start_seconds": 116.12249999999999,
+        "end_seconds": 116.4225
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "the",
+        "start_seconds": 116.4225,
+        "end_seconds": 116.50999999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "practical",
+        "start_seconds": 116.50999999999999,
+        "end_seconds": 117.035
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "bit:",
+        "start_seconds": 117.035,
+        "end_seconds": 117.585
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "you’ll",
+        "start_seconds": 117.585,
+        "end_seconds": 117.69749999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "need",
+        "start_seconds": 117.69749999999999,
+        "end_seconds": 117.88499999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "to",
+        "start_seconds": 117.88499999999999,
+        "end_seconds": 118.00999999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "recompile",
+        "start_seconds": 118.00999999999999,
+        "end_seconds": 118.5225
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "your",
+        "start_seconds": 118.5225,
+        "end_seconds": 118.66
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "OpenSSH",
+        "start_seconds": 118.66,
+        "end_seconds": 119.46
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "suite",
+        "start_seconds": 119.46,
+        "end_seconds": 119.71
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "to",
+        "start_seconds": 119.71,
+        "end_seconds": 119.8475
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "actually",
+        "start_seconds": 119.8475,
+        "end_seconds": 120.285
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "see",
+        "start_seconds": 120.285,
+        "end_seconds": 120.44749999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "the",
+        "start_seconds": 120.44749999999999,
+        "end_seconds": 120.535
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "new",
+        "start_seconds": 120.535,
+        "end_seconds": 120.71
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "key",
+        "start_seconds": 120.71,
+        "end_seconds": 120.91
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "type",
+        "start_seconds": 120.91,
+        "end_seconds": 121.1475
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "in",
+        "start_seconds": 121.1475,
+        "end_seconds": 121.23499999999999
+      },
+      {
+        "segment_id": "openssh-ml-dsa87-p384-story",
+        "text": "action.",
+        "start_seconds": 121.23499999999999,
+        "end_seconds": 122.13499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "Next",
+        "start_seconds": 123.335,
+        "end_seconds": 123.57249999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "on",
+        "start_seconds": 123.57249999999999,
+        "end_seconds": 123.6725
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "the",
+        "start_seconds": 123.6725,
+        "end_seconds": 123.75999999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "bulletin.",
+        "start_seconds": 123.75999999999999,
+        "end_seconds": 124.585
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "Intel",
+        "start_seconds": 124.585,
+        "end_seconds": 124.9725
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "has",
+        "start_seconds": 124.9725,
+        "end_seconds": 125.11
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "officially",
+        "start_seconds": 125.11,
+        "end_seconds": 125.535
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "documented",
+        "start_seconds": 125.535,
+        "end_seconds": 126.0225
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "a",
+        "start_seconds": 126.0225,
+        "end_seconds": 126.085
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "timing",
+        "start_seconds": 126.085,
+        "end_seconds": 126.43499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "defect,",
+        "start_seconds": 126.43499999999999,
+        "end_seconds": 127.085
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "labeled",
+        "start_seconds": 127.085,
+        "end_seconds": 127.43499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "R",
+        "start_seconds": 127.43499999999999,
+        "end_seconds": 127.63499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "P",
+        "start_seconds": 127.63499999999999,
+        "end_seconds": 127.835
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "L",
+        "start_seconds": 127.835,
+        "end_seconds": 128.035
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "zero",
+        "start_seconds": 128.035,
+        "end_seconds": 128.31
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "eight",
+        "start_seconds": 128.31,
+        "end_seconds": 128.48499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "one,",
+        "start_seconds": 128.48499999999999,
+        "end_seconds": 128.7225
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "that",
+        "start_seconds": 128.7225,
+        "end_seconds": 128.885
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "shows",
+        "start_seconds": 128.885,
+        "end_seconds": 129.14749999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "up",
+        "start_seconds": 129.14749999999998,
+        "end_seconds": 129.27249999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "when",
+        "start_seconds": 129.27249999999998,
+        "end_seconds": 129.41
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "hyper‑threading",
+        "start_seconds": 129.41,
+        "end_seconds": 130.02249999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "is",
+        "start_seconds": 130.02249999999998,
+        "end_seconds": 130.10999999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "turned",
+        "start_seconds": 130.10999999999999,
+        "end_seconds": 130.385
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "on.",
+        "start_seconds": 130.385,
+        "end_seconds": 130.98499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "It",
+        "start_seconds": 130.98499999999999,
+        "end_seconds": 131.0975
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "can",
+        "start_seconds": 131.0975,
+        "end_seconds": 131.20999999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "cause",
+        "start_seconds": 131.20999999999998,
+        "end_seconds": 131.48499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "one",
+        "start_seconds": 131.48499999999999,
+        "end_seconds": 131.685
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "logical",
+        "start_seconds": 131.685,
+        "end_seconds": 132.10999999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "thread",
+        "start_seconds": 132.10999999999999,
+        "end_seconds": 132.35999999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "to",
+        "start_seconds": 132.35999999999999,
+        "end_seconds": 132.45999999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "lag",
+        "start_seconds": 132.45999999999998,
+        "end_seconds": 132.6975
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "behind",
+        "start_seconds": 132.6975,
+        "end_seconds": 133.04749999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "on",
+        "start_seconds": 133.04749999999999,
+        "end_seconds": 133.14749999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "any",
+        "start_seconds": 133.14749999999998,
+        "end_seconds": 133.33499999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "12th‑,",
+        "start_seconds": 133.33499999999998,
+        "end_seconds": 133.70999999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "13th‑",
+        "start_seconds": 133.70999999999998,
+        "end_seconds": 134.04749999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "or",
+        "start_seconds": 134.04749999999999,
+        "end_seconds": 134.135
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "14th‑generation",
+        "start_seconds": 134.135,
+        "end_seconds": 135.01
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "Core",
+        "start_seconds": 135.01,
+        "end_seconds": 135.2475
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "chip",
+        "start_seconds": 135.2475,
+        "end_seconds": 135.4975
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "and",
+        "start_seconds": 135.4975,
+        "end_seconds": 135.60999999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "certain",
+        "start_seconds": 135.60999999999999,
+        "end_seconds": 135.81
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "Xeon",
+        "start_seconds": 135.81,
+        "end_seconds": 136.08499999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "models.",
+        "start_seconds": 136.08499999999998,
+        "end_seconds": 136.91
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "There’s",
+        "start_seconds": 136.91,
+        "end_seconds": 137.135
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "no",
+        "start_seconds": 137.135,
+        "end_seconds": 137.3475
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "firmware",
+        "start_seconds": 137.3475,
+        "end_seconds": 137.81
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "or",
+        "start_seconds": 137.81,
+        "end_seconds": 137.935
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "microcode",
+        "start_seconds": 137.935,
+        "end_seconds": 138.51
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "fix",
+        "start_seconds": 138.51,
+        "end_seconds": 138.7475
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "on",
+        "start_seconds": 138.7475,
+        "end_seconds": 138.8475
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "the",
+        "start_seconds": 138.8475,
+        "end_seconds": 138.92249999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "horizon,",
+        "start_seconds": 138.92249999999999,
+        "end_seconds": 139.635
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "so",
+        "start_seconds": 139.635,
+        "end_seconds": 139.7475
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "the",
+        "start_seconds": 139.7475,
+        "end_seconds": 139.85999999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "only",
+        "start_seconds": 139.85999999999999,
+        "end_seconds": 140.16
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "real",
+        "start_seconds": 140.16,
+        "end_seconds": 140.41
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "work‑around",
+        "start_seconds": 140.41,
+        "end_seconds": 140.9975
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "is",
+        "start_seconds": 140.9975,
+        "end_seconds": 141.10999999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "to",
+        "start_seconds": 141.10999999999999,
+        "end_seconds": 141.23499999999999
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "turn",
+        "start_seconds": 141.23499999999999,
+        "end_seconds": 141.51
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "hyper‑threading",
+        "start_seconds": 141.51,
+        "end_seconds": 142.185
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "off",
+        "start_seconds": 142.185,
+        "end_seconds": 142.3725
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "in",
+        "start_seconds": 142.3725,
+        "end_seconds": 142.4475
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "the",
+        "start_seconds": 142.4475,
+        "end_seconds": 142.535
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "BIOS",
+        "start_seconds": 142.535,
+        "end_seconds": 143.035
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "or",
+        "start_seconds": 143.035,
+        "end_seconds": 143.185
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "operating",
+        "start_seconds": 143.185,
+        "end_seconds": 143.70999999999998
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "system.",
+        "start_seconds": 143.70999999999998,
+        "end_seconds": 144.6225
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "Here’s",
+        "start_seconds": 145.08,
+        "end_seconds": 145.60500000000002
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "why",
+        "start_seconds": 145.60500000000002,
+        "end_seconds": 145.78
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "that",
+        "start_seconds": 145.78,
+        "end_seconds": 146.00500000000002
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "matters:",
+        "start_seconds": 146.00500000000002,
+        "end_seconds": 146.8675
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "workloads",
+        "start_seconds": 146.8675,
+        "end_seconds": 147.41750000000002
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "that",
+        "start_seconds": 147.41750000000002,
+        "end_seconds": 147.5175
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "depend",
+        "start_seconds": 147.5175,
+        "end_seconds": 147.8675
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "on",
+        "start_seconds": 147.8675,
+        "end_seconds": 147.9675
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "those",
+        "start_seconds": 147.9675,
+        "end_seconds": 148.18
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "parallel",
+        "start_seconds": 148.18,
+        "end_seconds": 148.68
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "gains",
+        "start_seconds": 148.68,
+        "end_seconds": 149.13000000000002
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "will",
+        "start_seconds": 149.13000000000002,
+        "end_seconds": 149.305
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "lose",
+        "start_seconds": 149.305,
+        "end_seconds": 149.56750000000002
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "the",
+        "start_seconds": 149.56750000000002,
+        "end_seconds": 149.655
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "performance",
+        "start_seconds": 149.655,
+        "end_seconds": 150.2175
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "boost",
+        "start_seconds": 150.2175,
+        "end_seconds": 150.6175
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "until",
+        "start_seconds": 150.6175,
+        "end_seconds": 150.8925
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "a",
+        "start_seconds": 150.8925,
+        "end_seconds": 150.9925
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "future",
+        "start_seconds": 150.9925,
+        "end_seconds": 151.405
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "hardware",
+        "start_seconds": 151.405,
+        "end_seconds": 151.85500000000002
+      },
+      {
+        "segment_id": "intel-ht-flaw-2026-segment",
+        "text": "revision.",
+        "start_seconds": 151.85500000000002,
+        "end_seconds": 152.85500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "And",
+        "start_seconds": 154.03,
+        "end_seconds": 154.155
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "finally,",
+        "start_seconds": 154.155,
+        "end_seconds": 154.5925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 154.5925,
+        "end_seconds": 154.73000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "last",
+        "start_seconds": 154.73000000000002,
+        "end_seconds": 154.9925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 154.9925,
+        "end_seconds": 155.655
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Pgpool-II",
+        "start_seconds": 155.655,
+        "end_seconds": 156.68
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "version",
+        "start_seconds": 156.68,
+        "end_seconds": 157.04250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "four",
+        "start_seconds": 157.04250000000002,
+        "end_seconds": 157.28
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 157.28,
+        "end_seconds": 157.505
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "eight",
+        "start_seconds": 157.505,
+        "end_seconds": 157.705
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "beta",
+        "start_seconds": 157.705,
+        "end_seconds": 157.955
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "one",
+        "start_seconds": 157.955,
+        "end_seconds": 158.155
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "drops",
+        "start_seconds": 158.155,
+        "end_seconds": 158.41750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 158.41750000000002,
+        "end_seconds": 158.5925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 158.5925,
+        "end_seconds": 158.68
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lab.",
+        "start_seconds": 158.68,
+        "end_seconds": 159.305
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It",
+        "start_seconds": 159.305,
+        "end_seconds": 159.41750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "brings",
+        "start_seconds": 159.41750000000002,
+        "end_seconds": 159.6425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 159.6425,
+        "end_seconds": 159.73000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "brand‑new",
+        "start_seconds": 159.73000000000002,
+        "end_seconds": 160.18
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "PostgreSQL",
+        "start_seconds": 160.18,
+        "end_seconds": 161.1425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "nineteen",
+        "start_seconds": 161.1425,
+        "end_seconds": 161.555
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "SQL",
+        "start_seconds": 161.555,
+        "end_seconds": 161.83
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "parser,",
+        "start_seconds": 161.83,
+        "end_seconds": 162.53
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lets",
+        "start_seconds": 162.53,
+        "end_seconds": 162.7175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 162.7175,
+        "end_seconds": 162.805
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pool",
+        "start_seconds": 162.805,
+        "end_seconds": 163.08
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "track",
+        "start_seconds": 163.08,
+        "end_seconds": 163.3925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "recent",
+        "start_seconds": 163.3925,
+        "end_seconds": 163.73000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "table",
+        "start_seconds": 163.73000000000002,
+        "end_seconds": 164.055
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "writes",
+        "start_seconds": 164.055,
+        "end_seconds": 164.33
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 164.33,
+        "end_seconds": 164.455
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "smarter",
+        "start_seconds": 164.455,
+        "end_seconds": 164.78
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "load‑balancing,",
+        "start_seconds": 164.78,
+        "end_seconds": 165.60500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 165.60500000000002,
+        "end_seconds": 165.7175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 165.7175,
+        "end_seconds": 165.83
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pull",
+        "start_seconds": 165.83,
+        "end_seconds": 166.08
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "replication‑delay",
+        "start_seconds": 166.08,
+        "end_seconds": 167.005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "numbers",
+        "start_seconds": 167.005,
+        "end_seconds": 167.38
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 167.38,
+        "end_seconds": 167.5175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 167.5175,
+        "end_seconds": 167.5925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "external",
+        "start_seconds": 167.5925,
+        "end_seconds": 167.98000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "command.",
+        "start_seconds": 167.98000000000002,
+        "end_seconds": 168.88
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 168.88,
+        "end_seconds": 168.98000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "biggest",
+        "start_seconds": 168.98000000000002,
+        "end_seconds": 169.305
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "convenience",
+        "start_seconds": 169.305,
+        "end_seconds": 169.85500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 169.85500000000002,
+        "end_seconds": 169.9675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 169.9675,
+        "end_seconds": 170.08
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ability",
+        "start_seconds": 170.08,
+        "end_seconds": 170.53
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 170.53,
+        "end_seconds": 170.655
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "reload",
+        "start_seconds": 170.655,
+        "end_seconds": 171.055
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "SSL",
+        "start_seconds": 171.055,
+        "end_seconds": 171.58
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "certificates",
+        "start_seconds": 171.58,
+        "end_seconds": 172.1425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 172.1425,
+        "end_seconds": 172.2425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 172.2425,
+        "end_seconds": 172.3425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fly,",
+        "start_seconds": 172.3425,
+        "end_seconds": 172.805
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "no",
+        "start_seconds": 172.805,
+        "end_seconds": 173.005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "restart",
+        "start_seconds": 173.005,
+        "end_seconds": 173.455
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "needed.",
+        "start_seconds": 173.455,
+        "end_seconds": 174.2675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It",
+        "start_seconds": 174.67499999999998,
+        "end_seconds": 174.79999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "does",
+        "start_seconds": 174.79999999999998,
+        "end_seconds": 175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "retire",
+        "start_seconds": 175,
+        "end_seconds": 175.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "protocol",
+        "start_seconds": 175.5,
+        "end_seconds": 176.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "version",
+        "start_seconds": 176.025,
+        "end_seconds": 176.3875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two",
+        "start_seconds": 176.3875,
+        "end_seconds": 176.73749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 176.73749999999998,
+        "end_seconds": 176.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "limits",
+        "start_seconds": 176.875,
+        "end_seconds": 177.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "extended‑query",
+        "start_seconds": 177.225,
+        "end_seconds": 178.1375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Sync",
+        "start_seconds": 178.1375,
+        "end_seconds": 178.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 178.4,
+        "end_seconds": 178.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "participating",
+        "start_seconds": 178.5,
+        "end_seconds": 179.17499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "backends.",
+        "start_seconds": 179.17499999999998,
+        "end_seconds": 180.1625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "This",
+        "start_seconds": 180.1625,
+        "end_seconds": 180.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 180.4,
+        "end_seconds": 180.5125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 180.5125,
+        "end_seconds": 180.575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pre‑release,",
+        "start_seconds": 180.575,
+        "end_seconds": 181.54999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "so",
+        "start_seconds": 181.54999999999998,
+        "end_seconds": 181.73749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "operators",
+        "start_seconds": 181.73749999999998,
+        "end_seconds": 182.375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 182.375,
+        "end_seconds": 182.48749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "experiment",
+        "start_seconds": 182.48749999999998,
+        "end_seconds": 183.1
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "now",
+        "start_seconds": 183.1,
+        "end_seconds": 183.35
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 183.35,
+        "end_seconds": 183.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "should",
+        "start_seconds": 183.5,
+        "end_seconds": 183.67499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "wait",
+        "start_seconds": 183.67499999999998,
+        "end_seconds": 183.9
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 183.9,
+        "end_seconds": 184.0125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 184.0125,
+        "end_seconds": 184.1
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stable",
+        "start_seconds": 184.1,
+        "end_seconds": 184.5375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "four",
+        "start_seconds": 184.5375,
+        "end_seconds": 184.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 184.775,
+        "end_seconds": 185.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "eight",
+        "start_seconds": 185.025,
+        "end_seconds": 185.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "before",
+        "start_seconds": 185.225,
+        "end_seconds": 185.5125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "deploying",
+        "start_seconds": 185.5125,
+        "end_seconds": 185.9375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 185.9375,
+        "end_seconds": 186.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "production.",
+        "start_seconds": 186.025,
+        "end_seconds": 187.075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "And",
+        "start_seconds": 188.25,
+        "end_seconds": 188.3625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that's",
+        "start_seconds": 188.3625,
+        "end_seconds": 188.5875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "your",
+        "start_seconds": 188.5875,
+        "end_seconds": 188.70000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Daywire",
+        "start_seconds": 188.70000000000002,
+        "end_seconds": 189.07500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "briefing.",
+        "start_seconds": 189.07500000000002,
+        "end_seconds": 189.85
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "You'll",
+        "start_seconds": 189.85,
+        "end_seconds": 190
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "find",
+        "start_seconds": 190,
+        "end_seconds": 190.2375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 190.2375,
+        "end_seconds": 190.3375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "full",
+        "start_seconds": 190.3375,
+        "end_seconds": 190.57500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stories",
+        "start_seconds": 190.57500000000002,
+        "end_seconds": 190.9625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 190.9625,
+        "end_seconds": 191.07500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sources",
+        "start_seconds": 191.07500000000002,
+        "end_seconds": 191.55
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 191.55,
+        "end_seconds": 191.65
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "today's",
+        "start_seconds": 191.65,
+        "end_seconds": 192.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "newspaper.",
+        "start_seconds": 192.025,
+        "end_seconds": 192.8125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Thanks",
+        "start_seconds": 192.8125,
+        "end_seconds": 193.0375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 193.0375,
+        "end_seconds": 193.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "listening.",
+        "start_seconds": 193.15,
+        "end_seconds": 193.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Take",
+        "start_seconds": 193.625,
+        "end_seconds": 193.9
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "care,",
+        "start_seconds": 193.9,
+        "end_seconds": 194.2125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "everyone.",
+        "start_seconds": 194.2125,
+        "end_seconds": 195.175
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
