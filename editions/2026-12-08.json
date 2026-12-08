@@ -1,0 +1,3932 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-08",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-08T11:22:08.446645962Z",
+  "coverage": {
+    "from": "2026-12-07T06:00:00+05:30",
+    "until": "2026-12-08T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-0a1a413bcc151e23",
+      "source-72afbd376ed08334",
+      "source-0125536a0cb239cf",
+      "source-80363782931fdc26",
+      "source-2290f1eaecf9339b"
+    ],
+    "candidate_count": 49,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Kernel port hijack and P‑256 retirement reshape security landscape",
+    "introduction": "A newly disclosed bind‑shortcut bug lets unprivileged processes hijack TCP ports on Linux kernels up to 7.4‑rc3, and the long‑standing NIST P‑256 elliptic curve is being retired after a 29‑year lifespan. Together with a post‑quantum SSH key rotation at Hugging Face, these moves signal a rapid shift toward harderening core internet infrastructure.",
+    "articles": [
+      {
+        "id": "linux-tcp-port-hijack-cve-2026-143532",
+        "section": "Security",
+        "headline": "Unprivileged users can hijack TCP ports on Linux kernels 4.11‑7.4‑rc3",
+        "summary": "A bind‑shortcut bug (CVE‑2026‑143532) lets any unprivileged process take over a listening TCP port on affected kernels, and it was patched in v7.4‑rc4 and several stable releases.",
+        "paragraphs": [
+          "Linux kernels from v4.11 (2017) through v7.4‑rc3 contain a performance shortcut in the TCP bind path that skips the conflict check when the socket is IPv6‑only. An attacker can bind an IPv6‑only SO_REUSEPORT socket on the same port, causing the kernel to cache the attacker’s socket and silently redirect new connections to it. The victim process continues running, unaware that its traffic is being intercepted. No special configuration is required; any service listening on 0.0.0.0 (but not simultaneously on IPv6) is vulnerable.",
+          "The flaw was disclosed as CVE‑2026‑143532 and fixed in v7.4‑rc4 (2026‑11‑22) with commit f675070191f202010b010160b509a543dd232ae6. Stable backports include 6.1.194, 6.6.164, 6.12.121, 6.18.67, and 7.3.8 (2026‑12‑06). Mitigation without patching requires restricting unprivileged port binding or tightly scoping which ports each service may bind, but such configuration changes can impact existing services.",
+          "For operators of affected kernels, the immediate step is to upgrade to a fixed release. If upgrading is not possible, administrators must audit bind permissions and consider disabling unprivileged port binding or enforcing per‑service port policies, accepting the associated side effects."
+        ],
+        "implication": "Systems running kernels older than v7.4‑rc4 remain exposed to silent port takeover, so administrators should prioritize the listed kernel updates or apply restrictive bind policies to protect network services.",
+        "source_ids": [
+          "source-4bd4e12af03766f1",
+          "source-07dad59f55e4c505"
+        ]
+      },
+      {
+        "id": "article-1",
+        "section": "Engineering",
+        "headline": "LoRa links a solar‑powered Alpine hut to a home Wi‑Fi gateway",
+        "summary": "A hobbyist used an ESP32‑C3 with an EBYTE E32 868 MHz LoRa module to bridge sensor data from a remote Alpine hut to a Wi‑Fi‑connected house 3 km away.",
+        "paragraphs": [
+          "Using a short Python script and a digital elevation model, the author confirmed a clear line‑of‑sight between the hut and the parent house, a prerequisite for reliable LoRa communication. The chosen EBYTE E32 868 MHz module, paired with an ESP32‑C3 Super Mini, achieved stable packet delivery over the 3 km span, feeding temperature, solar output, and battery status into an MQTT broker.",
+          "Sensor nodes inside the hut forward readings to the LoRa gateway via ESP‑NOW, while the gateway relays them to the house’s Wi‑Fi network. A 3D‑printed mounting plate houses the radio, and an OLED display shows link status. The author plans to expand the network with additional ESP32 sensors."
+        ],
+        "implication": "Engineers can replicate this low‑cost, off‑grid telemetry stack for any line‑of‑sight site up to several kilometres, provided they verify terrain clearance and use compatible 868 MHz LoRa hardware.",
+        "source_ids": [
+          "source-84f0988e2cb7d240"
+        ]
+      },
+      {
+        "id": "p256-deprecation-2026",
+        "section": "Security",
+        "headline": "P‑256 elliptic curve deprecated after 29‑year lifespan",
+        "summary": "The widely used NIST P‑256 curve is being retired following an undisclosed loss of security margin, affecting TLS, passkeys and other cryptographic protocols.",
+        "paragraphs": [
+          "On December 2, 2026 the P‑256 curve—known as secp256r1 or prime256v1—was announced dead after a sudden loss of security margin, according to a Hacker News post that surfaced on December 7. The curve has underpinned the majority of TLS 1.3 handshakes, FIDO passkeys, DNSSEC signatures and many software update mechanisms for nearly three decades.",
+          "No formal analysis has been published, and the cause remains private. Vendors that still expose P‑256 must plan migration to higher‑security curves such as P‑384 or modern alternatives like X25519. Existing implementations (e.g., OpenSSL’s prime256v1) will need to deprecate the algorithm in upcoming releases."
+        ],
+        "implication": "Developers should audit their cryptographic stacks and replace P‑256 with a stronger curve before the next major library update, as continued use may expose future handshakes to unknown weaknesses.",
+        "source_ids": [
+          "source-73d38005149398eb"
+        ]
+      },
+      {
+        "id": "sub-n-log-n-multiplication-report",
+        "section": "AI",
+        "headline": "AI researchers unveil sub‑n‑log‑n integer multiplication technique",
+        "summary": "A new algorithm achieving multiplication faster than O(n log n) was described, potentially reshaping theoretical complexity limits.",
+        "paragraphs": [
+          "The paper, posted on a personal site and discussed on Lobsters, outlines a sub‑n‑log‑n integer multiplication method that leverages a novel number‑theoretic transform and prime‑unique decomposition. While the approach is still experimental and its practical performance remains untested, the authors note it could affect cryptographic primitives that rely on current multiplication bounds."
+        ],
+        "implication": "If the technique matures, developers of cryptographic libraries may need to reassess security margins that assume traditional multiplication costs.",
+        "source_ids": [
+          "source-dd70f690ead13d28"
+        ]
+      },
+      {
+        "id": "post-quantum-ssh-rotation-2026-12-09",
+        "section": "Security",
+        "headline": "Hugging Face rotates SSH host keys and drops SHA‑1 signatures",
+        "summary": "On 9 December 2026 the Hub’s SSH endpoints will switch to post‑quantum host keys, stop accepting RSA‑SHA‑1 and DSA keys, and expose a hybrid mlkem768x25519‑sha256 exchange.",
+        "paragraphs": [
+          "The change affects anyone who connects to hf.co, ssh.hf.space or ssh.hf.jobs via SSH – including Git operations and Space or Job sessions – but not HTTPS or token‑based access. All OpenSSH clients from version 7.2 onward continue to work because they already use RSA‑SHA‑2; older clients that only sign with SHA‑1 will fail. Users can optionally add the new ssh‑mldsa44‑ed25519 keys, while existing Ed25519, ECDSA and RSA keys remain valid."
+        ],
+        "implication": "Projects that rely on legacy SSH libraries must upgrade or switch to RSA‑SHA‑2 or the new post‑quantum key types to avoid connection failures after the 09:00 UTC rollout.",
+        "source_ids": [
+          "source-21baa3a3dd6fd4ff"
+        ]
+      },
+      {
+        "id": "meta-velox-linux-foundation-contribution",
+        "section": "Engineering",
+        "headline": "Meta contributes Velox execution engine to the Linux Foundation",
+        "summary": "Meta announced that its open‑source Velox unified execution engine is now hosted by the Linux Foundation and will be governed by a new Velox Foundation.",
+        "paragraphs": [
+          "The move gives Velox a vendor‑neutral home, access to foundation resources, and a formal governance structure, aiming to broaden community contributions and long‑term sustainability for the ecosystem that powers Meta’s AI‑enhanced data pipelines."
+        ],
+        "implication": "The Linux Foundation backing signals that Velox will be maintained under a neutral governance model, encouraging wider community involvement and longer‑term project continuity.",
+        "source_ids": [
+          "source-b8ef11e29dad68e4"
+        ]
+      },
+      {
+        "id": "copilot-fusion-max-brief",
+        "section": "AI",
+        "headline": "GitHub Copilot Fusion Max cuts coding‑agent cost to one‑third",
+        "summary": "GitHub’s newly GA Copilot Fusion Max routes each turn to the most efficient model, delivering top‑ranked coding performance at roughly 33% of the cost of leading rivals.",
+        "paragraphs": [
+          "On the Artificial Analysis Coding Agent Index, Fusion Max ranks first while costing about a third of Claude Code Opus 5.5, and on Terminal‑Bench 4.1 it beats Opus 5.5 and Fable 5.2 by 5.4 percentage points with 57‑88% lower expense; its 95% cache‑hit rate matches the best agents despite frequent model switches."
+        ],
+        "implication": "Developers on any Copilot plan can now achieve higher‑quality AI‑driven code suggestions without a proportional rise in API spend, especially for long tasks that involve many routine model calls.",
+        "source_ids": [
+          "source-a0bc238f53fc8d13"
+        ]
+      },
+      {
+        "id": "vercel-desktop-streaming-2026-12-07",
+        "section": "Tools",
+        "headline": "Vercel adds live desktop streaming to Sandbox via screen‑relay",
+        "summary": "Vercel’s Sandbox now lets users stream a full desktop—including browsers, Blender, games, or terminals—to a browser or chat client using the open‑source screen‑relay tool.",
+        "paragraphs": [
+          "The new workflow creates a sandbox with the image vercel‑labs/screen‑relay/sandbox‑desktop:latest, then runs screen‑relay through the CLI (or the matching npm package) to broadcast the XFCE desktop. Only one viewer or agent can control input at a time; control can be handed over with the UI. Chat clients that support Vercel MCP Apps can embed the live desktop, and developers can launch it programmatically via the Sandbox SDK for TypeScript or Python. Node.js 22+ is required for the npm CLI, while Python users can invoke the same binary via uvx screen‑relay."
+        ],
+        "implication": "Engineers can now prototype UI‑heavy or interactive workloads inside a Vercel Sandbox without provisioning separate VMs, but they must coordinate single‑user control and ensure their chat platform supports MCP Apps.",
+        "source_ids": [
+          "source-b463a1e7f4e1dfa9"
+        ]
+      },
+      {
+        "id": "ads-serving-efficiency-agent-2026",
+        "section": "AI",
+        "headline": "Meta launches Ads Serving Efficiency Agent to automate inference‑fleet tuning",
+        "summary": "Meta’s new Ads Serving Efficiency Agent (ASEA) orchestrates sub‑agents that apply encoded engineering rules to continuously optimise capacity across its ads inference fleet.",
+        "paragraphs": [
+          "ASEA acts as a top‑level coordinator, pulling data from Meta’s shared layer, applying domain‑specific decision rules, exclusions, and safety guardrails, then proposing autoscaling, load‑balancing and container‑sizing changes for human review. The system is designed to keep necessary headroom for traffic spikes while trimming unused capacity, but it still requires engineers to validate each recommendation before deployment."
+        ],
+        "implication": "Engineers working on large‑scale inference services can adopt a similar agent‑based framework to automate routine capacity checks while preserving manual oversight for safety‑critical decisions.",
+        "source_ids": [
+          "source-26ece94cbe695666"
+        ]
+      },
+      {
+        "id": "override-tokio-allocator",
+        "section": "Engineering",
+        "headline": "Override Tokio’s allocator to reduce contention",
+        "summary": "Switching Tokio services to the tikv‑jemallocator crate lowers allocator contention and raises measured throughput.",
+        "paragraphs": [
+          "A guest post on Lobsters describes a production Tokio service whose default glibc allocator caused severe contention, making serialization and deserialization far slower than benchmarked expectations. Replacing the global allocator with tikv‑jemallocator – a JEMalloc‑based implementation – cut the slowdown roughly in half and lifted single‑threaded throughput to about 38 MB/s on a Graviton2 instance, matching the author’s real‑world measurements."
+        ],
+        "implication": "Rust developers using Tokio in multithreaded workloads can improve performance by configuring tikv‑jemallocator as the global allocator.",
+        "source_ids": [
+          "source-bd2a3ef93798587a"
+        ]
+      },
+      {
+        "id": "undici-cache-fixes-7-30-4-8-14-1",
+        "section": "Security",
+        "headline": "undici patches cache‑interceptor flaws in 7.30.4 and 8.14.1",
+        "summary": "Two CVEs affecting undici’s cache interceptor are fixed in versions 7.30.4 and 8.14.1, preventing cross‑host data leaks and memory‑exhaustion attacks.",
+        "paragraphs": [
+          "CVE‑2026‑139823 disclosed that undici’s interceptors.cache() stored responses by origin, method and path while honoring an explicit Host header, allowing a malicious Host value to cause cache poisoning and cross‑host disclosure. The vulnerability existed in all 7.x and 8.x releases prior to the fix. CVE‑2026‑137980 showed that the built‑in MemoryCacheStore and SqliteCacheStore could be forced to allocate an unbounded number of Buffer objects when a response was split into many tiny chunks, exhausting heap memory and crashing the process. Both issues are resolved in undici 7.30.4 and 8.14.1: cross‑host requests now bypass the cache, and cache stores coalesce tiny chunks so memory usage scales with payload size. Persistent stores created before upgrading should be cleared, and applications should avoid composing the cache interceptor with requests that set a Host header different from the request origin until they upgrade."
+        ],
+        "implication": "Projects that rely on undici’s cache interceptor must upgrade to 7.30.4 or 8.14.1 and clear any existing SqliteCacheStore data, or isolate hosts with separate dispatchers, to avoid data leakage and denial‑of‑service failures.",
+        "source_ids": [
+          "source-fecb76eb75b4ef91",
+          "source-ce34c274d9b7e8d3"
+        ]
+      },
+      {
+        "id": "istanbul-bridge-pattern-brief",
+        "section": "Engineering",
+        "headline": "AWS Local Zones act as a PII firewall for generative AI in Turkey",
+        "summary": "The Istanbul Bridge Pattern lets Turkish firms keep personal data inside an AWS Local Zone while still using Bedrock models abroad.",
+        "paragraphs": [
+          "The reference architecture runs an Application Load Balancer in the Istanbul Local Zone (eu-central-1-ist-1a) to detect, tokenize and store PII before any payload leaves the zone. Sanitized data travels over AWS’s private backbone to Bedrock in Frankfurt, where models such as Claude Opus 5, GPT‑5.6 and Llama 4 run; the orchestrator then maps response tokens back to the original values inside the zone. Enabling the pattern requires an AWS account with the Istanbul Local Zone enabled and ALB access limited to specific CIDR ranges; logging must be carefully scoped to avoid exporting client IPs to Frankfurt."
+        ],
+        "implication": "Teams can comply with Turkey’s KVKK and sector‑specific data‑locality rules while still leveraging state‑of‑the‑art generative models, provided they accept the added network‑design complexity and restrict logging to stay within legal bounds.",
+        "source_ids": [
+          "source-396ee8fcd501e87f"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "tcp-bind-shortcut-mechanism",
+        "title": "How the IPv6‑only bind shortcut enables silent port hijacking",
+        "paragraphs": [
+          "In the affected Linux kernels the TCP bind routine contains a performance shortcut that only compares the destination address when a socket is marked IPv6‑only. The normal conflict check, which would compare both address and port against existing listeners, is skipped. An unprivileged attacker can therefore bind an IPv6‑only SO_REUSEPORT socket on the same port number, and the kernel records this socket as the cached endpoint for that port, redirecting all new connections to the attacker’s socket while the original listener continues running unaware.",
+          "Because the shortcut ignores the IPv6‑only flag, any service listening on 0.0.0.0 (IPv4 any) but not also on IPv6 becomes a target. The attacker’s socket receives the traffic without generating an error for the victim process, effectively allowing silent man‑in‑the‑middle interception. The bug was introduced in kernel 4.11 and persisted until it was fixed in v7.4‑rc4 (2026‑11‑22)."
+        ],
+        "example": "A user runs a script that binds an IPv6‑only socket on port 8080 with SO_REUSEPORT. A web server already listening on 0.0.0.0:8080 continues to accept connections, but all new client connections are handed to the attacker’s socket, which prints the HTTP requests it receives.",
+        "takeaway": "When a kernel skips full conflict checks for IPv6‑only sockets, unprivileged processes can hijack ports that appear to be bound only on IPv4, so upgrading to a patched kernel or disabling unprivileged port binding is essential.",
+        "article_ids": [
+          "linux-tcp-port-hijack-cve-2026-143532"
+        ],
+        "source_ids": [
+          "source-4bd4e12af03766f1",
+          "source-07dad59f55e4c505"
+        ]
+      },
+      {
+        "id": "verify-los-for-lora-range",
+        "title": "Verify line‑of‑sight before deploying a long‑range LoRa link",
+        "paragraphs": [
+          "In the Alpine‑hut project the author used a short Python script and a digital elevation model (DEM) to check that the terrain between the hut and the house was free of obstacles. This check confirmed a clear line‑of‑sight, which allowed the ESP32‑C3 paired with an EBYTE E32 868 MHz LoRa module to exchange sensor data reliably over a distance of about 3 km.",
+          "The successful operation of the link in this specific case shows that confirming a clear path with terrain data can be a useful step when planning a LoRa deployment in a similar environment."
+        ],
+        "example": "The builder loaded a DEM of the valley, entered the coordinates of the hut and the house, and the script produced a profile showing no intervening hills. Seeing this flat profile gave confidence that the 868 MHz LoRa signal could travel directly between the two points without needing additional repeaters.",
+        "takeaway": "When a LoRa link will span several kilometres, checking the terrain for a clear line‑of‑sight can help ensure that the link will work as expected.",
+        "article_ids": [
+          "article-1"
+        ],
+        "source_ids": [
+          "source-84f0988e2cb7d240"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-tcp-bind-mechanism-1",
+        "lesson_id": "tcp-bind-shortcut-mechanism",
+        "prompt": "What specific check does the Linux kernel skip for IPv6‑only sockets that enables the port hijacking bug?",
+        "options": [
+          "It skips verifying the socket's SO_REUSEPORT flag.",
+          "It skips comparing both the destination address and port against existing listeners.",
+          "It skips comparing the destination address when the socket is marked IPv6‑only.",
+          "It skips checking the process's privileges before binding."
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that the kernel’s shortcut for IPv6‑only sockets omits the full conflict check, which would compare both the destination address and the port against existing listeners. Skipping this combined address‑and‑port comparison allows an attacker to bind a conflicting socket and hijack traffic."
+      },
+      {
+        "id": "quiz-1-tcp-bind-mechanism-2",
+        "lesson_id": "tcp-bind-shortcut-mechanism",
+        "prompt": "Which type of service is vulnerable to this shortcut‑based hijack?",
+        "options": [
+          "A service listening on both IPv4 0.0.0.0 and IPv6 :: on the same port.",
+          "A service listening only on IPv6 :: on the same port.",
+          "A service listening on IPv4 0.0.0.0 but not on IPv6.",
+          "A service that disables SO_REUSEPORT."
+        ],
+        "answer": 2,
+        "explanation": "The vulnerability affects services that listen on IPv4 any (0.0.0.0) without also binding on IPv6. The shortcut ignores the IPv6‑only flag, so such IPv4‑only listeners can be hijacked."
+      },
+      {
+        "id": "quiz-1-tcp-bind-mechanism-3",
+        "lesson_id": "tcp-bind-shortcut-mechanism",
+        "prompt": "When was the bug that introduced the IPv6‑only bind shortcut fixed?",
+        "options": [
+          "Kernel 4.11",
+          "Kernel 7.4‑rc4 released on 2026‑11‑22",
+          "Kernel 5.8",
+          "Kernel 6.2‑rc1"
+        ],
+        "answer": 1,
+        "explanation": "The lesson notes that the bug was introduced in kernel 4.11 and persisted until it was fixed in version 7.4‑rc4 on 2026‑11‑22."
+      },
+      {
+        "id": "quiz-2-001",
+        "lesson_id": "verify-los-for-lora-range",
+        "prompt": "What primary method did the author use to confirm that a clear line‑of‑sight existed between the Alpine hut and the house?",
+        "options": [
+          "Running a signal strength test with the LoRa modules in the field",
+          "Analyzing a digital elevation model (DEM) with a Python script",
+          "Consulting a topographic map by eye",
+          "Installing a temporary repeater and measuring latency"
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that the author loaded a DEM and used a short Python script to produce a terrain profile, confirming no intervening hills. This is the method described for verifying line‑of‑sight."
+      },
+      {
+        "id": "quiz-2-002",
+        "lesson_id": "verify-los-for-lora-range",
+        "prompt": "According to the lesson, why is checking terrain for line‑of‑sight especially important for LoRa links that span several kilometres?",
+        "options": [
+          "Because LoRa signals cannot penetrate any obstacles at any distance",
+          "Because the 868 MHz frequency is highly susceptible to attenuation from hills and other terrain features",
+          "Because regulatory limits require a clear path for all LoRa transmissions",
+          "Because the ESP32‑C3 only works when there is a direct visual line between devices"
+        ],
+        "answer": 1,
+        "explanation": "The takeaway emphasizes that for multi‑kilometre LoRa links, confirming a clear path with terrain data helps ensure the link will work, indicating that hills can attenuate the 868 MHz signal. The other options introduce unsupported claims."
+      }
+    ],
+    "segments": [
+      {
+        "id": "linux-tcp-hijack-brief",
+        "title": "Unprivileged users can hijack TCP ports on Linux kernels up to v7.4‑rc3",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December eight, two thousand twenty six.\n\nWe begin with our lead story. A performance shortcut in the TCP bind path lets any unprivileged process snatch a listening port when the service is bound to all IPv4 addresses but not simultaneously on IPv6. The attacker opens an IPv6‑only socket with the reuse port flag, the kernel caches it and silently redirects new connections. The victim keeps running, unaware its traffic is being intercepted. The bug, tracked as C V E twenty twenty‑six dash one four three five three two, was patched in version seven point four release candidate four and back‑ported to several stable releases. Upgrade now or lock down unprivileged port binding to stay safe.",
+        "article_ids": [
+          "linux-tcp-port-hijack-cve-2026-143532"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "LoRa bridges Alpine hut to home Wi‑Fi",
+        "text": "Next on the bulletin. LoRa links a solar‑powered Alpine hut to a home Wi‑Fi gateway.\n\nA hobbyist rigged an ESP32‑C3 Super Mini with an EBYTE E32 868 megahertz LoRa module, then used a short Python script and a digital elevation model to confirm a clear line‑of‑sight over three kilometres. The gateway picks up sensor data sent from ESP‑NOW nodes inside the hut and pushes temperature, solar output and battery status into an MQTT broker on the house’s Wi‑Fi network. Here’s why that matters: the stack is cheap, off‑grid and repeatable for any line‑of‑sight site, as long as you verify terrain clearance and stick with compatible 868 megahertz hardware.",
+        "article_ids": [
+          "article-1"
+        ]
+      },
+      {
+        "id": "p256-deprecation-2026-segment",
+        "title": "P‑256 elliptic curve deprecated after 29‑year lifespan",
+        "text": "Turning to our next story. P‑256 elliptic curve is officially dead after almost three decades of use.\n\nThe announcement came on December second, 2026, after a Hacker News post on December seventh revealed a sudden loss of security margin. The curve, also called secp256r1 or prime256v1, has been the workhorse behind most TLS 1.3 handshakes, FIDO passkeys, DNSSEC signatures and many update mechanisms. No formal analysis is out yet, so the exact reason stays private. Vendors like OpenSSL will need to pull the plug in upcoming releases, and developers should start swapping to P‑384, X25519 or other stronger curves before the next major library update.\n\nThe takeaway: keep an eye on your cryptographic stack and replace P‑256 now, or risk future handshakes being exposed to unknown weaknesses.",
+        "article_ids": [
+          "p256-deprecation-2026"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "Sub‑n‑log‑n multiplication could shift cryptography",
+        "text": "Next on the bulletin. Researchers have posted a new integer‑multiplication algorithm that beats the classic O of n log n bound. It uses a fresh number‑theoretic transform and a prime‑unique decomposition, but it’s still experimental and no real‑world benchmarks exist yet.\n\nIf the method lives up to its theory, cryptographic code that assumes current multiplication costs might have to rethink its security margins. For now, it’s a fascinating proof‑of‑concept, not a production‑ready change.\n",
+        "article_ids": [
+          "sub-n-log-n-multiplication-report"
+        ]
+      },
+      {
+        "id": "radio-3",
+        "title": "Hugging Face moves to post‑quantum SSH keys",
+        "text": "And finally, our last story. Hugging Face is swapping its SSH host keys to post‑quantum and dropping SHA‑one signatures.\n\nStarting at nine a.m. UTC on December ninth, the SSH endpoints at hf dot co, ssh dot hf dot space and ssh dot hf dot jobs will only accept the new hybrid mlkem768x25519‑sha256 exchange and RSA‑SHA‑two signatures. Any client older than OpenSSH version seven point two that still relies on SHA‑one will simply fail to connect. Your existing Ed25519, ECDSA and RSA keys keep working, and you can add the optional ssh‑mldsa44‑ed25519 keys if you like.\n\nSo if your scripts or tools use legacy SSH libraries, plan an upgrade now or you’ll hit a connection error after the rollout.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "post-quantum-ssh-rotation-2026-12-09"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized illustration showing a Linux penguin silhouette with a glowing network port being pulled away by a shadowy hand, set against a backdrop of cryptographic symbols fading out."
+  },
+  "sources": [
+    {
+      "id": "source-dd70f690ead13d28",
+      "name": "Lobsters",
+      "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+      "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+      "published_at": null,
+      "discovered_at": "2026-12-07T18:14:13.754-06:00",
+      "discussion_url": "https://lobste.rs/s/hrz9tm/what_ai_math_is_like_look_into_sub_n_log_n"
+    },
+    {
+      "id": "source-21baa3a3dd6fd4ff",
+      "name": "Hugging Face",
+      "title": "Post-quantum SSH on the Hub",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "published_at": "2026-12-08T00:00:00Z",
+      "discovered_at": "2026-12-08T11:04:08.081993629Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-b8ef11e29dad68e4",
+      "name": "Meta Engineering",
+      "title": "Meta Is Contributing Velox to the Linux Foundation",
+      "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/",
+      "published_at": "2026-12-07T17:06:43Z",
+      "discovered_at": "2026-12-08T11:04:09.00574655Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-a0bc238f53fc8d13",
+      "name": "GitHub Engineering",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "published_at": "2026-12-07T16:54:29Z",
+      "discovered_at": "2026-12-08T11:04:08.381811243Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-b463a1e7f4e1dfa9",
+      "name": "Vercel Blog",
+      "title": "Stream a Vercel Sandbox desktop to your browser or chat client",
+      "url": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client",
+      "published_at": "2026-12-07T05:00:00Z",
+      "discovered_at": "2026-12-08T11:04:08.267554231Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-26ece94cbe695666",
+      "name": "Meta Engineering",
+      "title": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta",
+      "url": "https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/",
+      "published_at": "2026-12-07T17:00:57Z",
+      "discovered_at": "2026-12-08T11:04:09.00574655Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-4bd4e12af03766f1",
+      "name": "Hacker News",
+      "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "published_at": null,
+      "discovered_at": "2026-12-07T21:06:26Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50800677"
+    },
+    {
+      "id": "source-396ee8fcd501e87f",
+      "name": "AWS Architecture",
+      "title": "The Istanbul Bridge Pattern: AWS Local Zones as a PII firewall for generative AI",
+      "url": "https://aws.amazon.com/blogs/architecture/the-istanbul-bridge-pattern-aws-local-zones-as-a-pii-firewall-for-generative-ai/",
+      "published_at": "2026-12-07T15:55:42Z",
+      "discovered_at": "2026-12-08T11:04:08.897117701Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-fecb76eb75b4ef91",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-139823: undici vulnerable to cache poisoning and cross-host disclosure via a mismatched Host header",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-g489-q6j6-rh55",
+      "published_at": "2026-12-05T10:06:50Z",
+      "discovered_at": "2026-12-08T11:04:08.23479285Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-bd2a3ef93798587a",
+      "name": "Lobsters",
+      "title": "If you use Tokio, you should override the default allocator",
+      "url": "https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/",
+      "published_at": null,
+      "discovered_at": "2026-12-07T16:33:54.395-06:00",
+      "discussion_url": "https://lobste.rs/s/vew2gy/if_you_use_tokio_you_should_override"
+    },
+    {
+      "id": "source-84f0988e2cb7d240",
+      "name": "Hacker News",
+      "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+      "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "published_at": null,
+      "discovered_at": "2026-12-07T10:46:20Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50793627"
+    },
+    {
+      "id": "source-07dad59f55e4c505",
+      "name": "Lobsters",
+      "title": "Unprivileged Linux TCP port hijack (CVE-2026-143532)",
+      "url": "https://agus.red/writeups/tcp-port-hijack/",
+      "published_at": null,
+      "discovered_at": "2026-12-07T16:03:33.565-06:00",
+      "discussion_url": "https://lobste.rs/s/cwtdvk/unprivileged_linux_tcp_port_hijack_cve"
+    },
+    {
+      "id": "source-ce34c274d9b7e8d3",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-137980: undici vulnerable to Denial of Service via unbounded cache memory from tiny response chunks",
+      "url": "https://github.com/nodejs/undici/security/advisories/GHSA-8gc2-q8ww-ghwg",
+      "published_at": "2026-12-05T10:00:42Z",
+      "discovered_at": "2026-12-08T11:04:08.23479285Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-73d38005149398eb",
+      "name": "Hacker News",
+      "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+      "url": "https://www.int08h.com/post/p-256-obituary/",
+      "published_at": null,
+      "discovered_at": "2026-12-07T13:02:00Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50794739"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-08/35655f174f94fd0c4a8a399784daa3fac1ed3717791f0b510cc652f28206ae23.mp3",
+    "duration_seconds": 273.504,
+    "script_hash": "670814a79f71c0e3049962370b10f71a155632dd7fc9db7b322d82bf9c01bc40",
+    "cues": [
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "Hello",
+        "start_seconds": 0.45,
+        "end_seconds": 0.7875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "everyone,",
+        "start_seconds": 0.7875,
+        "end_seconds": 1.4
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "and",
+        "start_seconds": 1.4,
+        "end_seconds": 1.525
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "welcome",
+        "start_seconds": 1.525,
+        "end_seconds": 1.9
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "to",
+        "start_seconds": 1.9,
+        "end_seconds": 2
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "Daywire.",
+        "start_seconds": 2,
+        "end_seconds": 3.0375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "Let's",
+        "start_seconds": 3.0375,
+        "end_seconds": 3.325
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "make",
+        "start_seconds": 3.325,
+        "end_seconds": 3.5625
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "sense",
+        "start_seconds": 3.5625,
+        "end_seconds": 3.8875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "of",
+        "start_seconds": 3.8875,
+        "end_seconds": 3.9625
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "the",
+        "start_seconds": 3.9625,
+        "end_seconds": 4.05
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "tech",
+        "start_seconds": 4.05,
+        "end_seconds": 4.3
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "news.",
+        "start_seconds": 4.3,
+        "end_seconds": 5.075
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "It's",
+        "start_seconds": 5.075,
+        "end_seconds": 5.325
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "December",
+        "start_seconds": 5.325,
+        "end_seconds": 5.75
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "eight,",
+        "start_seconds": 5.75,
+        "end_seconds": 6.1625
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "two",
+        "start_seconds": 6.1625,
+        "end_seconds": 6.375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "thousand",
+        "start_seconds": 6.375,
+        "end_seconds": 6.7375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "twenty",
+        "start_seconds": 6.7375,
+        "end_seconds": 7.0125
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "six.",
+        "start_seconds": 7.0125,
+        "end_seconds": 8.075
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "We",
+        "start_seconds": 9.475,
+        "end_seconds": 9.575000000000001
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "begin",
+        "start_seconds": 9.575000000000001,
+        "end_seconds": 9.950000000000001
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "with",
+        "start_seconds": 9.950000000000001,
+        "end_seconds": 10.0875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "our",
+        "start_seconds": 10.0875,
+        "end_seconds": 10.225
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "lead",
+        "start_seconds": 10.225,
+        "end_seconds": 10.450000000000001
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "story.",
+        "start_seconds": 10.450000000000001,
+        "end_seconds": 11.4875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "A",
+        "start_seconds": 11.4875,
+        "end_seconds": 11.575
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "performance",
+        "start_seconds": 11.575,
+        "end_seconds": 12.0875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "shortcut",
+        "start_seconds": 12.0875,
+        "end_seconds": 12.575
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "in",
+        "start_seconds": 12.575,
+        "end_seconds": 12.662500000000001
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "the",
+        "start_seconds": 12.662500000000001,
+        "end_seconds": 12.7625
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "TCP",
+        "start_seconds": 12.7625,
+        "end_seconds": 13.375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "bind",
+        "start_seconds": 13.375,
+        "end_seconds": 13.65
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "path",
+        "start_seconds": 13.65,
+        "end_seconds": 14.1875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "lets",
+        "start_seconds": 14.1875,
+        "end_seconds": 14.425
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "any",
+        "start_seconds": 14.425,
+        "end_seconds": 14.675
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "unprivileged",
+        "start_seconds": 14.675,
+        "end_seconds": 15.3
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "process",
+        "start_seconds": 15.3,
+        "end_seconds": 15.8125
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "snatch",
+        "start_seconds": 15.8125,
+        "end_seconds": 16.175
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "a",
+        "start_seconds": 16.175,
+        "end_seconds": 16.275
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "listening",
+        "start_seconds": 16.275,
+        "end_seconds": 16.65
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "port",
+        "start_seconds": 16.65,
+        "end_seconds": 17.175
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "when",
+        "start_seconds": 17.175,
+        "end_seconds": 17.3125
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "the",
+        "start_seconds": 17.3125,
+        "end_seconds": 17.4125
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "service",
+        "start_seconds": 17.4125,
+        "end_seconds": 17.8
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "is",
+        "start_seconds": 17.8,
+        "end_seconds": 17.950000000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "bound",
+        "start_seconds": 17.950000000000003,
+        "end_seconds": 18.25
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "to",
+        "start_seconds": 18.25,
+        "end_seconds": 18.387500000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "all",
+        "start_seconds": 18.387500000000003,
+        "end_seconds": 18.65
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "IPv4",
+        "start_seconds": 18.65,
+        "end_seconds": 19.125
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "addresses",
+        "start_seconds": 19.125,
+        "end_seconds": 19.9375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "but",
+        "start_seconds": 19.9375,
+        "end_seconds": 20.1
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "not",
+        "start_seconds": 20.1,
+        "end_seconds": 20.35
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "simultaneously",
+        "start_seconds": 20.35,
+        "end_seconds": 21.275
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "on",
+        "start_seconds": 21.275,
+        "end_seconds": 21.450000000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "IPv6.",
+        "start_seconds": 21.450000000000003,
+        "end_seconds": 22.8375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "The",
+        "start_seconds": 22.8375,
+        "end_seconds": 23
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "attacker",
+        "start_seconds": 23,
+        "end_seconds": 23.4875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "opens",
+        "start_seconds": 23.4875,
+        "end_seconds": 23.8375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "an",
+        "start_seconds": 23.8375,
+        "end_seconds": 23.9625
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "IPv6‑only",
+        "start_seconds": 23.9625,
+        "end_seconds": 24.9375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "socket",
+        "start_seconds": 24.9375,
+        "end_seconds": 25.362499999999997
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "with",
+        "start_seconds": 25.362499999999997,
+        "end_seconds": 25.4625
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "the",
+        "start_seconds": 25.4625,
+        "end_seconds": 25.549999999999997
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "reuse",
+        "start_seconds": 25.549999999999997,
+        "end_seconds": 25.9
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "port",
+        "start_seconds": 25.9,
+        "end_seconds": 26.200000000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "flag,",
+        "start_seconds": 26.200000000000003,
+        "end_seconds": 27.075000000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "the",
+        "start_seconds": 27.075000000000003,
+        "end_seconds": 27.174999999999997
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "kernel",
+        "start_seconds": 27.174999999999997,
+        "end_seconds": 27.5
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "caches",
+        "start_seconds": 27.5,
+        "end_seconds": 27.9375
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "it",
+        "start_seconds": 27.9375,
+        "end_seconds": 28.35
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "and",
+        "start_seconds": 28.35,
+        "end_seconds": 28.512500000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "silently",
+        "start_seconds": 28.512500000000003,
+        "end_seconds": 28.975
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "redirects",
+        "start_seconds": 28.975,
+        "end_seconds": 29.525
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "new",
+        "start_seconds": 29.525,
+        "end_seconds": 29.700000000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "connections.",
+        "start_seconds": 29.700000000000003,
+        "end_seconds": 31.0625
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "The",
+        "start_seconds": 31.0625,
+        "end_seconds": 31.174999999999997
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "victim",
+        "start_seconds": 31.174999999999997,
+        "end_seconds": 31.549999999999997
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "keeps",
+        "start_seconds": 31.549999999999997,
+        "end_seconds": 31.825000000000003
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "running,",
+        "start_seconds": 31.825000000000003,
+        "end_seconds": 32.55
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "unaware",
+        "start_seconds": 32.55,
+        "end_seconds": 32.9125
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "its",
+        "start_seconds": 32.9125,
+        "end_seconds": 33.025
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "traffic",
+        "start_seconds": 33.025,
+        "end_seconds": 33.45
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "is",
+        "start_seconds": 33.45,
+        "end_seconds": 33.6
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "being",
+        "start_seconds": 33.6,
+        "end_seconds": 33.85
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "intercepted.",
+        "start_seconds": 33.85,
+        "end_seconds": 35.1875
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "The",
+        "start_seconds": 35.82,
+        "end_seconds": 35.895
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "bug,",
+        "start_seconds": 35.895,
+        "end_seconds": 36.432500000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "tracked",
+        "start_seconds": 36.432500000000005,
+        "end_seconds": 36.807500000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "as",
+        "start_seconds": 36.807500000000005,
+        "end_seconds": 36.9575
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "C",
+        "start_seconds": 36.9575,
+        "end_seconds": 37.2075
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "V",
+        "start_seconds": 37.2075,
+        "end_seconds": 37.4575
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "E",
+        "start_seconds": 37.4575,
+        "end_seconds": 37.7075
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "twenty",
+        "start_seconds": 37.7075,
+        "end_seconds": 38.02
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "twenty‑six",
+        "start_seconds": 38.02,
+        "end_seconds": 38.620000000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "dash",
+        "start_seconds": 38.620000000000005,
+        "end_seconds": 39.0075
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "one",
+        "start_seconds": 39.0075,
+        "end_seconds": 39.2575
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "four",
+        "start_seconds": 39.2575,
+        "end_seconds": 39.495000000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "three",
+        "start_seconds": 39.495000000000005,
+        "end_seconds": 39.720000000000006
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "five",
+        "start_seconds": 39.720000000000006,
+        "end_seconds": 39.995000000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "three",
+        "start_seconds": 39.995000000000005,
+        "end_seconds": 40.2325
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "two,",
+        "start_seconds": 40.2325,
+        "end_seconds": 41.095000000000006
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "was",
+        "start_seconds": 41.095000000000006,
+        "end_seconds": 41.282500000000006
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "patched",
+        "start_seconds": 41.282500000000006,
+        "end_seconds": 41.695
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "in",
+        "start_seconds": 41.695,
+        "end_seconds": 41.845000000000006
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "version",
+        "start_seconds": 41.845000000000006,
+        "end_seconds": 42.2325
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "seven",
+        "start_seconds": 42.2325,
+        "end_seconds": 42.595000000000006
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "point",
+        "start_seconds": 42.595000000000006,
+        "end_seconds": 42.907500000000006
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "four",
+        "start_seconds": 42.907500000000006,
+        "end_seconds": 43.17
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "release",
+        "start_seconds": 43.17,
+        "end_seconds": 43.52
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "candidate",
+        "start_seconds": 43.52,
+        "end_seconds": 44.0325
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "four",
+        "start_seconds": 44.0325,
+        "end_seconds": 44.2825
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "and",
+        "start_seconds": 44.2825,
+        "end_seconds": 44.395
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "back‑ported",
+        "start_seconds": 44.395,
+        "end_seconds": 45.345
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "to",
+        "start_seconds": 45.345,
+        "end_seconds": 45.4825
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "several",
+        "start_seconds": 45.4825,
+        "end_seconds": 45.870000000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "stable",
+        "start_seconds": 45.870000000000005,
+        "end_seconds": 46.182500000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "releases.",
+        "start_seconds": 46.182500000000005,
+        "end_seconds": 47.4825
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "Upgrade",
+        "start_seconds": 47.4825,
+        "end_seconds": 47.995000000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "now",
+        "start_seconds": 47.995000000000005,
+        "end_seconds": 48.4575
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "or",
+        "start_seconds": 48.4575,
+        "end_seconds": 48.620000000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "lock",
+        "start_seconds": 48.620000000000005,
+        "end_seconds": 48.97
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "down",
+        "start_seconds": 48.97,
+        "end_seconds": 49.25750000000001
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "unprivileged",
+        "start_seconds": 49.25750000000001,
+        "end_seconds": 49.94500000000001
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "port",
+        "start_seconds": 49.94500000000001,
+        "end_seconds": 50.22
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "binding",
+        "start_seconds": 50.22,
+        "end_seconds": 50.645
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "to",
+        "start_seconds": 50.645,
+        "end_seconds": 50.77
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "stay",
+        "start_seconds": 50.77,
+        "end_seconds": 51.057500000000005
+      },
+      {
+        "segment_id": "linux-tcp-hijack-brief",
+        "text": "safe.",
+        "start_seconds": 51.057500000000005,
+        "end_seconds": 52.120000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Next",
+        "start_seconds": 53.545,
+        "end_seconds": 53.8325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 53.8325,
+        "end_seconds": 53.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 53.9325,
+        "end_seconds": 54.02
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bulletin.",
+        "start_seconds": 54.02,
+        "end_seconds": 55.0575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "LoRa",
+        "start_seconds": 55.0575,
+        "end_seconds": 55.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "links",
+        "start_seconds": 55.445,
+        "end_seconds": 55.695
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 55.695,
+        "end_seconds": 55.8075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "solar‑powered",
+        "start_seconds": 55.8075,
+        "end_seconds": 56.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Alpine",
+        "start_seconds": 56.595,
+        "end_seconds": 57.0825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hut",
+        "start_seconds": 57.0825,
+        "end_seconds": 57.32
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 57.32,
+        "end_seconds": 57.42
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 57.42,
+        "end_seconds": 57.495
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "home",
+        "start_seconds": 57.495,
+        "end_seconds": 57.77
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Wi‑Fi",
+        "start_seconds": 57.77,
+        "end_seconds": 58.145
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "gateway.",
+        "start_seconds": 58.145,
+        "end_seconds": 59.295
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "A",
+        "start_seconds": 60.72,
+        "end_seconds": 60.794999999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hobbyist",
+        "start_seconds": 60.794999999999995,
+        "end_seconds": 61.3075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "rigged",
+        "start_seconds": 61.3075,
+        "end_seconds": 61.5575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 61.5575,
+        "end_seconds": 61.6825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ESP32‑C3",
+        "start_seconds": 61.6825,
+        "end_seconds": 63.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Super",
+        "start_seconds": 63.0325,
+        "end_seconds": 63.32
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Mini",
+        "start_seconds": 63.32,
+        "end_seconds": 63.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 63.97,
+        "end_seconds": 64.1325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 64.1325,
+        "end_seconds": 64.2575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "EBYTE",
+        "start_seconds": 64.2575,
+        "end_seconds": 65.1825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "E32",
+        "start_seconds": 65.1825,
+        "end_seconds": 65.9575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "868",
+        "start_seconds": 65.9575,
+        "end_seconds": 67.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "megahertz",
+        "start_seconds": 67.045,
+        "end_seconds": 67.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "LoRa",
+        "start_seconds": 67.545,
+        "end_seconds": 67.845
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "module,",
+        "start_seconds": 67.845,
+        "end_seconds": 68.87
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "then",
+        "start_seconds": 68.87,
+        "end_seconds": 69.02
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "used",
+        "start_seconds": 69.02,
+        "end_seconds": 69.2575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 69.2575,
+        "end_seconds": 69.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "short",
+        "start_seconds": 69.345,
+        "end_seconds": 69.645
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Python",
+        "start_seconds": 69.645,
+        "end_seconds": 70.095
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "script",
+        "start_seconds": 70.095,
+        "end_seconds": 70.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 70.895,
+        "end_seconds": 71.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 71.0325,
+        "end_seconds": 71.095
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "digital",
+        "start_seconds": 71.095,
+        "end_seconds": 71.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "elevation",
+        "start_seconds": 71.445,
+        "end_seconds": 71.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "model",
+        "start_seconds": 71.995,
+        "end_seconds": 72.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 72.345,
+        "end_seconds": 72.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "confirm",
+        "start_seconds": 72.445,
+        "end_seconds": 72.8325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 72.8325,
+        "end_seconds": 72.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "clear",
+        "start_seconds": 72.895,
+        "end_seconds": 73.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "line‑of‑sight",
+        "start_seconds": 73.17,
+        "end_seconds": 73.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "over",
+        "start_seconds": 73.795,
+        "end_seconds": 73.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "three",
+        "start_seconds": 73.97,
+        "end_seconds": 74.195
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "kilometres.",
+        "start_seconds": 74.195,
+        "end_seconds": 75.6575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 75.6575,
+        "end_seconds": 75.77
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "gateway",
+        "start_seconds": 75.77,
+        "end_seconds": 76.145
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "picks",
+        "start_seconds": 76.145,
+        "end_seconds": 76.3575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "up",
+        "start_seconds": 76.3575,
+        "end_seconds": 76.52
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sensor",
+        "start_seconds": 76.52,
+        "end_seconds": 76.87
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "data",
+        "start_seconds": 76.87,
+        "end_seconds": 77.2075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sent",
+        "start_seconds": 77.2075,
+        "end_seconds": 77.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 77.445,
+        "end_seconds": 77.6325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ESP‑NOW",
+        "start_seconds": 77.6325,
+        "end_seconds": 78.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "nodes",
+        "start_seconds": 78.17,
+        "end_seconds": 78.5575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "inside",
+        "start_seconds": 78.5575,
+        "end_seconds": 78.9575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 78.9575,
+        "end_seconds": 79.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hut",
+        "start_seconds": 79.045,
+        "end_seconds": 79.745
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 79.745,
+        "end_seconds": 79.895
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pushes",
+        "start_seconds": 79.895,
+        "end_seconds": 80.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "temperature,",
+        "start_seconds": 80.27,
+        "end_seconds": 81.4075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "solar",
+        "start_seconds": 81.4075,
+        "end_seconds": 81.77
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "output",
+        "start_seconds": 81.77,
+        "end_seconds": 82.4075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 82.4075,
+        "end_seconds": 82.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "battery",
+        "start_seconds": 82.545,
+        "end_seconds": 82.92
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "status",
+        "start_seconds": 82.92,
+        "end_seconds": 83.52
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 83.52,
+        "end_seconds": 83.7325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 83.7325,
+        "end_seconds": 83.8575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "MQTT",
+        "start_seconds": 83.8575,
+        "end_seconds": 84.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "broker",
+        "start_seconds": 84.595,
+        "end_seconds": 85.1325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 85.1325,
+        "end_seconds": 85.2575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 85.2575,
+        "end_seconds": 85.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "house’s",
+        "start_seconds": 85.345,
+        "end_seconds": 85.745
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Wi‑Fi",
+        "start_seconds": 85.745,
+        "end_seconds": 86.12
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "network.",
+        "start_seconds": 86.12,
+        "end_seconds": 87.2575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 87.915,
+        "end_seconds": 88.49000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 88.49000000000001,
+        "end_seconds": 88.665
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 88.665,
+        "end_seconds": 88.89
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 88.89,
+        "end_seconds": 89.965
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 89.965,
+        "end_seconds": 90.065
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stack",
+        "start_seconds": 90.065,
+        "end_seconds": 90.415
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 90.415,
+        "end_seconds": 90.5775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "cheap,",
+        "start_seconds": 90.5775,
+        "end_seconds": 91.30250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "off‑grid",
+        "start_seconds": 91.30250000000001,
+        "end_seconds": 92.0275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 92.0275,
+        "end_seconds": 92.1525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "repeatable",
+        "start_seconds": 92.1525,
+        "end_seconds": 92.69
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 92.69,
+        "end_seconds": 92.8525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "any",
+        "start_seconds": 92.8525,
+        "end_seconds": 93.09
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "line‑of‑sight",
+        "start_seconds": 93.09,
+        "end_seconds": 93.665
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "site,",
+        "start_seconds": 93.665,
+        "end_seconds": 94.5025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 94.5025,
+        "end_seconds": 94.665
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "long",
+        "start_seconds": 94.665,
+        "end_seconds": 94.89
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 94.89,
+        "end_seconds": 95.015
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 95.015,
+        "end_seconds": 95.14
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "verify",
+        "start_seconds": 95.14,
+        "end_seconds": 95.61500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "terrain",
+        "start_seconds": 95.61500000000001,
+        "end_seconds": 95.965
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "clearance",
+        "start_seconds": 95.965,
+        "end_seconds": 96.4775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 96.4775,
+        "end_seconds": 96.6275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stick",
+        "start_seconds": 96.6275,
+        "end_seconds": 97.015
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 97.015,
+        "end_seconds": 97.165
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "compatible",
+        "start_seconds": 97.165,
+        "end_seconds": 97.8275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "868",
+        "start_seconds": 97.8275,
+        "end_seconds": 98.94
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "megahertz",
+        "start_seconds": 98.94,
+        "end_seconds": 99.415
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hardware.",
+        "start_seconds": 99.415,
+        "end_seconds": 100.61500000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "Turning",
+        "start_seconds": 101.99,
+        "end_seconds": 102.365
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "to",
+        "start_seconds": 102.365,
+        "end_seconds": 102.4525
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "our",
+        "start_seconds": 102.4525,
+        "end_seconds": 102.59
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "next",
+        "start_seconds": 102.59,
+        "end_seconds": 102.85249999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "story.",
+        "start_seconds": 102.85249999999999,
+        "end_seconds": 103.9025
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "P‑256",
+        "start_seconds": 103.9025,
+        "end_seconds": 105.3025
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "elliptic",
+        "start_seconds": 105.3025,
+        "end_seconds": 105.715
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "curve",
+        "start_seconds": 105.715,
+        "end_seconds": 106.1775
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "is",
+        "start_seconds": 106.1775,
+        "end_seconds": 106.315
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "officially",
+        "start_seconds": 106.315,
+        "end_seconds": 106.84
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "dead",
+        "start_seconds": 106.84,
+        "end_seconds": 107.315
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "after",
+        "start_seconds": 107.315,
+        "end_seconds": 107.615
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "almost",
+        "start_seconds": 107.615,
+        "end_seconds": 108.0025
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "three",
+        "start_seconds": 108.0025,
+        "end_seconds": 108.24
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "decades",
+        "start_seconds": 108.24,
+        "end_seconds": 108.6525
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "of",
+        "start_seconds": 108.6525,
+        "end_seconds": 108.74
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "use.",
+        "start_seconds": 108.74,
+        "end_seconds": 109.765
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "The",
+        "start_seconds": 111.14,
+        "end_seconds": 111.265
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "announcement",
+        "start_seconds": 111.265,
+        "end_seconds": 111.79
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "came",
+        "start_seconds": 111.79,
+        "end_seconds": 112.0275
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "on",
+        "start_seconds": 112.0275,
+        "end_seconds": 112.14
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "December",
+        "start_seconds": 112.14,
+        "end_seconds": 112.54
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "second,",
+        "start_seconds": 112.54,
+        "end_seconds": 113.09
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "2026,",
+        "start_seconds": 113.09,
+        "end_seconds": 114.54
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "after",
+        "start_seconds": 114.54,
+        "end_seconds": 114.80250000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "a",
+        "start_seconds": 114.80250000000001,
+        "end_seconds": 114.86500000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "Hacker",
+        "start_seconds": 114.86500000000001,
+        "end_seconds": 115.215
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "News",
+        "start_seconds": 115.215,
+        "end_seconds": 115.49000000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "post",
+        "start_seconds": 115.49000000000001,
+        "end_seconds": 115.80250000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "on",
+        "start_seconds": 115.80250000000001,
+        "end_seconds": 115.9025
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "December",
+        "start_seconds": 115.9025,
+        "end_seconds": 116.29
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "seventh",
+        "start_seconds": 116.29,
+        "end_seconds": 116.7025
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "revealed",
+        "start_seconds": 116.7025,
+        "end_seconds": 117.05250000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "a",
+        "start_seconds": 117.05250000000001,
+        "end_seconds": 117.1525
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "sudden",
+        "start_seconds": 117.1525,
+        "end_seconds": 117.49000000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "loss",
+        "start_seconds": 117.49000000000001,
+        "end_seconds": 117.7775
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "of",
+        "start_seconds": 117.7775,
+        "end_seconds": 117.86500000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "security",
+        "start_seconds": 117.86500000000001,
+        "end_seconds": 118.315
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "margin.",
+        "start_seconds": 118.315,
+        "end_seconds": 119.44
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "The",
+        "start_seconds": 119.44,
+        "end_seconds": 119.54
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "curve,",
+        "start_seconds": 119.54,
+        "end_seconds": 120.165
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "also",
+        "start_seconds": 120.165,
+        "end_seconds": 120.515
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "called",
+        "start_seconds": 120.515,
+        "end_seconds": 120.80250000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "secp256r1",
+        "start_seconds": 120.80250000000001,
+        "end_seconds": 122.565
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "or",
+        "start_seconds": 122.565,
+        "end_seconds": 122.69
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "prime256v1,",
+        "start_seconds": 122.69,
+        "end_seconds": 124.64
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "has",
+        "start_seconds": 124.64,
+        "end_seconds": 124.80250000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "been",
+        "start_seconds": 124.80250000000001,
+        "end_seconds": 124.9025
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "the",
+        "start_seconds": 124.9025,
+        "end_seconds": 124.99000000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "workhorse",
+        "start_seconds": 124.99000000000001,
+        "end_seconds": 125.465
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "behind",
+        "start_seconds": 125.465,
+        "end_seconds": 125.815
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "most",
+        "start_seconds": 125.815,
+        "end_seconds": 126.065
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "TLS",
+        "start_seconds": 126.065,
+        "end_seconds": 127.465
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "1.3",
+        "start_seconds": 126.065,
+        "end_seconds": 127.465
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "handshakes,",
+        "start_seconds": 127.465,
+        "end_seconds": 128.3025
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "FIDO",
+        "start_seconds": 128.3025,
+        "end_seconds": 128.665
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "passkeys,",
+        "start_seconds": 128.665,
+        "end_seconds": 129.57750000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "DNSSEC",
+        "start_seconds": 129.57750000000001,
+        "end_seconds": 130.465
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "signatures",
+        "start_seconds": 130.465,
+        "end_seconds": 131.07750000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "and",
+        "start_seconds": 131.07750000000001,
+        "end_seconds": 131.215
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "many",
+        "start_seconds": 131.215,
+        "end_seconds": 131.465
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "update",
+        "start_seconds": 131.465,
+        "end_seconds": 131.84
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "mechanisms.",
+        "start_seconds": 131.84,
+        "end_seconds": 133.215
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "No",
+        "start_seconds": 133.215,
+        "end_seconds": 133.45250000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "formal",
+        "start_seconds": 133.45250000000001,
+        "end_seconds": 133.815
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "analysis",
+        "start_seconds": 133.815,
+        "end_seconds": 134.415
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "is",
+        "start_seconds": 134.415,
+        "end_seconds": 134.57750000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "out",
+        "start_seconds": 134.57750000000001,
+        "end_seconds": 134.815
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "yet,",
+        "start_seconds": 134.815,
+        "end_seconds": 135.415
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "so",
+        "start_seconds": 135.415,
+        "end_seconds": 135.5275
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "the",
+        "start_seconds": 135.5275,
+        "end_seconds": 135.615
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "exact",
+        "start_seconds": 135.615,
+        "end_seconds": 136.065
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "reason",
+        "start_seconds": 136.065,
+        "end_seconds": 136.415
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "stays",
+        "start_seconds": 136.415,
+        "end_seconds": 136.76500000000001
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "private.",
+        "start_seconds": 136.76500000000001,
+        "end_seconds": 137.9275
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "Vendors",
+        "start_seconds": 138.60999999999999,
+        "end_seconds": 139.035
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "like",
+        "start_seconds": 139.035,
+        "end_seconds": 139.27249999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "OpenSSL",
+        "start_seconds": 139.27249999999998,
+        "end_seconds": 140.4975
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "will",
+        "start_seconds": 140.4975,
+        "end_seconds": 140.635
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "need",
+        "start_seconds": 140.635,
+        "end_seconds": 140.83499999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "to",
+        "start_seconds": 140.83499999999998,
+        "end_seconds": 140.95999999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "pull",
+        "start_seconds": 140.95999999999998,
+        "end_seconds": 141.1975
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "the",
+        "start_seconds": 141.1975,
+        "end_seconds": 141.285
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "plug",
+        "start_seconds": 141.285,
+        "end_seconds": 141.635
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "in",
+        "start_seconds": 141.635,
+        "end_seconds": 141.785
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "upcoming",
+        "start_seconds": 141.785,
+        "end_seconds": 142.285
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "releases,",
+        "start_seconds": 142.285,
+        "end_seconds": 143.385
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "and",
+        "start_seconds": 143.385,
+        "end_seconds": 143.4975
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "developers",
+        "start_seconds": 143.4975,
+        "end_seconds": 144.06
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "should",
+        "start_seconds": 144.06,
+        "end_seconds": 144.23499999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "start",
+        "start_seconds": 144.23499999999999,
+        "end_seconds": 144.56
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "swapping",
+        "start_seconds": 144.56,
+        "end_seconds": 144.95999999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "to",
+        "start_seconds": 144.95999999999998,
+        "end_seconds": 145.08499999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "P‑384,",
+        "start_seconds": 145.08499999999998,
+        "end_seconds": 147.1975
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "X25519",
+        "start_seconds": 147.1975,
+        "end_seconds": 149.45999999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "or",
+        "start_seconds": 149.45999999999998,
+        "end_seconds": 149.635
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "other",
+        "start_seconds": 149.635,
+        "end_seconds": 149.885
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "stronger",
+        "start_seconds": 149.885,
+        "end_seconds": 150.35999999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "curves",
+        "start_seconds": 150.35999999999999,
+        "end_seconds": 150.76
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "before",
+        "start_seconds": 150.76,
+        "end_seconds": 151.0725
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "the",
+        "start_seconds": 151.0725,
+        "end_seconds": 151.16
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "next",
+        "start_seconds": 151.16,
+        "end_seconds": 151.48499999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "major",
+        "start_seconds": 151.48499999999999,
+        "end_seconds": 151.785
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "library",
+        "start_seconds": 151.785,
+        "end_seconds": 152.26
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "update.",
+        "start_seconds": 152.26,
+        "end_seconds": 153.435
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "The",
+        "start_seconds": 154.81,
+        "end_seconds": 154.885
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "takeaway:",
+        "start_seconds": 154.885,
+        "end_seconds": 155.8725
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "keep",
+        "start_seconds": 155.8725,
+        "end_seconds": 156.0975
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "an",
+        "start_seconds": 156.0975,
+        "end_seconds": 156.2225
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "eye",
+        "start_seconds": 156.2225,
+        "end_seconds": 156.51
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "on",
+        "start_seconds": 156.51,
+        "end_seconds": 156.6225
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "your",
+        "start_seconds": 156.6225,
+        "end_seconds": 156.73499999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "cryptographic",
+        "start_seconds": 156.73499999999999,
+        "end_seconds": 157.435
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "stack",
+        "start_seconds": 157.435,
+        "end_seconds": 158.16
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "and",
+        "start_seconds": 158.16,
+        "end_seconds": 158.29749999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "replace",
+        "start_seconds": 158.29749999999999,
+        "end_seconds": 158.7475
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "P‑256",
+        "start_seconds": 158.7475,
+        "end_seconds": 159.95999999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "now,",
+        "start_seconds": 159.95999999999998,
+        "end_seconds": 160.79749999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "or",
+        "start_seconds": 160.79749999999999,
+        "end_seconds": 160.9725
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "risk",
+        "start_seconds": 160.9725,
+        "end_seconds": 161.29749999999999
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "future",
+        "start_seconds": 161.29749999999999,
+        "end_seconds": 161.66
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "handshakes",
+        "start_seconds": 161.66,
+        "end_seconds": 162.20999999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "being",
+        "start_seconds": 162.20999999999998,
+        "end_seconds": 162.45999999999998
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "exposed",
+        "start_seconds": 162.45999999999998,
+        "end_seconds": 163.06
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "to",
+        "start_seconds": 163.06,
+        "end_seconds": 163.1975
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "unknown",
+        "start_seconds": 163.1975,
+        "end_seconds": 163.66
+      },
+      {
+        "segment_id": "p256-deprecation-2026-segment",
+        "text": "weaknesses.",
+        "start_seconds": 163.66,
+        "end_seconds": 164.95999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Next",
+        "start_seconds": 166.385,
+        "end_seconds": 166.67249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "on",
+        "start_seconds": 166.67249999999999,
+        "end_seconds": 166.7725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 166.7725,
+        "end_seconds": 166.85999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bulletin.",
+        "start_seconds": 166.85999999999999,
+        "end_seconds": 167.9475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Researchers",
+        "start_seconds": 167.9475,
+        "end_seconds": 168.585
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "have",
+        "start_seconds": 168.585,
+        "end_seconds": 168.73499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "posted",
+        "start_seconds": 168.73499999999999,
+        "end_seconds": 169.185
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 169.185,
+        "end_seconds": 169.29749999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "new",
+        "start_seconds": 169.29749999999999,
+        "end_seconds": 169.5975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "integer‑multiplication",
+        "start_seconds": 169.5975,
+        "end_seconds": 170.85999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "algorithm",
+        "start_seconds": 170.85999999999999,
+        "end_seconds": 171.6975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 171.6975,
+        "end_seconds": 171.885
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "beats",
+        "start_seconds": 171.885,
+        "end_seconds": 172.16
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 172.16,
+        "end_seconds": 172.26
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "classic",
+        "start_seconds": 172.26,
+        "end_seconds": 172.6975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "O",
+        "start_seconds": 172.6975,
+        "end_seconds": 172.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "of",
+        "start_seconds": 172.96,
+        "end_seconds": 173.1225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "n",
+        "start_seconds": 173.1225,
+        "end_seconds": 173.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "log",
+        "start_seconds": 173.1225,
+        "end_seconds": 173.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "n",
+        "start_seconds": 173.1225,
+        "end_seconds": 173.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bound.",
+        "start_seconds": 173.835,
+        "end_seconds": 174.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "It",
+        "start_seconds": 174.835,
+        "end_seconds": 174.98499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "uses",
+        "start_seconds": 174.98499999999999,
+        "end_seconds": 175.35999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 175.35999999999999,
+        "end_seconds": 175.48499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "fresh",
+        "start_seconds": 175.48499999999999,
+        "end_seconds": 175.8725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "number‑theoretic",
+        "start_seconds": 175.8725,
+        "end_seconds": 176.76
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "transform",
+        "start_seconds": 176.76,
+        "end_seconds": 177.60999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 177.60999999999999,
+        "end_seconds": 177.7475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 177.7475,
+        "end_seconds": 177.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "prime‑unique",
+        "start_seconds": 177.81,
+        "end_seconds": 178.46
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "decomposition,",
+        "start_seconds": 178.46,
+        "end_seconds": 179.85999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "but",
+        "start_seconds": 179.85999999999999,
+        "end_seconds": 179.9975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "it’s",
+        "start_seconds": 179.9975,
+        "end_seconds": 180.10999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "still",
+        "start_seconds": 180.10999999999999,
+        "end_seconds": 180.385
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "experimental",
+        "start_seconds": 180.385,
+        "end_seconds": 181.435
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 181.435,
+        "end_seconds": 181.585
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "no",
+        "start_seconds": 181.585,
+        "end_seconds": 181.8225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "real‑world",
+        "start_seconds": 181.8225,
+        "end_seconds": 182.41
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "benchmarks",
+        "start_seconds": 182.41,
+        "end_seconds": 182.98499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "exist",
+        "start_seconds": 182.98499999999999,
+        "end_seconds": 183.41
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "yet.",
+        "start_seconds": 183.41,
+        "end_seconds": 184.35999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "If",
+        "start_seconds": 185.76,
+        "end_seconds": 185.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 185.935,
+        "end_seconds": 186.035
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "method",
+        "start_seconds": 186.035,
+        "end_seconds": 186.385
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "lives",
+        "start_seconds": 186.385,
+        "end_seconds": 186.6225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "up",
+        "start_seconds": 186.6225,
+        "end_seconds": 186.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 186.81,
+        "end_seconds": 186.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "its",
+        "start_seconds": 186.96,
+        "end_seconds": 187.1725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "theory,",
+        "start_seconds": 187.1725,
+        "end_seconds": 187.6975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "cryptographic",
+        "start_seconds": 187.6975,
+        "end_seconds": 188.4475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "code",
+        "start_seconds": 188.4475,
+        "end_seconds": 188.9225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 188.9225,
+        "end_seconds": 189.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "assumes",
+        "start_seconds": 189.085,
+        "end_seconds": 189.5975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "current",
+        "start_seconds": 189.5975,
+        "end_seconds": 189.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "multiplication",
+        "start_seconds": 189.935,
+        "end_seconds": 190.6975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "costs",
+        "start_seconds": 190.6975,
+        "end_seconds": 191.4725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "might",
+        "start_seconds": 191.4725,
+        "end_seconds": 191.735
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "have",
+        "start_seconds": 191.735,
+        "end_seconds": 191.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 191.935,
+        "end_seconds": 192.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "rethink",
+        "start_seconds": 192.06,
+        "end_seconds": 192.4475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "its",
+        "start_seconds": 192.4475,
+        "end_seconds": 192.56
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "security",
+        "start_seconds": 192.56,
+        "end_seconds": 193.035
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "margins.",
+        "start_seconds": 193.035,
+        "end_seconds": 194.1975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "For",
+        "start_seconds": 194.1975,
+        "end_seconds": 194.36
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "now,",
+        "start_seconds": 194.36,
+        "end_seconds": 194.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "it’s",
+        "start_seconds": 194.86,
+        "end_seconds": 194.9975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 194.9975,
+        "end_seconds": 195.0975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "fascinating",
+        "start_seconds": 195.0975,
+        "end_seconds": 195.785
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "proof‑of‑concept,",
+        "start_seconds": 195.785,
+        "end_seconds": 197.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "not",
+        "start_seconds": 197.06,
+        "end_seconds": 197.2225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 197.2225,
+        "end_seconds": 197.285
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "production‑ready",
+        "start_seconds": 197.285,
+        "end_seconds": 198.0975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "change.",
+        "start_seconds": 198.0975,
+        "end_seconds": 199.285
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "And",
+        "start_seconds": 200.685,
+        "end_seconds": 200.82250000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "finally,",
+        "start_seconds": 200.82250000000002,
+        "end_seconds": 201.485
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "our",
+        "start_seconds": 201.485,
+        "end_seconds": 201.63500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "last",
+        "start_seconds": 201.63500000000002,
+        "end_seconds": 201.935
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "story.",
+        "start_seconds": 201.935,
+        "end_seconds": 202.94750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Hugging",
+        "start_seconds": 202.94750000000002,
+        "end_seconds": 203.28500000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Face",
+        "start_seconds": 203.28500000000003,
+        "end_seconds": 203.63500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "is",
+        "start_seconds": 203.63500000000002,
+        "end_seconds": 203.7725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "swapping",
+        "start_seconds": 203.7725,
+        "end_seconds": 204.185
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "its",
+        "start_seconds": 204.185,
+        "end_seconds": 204.3725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "SSH",
+        "start_seconds": 204.3725,
+        "end_seconds": 204.985
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "host",
+        "start_seconds": 204.985,
+        "end_seconds": 205.31
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "keys",
+        "start_seconds": 205.31,
+        "end_seconds": 205.8725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "to",
+        "start_seconds": 205.8725,
+        "end_seconds": 206.01000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "post‑quantum",
+        "start_seconds": 206.01000000000002,
+        "end_seconds": 206.735
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 206.735,
+        "end_seconds": 206.86
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "dropping",
+        "start_seconds": 206.86,
+        "end_seconds": 207.3725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "SHA‑one",
+        "start_seconds": 207.3725,
+        "end_seconds": 207.81
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "signatures.",
+        "start_seconds": 207.81,
+        "end_seconds": 209.13500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Starting",
+        "start_seconds": 210.535,
+        "end_seconds": 210.88500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "at",
+        "start_seconds": 210.88500000000002,
+        "end_seconds": 211.01000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "nine",
+        "start_seconds": 211.01000000000002,
+        "end_seconds": 211.3475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a.m.",
+        "start_seconds": 211.3475,
+        "end_seconds": 211.735
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "UTC",
+        "start_seconds": 211.735,
+        "end_seconds": 212.285
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 212.285,
+        "end_seconds": 212.3975
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "December",
+        "start_seconds": 212.3975,
+        "end_seconds": 212.785
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "ninth,",
+        "start_seconds": 212.785,
+        "end_seconds": 213.66
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 213.66,
+        "end_seconds": 213.81
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "SSH",
+        "start_seconds": 213.81,
+        "end_seconds": 214.3975
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "endpoints",
+        "start_seconds": 214.3975,
+        "end_seconds": 214.785
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "at",
+        "start_seconds": 214.785,
+        "end_seconds": 214.9225
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "hf",
+        "start_seconds": 214.9225,
+        "end_seconds": 215.36
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "dot",
+        "start_seconds": 215.36,
+        "end_seconds": 215.61
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "co,",
+        "start_seconds": 215.61,
+        "end_seconds": 216.435
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "ssh",
+        "start_seconds": 216.435,
+        "end_seconds": 216.96
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "dot",
+        "start_seconds": 216.96,
+        "end_seconds": 217.21
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "hf",
+        "start_seconds": 217.21,
+        "end_seconds": 217.585
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "dot",
+        "start_seconds": 217.585,
+        "end_seconds": 217.86
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "space",
+        "start_seconds": 217.86,
+        "end_seconds": 218.6225
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 218.6225,
+        "end_seconds": 218.76000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "ssh",
+        "start_seconds": 218.76000000000002,
+        "end_seconds": 219.26000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "dot",
+        "start_seconds": 219.26000000000002,
+        "end_seconds": 219.535
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "hf",
+        "start_seconds": 219.535,
+        "end_seconds": 219.91
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "dot",
+        "start_seconds": 219.91,
+        "end_seconds": 220.16
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "jobs",
+        "start_seconds": 220.16,
+        "end_seconds": 220.9225
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "will",
+        "start_seconds": 220.9225,
+        "end_seconds": 221.085
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "only",
+        "start_seconds": 221.085,
+        "end_seconds": 221.38500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "accept",
+        "start_seconds": 221.38500000000002,
+        "end_seconds": 221.7475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 221.7475,
+        "end_seconds": 221.835
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "new",
+        "start_seconds": 221.835,
+        "end_seconds": 222.01000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "hybrid",
+        "start_seconds": 222.01000000000002,
+        "end_seconds": 222.4225
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "mlkem768x25519‑sha256",
+        "start_seconds": 222.4225,
+        "end_seconds": 227.81
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "exchange",
+        "start_seconds": 227.81,
+        "end_seconds": 228.94750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 228.94750000000002,
+        "end_seconds": 229.085
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "RSA‑SHA‑two",
+        "start_seconds": 229.085,
+        "end_seconds": 230.185
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "signatures.",
+        "start_seconds": 230.185,
+        "end_seconds": 231.5475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Any",
+        "start_seconds": 231.5475,
+        "end_seconds": 231.785
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "client",
+        "start_seconds": 231.785,
+        "end_seconds": 232.11
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "older",
+        "start_seconds": 232.11,
+        "end_seconds": 232.46
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "than",
+        "start_seconds": 232.46,
+        "end_seconds": 232.61
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "OpenSSH",
+        "start_seconds": 232.61,
+        "end_seconds": 233.56
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "version",
+        "start_seconds": 233.56,
+        "end_seconds": 233.9725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "seven",
+        "start_seconds": 233.9725,
+        "end_seconds": 234.31
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "point",
+        "start_seconds": 234.31,
+        "end_seconds": 234.5975
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "two",
+        "start_seconds": 234.5975,
+        "end_seconds": 235.2475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "that",
+        "start_seconds": 235.2475,
+        "end_seconds": 235.46
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "still",
+        "start_seconds": 235.46,
+        "end_seconds": 235.735
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "relies",
+        "start_seconds": 235.735,
+        "end_seconds": 236.1475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 236.1475,
+        "end_seconds": 236.36
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "SHA‑one",
+        "start_seconds": 236.36,
+        "end_seconds": 236.96
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "will",
+        "start_seconds": 236.96,
+        "end_seconds": 237.1225
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "simply",
+        "start_seconds": 237.1225,
+        "end_seconds": 237.4725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "fail",
+        "start_seconds": 237.4725,
+        "end_seconds": 237.785
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "to",
+        "start_seconds": 237.785,
+        "end_seconds": 237.88500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "connect.",
+        "start_seconds": 237.88500000000002,
+        "end_seconds": 239.0475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Your",
+        "start_seconds": 239.70499999999998,
+        "end_seconds": 239.82999999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "existing",
+        "start_seconds": 239.82999999999998,
+        "end_seconds": 240.3425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Ed25519,",
+        "start_seconds": 240.3425,
+        "end_seconds": 243.1925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "ECDSA",
+        "start_seconds": 243.1925,
+        "end_seconds": 244.2425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 244.2425,
+        "end_seconds": 244.39249999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "RSA",
+        "start_seconds": 244.39249999999998,
+        "end_seconds": 244.88
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "keys",
+        "start_seconds": 244.88,
+        "end_seconds": 245.3175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "keep",
+        "start_seconds": 245.3175,
+        "end_seconds": 245.57999999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "working,",
+        "start_seconds": 245.57999999999998,
+        "end_seconds": 246.57999999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 246.57999999999998,
+        "end_seconds": 246.6925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you",
+        "start_seconds": 246.6925,
+        "end_seconds": 246.78
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "can",
+        "start_seconds": 246.78,
+        "end_seconds": 246.9425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "add",
+        "start_seconds": 246.9425,
+        "end_seconds": 247.1675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 247.1675,
+        "end_seconds": 247.2925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "optional",
+        "start_seconds": 247.2925,
+        "end_seconds": 247.7925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "ssh‑mldsa44‑ed25519",
+        "start_seconds": 247.7925,
+        "end_seconds": 252.605
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "keys",
+        "start_seconds": 252.605,
+        "end_seconds": 253.0425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "if",
+        "start_seconds": 253.0425,
+        "end_seconds": 253.1675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you",
+        "start_seconds": 253.1675,
+        "end_seconds": 253.255
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "like.",
+        "start_seconds": 253.255,
+        "end_seconds": 254.255
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "So",
+        "start_seconds": 255.655,
+        "end_seconds": 255.83
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "if",
+        "start_seconds": 255.83,
+        "end_seconds": 255.955
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "your",
+        "start_seconds": 255.955,
+        "end_seconds": 256.1175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "scripts",
+        "start_seconds": 256.1175,
+        "end_seconds": 256.5675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "or",
+        "start_seconds": 256.5675,
+        "end_seconds": 256.7425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "tools",
+        "start_seconds": 256.7425,
+        "end_seconds": 257.18
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "use",
+        "start_seconds": 257.18,
+        "end_seconds": 257.4175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "legacy",
+        "start_seconds": 257.4175,
+        "end_seconds": 257.9175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "SSH",
+        "start_seconds": 257.9175,
+        "end_seconds": 258.53000000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "libraries,",
+        "start_seconds": 258.53000000000003,
+        "end_seconds": 259.605
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "plan",
+        "start_seconds": 259.605,
+        "end_seconds": 259.8675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "an",
+        "start_seconds": 259.8675,
+        "end_seconds": 259.95500000000004
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "upgrade",
+        "start_seconds": 259.95500000000004,
+        "end_seconds": 260.45500000000004
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "now",
+        "start_seconds": 260.45500000000004,
+        "end_seconds": 261.08000000000004
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "or",
+        "start_seconds": 261.08000000000004,
+        "end_seconds": 261.23
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you’ll",
+        "start_seconds": 261.23,
+        "end_seconds": 261.355
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "hit",
+        "start_seconds": 261.355,
+        "end_seconds": 261.51750000000004
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 261.51750000000004,
+        "end_seconds": 261.58000000000004
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "connection",
+        "start_seconds": 261.58000000000004,
+        "end_seconds": 262.055
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "error",
+        "start_seconds": 262.055,
+        "end_seconds": 262.39250000000004
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "after",
+        "start_seconds": 262.39250000000004,
+        "end_seconds": 262.6925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 262.6925,
+        "end_seconds": 262.78000000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "rollout.",
+        "start_seconds": 262.78000000000003,
+        "end_seconds": 263.93
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "And",
+        "start_seconds": 265.33,
+        "end_seconds": 265.4425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "that's",
+        "start_seconds": 265.4425,
+        "end_seconds": 265.6675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "your",
+        "start_seconds": 265.6675,
+        "end_seconds": 265.78
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Daywire",
+        "start_seconds": 265.78,
+        "end_seconds": 266.155
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "briefing.",
+        "start_seconds": 266.155,
+        "end_seconds": 267.08
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "You'll",
+        "start_seconds": 267.08,
+        "end_seconds": 267.23
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "find",
+        "start_seconds": 267.23,
+        "end_seconds": 267.4675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 267.4675,
+        "end_seconds": 267.5675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "full",
+        "start_seconds": 267.5675,
+        "end_seconds": 267.805
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "stories",
+        "start_seconds": 267.805,
+        "end_seconds": 268.2175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 268.2175,
+        "end_seconds": 268.33
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "sources",
+        "start_seconds": 268.33,
+        "end_seconds": 268.805
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "in",
+        "start_seconds": 268.805,
+        "end_seconds": 268.905
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "today's",
+        "start_seconds": 268.905,
+        "end_seconds": 269.28
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "newspaper.",
+        "start_seconds": 269.28,
+        "end_seconds": 270.2925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Thanks",
+        "start_seconds": 270.2925,
+        "end_seconds": 270.605
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "for",
+        "start_seconds": 270.605,
+        "end_seconds": 270.73
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "listening.",
+        "start_seconds": 270.73,
+        "end_seconds": 271.4675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Take",
+        "start_seconds": 271.4675,
+        "end_seconds": 271.755
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "care,",
+        "start_seconds": 271.755,
+        "end_seconds": 272.155
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "everyone.",
+        "start_seconds": 272.155,
+        "end_seconds": 273.355
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
