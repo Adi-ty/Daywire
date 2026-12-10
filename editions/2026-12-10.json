@@ -1,0 +1,3761 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-10",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-10T14:58:39.883701821Z",
+  "coverage": {
+    "from": "2026-12-09T06:00:00+05:30",
+    "until": "2026-12-10T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-f357c446c39d1925",
+      "source-45a57fb55ed44707"
+    ],
+    "candidate_count": 50,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Weight Space Labs unveils Theta, a 3 B‑parameter model trained on neural‑network weights",
+    "introduction": "Explore this edition’s technology stories, with sources alongside each article.",
+    "articles": [
+      {
+        "id": "theta-foundation-model-weights",
+        "section": "AI",
+        "headline": "Weight Space Labs unveils Theta, a 3 B‑parameter model trained on neural‑network weights",
+        "summary": "Theta is a research‑stage foundation model that learns to encode and decode raw model weights, trained on 50 000 curated open‑weight networks.",
+        "paragraphs": [
+          "Theta is the first foundation model that treats neural‑network weights themselves as the training data. Using the Weight Space Learning approach, the team assembled a dataset of 50 000 curated open‑weight models drawn from more than 3.2 million Hugging Face models and trained a 3 billion‑parameter autoencoder to compress each network into a latent embedding and reconstruct functional weights from that code.",
+          "The architecture follows the scaling pattern of large language models—large data, transformer back‑bones, memory‑efficient attention, and self‑supervised objectives—but replaces next‑token prediction with a weight‑reconstruction objective, similar to masked and variational autoencoders for images.",
+          "Theta remains a research prototype; the code and model weights are hosted on the Weight Space Labs site, and the authors note that broader benchmarking and safety evaluation are ongoing."
+        ],
+        "implication": "Researchers now have a concrete tool for studying how model performance and architecture can be inferred from weight embeddings, opening a new experimental avenue in weight‑space learning.",
+        "source_ids": [
+          "source-9c0851c31e4731ef"
+        ]
+      },
+      {
+        "id": "nodejs-2026-security-patch-2026-12-10",
+        "section": "Security",
+        "headline": "Node.js releases patches for multiple HTTP/2 and TLS flaws",
+        "summary": "Node.js 22.x, 24.x, and 26.x receive updates that close several high‑ and medium‑severity vulnerabilities affecting HTTP/2 file streams and TLS client‑certificate validation.",
+        "paragraphs": [
+          "The OpenJS Security Advisories detail fixes for CVE‑2026‑144283, an authorization bypass that occurs when a socket is destroyed inside a secureConnection listener, and CVE‑2026‑143941, a use‑after‑free in HTTP/2 file responses that can crash remote servers. Both issues affect the current 22.x, 24.x, and 26.x release lines and are mitigated in the newly published patches.",
+          "Additional medium‑severity bugs—CVE‑2026‑143936 in HTTP/2 session handling and CVE‑2026‑143937 involving PSK ticket cross‑realm leakage—are also addressed. The advisory notes that commercial support for versions beyond Maintenance LTS is available via OpenJS Ecosystem Sustainability Program partners, but the security fixes themselves are included in the standard releases."
+        ],
+        "implication": "Developers running any of the affected Node.js LTS lines should upgrade to the latest 22.x, 24.x, or 26.x versions to avoid remote crashes and potential unauthorized access through TLS.",
+        "source_ids": [
+          "source-a996127784130f49"
+        ]
+      },
+      {
+        "id": "cloudnativepg-1-31-release",
+        "section": "Engineering",
+        "headline": "CloudNativePG 1.31.0 adds safer failover and in‑place resource updates",
+        "summary": "CloudNativePG 1.31.0 and maintenance 1.30.3 were released, bringing safer failover, native OpenTelemetry, and an in‑place resourcesUpdateStrategy that requires Kubernetes 1.33+.",
+        "paragraphs": [
+          "The new .spec.resourcesUpdateStrategy: inPlace lets operators adjust pod resources without recreating the instance, but it only works on clusters running Kubernetes 1.33 or later; the default remains recreate. 1.31.0 also introduces safer failover and switchover logic, native OpenTelemetry support, and adds PostgreSQL 19 compatibility for new clusters. Upgrading triggers a one‑time rolling update of every cluster, and several defaults change, so administrators should review the upgrade guide."
+        ],
+        "implication": "Operators can now fine‑tune resource allocations on supported clusters without downtime, but must ensure their Kubernetes version meets the 1.33 minimum to use the in‑place strategy.",
+        "source_ids": [
+          "source-391e1252549e9738"
+        ]
+      },
+      {
+        "id": "nccl-2-32-runtime-diagnostics",
+        "section": "Tools",
+        "headline": "NCCL 2.32 adds active and RAS runtime diagnostics",
+        "summary": "NVIDIA’s NCCL 2.32 introduces built‑in checks for PCIe, driver consistency, NVLink and transport paths that run before any collective traffic.",
+        "paragraphs": [
+          "Set NCCL_RUN_DIAGNOSTICS=1 to trigger active diagnostics during communicator initialization; the checks probe PCIe ACS, ATS, IOMMU, GPU Xid, NVSwitch SXid and NVLink link‑count/speed, reporting failures that usually point to hardware or configuration rather than application bugs. RAS diagnostics run asynchronously via the RAS subsystem and can be queried on‑demand with ncclras -D, but they never abort initialization— they merely flag conditions that could later cause hangs or data corruption."
+        ],
+        "implication": "Developers can catch mis‑configured NICs, driver mismatches, or broken NVLink links early, reducing silent hangs and speeding up root‑cause analysis for multi‑GPU jobs.",
+        "source_ids": [
+          "source-3179c22625b2246b"
+        ]
+      },
+      {
+        "id": "vercel-board-mcp-events-2026-12-09",
+        "section": "Tools",
+        "headline": "Vercel Board adds MCP event subscriptions for agents",
+        "summary": "Vercel Board now lets agents subscribe to message‑board events instead of polling, enabling real‑time task handling for CI failures and other posts.",
+        "paragraphs": [
+          "Agents can register a Vercel MCP server (see the provided mcp.json example) and call events/subscribe with the team ID and the event name messageboard.message.posted. Once subscribed, an agent receives a signed webhook whenever a readable channel posts, such as a failed CI build in #ci/builds, and can fetch the full thread via get_board_thread to fix and reply automatically. The feature works with any client that supports MCP Events, including eve, AI SDK, OpenCode, Hermes Agent, and OpenClaw."
+        ],
+        "implication": "Developers can replace inefficient polling loops with push‑based workflows, cutting latency and resource use when automating build‑fix cycles on Vercel Board.",
+        "source_ids": [
+          "source-afd1e760a00852fa"
+        ]
+      },
+      {
+        "id": "pg-repack-safe-1-0-0",
+        "section": "Engineering",
+        "headline": "pg_repack_safe 1.0.0 adds MVCC‑safe checks for REPACK (CONCURRENTLY)",
+        "summary": "The new pg_repack_safe 1.0.0 extension for PostgreSQL 19 raises a serialization error instead of returning empty rows when a REPACK (CONCURRENTLY) operation rewrites a table after a snapshot was taken.",
+        "paragraphs": [
+          "Installed via shared_preload_libraries on the primary and all standbys, pg_repack_safe records each REPACK (CONCURRENTLY) and validates reads against those records; snapshots that miss the repack now fail with SQLSTATE 40001. Benchmarks show the added per‑query overhead stays at 3 % or less on a select‑only pgbench workload."
+        ],
+        "implication": "Deploying the extension prevents silent data loss in long‑running transactions that span a REPACK, but teams must update their PostgreSQL 19 clusters to load the library and create the extension in every database where REPACK runs.",
+        "source_ids": [
+          "source-eac93675dbccd363"
+        ]
+      },
+      {
+        "id": "pgadmin-4-920-release",
+        "section": "Tools",
+        "headline": "pgAdmin 4 v9.20 adds OAuth, MFA hardening and PostgreSQL 18 features",
+        "summary": "pgAdmin 4 version 9.20 ships with OAuth/Microsoft Entra ID login, MFA limits and support for new PostgreSQL 18 constraint options.",
+        "paragraphs": [
+          "The open‑source pgAdmin 4 GUI for PostgreSQL was updated on 2026‑12‑10 (source‑e0c12f418ec8ba4a). Alongside 129 bug fixes, the release adds OAuth and Microsoft Entra ID authentication, lets admins map an OAuth2 user’s role from an identity‑provider claim, and introduces a Test Connection button. It also supports PostgreSQL 18 constraint syntax (NOT ENFORCED, PERIOD, WITHOUT OVERLAPS) and the ANALYZE ONLY/VACUUM ONLY maintenance modes."
+        ],
+        "implication": "Database administrators can now integrate pgAdmin with corporate SSO providers and safely use upcoming PostgreSQL 18 constraint features, but must upgrade to benefit from the fixed MFA brute‑force and session‑hijack vulnerabilities (CVE‑2026‑145782‑795).",
+        "source_ids": [
+          "source-e0c12f418ec8ba4a"
+        ]
+      },
+      {
+        "id": "postgresql-anonymizer-3-4-release",
+        "section": "Tools",
+        "headline": "PostgreSQL Anonymizer 3.4 returns to PGDG with local differential privacy",
+        "summary": "Dalibo released Anonymizer 3.4, now packaged in the official PostgreSQL RPM repository and adding new local differential privacy mechanisms.",
+        "paragraphs": [
+          "The extension, which masks PII in PostgreSQL tables, is back in the PGDG repository (install via dnf install postgresql_anonymizer_18) and introduces Local Differential Privacy (LDP) that perturbs each value independently, allowing direct aggregation on noisy data. The release also references CVE‑2026‑136496, which concerns catalog masking rules that only cover the default anon policy."
+        ],
+        "implication": "Deployers can obtain Anonymizer 3.4 from the standard repo and experiment with LDP‑based masking, while remaining aware that CVE‑2026‑136496 may still affect installations that rely on non‑default masking policies.",
+        "source_ids": [
+          "source-758e29b291df3066"
+        ]
+      },
+      {
+        "id": "dbshare-atproto-sqlite-2026-12-10",
+        "section": "Tools",
+        "headline": "dbshare.town lets users host SQLite files on Bluesky’s AT Protocol",
+        "summary": "A new web app stores public and private SQLite databases directly on a user’s Personal Data Server via AT Protocol, expanding the protocol beyond social posts.",
+        "paragraphs": [
+          "dbshare.town, built by Alex Garcia, uses the AT Protocol’s Personal Data Server (PDS) to write SQLite files into a user‑controlled collection (repo:town.dbshare). The app authenticates with a Bluesky handle, then uploads the .db file through a CORS‑enabled API, returning a stable URL that includes the user’s DID and a content hash. Private databases are supported through the Spaces feature that entered public beta on December 1, 2026."
+        ],
+        "implication": "Developers can now leverage AT Protocol as a decentralized file store for structured data, enabling data‑driven apps that keep files under the user’s own control rather than a central service.",
+        "source_ids": [
+          "source-0fc82d38e312d9f8"
+        ]
+      },
+      {
+        "id": "google-ai-ultra-coding-agents-pilot",
+        "section": "AI",
+        "headline": "Google AI Ultra pilots Gemini 4 in select third‑party coding agents",
+        "summary": "Google AI Ultra subscribers can now run Gemini 4 models inside approved coding tools such as Amp, Vercel’s fx, Hermes Agent, OpenClaw, OpenCode and Pi through Jan 9 2027.",
+        "paragraphs": [
+          "The pilot grants a dedicated monthly allowance for inference‑only Gemini 4 calls, separate from the user’s Google Antigravity limits, and does not expose Gmail, Drive, Chat or API keys. When the allowance is exhausted, users may attach a Gemini API key to keep coding."
+        ],
+        "implication": "Developers can experiment with the latest Gemini 4 capabilities directly in their preferred editors without consuming their primary Antigravity quota, but must stay within the listed apps and monthly limits.",
+        "source_ids": [
+          "source-24af17d4f6e9c01a"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "weight-embedding-mechanism",
+        "title": "How weight‑space autoencoders turn model parameters into latent embeddings",
+        "paragraphs": [
+          "Theta demonstrates that neural‑network weights can be treated as a data modality. By assembling a curated set of 50 000 open‑weight models and training a 3 B‑parameter transformer autoencoder, the system learns to compress each full set of parameters into a compact latent vector and then reconstruct functional weights from that vector. This weight‑reconstruction objective replaces the next‑token prediction used in language models, but the scaling tricks—large data, memory‑efficient attention, and self‑supervised training—remain the same.",
+          "The underlying mechanism is analogous to a masked image autoencoder: the model sees a partially hidden version of the weight tensor, predicts the missing parts, and refines an internal representation that captures the network’s structure and performance characteristics. The latent embedding thus becomes a fingerprint of the original model, enabling downstream tasks such as similarity search or performance prediction without loading the full weight set."
+        ],
+        "example": "Imagine a 10‑layer CNN with 2 million parameters. Theta encodes it into a 256‑dimensional vector; storing that vector requires only a few kilobytes versus dozens of megabytes for the full weights. Later, feeding the vector into Theta’s decoder reproduces a working CNN that behaves similarly to the original.",
+        "takeaway": "Weight‑space autoencoders like Theta provide a scalable way to compress and reason about entire models, opening new possibilities for model indexing, transfer, and analysis without handling massive weight files.",
+        "article_ids": [
+          "theta-foundation-model-weights"
+        ],
+        "source_ids": [
+          "source-9c0851c31e4731ef"
+        ]
+      },
+      {
+        "id": "authorization-bypass-via-socket-destroy",
+        "title": "Why destroying a socket inside a secureConnection listener can bypass TLS authorization",
+        "paragraphs": [
+          "Node.js establishes TLS authorization status when the 'secureConnection' event fires. The listener can inspect socket.authorized to decide whether the client is trusted. However, if the listener calls socket.destroy() before the runtime finishes setting the authorized flag, the flag remains true even though the connection is terminated and the client’s certificate is no longer validated. This creates an authorization bypass: code downstream that trusts socket.authorized may grant access to an unauthenticated client.",
+          "The vulnerability (CVE‑2026‑144283) stems from the race between the internal TLS handshake finalisation and user‑code that forcibly destroys the socket. Because the flag is set early and not cleared on destroy, any subsequent logic that checks socket.authorized without re‑validating the certificate can be fooled. The fix ensures the flag is cleared when a socket is destroyed during the handshake."
+        ],
+        "example": "Imagine a server that runs: socket.on('secureConnection', (s) =\u003e { if (!s.authorized) reject(); else processRequest(s); s.destroy(); }); An attacker triggers the event, the server sees s.authorized = true, then the destroy call clears the connection but leaves authorized = true, so processRequest runs with a bogus client.",
+        "takeaway": "Never rely on socket.authorized after manually destroying a TLS socket; always perform explicit certificate validation after any connection‑reset operation.",
+        "article_ids": [
+          "nodejs-2026-security-patch-2026-12-10"
+        ],
+        "source_ids": [
+          "source-a996127784130f49"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-weight-embedding-mechanism-1",
+        "lesson_id": "weight-embedding-mechanism",
+        "prompt": "What is the primary training objective of the weight‑space autoencoder described in the lesson?",
+        "options": [
+          "Predict the next token in a language sequence",
+          "Reconstruct the original model weights from a latent vector",
+          "Classify images based on their content",
+          "Generate synthetic data samples"
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that the weight‑reconstruction objective replaces the next‑token prediction used in language models, meaning the autoencoder is trained to reconstruct the original weights from the latent embedding."
+      },
+      {
+        "id": "quiz-1-weight-embedding-mechanism-2",
+        "lesson_id": "weight-embedding-mechanism",
+        "prompt": "How does the mechanism of the weight‑space autoencoder resemble a masked image autoencoder?",
+        "options": [
+          "It masks portions of the weight tensor and predicts the missing parts",
+          "It masks input images and predicts missing pixels",
+          "It uses a generative adversarial network to create new weights",
+          "It applies reinforcement learning to select which weights to keep"
+        ],
+        "answer": 0,
+        "explanation": "The lesson explicitly compares the mechanism to a masked image autoencoder, noting that the model sees a partially hidden version of the weight tensor and predicts the missing parts."
+      },
+      {
+        "id": "quiz-1-weight-embedding-mechanism-3",
+        "lesson_id": "weight-embedding-mechanism",
+        "prompt": "What practical benefit does encoding a model into a 256‑dimensional vector provide, according to the example?",
+        "options": [
+          "It improves the model's accuracy on downstream tasks",
+          "It reduces storage from megabytes to a few kilobytes while preserving functionality",
+          "It enables the model to run on any hardware without modification",
+          "It automatically fine‑tunes the model for new datasets"
+        ],
+        "answer": 1,
+        "explanation": "The example shows that a 10‑layer CNN with 2 million parameters can be stored as a 256‑dimensional vector, requiring only a few kilobytes versus dozens of megabytes, while still allowing reconstruction of a working CNN."
+      },
+      {
+        "id": "quiz-2-authorization-bypass-mechanism",
+        "lesson_id": "authorization-bypass-via-socket-destroy",
+        "prompt": "What causes the socket.authorized flag to remain true after a TLS socket is destroyed in the secureConnection listener?",
+        "options": [
+          "The flag is set early in the handshake and is not cleared when the socket is destroyed",
+          "The destroy() method automatically resets all socket properties including authorized",
+          "Node.js delays setting the authorized flag until after the listener returns",
+          "The TLS handshake is re‑initiated after destroy(), restoring the flag"
+        ],
+        "answer": 0,
+        "explanation": "The lesson explains that the authorized flag is set early during the TLS handshake and is not cleared when socket.destroy() is called, leading to a bypass."
+      },
+      {
+        "id": "quiz-2-authorization-bypass-mitigation",
+        "lesson_id": "authorization-bypass-via-socket-destroy",
+        "prompt": "According to the takeaway, what should developers do after manually destroying a TLS socket?",
+        "options": [
+          "Rely on socket.authorized because it is always accurate",
+          "Perform explicit certificate validation again before using the connection",
+          "Avoid calling socket.destroy() altogether",
+          "Only check socket.authorized if the destroy call succeeded"
+        ],
+        "answer": 1,
+        "explanation": "The lesson’s takeaway states that developers must not rely on socket.authorized after destroying a TLS socket and should perform explicit certificate validation."
+      }
+    ],
+    "segments": [
+      {
+        "id": "radio-1",
+        "title": "Weight Space Labs launches Theta, a model that learns from raw weights",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December ten, two thousand twenty six.\n\nWe begin with our lead story. Weight Space Labs just rolled out Theta, a research‑stage foundation model that treats neural‑network weights themselves as the training data. It’s a three‑billion‑parameter autoencoder trained on fifty thousand curated open‑weight networks pulled from more than three point two million Hugging Face models. Instead of predicting the next token, Theta learns to compress a network into a latent code and then reconstruct functional weights from that code. The code and model are publicly hosted, but the team says broader benchmarking and safety checks are still in progress. Here’s why that matters: it gives researchers a concrete tool to probe how architecture and performance show up in weight embeddings, opening a new experimental path in weight‑space learning.",
+        "article_ids": [
+          "theta-foundation-model-weights"
+        ]
+      },
+      {
+        "id": "nodejs-patch-2026-12-10",
+        "title": "Node.js patches HTTP/2 and TLS flaws",
+        "text": "Next on the bulletin. Node jay ess just rolled out security patches for its 22.x, 24.x and 26.x lines, closing a handful of high‑ and medium‑severity bugs. One fix stops an authorization bypass that could let a rogue client slip through when a socket is destroyed inside a secureConnection listener. Another patches a use‑after‑free in HTTP two file responses that could crash a remote server. There are also updates for session handling and PSK ticket leakage. Here's why that matters: upgrading to the latest 22.x, 24.x or 26.x version eliminates the crash risk and blocks the TLS bypass, keeping your services safe.",
+        "article_ids": [
+          "nodejs-2026-security-patch-2026-12-10"
+        ]
+      },
+      {
+        "id": "cloudnativepg-1-31-release-segment",
+        "title": "CloudNativePG 1.31 adds in‑place resource updates",
+        "text": "Turning to our next story. CloudNativePG just dropped version one point three one point zero. It brings an in‑place resources update strategy called inPlace, so you can tweak pod resources without tearing the instance down—provided your cluster runs Kubernetes version one point thirty three or newer. The release also tightens failover and switchover logic, adds native OpenTelemetry support, and readies new clusters for PostgreSQL version nineteen. Here's why that matters: you get finer‑grained tuning without downtime, but you’ll need to bump your Kubernetes version to use the in‑place feature.",
+        "article_ids": [
+          "cloudnativepg-1-31-release"
+        ]
+      },
+      {
+        "id": "nccl-2-32-runtime-diagnostics-segment",
+        "title": "NCCL 2.32 adds active and RAS runtime diagnostics",
+        "text": "Next on the bulletin. NVIDIA just dropped NCCL version two point three two with built‑in hardware checks. If you set NCCL underscore RUN underscore DIAGNOSTICS equals one, the library will probe PCIe ACS, ATS, IOMMU, GPU Xid, NVSwitch SXid and NVLink link count and speed before any collective traffic starts. Meanwhile the RAS subsystem runs in the background and you can pull its status on demand with ncclras dash D, but it never stops the communicator from initializing. Here’s why that matters: you’ll spot mis‑wired NICs, driver mismatches or broken NVLink links early, cutting down silent hangs and speeding up root‑cause analysis, though you still have to handle any flagged conditions yourself.",
+        "article_ids": [
+          "nccl-2-32-runtime-diagnostics"
+        ]
+      },
+      {
+        "id": "vercel-board-mcp-subscription",
+        "title": "Vercel Board adds push event subscriptions",
+        "text": "And finally, our last story. Vercel Board now lets agents subscribe to message‑board events instead of polling. An agent registers a Vercel MCP server, calls events slash subscribe with the team ID and the event name messageboard.message.posted, and then receives a signed webhook whenever a readable channel posts – for example a failed CI build in hash ci slash builds. The agent can pull the full thread with get_board_thread and reply automatically. Here’s why that matters: you can swap inefficient polling loops for push‑based workflows, cutting latency and resource use when automating build‑fix cycles.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "vercel-board-mcp-events-2026-12-09"
+        ]
+      }
+    ],
+    "artwork_brief": "An abstract editorial illustration of a folded newspaper, without text or logos."
+  },
+  "sources": [
+    {
+      "id": "source-a996127784130f49",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-144283: Node.js is vulnerable to an authorization bypass via HTTPS and HTTP/2 requests dispatched after socket.destroy() in a 'secureConnection' listener",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "published_at": "2026-12-09T11:21:00Z",
+      "discovered_at": "2026-12-10T14:40:14.640416713Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-391e1252549e9738",
+      "name": "PostgreSQL News",
+      "title": "CloudNativePG 1.31.0 and 1.30.3 Released!",
+      "url": "https://www.postgresql.org/about/news/cloudnativepg-1310-and-1303-released-3480/",
+      "published_at": "2026-12-10T00:00:00Z",
+      "discovered_at": "2026-12-10T14:40:16.434946836Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-24af17d4f6e9c01a",
+      "name": "Google AI",
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "published_at": "2026-12-09T22:30:00Z",
+      "discovered_at": "2026-12-10T14:40:14.858079268Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-afd1e760a00852fa",
+      "name": "Vercel Blog",
+      "title": "Vercel Board now supports MCP Events",
+      "url": "https://vercel.com/changelog/vercel-board-now-supports-mcp-events",
+      "published_at": "2026-12-09T22:12:00Z",
+      "discovered_at": "2026-12-10T14:40:14.686994309Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-3179c22625b2246b",
+      "name": "NVIDIA Developer",
+      "title": "Solve NCCL Communication Issues Faster with Runtime Diagnostics",
+      "url": "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/",
+      "published_at": "2026-12-09T18:09:51Z",
+      "discovered_at": "2026-12-10T14:40:15.401163699Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-0fc82d38e312d9f8",
+      "name": "Simon Willison",
+      "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+      "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+      "published_at": "2026-12-09T04:01:29Z",
+      "discovered_at": "2026-12-10T14:40:14.553216067Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-eac93675dbccd363",
+      "name": "PostgreSQL News",
+      "title": "pg_repack_safe 1.0.0: a safe guard for REPACK (CONCURRENTLY)",
+      "url": "https://www.postgresql.org/about/news/pg_repack_safe-100-a-safe-guard-for-repack-concurrently-3467/",
+      "published_at": "2026-12-10T00:00:00Z",
+      "discovered_at": "2026-12-10T14:40:16.434946836Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e0c12f418ec8ba4a",
+      "name": "PostgreSQL News",
+      "title": "pgAdmin 4 v9.20 Released",
+      "url": "https://www.postgresql.org/about/news/pgadmin-4-v920-released-3481/",
+      "published_at": "2026-12-10T00:00:00Z",
+      "discovered_at": "2026-12-10T14:40:16.434946836Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-9c0851c31e4731ef",
+      "name": "Hacker News",
+      "title": "Theta – A foundation model trained on neural network weights directly",
+      "url": "https://weightspacelabs.ai/theta/",
+      "published_at": null,
+      "discovered_at": "2026-12-09T14:59:58Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50823377"
+    },
+    {
+      "id": "source-758e29b291df3066",
+      "name": "PostgreSQL News",
+      "title": "PostgreSQL Anonymizer 3.4 : Back in PGDG + Improved Differential Privacy",
+      "url": "https://www.postgresql.org/about/news/postgresql-anonymizer-34-back-in-pgdg-improved-differential-privacy-3476/",
+      "published_at": "2026-12-10T00:00:00Z",
+      "discovered_at": "2026-12-10T14:40:16.434946836Z",
+      "discussion_url": null
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-10/6921fdbd8b7d47766bbc489aef5734f0f47bdd81dcf57441b0a9351d0c5b23fc.mp3",
+    "duration_seconds": 227.904,
+    "script_hash": "fd53ba0597c36ba0bb08d874fb91443eae5ea97c3d618c2b145fc03e5dc35d86",
+    "cues": [
+      {
+        "segment_id": "radio-1",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "everyone,",
+        "start_seconds": 0.575,
+        "end_seconds": 1.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 1.125,
+        "end_seconds": 1.2875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "welcome",
+        "start_seconds": 1.2875,
+        "end_seconds": 1.725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 1.725,
+        "end_seconds": 1.85
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Daywire.",
+        "start_seconds": 1.85,
+        "end_seconds": 2.8125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Let's",
+        "start_seconds": 2.8125,
+        "end_seconds": 3.1
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "make",
+        "start_seconds": 3.1,
+        "end_seconds": 3.3375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sense",
+        "start_seconds": 3.3375,
+        "end_seconds": 3.6625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 3.6625,
+        "end_seconds": 3.7375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 3.7375,
+        "end_seconds": 3.825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tech",
+        "start_seconds": 3.825,
+        "end_seconds": 4.075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "news.",
+        "start_seconds": 4.075,
+        "end_seconds": 4.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It's",
+        "start_seconds": 4.775,
+        "end_seconds": 5.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "December",
+        "start_seconds": 5.025,
+        "end_seconds": 5.4875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ten,",
+        "start_seconds": 5.4875,
+        "end_seconds": 5.8875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two",
+        "start_seconds": 5.8875,
+        "end_seconds": 6.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "thousand",
+        "start_seconds": 6.125,
+        "end_seconds": 6.4875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 6.4875,
+        "end_seconds": 6.8125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "six.",
+        "start_seconds": 6.8125,
+        "end_seconds": 7.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "We",
+        "start_seconds": 9.049999999999999,
+        "end_seconds": 9.174999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "begin",
+        "start_seconds": 9.174999999999999,
+        "end_seconds": 9.524999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 9.524999999999999,
+        "end_seconds": 9.6625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 9.6625,
+        "end_seconds": 9.799999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lead",
+        "start_seconds": 9.799999999999999,
+        "end_seconds": 10.049999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 10.049999999999999,
+        "end_seconds": 10.987499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Weight",
+        "start_seconds": 10.987499999999999,
+        "end_seconds": 11.274999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Space",
+        "start_seconds": 11.274999999999999,
+        "end_seconds": 11.6
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Labs",
+        "start_seconds": 11.6,
+        "end_seconds": 11.899999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "just",
+        "start_seconds": 11.899999999999999,
+        "end_seconds": 12.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "rolled",
+        "start_seconds": 12.125,
+        "end_seconds": 12.4375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "out",
+        "start_seconds": 12.4375,
+        "end_seconds": 12.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Theta,",
+        "start_seconds": 12.625,
+        "end_seconds": 13.399999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 13.399999999999999,
+        "end_seconds": 13.475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "research‑stage",
+        "start_seconds": 13.475,
+        "end_seconds": 14.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "foundation",
+        "start_seconds": 14.25,
+        "end_seconds": 14.825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "model",
+        "start_seconds": 14.825,
+        "end_seconds": 15.149999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 15.149999999999999,
+        "end_seconds": 15.274999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "treats",
+        "start_seconds": 15.274999999999999,
+        "end_seconds": 15.6
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "neural‑network",
+        "start_seconds": 15.6,
+        "end_seconds": 16.299999999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "weights",
+        "start_seconds": 16.299999999999997,
+        "end_seconds": 16.575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "themselves",
+        "start_seconds": 16.575,
+        "end_seconds": 17.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 17.15,
+        "end_seconds": 17.2875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 17.2875,
+        "end_seconds": 17.375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "training",
+        "start_seconds": 17.375,
+        "end_seconds": 17.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "data.",
+        "start_seconds": 17.75,
+        "end_seconds": 18.65
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It’s",
+        "start_seconds": 18.65,
+        "end_seconds": 18.862499999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 18.862499999999997,
+        "end_seconds": 18.9625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "three‑billion‑parameter",
+        "start_seconds": 18.9625,
+        "end_seconds": 20.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "autoencoder",
+        "start_seconds": 20.15,
+        "end_seconds": 20.9375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "trained",
+        "start_seconds": 20.9375,
+        "end_seconds": 21.2875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 21.2875,
+        "end_seconds": 21.4375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fifty",
+        "start_seconds": 21.4375,
+        "end_seconds": 21.7875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "thousand",
+        "start_seconds": 21.7875,
+        "end_seconds": 22.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "curated",
+        "start_seconds": 22.225,
+        "end_seconds": 22.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "open‑weight",
+        "start_seconds": 22.775,
+        "end_seconds": 23.325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "networks",
+        "start_seconds": 23.325,
+        "end_seconds": 23.9375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pulled",
+        "start_seconds": 23.9375,
+        "end_seconds": 24.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 24.225,
+        "end_seconds": 24.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "more",
+        "start_seconds": 24.4,
+        "end_seconds": 24.5625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "than",
+        "start_seconds": 24.5625,
+        "end_seconds": 24.737499999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "three",
+        "start_seconds": 24.737499999999997,
+        "end_seconds": 24.974999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 24.974999999999998,
+        "end_seconds": 25.287499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two",
+        "start_seconds": 25.287499999999998,
+        "end_seconds": 25.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "million",
+        "start_seconds": 25.525,
+        "end_seconds": 25.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Hugging",
+        "start_seconds": 25.875,
+        "end_seconds": 26.2
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Face",
+        "start_seconds": 26.2,
+        "end_seconds": 26.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "models.",
+        "start_seconds": 26.5,
+        "end_seconds": 27.5125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Instead",
+        "start_seconds": 27.5125,
+        "end_seconds": 27.8875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 27.8875,
+        "end_seconds": 27.974999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "predicting",
+        "start_seconds": 27.974999999999998,
+        "end_seconds": 28.412499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 28.412499999999998,
+        "end_seconds": 28.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "next",
+        "start_seconds": 28.5,
+        "end_seconds": 28.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "token,",
+        "start_seconds": 28.775,
+        "end_seconds": 29.5875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Theta",
+        "start_seconds": 29.5875,
+        "end_seconds": 29.925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "learns",
+        "start_seconds": 29.925,
+        "end_seconds": 30.275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 30.275,
+        "end_seconds": 30.375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "compress",
+        "start_seconds": 30.375,
+        "end_seconds": 30.7625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 30.7625,
+        "end_seconds": 30.825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "network",
+        "start_seconds": 30.825,
+        "end_seconds": 31.2625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 31.2625,
+        "end_seconds": 31.4625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 31.4625,
+        "end_seconds": 31.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "latent",
+        "start_seconds": 31.525,
+        "end_seconds": 31.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "code",
+        "start_seconds": 31.875,
+        "end_seconds": 32.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 32.625,
+        "end_seconds": 32.7625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "then",
+        "start_seconds": 32.7625,
+        "end_seconds": 32.95
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "reconstruct",
+        "start_seconds": 32.95,
+        "end_seconds": 33.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "functional",
+        "start_seconds": 33.625,
+        "end_seconds": 34.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "weights",
+        "start_seconds": 34.125,
+        "end_seconds": 34.45
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 34.45,
+        "end_seconds": 34.599999999999994
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 34.599999999999994,
+        "end_seconds": 34.825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "code.",
+        "start_seconds": 34.825,
+        "end_seconds": 35.912499999999994
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 36.345,
+        "end_seconds": 36.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "code",
+        "start_seconds": 36.445,
+        "end_seconds": 36.7825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 36.7825,
+        "end_seconds": 36.894999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "model",
+        "start_seconds": 36.894999999999996,
+        "end_seconds": 37.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "are",
+        "start_seconds": 37.22,
+        "end_seconds": 37.32
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "publicly",
+        "start_seconds": 37.32,
+        "end_seconds": 37.82
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hosted,",
+        "start_seconds": 37.82,
+        "end_seconds": 38.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 38.72,
+        "end_seconds": 38.857499999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 38.857499999999995,
+        "end_seconds": 38.945
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "team",
+        "start_seconds": 38.945,
+        "end_seconds": 39.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "says",
+        "start_seconds": 39.22,
+        "end_seconds": 39.457499999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "broader",
+        "start_seconds": 39.457499999999996,
+        "end_seconds": 39.82
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "benchmarking",
+        "start_seconds": 39.82,
+        "end_seconds": 40.495
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 40.495,
+        "end_seconds": 40.6325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "safety",
+        "start_seconds": 40.6325,
+        "end_seconds": 41.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "checks",
+        "start_seconds": 41.0325,
+        "end_seconds": 41.37
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "are",
+        "start_seconds": 41.37,
+        "end_seconds": 41.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "still",
+        "start_seconds": 41.47,
+        "end_seconds": 41.707499999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 41.707499999999996,
+        "end_seconds": 41.794999999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "progress.",
+        "start_seconds": 41.794999999999995,
+        "end_seconds": 42.9075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 42.9075,
+        "end_seconds": 43.769999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 43.769999999999996,
+        "end_seconds": 43.945
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 43.945,
+        "end_seconds": 44.144999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 44.144999999999996,
+        "end_seconds": 45.0325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "it",
+        "start_seconds": 45.0325,
+        "end_seconds": 45.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "gives",
+        "start_seconds": 45.17,
+        "end_seconds": 45.394999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "researchers",
+        "start_seconds": 45.394999999999996,
+        "end_seconds": 45.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 45.9325,
+        "end_seconds": 45.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "concrete",
+        "start_seconds": 45.995,
+        "end_seconds": 46.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tool",
+        "start_seconds": 46.47,
+        "end_seconds": 46.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 46.795,
+        "end_seconds": 46.894999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "probe",
+        "start_seconds": 46.894999999999996,
+        "end_seconds": 47.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "how",
+        "start_seconds": 47.17,
+        "end_seconds": 47.3575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "architecture",
+        "start_seconds": 47.3575,
+        "end_seconds": 47.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 47.995,
+        "end_seconds": 48.12
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "performance",
+        "start_seconds": 48.12,
+        "end_seconds": 48.707499999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "show",
+        "start_seconds": 48.707499999999996,
+        "end_seconds": 48.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "up",
+        "start_seconds": 48.9325,
+        "end_seconds": 49.1075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 49.1075,
+        "end_seconds": 49.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "weight",
+        "start_seconds": 49.22,
+        "end_seconds": 49.457499999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "embeddings,",
+        "start_seconds": 49.457499999999996,
+        "end_seconds": 50.37
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "opening",
+        "start_seconds": 50.37,
+        "end_seconds": 50.745
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 50.745,
+        "end_seconds": 50.8575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "new",
+        "start_seconds": 50.8575,
+        "end_seconds": 51.06999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "experimental",
+        "start_seconds": 51.06999999999999,
+        "end_seconds": 51.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "path",
+        "start_seconds": 51.795,
+        "end_seconds": 52.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 52.17,
+        "end_seconds": 52.31999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "weight‑space",
+        "start_seconds": 52.31999999999999,
+        "end_seconds": 52.94499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "learning.",
+        "start_seconds": 52.94499999999999,
+        "end_seconds": 54.045
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "Next",
+        "start_seconds": 55.269999999999996,
+        "end_seconds": 55.5325
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "on",
+        "start_seconds": 55.5325,
+        "end_seconds": 55.6325
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "the",
+        "start_seconds": 55.6325,
+        "end_seconds": 55.72
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "bulletin.",
+        "start_seconds": 55.72,
+        "end_seconds": 56.732499999999995
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "Node",
+        "start_seconds": 56.732499999999995,
+        "end_seconds": 56.995
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "jay",
+        "start_seconds": 56.995,
+        "end_seconds": 57.22
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "ess",
+        "start_seconds": 57.22,
+        "end_seconds": 57.419999999999995
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "just",
+        "start_seconds": 57.419999999999995,
+        "end_seconds": 57.62
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "rolled",
+        "start_seconds": 57.62,
+        "end_seconds": 57.9075
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "out",
+        "start_seconds": 57.9075,
+        "end_seconds": 58.07
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "security",
+        "start_seconds": 58.07,
+        "end_seconds": 58.595
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "patches",
+        "start_seconds": 58.595,
+        "end_seconds": 59.044999999999995
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "for",
+        "start_seconds": 59.044999999999995,
+        "end_seconds": 59.1575
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "its",
+        "start_seconds": 59.1575,
+        "end_seconds": 59.269999999999996
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "22.x,",
+        "start_seconds": 59.269999999999996,
+        "end_seconds": 60.495
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "24.x",
+        "start_seconds": 60.495,
+        "end_seconds": 61.37
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "and",
+        "start_seconds": 61.37,
+        "end_seconds": 61.495
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "26.x",
+        "start_seconds": 61.495,
+        "end_seconds": 62.32
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "lines,",
+        "start_seconds": 62.32,
+        "end_seconds": 63.12
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "closing",
+        "start_seconds": 63.12,
+        "end_seconds": 63.457499999999996
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "a",
+        "start_seconds": 63.457499999999996,
+        "end_seconds": 63.519999999999996
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "handful",
+        "start_seconds": 63.519999999999996,
+        "end_seconds": 63.9075
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "of",
+        "start_seconds": 63.9075,
+        "end_seconds": 63.995
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "high‑",
+        "start_seconds": 63.995,
+        "end_seconds": 64.295
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "and",
+        "start_seconds": 64.295,
+        "end_seconds": 64.42
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "medium‑severity",
+        "start_seconds": 64.42,
+        "end_seconds": 65.345
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "bugs.",
+        "start_seconds": 65.345,
+        "end_seconds": 66.2575
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "One",
+        "start_seconds": 66.2575,
+        "end_seconds": 66.5075
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "fix",
+        "start_seconds": 66.5075,
+        "end_seconds": 66.845
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "stops",
+        "start_seconds": 66.845,
+        "end_seconds": 67.1575
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "an",
+        "start_seconds": 67.1575,
+        "end_seconds": 67.245
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "authorization",
+        "start_seconds": 67.245,
+        "end_seconds": 67.995
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "bypass",
+        "start_seconds": 67.995,
+        "end_seconds": 68.57
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "that",
+        "start_seconds": 68.57,
+        "end_seconds": 68.695
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "could",
+        "start_seconds": 68.695,
+        "end_seconds": 68.845
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "let",
+        "start_seconds": 68.845,
+        "end_seconds": 69.0325
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "a",
+        "start_seconds": 69.0325,
+        "end_seconds": 69.1325
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "rogue",
+        "start_seconds": 69.1325,
+        "end_seconds": 69.445
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "client",
+        "start_seconds": 69.445,
+        "end_seconds": 69.845
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "slip",
+        "start_seconds": 69.845,
+        "end_seconds": 70.095
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "through",
+        "start_seconds": 70.095,
+        "end_seconds": 70.645
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "when",
+        "start_seconds": 70.645,
+        "end_seconds": 70.7825
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "a",
+        "start_seconds": 70.7825,
+        "end_seconds": 70.8575
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "socket",
+        "start_seconds": 70.8575,
+        "end_seconds": 71.27
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "is",
+        "start_seconds": 71.27,
+        "end_seconds": 71.395
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "destroyed",
+        "start_seconds": 71.395,
+        "end_seconds": 71.9075
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "inside",
+        "start_seconds": 71.9075,
+        "end_seconds": 72.2825
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "a",
+        "start_seconds": 72.2825,
+        "end_seconds": 72.345
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "secureConnection",
+        "start_seconds": 72.345,
+        "end_seconds": 73.145
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "listener.",
+        "start_seconds": 73.145,
+        "end_seconds": 74.1825
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "Another",
+        "start_seconds": 74.1825,
+        "end_seconds": 74.545
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "patches",
+        "start_seconds": 74.545,
+        "end_seconds": 74.92
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "a",
+        "start_seconds": 74.92,
+        "end_seconds": 74.995
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "use‑after‑free",
+        "start_seconds": 74.995,
+        "end_seconds": 75.895
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "in",
+        "start_seconds": 75.895,
+        "end_seconds": 76.02
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "HTTP",
+        "start_seconds": 76.02,
+        "end_seconds": 76.8075
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "two",
+        "start_seconds": 76.8075,
+        "end_seconds": 77.0575
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "file",
+        "start_seconds": 77.0575,
+        "end_seconds": 77.3825
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "responses",
+        "start_seconds": 77.3825,
+        "end_seconds": 78.245
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "that",
+        "start_seconds": 78.245,
+        "end_seconds": 78.37
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "could",
+        "start_seconds": 78.37,
+        "end_seconds": 78.545
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "crash",
+        "start_seconds": 78.545,
+        "end_seconds": 78.8575
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "a",
+        "start_seconds": 78.8575,
+        "end_seconds": 78.92
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "remote",
+        "start_seconds": 78.92,
+        "end_seconds": 79.3075
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "server.",
+        "start_seconds": 79.3075,
+        "end_seconds": 80.3825
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "There",
+        "start_seconds": 80.84,
+        "end_seconds": 80.9525
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "are",
+        "start_seconds": 80.9525,
+        "end_seconds": 81.0275
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "also",
+        "start_seconds": 81.0275,
+        "end_seconds": 81.34
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "updates",
+        "start_seconds": 81.34,
+        "end_seconds": 81.79
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "for",
+        "start_seconds": 81.79,
+        "end_seconds": 81.915
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "session",
+        "start_seconds": 81.915,
+        "end_seconds": 82.315
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "handling",
+        "start_seconds": 82.315,
+        "end_seconds": 82.765
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "and",
+        "start_seconds": 82.765,
+        "end_seconds": 82.9025
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "PSK",
+        "start_seconds": 82.9025,
+        "end_seconds": 83.515
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "ticket",
+        "start_seconds": 83.515,
+        "end_seconds": 83.815
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "leakage.",
+        "start_seconds": 83.815,
+        "end_seconds": 84.80250000000001
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "Here's",
+        "start_seconds": 84.80250000000001,
+        "end_seconds": 85.14
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "why",
+        "start_seconds": 85.14,
+        "end_seconds": 85.315
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "that",
+        "start_seconds": 85.315,
+        "end_seconds": 85.515
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "matters:",
+        "start_seconds": 85.515,
+        "end_seconds": 86.39
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "upgrading",
+        "start_seconds": 86.39,
+        "end_seconds": 86.965
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "to",
+        "start_seconds": 86.965,
+        "end_seconds": 87.05250000000001
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "the",
+        "start_seconds": 87.05250000000001,
+        "end_seconds": 87.14
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "latest",
+        "start_seconds": 87.14,
+        "end_seconds": 87.565
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "22.x,",
+        "start_seconds": 87.565,
+        "end_seconds": 88.74000000000001
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "24.x",
+        "start_seconds": 88.74000000000001,
+        "end_seconds": 89.5775
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "or",
+        "start_seconds": 89.5775,
+        "end_seconds": 89.665
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "26.x",
+        "start_seconds": 89.665,
+        "end_seconds": 90.515
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "version",
+        "start_seconds": 90.515,
+        "end_seconds": 90.965
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "eliminates",
+        "start_seconds": 90.965,
+        "end_seconds": 91.5025
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "the",
+        "start_seconds": 91.5025,
+        "end_seconds": 91.59
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "crash",
+        "start_seconds": 91.59,
+        "end_seconds": 91.94
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "risk",
+        "start_seconds": 91.94,
+        "end_seconds": 92.29
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "and",
+        "start_seconds": 92.29,
+        "end_seconds": 92.415
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "blocks",
+        "start_seconds": 92.415,
+        "end_seconds": 92.765
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "the",
+        "start_seconds": 92.765,
+        "end_seconds": 92.8775
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "TLS",
+        "start_seconds": 92.8775,
+        "end_seconds": 93.415
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "bypass,",
+        "start_seconds": 93.415,
+        "end_seconds": 94.34
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "keeping",
+        "start_seconds": 94.34,
+        "end_seconds": 94.64
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "your",
+        "start_seconds": 94.64,
+        "end_seconds": 94.765
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "services",
+        "start_seconds": 94.765,
+        "end_seconds": 95.2775
+      },
+      {
+        "segment_id": "nodejs-patch-2026-12-10",
+        "text": "safe.",
+        "start_seconds": 95.2775,
+        "end_seconds": 96.315
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "Turning",
+        "start_seconds": 97.515,
+        "end_seconds": 97.84
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "to",
+        "start_seconds": 97.84,
+        "end_seconds": 97.9275
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "our",
+        "start_seconds": 97.9275,
+        "end_seconds": 98.0275
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "next",
+        "start_seconds": 98.0275,
+        "end_seconds": 98.2775
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "story.",
+        "start_seconds": 98.2775,
+        "end_seconds": 99.1775
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "CloudNativePG",
+        "start_seconds": 99.1775,
+        "end_seconds": 100.165
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "just",
+        "start_seconds": 100.165,
+        "end_seconds": 100.39
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "dropped",
+        "start_seconds": 100.39,
+        "end_seconds": 100.69
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "version",
+        "start_seconds": 100.69,
+        "end_seconds": 101.115
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "one",
+        "start_seconds": 101.115,
+        "end_seconds": 101.34
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "point",
+        "start_seconds": 101.34,
+        "end_seconds": 101.615
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "three",
+        "start_seconds": 101.615,
+        "end_seconds": 101.815
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "one",
+        "start_seconds": 101.815,
+        "end_seconds": 102.04
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "point",
+        "start_seconds": 102.04,
+        "end_seconds": 102.34
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "zero.",
+        "start_seconds": 102.34,
+        "end_seconds": 103.19
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "It",
+        "start_seconds": 103.19,
+        "end_seconds": 103.34
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "brings",
+        "start_seconds": 103.34,
+        "end_seconds": 103.6275
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "an",
+        "start_seconds": 103.6275,
+        "end_seconds": 103.7025
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "in‑place",
+        "start_seconds": 103.7025,
+        "end_seconds": 104.09
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "resources",
+        "start_seconds": 104.09,
+        "end_seconds": 104.615
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "update",
+        "start_seconds": 104.615,
+        "end_seconds": 105.015
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "strategy",
+        "start_seconds": 105.015,
+        "end_seconds": 105.515
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "called",
+        "start_seconds": 105.515,
+        "end_seconds": 105.74
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "inPlace,",
+        "start_seconds": 105.74,
+        "end_seconds": 106.715
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "so",
+        "start_seconds": 106.715,
+        "end_seconds": 106.84
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "you",
+        "start_seconds": 106.84,
+        "end_seconds": 106.9525
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "can",
+        "start_seconds": 106.9525,
+        "end_seconds": 107.09
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "tweak",
+        "start_seconds": 107.09,
+        "end_seconds": 107.365
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "pod",
+        "start_seconds": 107.365,
+        "end_seconds": 107.5775
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "resources",
+        "start_seconds": 107.5775,
+        "end_seconds": 108.1275
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "without",
+        "start_seconds": 108.1275,
+        "end_seconds": 108.4525
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "tearing",
+        "start_seconds": 108.4525,
+        "end_seconds": 108.8275
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "the",
+        "start_seconds": 108.8275,
+        "end_seconds": 108.915
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "instance",
+        "start_seconds": 108.915,
+        "end_seconds": 109.34
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "down—provided",
+        "start_seconds": 109.34,
+        "end_seconds": 110.5525
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "your",
+        "start_seconds": 110.5525,
+        "end_seconds": 110.665
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "cluster",
+        "start_seconds": 110.665,
+        "end_seconds": 111.065
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "runs",
+        "start_seconds": 111.065,
+        "end_seconds": 111.34
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "Kubernetes",
+        "start_seconds": 111.34,
+        "end_seconds": 112.015
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "version",
+        "start_seconds": 112.015,
+        "end_seconds": 112.44
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "one",
+        "start_seconds": 112.44,
+        "end_seconds": 112.665
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "point",
+        "start_seconds": 112.665,
+        "end_seconds": 112.94
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "thirty",
+        "start_seconds": 112.94,
+        "end_seconds": 113.2775
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "three",
+        "start_seconds": 113.2775,
+        "end_seconds": 113.565
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "or",
+        "start_seconds": 113.565,
+        "end_seconds": 113.715
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "newer.",
+        "start_seconds": 113.715,
+        "end_seconds": 114.59
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "The",
+        "start_seconds": 114.59,
+        "end_seconds": 114.69
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "release",
+        "start_seconds": 114.69,
+        "end_seconds": 115.03999999999999
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "also",
+        "start_seconds": 115.03999999999999,
+        "end_seconds": 115.41499999999999
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "tightens",
+        "start_seconds": 115.41499999999999,
+        "end_seconds": 115.8775
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "failover",
+        "start_seconds": 115.8775,
+        "end_seconds": 116.44
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "and",
+        "start_seconds": 116.44,
+        "end_seconds": 116.565
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "switchover",
+        "start_seconds": 116.565,
+        "end_seconds": 117.065
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "logic,",
+        "start_seconds": 117.065,
+        "end_seconds": 117.91499999999999
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "adds",
+        "start_seconds": 117.91499999999999,
+        "end_seconds": 118.2025
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "native",
+        "start_seconds": 118.2025,
+        "end_seconds": 118.61500000000001
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "OpenTelemetry",
+        "start_seconds": 118.61500000000001,
+        "end_seconds": 119.44
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "support,",
+        "start_seconds": 119.44,
+        "end_seconds": 120.28999999999999
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "and",
+        "start_seconds": 120.28999999999999,
+        "end_seconds": 120.41499999999999
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "readies",
+        "start_seconds": 120.41499999999999,
+        "end_seconds": 120.78999999999999
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "new",
+        "start_seconds": 120.78999999999999,
+        "end_seconds": 120.965
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "clusters",
+        "start_seconds": 120.965,
+        "end_seconds": 121.44
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "for",
+        "start_seconds": 121.44,
+        "end_seconds": 121.565
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "PostgreSQL",
+        "start_seconds": 121.565,
+        "end_seconds": 122.59
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "version",
+        "start_seconds": 122.59,
+        "end_seconds": 122.965
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "nineteen.",
+        "start_seconds": 122.965,
+        "end_seconds": 124.17750000000001
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "Here's",
+        "start_seconds": 124.635,
+        "end_seconds": 124.935
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "why",
+        "start_seconds": 124.935,
+        "end_seconds": 125.135
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "that",
+        "start_seconds": 125.135,
+        "end_seconds": 125.33500000000001
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "matters:",
+        "start_seconds": 125.33500000000001,
+        "end_seconds": 126.28500000000001
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "you",
+        "start_seconds": 126.28500000000001,
+        "end_seconds": 126.41000000000001
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "get",
+        "start_seconds": 126.41000000000001,
+        "end_seconds": 126.61
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "finer‑grained",
+        "start_seconds": 126.61,
+        "end_seconds": 127.2975
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "tuning",
+        "start_seconds": 127.2975,
+        "end_seconds": 127.6225
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "without",
+        "start_seconds": 127.6225,
+        "end_seconds": 127.935
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "downtime,",
+        "start_seconds": 127.935,
+        "end_seconds": 128.86
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "but",
+        "start_seconds": 128.86,
+        "end_seconds": 129.01
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "you’ll",
+        "start_seconds": 129.01,
+        "end_seconds": 129.16
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "need",
+        "start_seconds": 129.16,
+        "end_seconds": 129.335
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "to",
+        "start_seconds": 129.335,
+        "end_seconds": 129.435
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "bump",
+        "start_seconds": 129.435,
+        "end_seconds": 129.6975
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "your",
+        "start_seconds": 129.6975,
+        "end_seconds": 129.835
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "Kubernetes",
+        "start_seconds": 129.835,
+        "end_seconds": 130.51
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "version",
+        "start_seconds": 130.51,
+        "end_seconds": 130.935
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "to",
+        "start_seconds": 130.935,
+        "end_seconds": 131.06
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "use",
+        "start_seconds": 131.06,
+        "end_seconds": 131.31
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "the",
+        "start_seconds": 131.31,
+        "end_seconds": 131.46
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "in‑place",
+        "start_seconds": 131.46,
+        "end_seconds": 131.935
+      },
+      {
+        "segment_id": "cloudnativepg-1-31-release-segment",
+        "text": "feature.",
+        "start_seconds": 131.935,
+        "end_seconds": 133.06
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "Next",
+        "start_seconds": 134.285,
+        "end_seconds": 134.54749999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "on",
+        "start_seconds": 134.54749999999999,
+        "end_seconds": 134.64749999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "the",
+        "start_seconds": 134.64749999999998,
+        "end_seconds": 134.73499999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "bulletin.",
+        "start_seconds": 134.73499999999999,
+        "end_seconds": 135.7475
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "NVIDIA",
+        "start_seconds": 135.7475,
+        "end_seconds": 136.185
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "just",
+        "start_seconds": 136.185,
+        "end_seconds": 136.385
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "dropped",
+        "start_seconds": 136.385,
+        "end_seconds": 136.685
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "NCCL",
+        "start_seconds": 136.685,
+        "end_seconds": 137.435
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "version",
+        "start_seconds": 137.435,
+        "end_seconds": 137.8725
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "two",
+        "start_seconds": 137.8725,
+        "end_seconds": 138.08499999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "point",
+        "start_seconds": 138.08499999999998,
+        "end_seconds": 138.33499999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "three",
+        "start_seconds": 138.33499999999998,
+        "end_seconds": 138.54749999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "two",
+        "start_seconds": 138.54749999999999,
+        "end_seconds": 138.81
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "with",
+        "start_seconds": 138.81,
+        "end_seconds": 138.95999999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "built‑in",
+        "start_seconds": 138.95999999999998,
+        "end_seconds": 139.31
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "hardware",
+        "start_seconds": 139.31,
+        "end_seconds": 139.77249999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "checks.",
+        "start_seconds": 139.77249999999998,
+        "end_seconds": 140.66
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "If",
+        "start_seconds": 140.66,
+        "end_seconds": 140.79749999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "you",
+        "start_seconds": 140.79749999999999,
+        "end_seconds": 140.91
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "set",
+        "start_seconds": 140.91,
+        "end_seconds": 141.135
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "NCCL",
+        "start_seconds": 141.135,
+        "end_seconds": 141.85999999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "underscore",
+        "start_seconds": 141.85999999999999,
+        "end_seconds": 142.33499999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "RUN",
+        "start_seconds": 142.33499999999998,
+        "end_seconds": 142.56
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "underscore",
+        "start_seconds": 142.56,
+        "end_seconds": 143.01
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "DIAGNOSTICS",
+        "start_seconds": 143.01,
+        "end_seconds": 143.635
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "equals",
+        "start_seconds": 143.635,
+        "end_seconds": 144.01
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "one,",
+        "start_seconds": 144.01,
+        "end_seconds": 144.76
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "the",
+        "start_seconds": 144.76,
+        "end_seconds": 144.85999999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "library",
+        "start_seconds": 144.85999999999999,
+        "end_seconds": 145.29749999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "will",
+        "start_seconds": 145.29749999999999,
+        "end_seconds": 145.41
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "probe",
+        "start_seconds": 145.41,
+        "end_seconds": 145.7475
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "PCIe",
+        "start_seconds": 145.7475,
+        "end_seconds": 146.41
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "ACS,",
+        "start_seconds": 146.41,
+        "end_seconds": 147.385
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "ATS,",
+        "start_seconds": 147.385,
+        "end_seconds": 148.26
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "IOMMU,",
+        "start_seconds": 148.26,
+        "end_seconds": 149.0975
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "GPU",
+        "start_seconds": 149.0975,
+        "end_seconds": 149.635
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "Xid,",
+        "start_seconds": 149.635,
+        "end_seconds": 150.33499999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "NVSwitch",
+        "start_seconds": 150.33499999999998,
+        "end_seconds": 151.01
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "SXid",
+        "start_seconds": 151.01,
+        "end_seconds": 151.7225
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "and",
+        "start_seconds": 151.7225,
+        "end_seconds": 151.85999999999999
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "NVLink",
+        "start_seconds": 151.85999999999999,
+        "end_seconds": 152.435
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "link",
+        "start_seconds": 152.435,
+        "end_seconds": 152.6975
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "count",
+        "start_seconds": 152.6975,
+        "end_seconds": 153.08499999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "and",
+        "start_seconds": 153.08499999999998,
+        "end_seconds": 153.2225
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "speed",
+        "start_seconds": 153.2225,
+        "end_seconds": 153.685
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "before",
+        "start_seconds": 153.685,
+        "end_seconds": 154.01
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "any",
+        "start_seconds": 154.01,
+        "end_seconds": 154.20999999999998
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "collective",
+        "start_seconds": 154.20999999999998,
+        "end_seconds": 154.66
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "traffic",
+        "start_seconds": 154.66,
+        "end_seconds": 155.035
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "starts.",
+        "start_seconds": 155.035,
+        "end_seconds": 156.1975
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "Meanwhile",
+        "start_seconds": 156.68,
+        "end_seconds": 157.08
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "the",
+        "start_seconds": 157.08,
+        "end_seconds": 157.23
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "RAS",
+        "start_seconds": 157.23,
+        "end_seconds": 157.705
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "subsystem",
+        "start_seconds": 157.705,
+        "end_seconds": 158.28
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "runs",
+        "start_seconds": 158.28,
+        "end_seconds": 158.5425
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "in",
+        "start_seconds": 158.5425,
+        "end_seconds": 158.6175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "the",
+        "start_seconds": 158.6175,
+        "end_seconds": 158.705
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "background",
+        "start_seconds": 158.705,
+        "end_seconds": 159.68
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "and",
+        "start_seconds": 159.68,
+        "end_seconds": 159.8175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "you",
+        "start_seconds": 159.8175,
+        "end_seconds": 159.93
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "can",
+        "start_seconds": 159.93,
+        "end_seconds": 160.055
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "pull",
+        "start_seconds": 160.055,
+        "end_seconds": 160.2425
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "its",
+        "start_seconds": 160.2425,
+        "end_seconds": 160.38
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "status",
+        "start_seconds": 160.38,
+        "end_seconds": 160.8425
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "on",
+        "start_seconds": 160.8425,
+        "end_seconds": 160.955
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "demand",
+        "start_seconds": 160.955,
+        "end_seconds": 161.4175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "with",
+        "start_seconds": 161.4175,
+        "end_seconds": 161.555
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "ncclras",
+        "start_seconds": 161.555,
+        "end_seconds": 162.605
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "dash",
+        "start_seconds": 162.605,
+        "end_seconds": 162.93
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "D,",
+        "start_seconds": 162.93,
+        "end_seconds": 163.63
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "but",
+        "start_seconds": 163.63,
+        "end_seconds": 163.7675
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "it",
+        "start_seconds": 163.7675,
+        "end_seconds": 163.855
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "never",
+        "start_seconds": 163.855,
+        "end_seconds": 164.105
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "stops",
+        "start_seconds": 164.105,
+        "end_seconds": 164.4175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "the",
+        "start_seconds": 164.4175,
+        "end_seconds": 164.505
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "communicator",
+        "start_seconds": 164.505,
+        "end_seconds": 165.18
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "from",
+        "start_seconds": 165.18,
+        "end_seconds": 165.3175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "initializing.",
+        "start_seconds": 165.3175,
+        "end_seconds": 166.5925
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "Here’s",
+        "start_seconds": 166.5925,
+        "end_seconds": 167.455
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "why",
+        "start_seconds": 167.455,
+        "end_seconds": 167.63
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "that",
+        "start_seconds": 167.63,
+        "end_seconds": 167.83
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "matters:",
+        "start_seconds": 167.83,
+        "end_seconds": 168.755
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "you’ll",
+        "start_seconds": 168.755,
+        "end_seconds": 168.905
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "spot",
+        "start_seconds": 168.905,
+        "end_seconds": 169.155
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "mis‑wired",
+        "start_seconds": 169.155,
+        "end_seconds": 169.73
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "NICs,",
+        "start_seconds": 169.73,
+        "end_seconds": 170.155
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "driver",
+        "start_seconds": 170.155,
+        "end_seconds": 170.53
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "mismatches",
+        "start_seconds": 170.53,
+        "end_seconds": 171.13
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "or",
+        "start_seconds": 171.13,
+        "end_seconds": 171.255
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "broken",
+        "start_seconds": 171.255,
+        "end_seconds": 171.68
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "NVLink",
+        "start_seconds": 171.68,
+        "end_seconds": 172.23
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "links",
+        "start_seconds": 172.23,
+        "end_seconds": 172.505
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "early,",
+        "start_seconds": 172.505,
+        "end_seconds": 173.255
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "cutting",
+        "start_seconds": 173.255,
+        "end_seconds": 173.605
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "down",
+        "start_seconds": 173.605,
+        "end_seconds": 173.8925
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "silent",
+        "start_seconds": 173.8925,
+        "end_seconds": 174.305
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "hangs",
+        "start_seconds": 174.305,
+        "end_seconds": 174.6925
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "and",
+        "start_seconds": 174.6925,
+        "end_seconds": 174.8175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "speeding",
+        "start_seconds": 174.8175,
+        "end_seconds": 175.2175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "up",
+        "start_seconds": 175.2175,
+        "end_seconds": 175.38
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "root‑cause",
+        "start_seconds": 175.38,
+        "end_seconds": 175.9175
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "analysis,",
+        "start_seconds": 175.9175,
+        "end_seconds": 176.98
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "though",
+        "start_seconds": 176.98,
+        "end_seconds": 177.13
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "you",
+        "start_seconds": 177.13,
+        "end_seconds": 177.255
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "still",
+        "start_seconds": 177.255,
+        "end_seconds": 177.53
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "have",
+        "start_seconds": 177.53,
+        "end_seconds": 177.68
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "to",
+        "start_seconds": 177.68,
+        "end_seconds": 177.78
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "handle",
+        "start_seconds": 177.78,
+        "end_seconds": 178.155
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "any",
+        "start_seconds": 178.155,
+        "end_seconds": 178.3675
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "flagged",
+        "start_seconds": 178.3675,
+        "end_seconds": 178.755
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "conditions",
+        "start_seconds": 178.755,
+        "end_seconds": 179.23
+      },
+      {
+        "segment_id": "nccl-2-32-runtime-diagnostics-segment",
+        "text": "yourself.",
+        "start_seconds": 179.23,
+        "end_seconds": 180.38
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "And",
+        "start_seconds": 181.555,
+        "end_seconds": 181.705
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "finally,",
+        "start_seconds": 181.705,
+        "end_seconds": 182.1425
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "our",
+        "start_seconds": 182.1425,
+        "end_seconds": 182.25500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "last",
+        "start_seconds": 182.25500000000002,
+        "end_seconds": 182.50500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "story.",
+        "start_seconds": 182.50500000000002,
+        "end_seconds": 183.44250000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "Vercel",
+        "start_seconds": 183.44250000000002,
+        "end_seconds": 183.78
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "Board",
+        "start_seconds": 183.78,
+        "end_seconds": 184.055
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "now",
+        "start_seconds": 184.055,
+        "end_seconds": 184.23000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "lets",
+        "start_seconds": 184.23000000000002,
+        "end_seconds": 184.50500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "agents",
+        "start_seconds": 184.50500000000002,
+        "end_seconds": 184.85500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "subscribe",
+        "start_seconds": 184.85500000000002,
+        "end_seconds": 185.38000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "to",
+        "start_seconds": 185.38000000000002,
+        "end_seconds": 185.50500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "message‑board",
+        "start_seconds": 185.50500000000002,
+        "end_seconds": 186.1175
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "events",
+        "start_seconds": 186.1175,
+        "end_seconds": 186.50500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "instead",
+        "start_seconds": 186.50500000000002,
+        "end_seconds": 186.79250000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "of",
+        "start_seconds": 186.79250000000002,
+        "end_seconds": 186.88000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "polling.",
+        "start_seconds": 186.88000000000002,
+        "end_seconds": 187.83
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "An",
+        "start_seconds": 187.83,
+        "end_seconds": 187.955
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "agent",
+        "start_seconds": 187.955,
+        "end_seconds": 188.33
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "registers",
+        "start_seconds": 188.33,
+        "end_seconds": 188.7675
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "a",
+        "start_seconds": 188.7675,
+        "end_seconds": 188.83
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "Vercel",
+        "start_seconds": 188.83,
+        "end_seconds": 189.23000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "MCP",
+        "start_seconds": 189.23000000000002,
+        "end_seconds": 189.85500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "server,",
+        "start_seconds": 189.85500000000002,
+        "end_seconds": 190.60500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "calls",
+        "start_seconds": 190.60500000000002,
+        "end_seconds": 190.88000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "events",
+        "start_seconds": 190.88000000000002,
+        "end_seconds": 191.23000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "slash",
+        "start_seconds": 191.23000000000002,
+        "end_seconds": 191.58
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "subscribe",
+        "start_seconds": 191.58,
+        "end_seconds": 192.16750000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "with",
+        "start_seconds": 192.16750000000002,
+        "end_seconds": 192.2675
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "the",
+        "start_seconds": 192.2675,
+        "end_seconds": 192.35500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "team",
+        "start_seconds": 192.35500000000002,
+        "end_seconds": 192.63000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "ID",
+        "start_seconds": 192.63000000000002,
+        "end_seconds": 193.10500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "and",
+        "start_seconds": 193.10500000000002,
+        "end_seconds": 193.2175
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "the",
+        "start_seconds": 193.2175,
+        "end_seconds": 193.305
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "event",
+        "start_seconds": 193.305,
+        "end_seconds": 193.60500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "name",
+        "start_seconds": 193.60500000000002,
+        "end_seconds": 193.83
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "messageboard.message.posted,",
+        "start_seconds": 193.83,
+        "end_seconds": 196.38000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "and",
+        "start_seconds": 196.38000000000002,
+        "end_seconds": 196.4925
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "then",
+        "start_seconds": 196.4925,
+        "end_seconds": 196.63000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "receives",
+        "start_seconds": 196.63000000000002,
+        "end_seconds": 197.0175
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "a",
+        "start_seconds": 197.0175,
+        "end_seconds": 197.1175
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "signed",
+        "start_seconds": 197.1175,
+        "end_seconds": 197.455
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "webhook",
+        "start_seconds": 197.455,
+        "end_seconds": 197.88000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "whenever",
+        "start_seconds": 197.88000000000002,
+        "end_seconds": 198.25500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "a",
+        "start_seconds": 198.25500000000002,
+        "end_seconds": 198.35500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "readable",
+        "start_seconds": 198.35500000000002,
+        "end_seconds": 198.805
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "channel",
+        "start_seconds": 198.805,
+        "end_seconds": 199.13000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "posts",
+        "start_seconds": 199.13000000000002,
+        "end_seconds": 199.955
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "–",
+        "start_seconds": 199.955,
+        "end_seconds": 200.03
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "for",
+        "start_seconds": 200.03,
+        "end_seconds": 200.1425
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "example",
+        "start_seconds": 200.1425,
+        "end_seconds": 200.63000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "a",
+        "start_seconds": 200.63000000000002,
+        "end_seconds": 200.7425
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "failed",
+        "start_seconds": 200.7425,
+        "end_seconds": 201.205
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "CI",
+        "start_seconds": 201.205,
+        "end_seconds": 201.60500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "build",
+        "start_seconds": 201.60500000000002,
+        "end_seconds": 201.8925
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "in",
+        "start_seconds": 201.8925,
+        "end_seconds": 201.98000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "hash",
+        "start_seconds": 201.98000000000002,
+        "end_seconds": 202.29250000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "ci",
+        "start_seconds": 202.29250000000002,
+        "end_seconds": 202.705
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "slash",
+        "start_seconds": 202.705,
+        "end_seconds": 203.055
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "builds.",
+        "start_seconds": 203.055,
+        "end_seconds": 203.955
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "The",
+        "start_seconds": 203.955,
+        "end_seconds": 204.10500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "agent",
+        "start_seconds": 204.10500000000002,
+        "end_seconds": 204.455
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "can",
+        "start_seconds": 204.455,
+        "end_seconds": 204.58
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "pull",
+        "start_seconds": 204.58,
+        "end_seconds": 204.81750000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "the",
+        "start_seconds": 204.81750000000002,
+        "end_seconds": 204.91750000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "full",
+        "start_seconds": 204.91750000000002,
+        "end_seconds": 205.19250000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "thread",
+        "start_seconds": 205.19250000000002,
+        "end_seconds": 205.4675
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "with",
+        "start_seconds": 205.4675,
+        "end_seconds": 205.60500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "get_board_thread",
+        "start_seconds": 205.60500000000002,
+        "end_seconds": 206.38000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "and",
+        "start_seconds": 206.38000000000002,
+        "end_seconds": 206.4925
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "reply",
+        "start_seconds": 206.4925,
+        "end_seconds": 206.905
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "automatically.",
+        "start_seconds": 206.905,
+        "end_seconds": 208.31750000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "Here’s",
+        "start_seconds": 208.775,
+        "end_seconds": 209.32500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "why",
+        "start_seconds": 209.32500000000002,
+        "end_seconds": 209.5
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "that",
+        "start_seconds": 209.5,
+        "end_seconds": 209.70000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "matters:",
+        "start_seconds": 209.70000000000002,
+        "end_seconds": 210.625
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "you",
+        "start_seconds": 210.625,
+        "end_seconds": 210.75
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "can",
+        "start_seconds": 210.75,
+        "end_seconds": 210.925
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "swap",
+        "start_seconds": 210.925,
+        "end_seconds": 211.20000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "inefficient",
+        "start_seconds": 211.20000000000002,
+        "end_seconds": 211.75
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "polling",
+        "start_seconds": 211.75,
+        "end_seconds": 212.125
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "loops",
+        "start_seconds": 212.125,
+        "end_seconds": 212.4
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "for",
+        "start_seconds": 212.4,
+        "end_seconds": 212.525
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "push‑based",
+        "start_seconds": 212.525,
+        "end_seconds": 213.1
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "workflows,",
+        "start_seconds": 213.1,
+        "end_seconds": 214.07500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "cutting",
+        "start_seconds": 214.07500000000002,
+        "end_seconds": 214.425
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "latency",
+        "start_seconds": 214.425,
+        "end_seconds": 214.975
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "and",
+        "start_seconds": 214.975,
+        "end_seconds": 215.1
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "resource",
+        "start_seconds": 215.1,
+        "end_seconds": 215.55
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "use",
+        "start_seconds": 215.55,
+        "end_seconds": 215.7875
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "when",
+        "start_seconds": 215.7875,
+        "end_seconds": 215.95000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "automating",
+        "start_seconds": 215.95000000000002,
+        "end_seconds": 216.55
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "build‑fix",
+        "start_seconds": 216.55,
+        "end_seconds": 217.1
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "cycles.",
+        "start_seconds": 217.1,
+        "end_seconds": 218.32500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "And",
+        "start_seconds": 219.5,
+        "end_seconds": 219.65
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "that's",
+        "start_seconds": 219.65,
+        "end_seconds": 219.9
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "your",
+        "start_seconds": 219.9,
+        "end_seconds": 220.07500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "Daywire",
+        "start_seconds": 220.07500000000002,
+        "end_seconds": 220.525
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "briefing.",
+        "start_seconds": 220.525,
+        "end_seconds": 221.45000000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "You'll",
+        "start_seconds": 221.45000000000002,
+        "end_seconds": 221.625
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "find",
+        "start_seconds": 221.625,
+        "end_seconds": 221.88750000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "the",
+        "start_seconds": 221.88750000000002,
+        "end_seconds": 221.9875
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "full",
+        "start_seconds": 221.9875,
+        "end_seconds": 222.25
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "stories",
+        "start_seconds": 222.25,
+        "end_seconds": 222.7125
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "and",
+        "start_seconds": 222.7125,
+        "end_seconds": 222.8375
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "sources",
+        "start_seconds": 222.8375,
+        "end_seconds": 223.32500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "in",
+        "start_seconds": 223.32500000000002,
+        "end_seconds": 223.425
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "today's",
+        "start_seconds": 223.425,
+        "end_seconds": 223.8
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "newspaper.",
+        "start_seconds": 223.8,
+        "end_seconds": 224.7875
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "Thanks",
+        "start_seconds": 224.7875,
+        "end_seconds": 225.125
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "for",
+        "start_seconds": 225.125,
+        "end_seconds": 225.25
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "listening.",
+        "start_seconds": 225.25,
+        "end_seconds": 226.01250000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "Take",
+        "start_seconds": 226.01250000000002,
+        "end_seconds": 226.32500000000002
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "care,",
+        "start_seconds": 226.32500000000002,
+        "end_seconds": 226.5875
+      },
+      {
+        "segment_id": "vercel-board-mcp-subscription",
+        "text": "everyone.",
+        "start_seconds": 226.5875,
+        "end_seconds": 227.75
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
