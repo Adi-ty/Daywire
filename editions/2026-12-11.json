@@ -1,0 +1,3462 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-11T15:43:31.766106985Z",
+  "coverage": {
+    "from": "2026-12-10T06:00:00+05:30",
+    "until": "2026-12-11T06:00:00+05:30",
+    "status": "complete",
+    "unavailable_sources": [],
+    "candidate_count": 51,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Google DeepMind unveils Gemini Transcribe Live 1 and Gemini Transcribe 1",
+    "introduction": "Google DeepMind announced Gemini Transcribe Live 1 and Gemini Transcribe 1, two new audio models that improve speech‑to‑text accuracy on real‑world recordings and support up to 1,000 custom terms.",
+    "articles": [
+      {
+        "id": "github-sponsors-fee-bug",
+        "section": "Engineering",
+        "headline": "GitHub Sponsors charged a hidden 6 % fee on one‑time donations",
+        "summary": "OpenFreeMap discovered that GitHub’s one‑time sponsorships were subject to an undisclosed 6 % fee that was never paid out to the project.",
+        "paragraphs": [
+          "Two years after launch, OpenFreeMap was handling 219 million monthly visitors and pulling roughly 2 PB of data each month, funded largely by GitHub Sponsors. The project’s maintainer recently exported the platform’s transaction CSV and found that every one‑time donation listed a 6 % fee, yet the same 6 % appeared in the payout column – meaning the fee was never actually transferred to GitHub’s accounts.",
+          "The discrepancy surfaced when the maintainer tried to thank the anonymous sponsors and realized the expected one‑time payouts never arrived. The exported data shows only organization donations are recorded, each with a 6 % fee that matches the amount shown as paid out, suggesting the platform deducted the fee but failed to forward it. The maintainer has asked other open‑source developers to audit their own Sponsors Activity Feeds for similar mismatches.",
+          "If the bug is systemic, any project relying on one‑time GitHub Sponsors may be under‑receiving funds by roughly one‑sixth of the pledged amount. Until GitHub addresses the accounting error, developers are advised to prefer monthly sponsorships, which can be cancelled at any time, and to verify their transaction exports against the activity feed."
+        ],
+        "implication": "Projects that depend on one‑time GitHub Sponsors may be losing about 6 % of pledged money, so they should audit payouts and consider using monthly sponsorships until the issue is resolved.",
+        "source_ids": [
+          "source-aff4ebb8d9456656"
+        ]
+      },
+      {
+        "id": "cloudflare-1-1-1-1-belgium-withdrawal",
+        "section": "Security",
+        "headline": "Cloudflare will stop public DNS 1.1.1.1 in Belgium on Jan 2 2027",
+        "summary": "A Belgian court order forces Cloudflare to discontinue its 1.1.1.1 resolver for all non‑Zero‑Trust and non‑WARP traffic starting 2 January 2027.",
+        "paragraphs": [
+          "On 2 January 2027 Cloudflare will cease answering DNS queries from IP addresses geolocated to Belgium. The French‑speaking Commercial Court of Brussels ordered the shutdown after rightsholders DAZN and The 12th Player demanded blocking of allegedly infringing sites, threatening €100,000 per day penalties for non‑compliance. Cloudflare says re‑architecting its resolver to filter individual sites is technically unworkable, so the only viable option is a full country‑wide withdrawal.",
+          "The change does not affect customers using Cloudflare Zero Trust or the WARP VPN, which run on separate infrastructure. Belgian users of the public 1.1.1.1 service should switch to an alternative resolver now to avoid loss of DNS resolution when the shutdown takes effect."
+        ],
+        "implication": "Belgian users who rely on the free 1.1.1.1 resolver must pre‑emptively configure a different DNS service or risk service interruption on the stated date.",
+        "source_ids": [
+          "source-372ed3155ea723c8"
+        ]
+      },
+      {
+        "id": "unpatched-orjson-vulns-2026",
+        "section": "Security",
+        "headline": "Critical code‑execution flaws discovered in orjson 3.10‑3.13",
+        "summary": "Trail of Bits and OpenAI found unpatched vulnerabilities in the orjson Python library that allow arbitrary code execution when handling untrusted JSON, affecting versions 3.10.6 through 3.13.0.",
+        "paragraphs": [
+          "The flaws, reported in August 2026, let attackers execute code during serialization and tamper with data on parsing. No upstream fix exists; the maintainer ignored outreach and released two more vulnerable versions. About 3,000 packages depend directly on orjson and 17,000 indirectly, with roughly eight million daily downloads. As a stop‑gap, Trail of Bits published a fork named meteorjson that mirrors the 3.13 API while applying the needed patches."
+        ],
+        "implication": "Projects that rely on orjson should switch to the meteorjson fork or audit their dependency chain, because downgrading will not mitigate the risk.",
+        "source_ids": [
+          "source-c9c8a96fca11bac2"
+        ]
+      },
+      {
+        "id": "vercel-sha256-support-2026-12-11",
+        "section": "Tools",
+        "headline": "Vercel adds native support for GitHub SHA‑256 repositories",
+        "summary": "Vercel can now deploy GitHub projects that use the SHA‑256 object format without extra configuration, affecting all Vercel plans.",
+        "paragraphs": [
+          "Starting today, Vercel’s Git integration recognises repositories that GitHub created with the SHA‑256 object format. The change is transparent to users: once a repository is set to SHA‑256 on GitHub, Vercel will fetch and build it just like a traditional SHA‑1 repo, with no additional flags or environment variables required.",
+          "SHA‑256 replaces SHA‑1 as the hash algorithm for Git objects, offering stronger collision resistance. The format is chosen when a repository is first created on GitHub and cannot be switched later, so developers must decide at project inception. Vercel’s support applies to every plan, from Hobby to Enterprise, and the deployment workflow remains unchanged.",
+          "For teams already experimenting with GitHub’s public preview of SHA‑256, the new Vercel capability removes a deployment bottleneck, allowing them to test the more secure hash algorithm end‑to‑end."
+        ],
+        "implication": "Developers can adopt GitHub’s SHA‑256 repositories now and still deploy to Vercel without altering their CI/CD pipelines, gaining stronger Git object integrity across all hosting tiers.",
+        "source_ids": [
+          "source-74dd5f2dee70f20d"
+        ]
+      },
+      {
+        "id": "vercel-passport-python-sdk",
+        "section": "Tools",
+        "headline": "Vercel releases Python SDK for Passport identity verification",
+        "summary": "Vercel adds a Python SDK that lets FastAPI routes read and verify Passport visitor tokens without manual decoding, targeting Enterprise‑plan users.",
+        "paragraphs": [
+          "The new SDK mirrors the JavaScript helpers in @vercel/passport and offers async and sync functions such as get_identity() and verify_identity(). It automatically strips the bearer token from logs, but it only runs on the Enterprise plan and local‑development identities are ignored on any non‑development deployment."
+        ],
+        "implication": "Developers on Vercel Enterprise can simplify authentication logic, yet must keep the SDK confined to production‑grade environments and respect its development‑only token shortcuts.",
+        "source_ids": [
+          "source-ad9f77170878c86d"
+        ]
+      },
+      {
+        "id": "mockoptix-tdd-toolkit",
+        "section": "Tools",
+        "headline": "NVIDIA releases MockOptix for GPU‑free OptiX unit testing",
+        "summary": "The OptiX Toolkit now includes MockOptix, a Google‑Mock based library that lets developers test OptiX API calls without a GPU.",
+        "paragraphs": [
+          "MockOptix replaces each OptiX function with a mock method (for example, optixModuleCreate becomes MockOptix::moduleCreate) so test‑driven development can run red/green/refactor cycles entirely on the CPU. The library is shipped in the OptiX Toolkit on GitHub and depends on a C++ build environment and Google Mock; it does not emulate GPU kernels, so performance‑related bugs still require real‑hardware runs."
+        ],
+        "implication": "Engineers can verify error‑handling paths and API contracts early in CI pipelines, reducing the need for dedicated GPU test rigs for functional correctness.",
+        "source_ids": [
+          "source-fe7494778d33e459"
+        ]
+      },
+      {
+        "id": "gemini-transcribe-launch-2026",
+        "section": "AI",
+        "headline": "Google DeepMind unveils Gemini Transcribe Live 1 and Gemini Transcribe 1",
+        "summary": "DeepMind announced two new Gemini Audio models that raise speech‑to‑text accuracy for real‑world audio and add support for up to 1,000 custom terms.",
+        "paragraphs": [
+          "Gemini Transcribe Live 1 targets streaming voice agents, while Gemini Transcribe 1 handles batch jobs on recordings up to eight hours, offering word‑level timestamps and multi‑speaker separation for up to eight speakers on clips under 15 minutes. Both models outperform the prior Gemini 3.5 Transcribe Live on the Simple Voice Queries benchmark across 12 locales, especially in noisy conditions, and they let developers supply a custom term list to improve domain‑specific recognition."
+        ],
+        "implication": "Developers building voice assistants or large‑scale transcription pipelines can expect noticeably fewer errors on noisy or domain‑specific audio, but they must provide a custom term list to unlock the full accuracy boost.",
+        "source_ids": [
+          "source-6aa30f785d4a7dc8"
+        ]
+      },
+      {
+        "id": "halos-safe-simulation-validation",
+        "section": "AI",
+        "headline": "NVIDIA Halos SAFE adds vision‑language safety analysis to AV simulation",
+        "summary": "NVIDIA’s Halos SAFE framework now includes a Vision‑Language model that reviews simulation videos to flag unsafe behavior and prioritize near‑misses for human inspection.",
+        "paragraphs": [
+          "The new Halos Safety Reasoner component scans simulation logs and video output with a vision‑language model, automatically highlighting risky maneuvers and generating concise explanations for engineers. Coupled with Halos Data Science’s control‑variate techniques, the workflow can tighten population‑level risk estimates without expanding the testing budget, though it still depends on realistic high‑risk scenario generation and the Alpamayo 2 Edge policy as a reference implementation."
+        ],
+        "implication": "Engineers can cut manual review time and improve statistical confidence in safety metrics, but must ensure their simulation suites produce credible high‑risk cases to reap the benefit.",
+        "source_ids": [
+          "source-942db8bd41e96f8c"
+        ]
+      },
+      {
+        "id": "hf-s3ream-tool-2026",
+        "section": "Tools",
+        "headline": "Hugging Face launches hf‑s3ream for petabyte‑scale S3 to bucket copy",
+        "summary": "hf‑s3ream lets users stream massive S3 folders directly into Hugging Face Storage Buckets via HF Jobs, avoiding local bandwidth.",
+        "paragraphs": [
+          "The new tool runs copy jobs on the HF Jobs platform, billing by the minute, and scales by launching multiple copiers in parallel; limits appear only with extremely large single files, huge file counts, or destination storage caps. A dry‑run step analyses source size, region and proposes machine type, parallelism, time and cost estimates before any data moves."
+        ],
+        "implication": "Engineers can migrate terabyte‑scale datasets without provisioning local compute, but must watch for single‑file size limits and bucket quota constraints.",
+        "source_ids": [
+          "source-5232e4b68b587092"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "hidden-fee-mechanism",
+        "title": "How hidden transaction fees can silently drain one‑time sponsorships",
+        "paragraphs": [
+          "When a platform records a fee for a donation, it must both deduct the amount from the donor and transfer that fee to its own accounts. In the OpenFreeMap case, the exported CSV showed a 6 % fee column and an identical amount in the payout column, meaning the fee was subtracted from the sponsor’s charge but never actually moved to GitHub’s revenue ledger. This mismatch indicates a bookkeeping bug where the fee is accounted for internally but not disbursed.",
+          "The problem becomes visible only when the project maintainer reconciles the Sponsors Activity Feed with the transaction export and sees that the expected one‑time payouts never arrived. Because the fee column matches the payout column, the platform effectively treats the fee as already paid out, leaving the project short‑changed by the full fee amount."
+        ],
+        "example": "If a donor contributes €100 as a one‑time sponsorship, the CSV shows a €6 fee and a €94 payout. However, the €6 never reaches GitHub, so the project receives €94 instead of the full €100, losing the hidden €6.",
+        "takeaway": "Always verify that recorded fees are actually transferred; a discrepancy between fee entries and payouts can indicate a silent loss of funds.",
+        "article_ids": [
+          "github-sponsors-fee-bug"
+        ],
+        "source_ids": [
+          "source-aff4ebb8d9456656"
+        ]
+      },
+      {
+        "id": "dns-resolver-geoblock-mechanism",
+        "title": "Why a full‑country DNS shutdown is technically simpler than site‑level blocking",
+        "paragraphs": [
+          "When a court orders a DNS provider to block specific infringing domains, the provider would need to modify its resolver to filter queries on a per‑site basis. That requires maintaining a constantly updated blocklist, altering the resolver’s caching logic, and ensuring the filter does not degrade performance for all other queries – a complex engineering challenge for a globally distributed service.",
+          "Instead, Cloudflare chose to stop answering any DNS request that originates from Belgian IP addresses. By routing all Belgian traffic to a null response, the provider avoids the need for granular filtering while still complying with the court order. The approach is a blunt instrument, but it sidesteps the heavy operational overhead of per‑domain blocking."
+        ],
+        "example": "Imagine a library that must remove a single banned book. Rather than cataloguing and removing that title from every shelf, the library simply closes its doors to the entire neighborhood – an easier, though harsher, solution.",
+        "takeaway": "Geoblocking an entire resolver can be a pragmatic shortcut when site‑level filtering is technically prohibitive, highlighting how legal pressure can shape network architecture decisions.",
+        "article_ids": [
+          "cloudflare-1-1-1-1-belgium-withdrawal"
+        ],
+        "source_ids": [
+          "source-372ed3155ea723c8"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-hidden-fee-mechanism-1",
+        "lesson_id": "hidden-fee-mechanism",
+        "prompt": "What primary symptom reveals the hidden fee bug in the OpenFreeMap sponsorship data?",
+        "options": [
+          "The fee column is larger than the payout column.",
+          "The fee amount appears in both the fee column and the payout column.",
+          "The total of fees exceeds the total donations recorded.",
+          "The sponsor’s charge is lower than the amount shown in the CSV."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that the exported CSV shows a 6 % fee column and an identical amount in the payout column, meaning the fee was subtracted but never transferred, which is the key symptom."
+      },
+      {
+        "id": "quiz-1-hidden-fee-mechanism-2",
+        "lesson_id": "hidden-fee-mechanism",
+        "prompt": "Why does the hidden fee cause the project to receive less money than the donor intended?",
+        "options": [
+          "The platform deducts the fee twice from the donor’s payment.",
+          "The fee is recorded but not actually moved to the platform’s revenue ledger.",
+          "The donor’s payment is split among multiple projects.",
+          "The payout column mistakenly adds the fee back to the donation amount."
+        ],
+        "answer": 1,
+        "explanation": "According to the lesson, the fee is accounted for internally but never disbursed, so the project loses the fee amount."
+      },
+      {
+        "id": "quiz-1-hidden-fee-mechanism-3",
+        "lesson_id": "hidden-fee-mechanism",
+        "prompt": "What verification step can detect the silent loss of funds caused by this fee bug?",
+        "options": [
+          "Comparing the sponsor’s charge to the total number of sponsors.",
+          "Reconciling the Sponsors Activity Feed with the transaction export.",
+          "Checking that the fee percentage matches the platform’s policy.",
+          "Ensuring the CSV file contains a checksum hash."
+        ],
+        "answer": 1,
+        "explanation": "The lesson advises that the problem becomes visible when the maintainer reconciles the Sponsors Activity Feed with the transaction export, revealing the missing payout."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "dns-resolver-geoblock-mechanism",
+        "prompt": "According to the lesson, why is a full‑country DNS shutdown considered technically simpler than per‑site blocking?",
+        "options": [
+          "It eliminates the need to maintain and update a granular blocklist for individual domains.",
+          "It improves overall DNS query performance for all users worldwide.",
+          "It allows the provider to selectively block only the infringing content while keeping other traffic unaffected.",
+          "It requires less legal justification because it targets only specific IP addresses."
+        ],
+        "answer": 0,
+        "explanation": "The lesson explains that shutting down DNS responses for an entire country avoids the engineering effort of maintaining a constantly updated per‑site blocklist, making it a simpler technical solution."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "dns-resolver-geoblock-mechanism",
+        "prompt": "What is the primary trade‑off of using a country‑wide DNS null response as described in the lesson?",
+        "options": [
+          "It blocks all DNS traffic from the country, affecting even legitimate queries.",
+          "It requires more complex caching logic than per‑site filtering.",
+          "It only blocks the specific infringing domains while leaving other traffic untouched.",
+          "It reduces the provider’s overall network latency for users in that country."
+        ],
+        "answer": 0,
+        "explanation": "The lesson notes that the approach is a blunt instrument: routing all Belgian traffic to a null response blocks all DNS queries from that country, not just the targeted infringing domains."
+      }
+    ],
+    "segments": [
+      {
+        "id": "github-sponsors-fee-bug-story",
+        "title": "GitHub Sponsors hidden fee on one‑time donations",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December eleven, two thousand twenty six.\n\nWe begin with our lead story. GitHub Sponsors has been charging a hidden six percent fee on one‑time donations, and that fee never made it to GitHub’s accounts. OpenFreeMap’s maintainer spotted the mismatch when the expected payouts didn’t arrive, seeing the same six percent appear both as a fee and as a payout in the transaction export. If this bug is widespread, projects could be losing about one‑sixth of each one‑time pledge. Until GitHub fixes the accounting, developers should audit their payouts and lean on monthly sponsorships, which can be cancelled at any time.",
+        "article_ids": [
+          "github-sponsors-fee-bug"
+        ]
+      },
+      {
+        "id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "title": "Cloudflare to End 1.1.1.1 Service in Belgium",
+        "text": "Next on the bulletin. Cloudflare will stop its public 1.1.1.1 DNS resolver for Belgium on January two, twenty twenty seven.\nA Brussels commercial court ordered the shutdown after rightsholders DAZN and The Twelfth Player demanded site blocking, threatening hefty daily penalties. The company says filtering individual sites isn’t technically feasible, so it’s pulling the whole service.\nThe only users still covered are those on Cloudflare Zero Trust or the WARP VPN, which run on separate infrastructure. Belgian users should point their devices at another resolver now, or they’ll lose DNS resolution when the date arrives.",
+        "article_ids": [
+          "cloudflare-1-1-1-1-belgium-withdrawal"
+        ]
+      },
+      {
+        "id": "orjson-vulns-2026-brief",
+        "title": "Critical orjson flaws expose Python apps",
+        "text": "Turning to our next story. Critical code‑execution flaws have been found in the orjson library, versions three point ten point six through three point thirteen point zero. The bugs let an attacker run code when untrusted JSON is serialized or parsed, and the maintainer hasn’t issued a fix. About three thousand packages depend on it directly, with seventeen thousand more pulling it in indirectly, and it sees roughly eight million downloads a day. Trail of Bits released a fork called meteorjson that mirrors the three point thirteen API but patches the issue. Projects using orjson should switch to that fork or audit their dependency chain, because simply downgrading won’t help.",
+        "article_ids": [
+          "unpatched-orjson-vulns-2026"
+        ]
+      },
+      {
+        "id": "vercel-sha256-support",
+        "title": "Vercel adds native GitHub SHA‑256 support",
+        "text": "Next on the bulletin. Vercel now talks to GitHub repositories that use the SHA‑256 object format straight out of the box.\n\nIf you start a new repo on GitHub and pick SHA‑256, Vercel will fetch and build it just like any older SHA‑1 project—no extra flags, no special environment variables, and it works on every plan from Hobby to Enterprise. That means you can adopt the stronger hash algorithm without re‑engineering your CI/CD pipeline, though the choice has to be made when the repo is created and can’t be switched later.",
+        "article_ids": [
+          "vercel-sha256-support-2026-12-11"
+        ]
+      },
+      {
+        "id": "vercel-passport-python-sdk-segment",
+        "title": "Vercel rolls out Python SDK for Passport",
+        "text": "And finally, our last story. Vercel just added a Python SDK for its Passport identity verification.\n\nThe kit mirrors the JavaScript helpers in @vercel/passport, giving FastAPI routes async and sync functions like get_identity and verify_identity. It automatically strips the bearer token from logs, but it only runs on the Enterprise plan and any non‑development deployment ignores local‑development identities. \n\nHere’s why that matters: Enterprise developers can drop a lot of manual token handling, yet they must keep the SDK confined to production‑grade environments.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "vercel-passport-python-sdk"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized illustration showing a microphone emitting sound waves that transform into flowing text ribbons, with a subtle outline of a neural‑network lattice in the background, conveying the conversion of audio to high‑precision transcription."
+  },
+  "sources": [
+    {
+      "id": "source-aff4ebb8d9456656",
+      "name": "Hacker News",
+      "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "published_at": null,
+      "discovered_at": "2026-12-10T12:11:35Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50837118"
+    },
+    {
+      "id": "source-372ed3155ea723c8",
+      "name": "Lobsters",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "published_at": null,
+      "discovered_at": "2026-12-10T07:34:29.243-06:00",
+      "discussion_url": "https://lobste.rs/s/ezlwzo/cloudflare_s_forced_withdrawal_1_1_1_1_from"
+    },
+    {
+      "id": "source-5232e4b68b587092",
+      "name": "Hugging Face",
+      "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+      "url": "https://huggingface.co/blog/hf-s3ream",
+      "published_at": "2026-12-11T00:00:00Z",
+      "discovered_at": "2026-12-11T15:29:36.966347426Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-ad9f77170878c86d",
+      "name": "Vercel Blog",
+      "title": "Vercel Passport Python SDK is now available",
+      "url": "https://vercel.com/changelog/vercel-passport-python",
+      "published_at": "2026-12-11T00:00:00Z",
+      "discovered_at": "2026-12-11T15:29:37.234454941Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-fe7494778d33e459",
+      "name": "NVIDIA Developer",
+      "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+      "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+      "published_at": "2026-12-10T17:00:00Z",
+      "discovered_at": "2026-12-11T15:29:38.193462117Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-c9c8a96fca11bac2",
+      "name": "Lobsters",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "published_at": null,
+      "discovered_at": "2026-12-10T09:16:49.271-06:00",
+      "discussion_url": "https://lobste.rs/s/ovxbaa/unpatched_critical_vulnerabilities"
+    },
+    {
+      "id": "source-6aa30f785d4a7dc8",
+      "name": "Google DeepMind",
+      "title": "Accurate, robust transcription for real-world audio",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "published_at": "2026-12-10T17:06:40Z",
+      "discovered_at": "2026-12-11T15:29:37.85079018Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-942db8bd41e96f8c",
+      "name": "NVIDIA Developer",
+      "title": "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE",
+      "url": "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/",
+      "published_at": "2026-12-10T17:00:00Z",
+      "discovered_at": "2026-12-11T15:29:38.193462117Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-74dd5f2dee70f20d",
+      "name": "Vercel Blog",
+      "title": "GitHub SHA-256 repositories are now supported on Vercel",
+      "url": "https://vercel.com/changelog/github-sha-256-repositories-are-now-supported-on-vercel",
+      "published_at": "2026-12-10T04:48:00Z",
+      "discovered_at": "2026-12-11T15:29:37.234454941Z",
+      "discussion_url": null
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-11/0603ee588b5c79ab222f6d469258c9c059646f2522b4b4623322e315c28f37b5.mp3",
+    "duration_seconds": 206.664,
+    "script_hash": "45324885dcfb816348efd2da17e78c28bb9f1582f41aeb88e66e60523360b5ae",
+    "cues": [
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.575
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "everyone,",
+        "start_seconds": 0.575,
+        "end_seconds": 1.15
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "and",
+        "start_seconds": 1.15,
+        "end_seconds": 1.275
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "welcome",
+        "start_seconds": 1.275,
+        "end_seconds": 1.7
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "to",
+        "start_seconds": 1.7,
+        "end_seconds": 1.8
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "Daywire.",
+        "start_seconds": 1.8,
+        "end_seconds": 2.8625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "Let's",
+        "start_seconds": 2.8625,
+        "end_seconds": 3.15
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "make",
+        "start_seconds": 3.15,
+        "end_seconds": 3.375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "sense",
+        "start_seconds": 3.375,
+        "end_seconds": 3.6875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "of",
+        "start_seconds": 3.6875,
+        "end_seconds": 3.7625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "the",
+        "start_seconds": 3.7625,
+        "end_seconds": 3.85
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "tech",
+        "start_seconds": 3.85,
+        "end_seconds": 4.1
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "news.",
+        "start_seconds": 4.1,
+        "end_seconds": 4.825
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "It's",
+        "start_seconds": 4.825,
+        "end_seconds": 5.025
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "December",
+        "start_seconds": 5.025,
+        "end_seconds": 5.475
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "eleven,",
+        "start_seconds": 5.475,
+        "end_seconds": 5.95
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "two",
+        "start_seconds": 5.95,
+        "end_seconds": 6.175
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "thousand",
+        "start_seconds": 6.175,
+        "end_seconds": 6.5375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "twenty",
+        "start_seconds": 6.5375,
+        "end_seconds": 6.8625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "six.",
+        "start_seconds": 6.8625,
+        "end_seconds": 7.95
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "We",
+        "start_seconds": 9.15,
+        "end_seconds": 9.262500000000001
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "begin",
+        "start_seconds": 9.262500000000001,
+        "end_seconds": 9.575000000000001
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "with",
+        "start_seconds": 9.575000000000001,
+        "end_seconds": 9.7125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "our",
+        "start_seconds": 9.7125,
+        "end_seconds": 9.85
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "lead",
+        "start_seconds": 9.85,
+        "end_seconds": 10.1
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "story.",
+        "start_seconds": 10.1,
+        "end_seconds": 11.1125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "GitHub",
+        "start_seconds": 11.1125,
+        "end_seconds": 11.5
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "Sponsors",
+        "start_seconds": 11.5,
+        "end_seconds": 11.9625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "has",
+        "start_seconds": 11.9625,
+        "end_seconds": 12.0625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "been",
+        "start_seconds": 12.0625,
+        "end_seconds": 12.225000000000001
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "charging",
+        "start_seconds": 12.225000000000001,
+        "end_seconds": 12.6125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "a",
+        "start_seconds": 12.6125,
+        "end_seconds": 12.675
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "hidden",
+        "start_seconds": 12.675,
+        "end_seconds": 12.9875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "six",
+        "start_seconds": 12.9875,
+        "end_seconds": 13.275
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "percent",
+        "start_seconds": 13.275,
+        "end_seconds": 13.65
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "fee",
+        "start_seconds": 13.65,
+        "end_seconds": 13.8375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "on",
+        "start_seconds": 13.8375,
+        "end_seconds": 13.95
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "one‑time",
+        "start_seconds": 13.95,
+        "end_seconds": 14.425
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "donations,",
+        "start_seconds": 14.425,
+        "end_seconds": 15.5
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "and",
+        "start_seconds": 15.5,
+        "end_seconds": 15.6125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "that",
+        "start_seconds": 15.6125,
+        "end_seconds": 15.825
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "fee",
+        "start_seconds": 15.825,
+        "end_seconds": 16
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "never",
+        "start_seconds": 16,
+        "end_seconds": 16.25
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "made",
+        "start_seconds": 16.25,
+        "end_seconds": 16.4375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "it",
+        "start_seconds": 16.4375,
+        "end_seconds": 16.525
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "to",
+        "start_seconds": 16.525,
+        "end_seconds": 16.625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "GitHub’s",
+        "start_seconds": 16.625,
+        "end_seconds": 17.025
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "accounts.",
+        "start_seconds": 17.025,
+        "end_seconds": 18.137500000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "OpenFreeMap’s",
+        "start_seconds": 18.137500000000003,
+        "end_seconds": 18.950000000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "maintainer",
+        "start_seconds": 18.950000000000003,
+        "end_seconds": 19.475
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "spotted",
+        "start_seconds": 19.475,
+        "end_seconds": 19.8125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "the",
+        "start_seconds": 19.8125,
+        "end_seconds": 19.9
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "mismatch",
+        "start_seconds": 19.9,
+        "end_seconds": 20.3375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "when",
+        "start_seconds": 20.3375,
+        "end_seconds": 20.4625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "the",
+        "start_seconds": 20.4625,
+        "end_seconds": 20.55
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "expected",
+        "start_seconds": 20.55,
+        "end_seconds": 21.05
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "payouts",
+        "start_seconds": 21.05,
+        "end_seconds": 21.475
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "didn’t",
+        "start_seconds": 21.475,
+        "end_seconds": 21.725
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "arrive,",
+        "start_seconds": 21.725,
+        "end_seconds": 22.5375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "seeing",
+        "start_seconds": 22.5375,
+        "end_seconds": 22.7875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "the",
+        "start_seconds": 22.7875,
+        "end_seconds": 22.875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "same",
+        "start_seconds": 22.875,
+        "end_seconds": 23.1875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "six",
+        "start_seconds": 23.1875,
+        "end_seconds": 23.450000000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "percent",
+        "start_seconds": 23.450000000000003,
+        "end_seconds": 23.825000000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "appear",
+        "start_seconds": 23.825000000000003,
+        "end_seconds": 24.125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "both",
+        "start_seconds": 24.125,
+        "end_seconds": 24.3625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "as",
+        "start_seconds": 24.3625,
+        "end_seconds": 24.4625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "a",
+        "start_seconds": 24.4625,
+        "end_seconds": 24.5625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "fee",
+        "start_seconds": 24.5625,
+        "end_seconds": 25.049999999999997
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "and",
+        "start_seconds": 25.049999999999997,
+        "end_seconds": 25.237499999999997
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "as",
+        "start_seconds": 25.237499999999997,
+        "end_seconds": 25.3375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "a",
+        "start_seconds": 25.3375,
+        "end_seconds": 25.4
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "payout",
+        "start_seconds": 25.4,
+        "end_seconds": 25.7875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "in",
+        "start_seconds": 25.7875,
+        "end_seconds": 25.862499999999997
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "the",
+        "start_seconds": 25.862499999999997,
+        "end_seconds": 25.950000000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "transaction",
+        "start_seconds": 25.950000000000003,
+        "end_seconds": 26.549999999999997
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "export.",
+        "start_seconds": 26.549999999999997,
+        "end_seconds": 27.700000000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "If",
+        "start_seconds": 27.700000000000003,
+        "end_seconds": 27.875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "this",
+        "start_seconds": 27.875,
+        "end_seconds": 28.075000000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "bug",
+        "start_seconds": 28.075000000000003,
+        "end_seconds": 28.2875
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "is",
+        "start_seconds": 28.2875,
+        "end_seconds": 28.424999999999997
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "widespread,",
+        "start_seconds": 28.424999999999997,
+        "end_seconds": 29.4
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "projects",
+        "start_seconds": 29.4,
+        "end_seconds": 29.85
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "could",
+        "start_seconds": 29.85,
+        "end_seconds": 29.9625
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "be",
+        "start_seconds": 29.9625,
+        "end_seconds": 30.075000000000003
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "losing",
+        "start_seconds": 30.075000000000003,
+        "end_seconds": 30.4125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "about",
+        "start_seconds": 30.4125,
+        "end_seconds": 30.674999999999997
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "one‑sixth",
+        "start_seconds": 30.674999999999997,
+        "end_seconds": 31.237499999999997
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "of",
+        "start_seconds": 31.237499999999997,
+        "end_seconds": 31.3125
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "each",
+        "start_seconds": 31.3125,
+        "end_seconds": 31.525
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "one‑time",
+        "start_seconds": 31.525,
+        "end_seconds": 32.025
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "pledge.",
+        "start_seconds": 32.025,
+        "end_seconds": 33.1375
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "Until",
+        "start_seconds": 33.595,
+        "end_seconds": 33.945
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "GitHub",
+        "start_seconds": 33.945,
+        "end_seconds": 34.32
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "fixes",
+        "start_seconds": 34.32,
+        "end_seconds": 34.769999999999996
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "the",
+        "start_seconds": 34.769999999999996,
+        "end_seconds": 34.92
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "accounting,",
+        "start_seconds": 34.92,
+        "end_seconds": 35.894999999999996
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "developers",
+        "start_seconds": 35.894999999999996,
+        "end_seconds": 36.42
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "should",
+        "start_seconds": 36.42,
+        "end_seconds": 36.62
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "audit",
+        "start_seconds": 36.62,
+        "end_seconds": 36.92
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "their",
+        "start_seconds": 36.92,
+        "end_seconds": 37.095
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "payouts",
+        "start_seconds": 37.095,
+        "end_seconds": 37.545
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "and",
+        "start_seconds": 37.545,
+        "end_seconds": 37.67
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "lean",
+        "start_seconds": 37.67,
+        "end_seconds": 37.9075
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "on",
+        "start_seconds": 37.9075,
+        "end_seconds": 38.07
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "monthly",
+        "start_seconds": 38.07,
+        "end_seconds": 38.47
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "sponsorships,",
+        "start_seconds": 38.47,
+        "end_seconds": 39.62
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "which",
+        "start_seconds": 39.62,
+        "end_seconds": 39.82
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "can",
+        "start_seconds": 39.82,
+        "end_seconds": 39.9325
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "be",
+        "start_seconds": 39.9325,
+        "end_seconds": 40.045
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "cancelled",
+        "start_seconds": 40.045,
+        "end_seconds": 40.4825
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "at",
+        "start_seconds": 40.4825,
+        "end_seconds": 40.57
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "any",
+        "start_seconds": 40.57,
+        "end_seconds": 40.769999999999996
+      },
+      {
+        "segment_id": "github-sponsors-fee-bug-story",
+        "text": "time.",
+        "start_seconds": 40.769999999999996,
+        "end_seconds": 41.845
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Next",
+        "start_seconds": 43.095,
+        "end_seconds": 43.3575
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "on",
+        "start_seconds": 43.3575,
+        "end_seconds": 43.4575
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "the",
+        "start_seconds": 43.4575,
+        "end_seconds": 43.545
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "bulletin.",
+        "start_seconds": 43.545,
+        "end_seconds": 44.6575
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Cloudflare",
+        "start_seconds": 44.6575,
+        "end_seconds": 45.2325
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "will",
+        "start_seconds": 45.2325,
+        "end_seconds": 45.345
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "stop",
+        "start_seconds": 45.345,
+        "end_seconds": 45.5825
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "its",
+        "start_seconds": 45.5825,
+        "end_seconds": 45.695
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "public",
+        "start_seconds": 45.695,
+        "end_seconds": 46.07
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "1.1.1.1",
+        "start_seconds": 46.07,
+        "end_seconds": 46.97
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "DNS",
+        "start_seconds": 46.97,
+        "end_seconds": 47.42
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "resolver",
+        "start_seconds": 47.42,
+        "end_seconds": 47.870000000000005
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "for",
+        "start_seconds": 47.870000000000005,
+        "end_seconds": 47.995000000000005
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Belgium",
+        "start_seconds": 47.995000000000005,
+        "end_seconds": 48.3825
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "on",
+        "start_seconds": 48.3825,
+        "end_seconds": 48.495000000000005
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "January",
+        "start_seconds": 48.495000000000005,
+        "end_seconds": 48.9075
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "two,",
+        "start_seconds": 48.9075,
+        "end_seconds": 49.395
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "twenty",
+        "start_seconds": 49.395,
+        "end_seconds": 49.72
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "twenty",
+        "start_seconds": 49.72,
+        "end_seconds": 50.045
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "seven.",
+        "start_seconds": 50.045,
+        "end_seconds": 51.02
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "A",
+        "start_seconds": 51.02,
+        "end_seconds": 51.195
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Brussels",
+        "start_seconds": 51.195,
+        "end_seconds": 51.595
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "commercial",
+        "start_seconds": 51.595,
+        "end_seconds": 52.095
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "court",
+        "start_seconds": 52.095,
+        "end_seconds": 52.395
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "ordered",
+        "start_seconds": 52.395,
+        "end_seconds": 52.682500000000005
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "the",
+        "start_seconds": 52.682500000000005,
+        "end_seconds": 52.7825
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "shutdown",
+        "start_seconds": 52.7825,
+        "end_seconds": 53.195
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "after",
+        "start_seconds": 53.195,
+        "end_seconds": 53.52
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "rightsholders",
+        "start_seconds": 53.52,
+        "end_seconds": 54.1325
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "DAZN",
+        "start_seconds": 54.1325,
+        "end_seconds": 54.92
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "and",
+        "start_seconds": 54.92,
+        "end_seconds": 55.0325
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "The",
+        "start_seconds": 55.0325,
+        "end_seconds": 55.120000000000005
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Twelfth",
+        "start_seconds": 55.120000000000005,
+        "end_seconds": 55.47
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Player",
+        "start_seconds": 55.47,
+        "end_seconds": 55.795
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "demanded",
+        "start_seconds": 55.795,
+        "end_seconds": 56.27
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "site",
+        "start_seconds": 56.27,
+        "end_seconds": 56.52
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "blocking,",
+        "start_seconds": 56.52,
+        "end_seconds": 57.3575
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "threatening",
+        "start_seconds": 57.3575,
+        "end_seconds": 57.82
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "hefty",
+        "start_seconds": 57.82,
+        "end_seconds": 58.145
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "daily",
+        "start_seconds": 58.145,
+        "end_seconds": 58.495000000000005
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "penalties.",
+        "start_seconds": 58.495000000000005,
+        "end_seconds": 59.795
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "The",
+        "start_seconds": 59.795,
+        "end_seconds": 59.895
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "company",
+        "start_seconds": 59.895,
+        "end_seconds": 60.295
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "says",
+        "start_seconds": 60.295,
+        "end_seconds": 60.5325
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "filtering",
+        "start_seconds": 60.5325,
+        "end_seconds": 61.02
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "individual",
+        "start_seconds": 61.02,
+        "end_seconds": 61.6075
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "sites",
+        "start_seconds": 61.6075,
+        "end_seconds": 61.97
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "isn’t",
+        "start_seconds": 61.97,
+        "end_seconds": 62.2825
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "technically",
+        "start_seconds": 62.2825,
+        "end_seconds": 62.795
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "feasible,",
+        "start_seconds": 62.795,
+        "end_seconds": 63.595
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "so",
+        "start_seconds": 63.595,
+        "end_seconds": 63.7325
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "it’s",
+        "start_seconds": 63.7325,
+        "end_seconds": 63.870000000000005
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "pulling",
+        "start_seconds": 63.870000000000005,
+        "end_seconds": 64.20750000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "the",
+        "start_seconds": 64.20750000000001,
+        "end_seconds": 64.295
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "whole",
+        "start_seconds": 64.295,
+        "end_seconds": 64.5575
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "service.",
+        "start_seconds": 64.5575,
+        "end_seconds": 65.745
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "The",
+        "start_seconds": 66.215,
+        "end_seconds": 66.315
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "only",
+        "start_seconds": 66.315,
+        "end_seconds": 66.61500000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "users",
+        "start_seconds": 66.61500000000001,
+        "end_seconds": 66.94
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "still",
+        "start_seconds": 66.94,
+        "end_seconds": 67.215
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "covered",
+        "start_seconds": 67.215,
+        "end_seconds": 67.7775
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "are",
+        "start_seconds": 67.7775,
+        "end_seconds": 67.89
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "those",
+        "start_seconds": 67.89,
+        "end_seconds": 68.1025
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "on",
+        "start_seconds": 68.1025,
+        "end_seconds": 68.265
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Cloudflare",
+        "start_seconds": 68.265,
+        "end_seconds": 68.79
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Zero",
+        "start_seconds": 68.79,
+        "end_seconds": 69.165
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Trust",
+        "start_seconds": 69.165,
+        "end_seconds": 69.67750000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "or",
+        "start_seconds": 69.67750000000001,
+        "end_seconds": 69.815
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "the",
+        "start_seconds": 69.815,
+        "end_seconds": 69.9525
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "WARP",
+        "start_seconds": 69.9525,
+        "end_seconds": 70.24000000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "VPN,",
+        "start_seconds": 70.24000000000001,
+        "end_seconds": 71.24000000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "which",
+        "start_seconds": 71.24000000000001,
+        "end_seconds": 71.44
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "run",
+        "start_seconds": 71.44,
+        "end_seconds": 71.6525
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "on",
+        "start_seconds": 71.6525,
+        "end_seconds": 71.8275
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "separate",
+        "start_seconds": 71.8275,
+        "end_seconds": 72.24000000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "infrastructure.",
+        "start_seconds": 72.24000000000001,
+        "end_seconds": 73.8775
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "Belgian",
+        "start_seconds": 73.8775,
+        "end_seconds": 74.29
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "users",
+        "start_seconds": 74.29,
+        "end_seconds": 74.69
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "should",
+        "start_seconds": 74.69,
+        "end_seconds": 74.84
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "point",
+        "start_seconds": 74.84,
+        "end_seconds": 75.11500000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "their",
+        "start_seconds": 75.11500000000001,
+        "end_seconds": 75.265
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "devices",
+        "start_seconds": 75.265,
+        "end_seconds": 75.7775
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "at",
+        "start_seconds": 75.7775,
+        "end_seconds": 75.89
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "another",
+        "start_seconds": 75.89,
+        "end_seconds": 76.215
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "resolver",
+        "start_seconds": 76.215,
+        "end_seconds": 76.665
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "now,",
+        "start_seconds": 76.665,
+        "end_seconds": 77.36500000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "or",
+        "start_seconds": 77.36500000000001,
+        "end_seconds": 77.49000000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "they’ll",
+        "start_seconds": 77.49000000000001,
+        "end_seconds": 77.69
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "lose",
+        "start_seconds": 77.69,
+        "end_seconds": 77.9775
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "DNS",
+        "start_seconds": 77.9775,
+        "end_seconds": 78.515
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "resolution",
+        "start_seconds": 78.515,
+        "end_seconds": 79.1525
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "when",
+        "start_seconds": 79.1525,
+        "end_seconds": 79.2775
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "the",
+        "start_seconds": 79.2775,
+        "end_seconds": 79.36500000000001
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "date",
+        "start_seconds": 79.36500000000001,
+        "end_seconds": 79.665
+      },
+      {
+        "segment_id": "cloudflare-1-1-1-1-belgium-withdrawal-segment",
+        "text": "arrives.",
+        "start_seconds": 79.665,
+        "end_seconds": 80.86500000000001
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "Turning",
+        "start_seconds": 82.09,
+        "end_seconds": 82.39
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "to",
+        "start_seconds": 82.39,
+        "end_seconds": 82.47749999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "our",
+        "start_seconds": 82.47749999999999,
+        "end_seconds": 82.5775
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "next",
+        "start_seconds": 82.5775,
+        "end_seconds": 82.8275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "story.",
+        "start_seconds": 82.8275,
+        "end_seconds": 83.78999999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "Critical",
+        "start_seconds": 83.78999999999999,
+        "end_seconds": 84.19
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "code‑execution",
+        "start_seconds": 84.19,
+        "end_seconds": 85.015
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "flaws",
+        "start_seconds": 85.015,
+        "end_seconds": 85.3025
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "have",
+        "start_seconds": 85.3025,
+        "end_seconds": 85.4025
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "been",
+        "start_seconds": 85.4025,
+        "end_seconds": 85.565
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "found",
+        "start_seconds": 85.565,
+        "end_seconds": 85.8775
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "in",
+        "start_seconds": 85.8775,
+        "end_seconds": 85.9525
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "the",
+        "start_seconds": 85.9525,
+        "end_seconds": 86.03999999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "orjson",
+        "start_seconds": 86.03999999999999,
+        "end_seconds": 86.41499999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "library,",
+        "start_seconds": 86.41499999999999,
+        "end_seconds": 87.215
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "versions",
+        "start_seconds": 87.215,
+        "end_seconds": 87.64
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "three",
+        "start_seconds": 87.64,
+        "end_seconds": 87.84
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "point",
+        "start_seconds": 87.84,
+        "end_seconds": 88.115
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "ten",
+        "start_seconds": 88.115,
+        "end_seconds": 88.315
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "point",
+        "start_seconds": 88.315,
+        "end_seconds": 88.59
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "six",
+        "start_seconds": 88.59,
+        "end_seconds": 88.865
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "through",
+        "start_seconds": 88.865,
+        "end_seconds": 89.0275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "three",
+        "start_seconds": 89.0275,
+        "end_seconds": 89.24
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "point",
+        "start_seconds": 89.24,
+        "end_seconds": 89.515
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "thirteen",
+        "start_seconds": 89.515,
+        "end_seconds": 89.89
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "point",
+        "start_seconds": 89.89,
+        "end_seconds": 90.16499999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "zero.",
+        "start_seconds": 90.16499999999999,
+        "end_seconds": 91.14
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "The",
+        "start_seconds": 91.14,
+        "end_seconds": 91.24
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "bugs",
+        "start_seconds": 91.24,
+        "end_seconds": 91.615
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "let",
+        "start_seconds": 91.615,
+        "end_seconds": 91.8025
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "an",
+        "start_seconds": 91.8025,
+        "end_seconds": 91.8775
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "attacker",
+        "start_seconds": 91.8775,
+        "end_seconds": 92.24
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "run",
+        "start_seconds": 92.24,
+        "end_seconds": 92.465
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "code",
+        "start_seconds": 92.465,
+        "end_seconds": 92.7775
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "when",
+        "start_seconds": 92.7775,
+        "end_seconds": 92.91499999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "untrusted",
+        "start_seconds": 92.91499999999999,
+        "end_seconds": 93.44
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "JSON",
+        "start_seconds": 93.44,
+        "end_seconds": 94.1275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "is",
+        "start_seconds": 94.1275,
+        "end_seconds": 94.22749999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "serialized",
+        "start_seconds": 94.22749999999999,
+        "end_seconds": 94.865
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "or",
+        "start_seconds": 94.865,
+        "end_seconds": 94.965
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "parsed,",
+        "start_seconds": 94.965,
+        "end_seconds": 95.815
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "and",
+        "start_seconds": 95.815,
+        "end_seconds": 95.9275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "the",
+        "start_seconds": 95.9275,
+        "end_seconds": 96.0025
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "maintainer",
+        "start_seconds": 96.0025,
+        "end_seconds": 96.515
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "hasn’t",
+        "start_seconds": 96.515,
+        "end_seconds": 96.815
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "issued",
+        "start_seconds": 96.815,
+        "end_seconds": 97.1275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "a",
+        "start_seconds": 97.1275,
+        "end_seconds": 97.19
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "fix.",
+        "start_seconds": 97.19,
+        "end_seconds": 98.22749999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "About",
+        "start_seconds": 98.22749999999999,
+        "end_seconds": 98.5775
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "three",
+        "start_seconds": 98.5775,
+        "end_seconds": 98.84
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "thousand",
+        "start_seconds": 98.84,
+        "end_seconds": 99.265
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "packages",
+        "start_seconds": 99.265,
+        "end_seconds": 99.78999999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "depend",
+        "start_seconds": 99.78999999999999,
+        "end_seconds": 100.1275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "on",
+        "start_seconds": 100.1275,
+        "end_seconds": 100.22749999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "it",
+        "start_seconds": 100.22749999999999,
+        "end_seconds": 100.315
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "directly,",
+        "start_seconds": 100.315,
+        "end_seconds": 101.19
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "with",
+        "start_seconds": 101.19,
+        "end_seconds": 101.365
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "seventeen",
+        "start_seconds": 101.365,
+        "end_seconds": 101.89
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "thousand",
+        "start_seconds": 101.89,
+        "end_seconds": 102.315
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "more",
+        "start_seconds": 102.315,
+        "end_seconds": 102.53999999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "pulling",
+        "start_seconds": 102.53999999999999,
+        "end_seconds": 102.8275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "it",
+        "start_seconds": 102.8275,
+        "end_seconds": 102.9275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "in",
+        "start_seconds": 102.9275,
+        "end_seconds": 103.0275
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "indirectly,",
+        "start_seconds": 103.0275,
+        "end_seconds": 104.065
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "and",
+        "start_seconds": 104.065,
+        "end_seconds": 104.1775
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "it",
+        "start_seconds": 104.1775,
+        "end_seconds": 104.265
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "sees",
+        "start_seconds": 104.265,
+        "end_seconds": 104.53999999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "roughly",
+        "start_seconds": 104.53999999999999,
+        "end_seconds": 104.9025
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "eight",
+        "start_seconds": 104.9025,
+        "end_seconds": 105.16499999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "million",
+        "start_seconds": 105.16499999999999,
+        "end_seconds": 105.53999999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "downloads",
+        "start_seconds": 105.53999999999999,
+        "end_seconds": 106.0025
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "a",
+        "start_seconds": 106.0025,
+        "end_seconds": 106.065
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "day.",
+        "start_seconds": 106.065,
+        "end_seconds": 107.0775
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "Trail",
+        "start_seconds": 107.56,
+        "end_seconds": 107.82249999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "of",
+        "start_seconds": 107.82249999999999,
+        "end_seconds": 107.91
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "Bits",
+        "start_seconds": 107.91,
+        "end_seconds": 108.185
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "released",
+        "start_seconds": 108.185,
+        "end_seconds": 108.5475
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "a",
+        "start_seconds": 108.5475,
+        "end_seconds": 108.6225
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "fork",
+        "start_seconds": 108.6225,
+        "end_seconds": 108.935
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "called",
+        "start_seconds": 108.935,
+        "end_seconds": 109.21
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "meteorjson",
+        "start_seconds": 109.21,
+        "end_seconds": 110.13499999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "that",
+        "start_seconds": 110.13499999999999,
+        "end_seconds": 110.285
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "mirrors",
+        "start_seconds": 110.285,
+        "end_seconds": 110.66
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "the",
+        "start_seconds": 110.66,
+        "end_seconds": 110.7975
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "three",
+        "start_seconds": 110.7975,
+        "end_seconds": 111.035
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "point",
+        "start_seconds": 111.035,
+        "end_seconds": 111.31
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "thirteen",
+        "start_seconds": 111.31,
+        "end_seconds": 111.735
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "API",
+        "start_seconds": 111.735,
+        "end_seconds": 112.6475
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "but",
+        "start_seconds": 112.6475,
+        "end_seconds": 112.81
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "patches",
+        "start_seconds": 112.81,
+        "end_seconds": 113.19749999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "the",
+        "start_seconds": 113.19749999999999,
+        "end_seconds": 113.335
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "issue.",
+        "start_seconds": 113.335,
+        "end_seconds": 114.4975
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "Projects",
+        "start_seconds": 114.4975,
+        "end_seconds": 114.935
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "using",
+        "start_seconds": 114.935,
+        "end_seconds": 115.235
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "orjson",
+        "start_seconds": 115.235,
+        "end_seconds": 115.685
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "should",
+        "start_seconds": 115.685,
+        "end_seconds": 115.86
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "switch",
+        "start_seconds": 115.86,
+        "end_seconds": 116.16
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "to",
+        "start_seconds": 116.16,
+        "end_seconds": 116.2475
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "that",
+        "start_seconds": 116.2475,
+        "end_seconds": 116.4725
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "fork",
+        "start_seconds": 116.4725,
+        "end_seconds": 116.9225
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "or",
+        "start_seconds": 116.9225,
+        "end_seconds": 117.0975
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "audit",
+        "start_seconds": 117.0975,
+        "end_seconds": 117.41
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "their",
+        "start_seconds": 117.41,
+        "end_seconds": 117.56
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "dependency",
+        "start_seconds": 117.56,
+        "end_seconds": 118.19749999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "chain,",
+        "start_seconds": 118.19749999999999,
+        "end_seconds": 118.935
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "because",
+        "start_seconds": 118.935,
+        "end_seconds": 119.19749999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "simply",
+        "start_seconds": 119.19749999999999,
+        "end_seconds": 119.535
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "downgrading",
+        "start_seconds": 119.535,
+        "end_seconds": 120.13499999999999
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "won’t",
+        "start_seconds": 120.13499999999999,
+        "end_seconds": 120.36
+      },
+      {
+        "segment_id": "orjson-vulns-2026-brief",
+        "text": "help.",
+        "start_seconds": 120.36,
+        "end_seconds": 121.36
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "Next",
+        "start_seconds": 122.58500000000001,
+        "end_seconds": 122.8725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "on",
+        "start_seconds": 122.8725,
+        "end_seconds": 122.9725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "the",
+        "start_seconds": 122.9725,
+        "end_seconds": 123.06
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "bulletin.",
+        "start_seconds": 123.06,
+        "end_seconds": 124.2225
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "Vercel",
+        "start_seconds": 124.2225,
+        "end_seconds": 124.685
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "now",
+        "start_seconds": 124.685,
+        "end_seconds": 124.885
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "talks",
+        "start_seconds": 124.885,
+        "end_seconds": 125.21000000000001
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "to",
+        "start_seconds": 125.21000000000001,
+        "end_seconds": 125.31
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "GitHub",
+        "start_seconds": 125.31,
+        "end_seconds": 125.6725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "repositories",
+        "start_seconds": 125.6725,
+        "end_seconds": 126.41
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "that",
+        "start_seconds": 126.41,
+        "end_seconds": 126.56
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "use",
+        "start_seconds": 126.56,
+        "end_seconds": 126.81
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "the",
+        "start_seconds": 126.81,
+        "end_seconds": 126.9475
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "SHA‑256",
+        "start_seconds": 126.9475,
+        "end_seconds": 128.51
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "object",
+        "start_seconds": 128.51,
+        "end_seconds": 128.96
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "format",
+        "start_seconds": 128.96,
+        "end_seconds": 129.4725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "straight",
+        "start_seconds": 129.4725,
+        "end_seconds": 129.7725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "out",
+        "start_seconds": 129.7725,
+        "end_seconds": 129.9225
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "of",
+        "start_seconds": 129.9225,
+        "end_seconds": 129.9975
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "the",
+        "start_seconds": 129.9975,
+        "end_seconds": 130.085
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "box.",
+        "start_seconds": 130.085,
+        "end_seconds": 131.185
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "If",
+        "start_seconds": 132.385,
+        "end_seconds": 132.52249999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "you",
+        "start_seconds": 132.52249999999998,
+        "end_seconds": 132.635
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "start",
+        "start_seconds": 132.635,
+        "end_seconds": 132.92249999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "a",
+        "start_seconds": 132.92249999999999,
+        "end_seconds": 132.98499999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "new",
+        "start_seconds": 132.98499999999999,
+        "end_seconds": 133.16
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "repo",
+        "start_seconds": 133.16,
+        "end_seconds": 133.4725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "on",
+        "start_seconds": 133.4725,
+        "end_seconds": 133.58499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "GitHub",
+        "start_seconds": 133.58499999999998,
+        "end_seconds": 134.10999999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "and",
+        "start_seconds": 134.10999999999999,
+        "end_seconds": 134.23499999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "pick",
+        "start_seconds": 134.23499999999999,
+        "end_seconds": 134.45999999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "SHA‑256,",
+        "start_seconds": 134.45999999999998,
+        "end_seconds": 136.45999999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "Vercel",
+        "start_seconds": 136.45999999999998,
+        "end_seconds": 136.77249999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "will",
+        "start_seconds": 136.77249999999998,
+        "end_seconds": 136.92249999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "fetch",
+        "start_seconds": 136.92249999999999,
+        "end_seconds": 137.2225
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "and",
+        "start_seconds": 137.2225,
+        "end_seconds": 137.33499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "build",
+        "start_seconds": 137.33499999999998,
+        "end_seconds": 137.58499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "it",
+        "start_seconds": 137.58499999999998,
+        "end_seconds": 137.70999999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "just",
+        "start_seconds": 137.70999999999998,
+        "end_seconds": 137.89749999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "like",
+        "start_seconds": 137.89749999999998,
+        "end_seconds": 138.08499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "any",
+        "start_seconds": 138.08499999999998,
+        "end_seconds": 138.285
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "older",
+        "start_seconds": 138.285,
+        "end_seconds": 138.5975
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "SHA‑1",
+        "start_seconds": 138.5975,
+        "end_seconds": 139.08499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "project—no",
+        "start_seconds": 139.08499999999998,
+        "end_seconds": 140.41
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "extra",
+        "start_seconds": 140.41,
+        "end_seconds": 140.785
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "flags,",
+        "start_seconds": 140.785,
+        "end_seconds": 141.60999999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "no",
+        "start_seconds": 141.60999999999999,
+        "end_seconds": 141.785
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "special",
+        "start_seconds": 141.785,
+        "end_seconds": 142.1225
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "environment",
+        "start_seconds": 142.1225,
+        "end_seconds": 142.635
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "variables,",
+        "start_seconds": 142.635,
+        "end_seconds": 143.60999999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "and",
+        "start_seconds": 143.60999999999999,
+        "end_seconds": 143.7225
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "it",
+        "start_seconds": 143.7225,
+        "end_seconds": 143.81
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "works",
+        "start_seconds": 143.81,
+        "end_seconds": 144.0725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "on",
+        "start_seconds": 144.0725,
+        "end_seconds": 144.20999999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "every",
+        "start_seconds": 144.20999999999998,
+        "end_seconds": 144.48499999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "plan",
+        "start_seconds": 144.48499999999999,
+        "end_seconds": 144.785
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "from",
+        "start_seconds": 144.785,
+        "end_seconds": 144.935
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "Hobby",
+        "start_seconds": 144.935,
+        "end_seconds": 145.23499999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "to",
+        "start_seconds": 145.23499999999999,
+        "end_seconds": 145.33499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "Enterprise.",
+        "start_seconds": 145.33499999999998,
+        "end_seconds": 146.7225
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "That",
+        "start_seconds": 146.7225,
+        "end_seconds": 146.95999999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "means",
+        "start_seconds": 146.95999999999998,
+        "end_seconds": 147.23499999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "you",
+        "start_seconds": 147.23499999999999,
+        "end_seconds": 147.3475
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "can",
+        "start_seconds": 147.3475,
+        "end_seconds": 147.45999999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "adopt",
+        "start_seconds": 147.45999999999998,
+        "end_seconds": 147.79749999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "the",
+        "start_seconds": 147.79749999999999,
+        "end_seconds": 147.885
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "stronger",
+        "start_seconds": 147.885,
+        "end_seconds": 148.31
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "hash",
+        "start_seconds": 148.31,
+        "end_seconds": 148.58499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "algorithm",
+        "start_seconds": 148.58499999999998,
+        "end_seconds": 149.16
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "without",
+        "start_seconds": 149.16,
+        "end_seconds": 149.51
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "re‑engineering",
+        "start_seconds": 149.51,
+        "end_seconds": 150.33499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "your",
+        "start_seconds": 150.33499999999998,
+        "end_seconds": 150.52249999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "CI/CD",
+        "start_seconds": 150.52249999999998,
+        "end_seconds": 151.35999999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "pipeline,",
+        "start_seconds": 151.35999999999999,
+        "end_seconds": 152.33499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "though",
+        "start_seconds": 152.33499999999998,
+        "end_seconds": 152.51
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "the",
+        "start_seconds": 152.51,
+        "end_seconds": 152.6225
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "choice",
+        "start_seconds": 152.6225,
+        "end_seconds": 152.9475
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "has",
+        "start_seconds": 152.9475,
+        "end_seconds": 153.08499999999998
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "to",
+        "start_seconds": 153.08499999999998,
+        "end_seconds": 153.17249999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "be",
+        "start_seconds": 153.17249999999999,
+        "end_seconds": 153.285
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "made",
+        "start_seconds": 153.285,
+        "end_seconds": 153.5725
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "when",
+        "start_seconds": 153.5725,
+        "end_seconds": 153.6975
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "the",
+        "start_seconds": 153.6975,
+        "end_seconds": 153.785
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "repo",
+        "start_seconds": 153.785,
+        "end_seconds": 154.16
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "is",
+        "start_seconds": 154.16,
+        "end_seconds": 154.31
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "created",
+        "start_seconds": 154.31,
+        "end_seconds": 155.16
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "and",
+        "start_seconds": 155.16,
+        "end_seconds": 155.31
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "can’t",
+        "start_seconds": 155.31,
+        "end_seconds": 155.54749999999999
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "be",
+        "start_seconds": 155.54749999999999,
+        "end_seconds": 155.66
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "switched",
+        "start_seconds": 155.66,
+        "end_seconds": 156.01
+      },
+      {
+        "segment_id": "vercel-sha256-support",
+        "text": "later.",
+        "start_seconds": 156.01,
+        "end_seconds": 157.10999999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "And",
+        "start_seconds": 158.31,
+        "end_seconds": 158.46
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "finally,",
+        "start_seconds": 158.46,
+        "end_seconds": 158.985
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "our",
+        "start_seconds": 158.985,
+        "end_seconds": 159.135
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "last",
+        "start_seconds": 159.135,
+        "end_seconds": 159.41
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "story.",
+        "start_seconds": 159.41,
+        "end_seconds": 160.3975
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Vercel",
+        "start_seconds": 160.3975,
+        "end_seconds": 160.86
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "just",
+        "start_seconds": 160.86,
+        "end_seconds": 161.085
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "added",
+        "start_seconds": 161.085,
+        "end_seconds": 161.3475
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "a",
+        "start_seconds": 161.3475,
+        "end_seconds": 161.41
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Python",
+        "start_seconds": 161.41,
+        "end_seconds": 161.76
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "SDK",
+        "start_seconds": 161.76,
+        "end_seconds": 162.31
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "for",
+        "start_seconds": 162.31,
+        "end_seconds": 162.4225
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "its",
+        "start_seconds": 162.4225,
+        "end_seconds": 162.56
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Passport",
+        "start_seconds": 162.56,
+        "end_seconds": 163.1475
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "identity",
+        "start_seconds": 163.1475,
+        "end_seconds": 163.685
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "verification.",
+        "start_seconds": 163.685,
+        "end_seconds": 165.135
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "The",
+        "start_seconds": 166.335,
+        "end_seconds": 166.41
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "kit",
+        "start_seconds": 166.41,
+        "end_seconds": 166.63500000000002
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "mirrors",
+        "start_seconds": 166.63500000000002,
+        "end_seconds": 166.96
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "the",
+        "start_seconds": 166.96,
+        "end_seconds": 167.06
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "JavaScript",
+        "start_seconds": 167.06,
+        "end_seconds": 167.71
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "helpers",
+        "start_seconds": 167.71,
+        "end_seconds": 168.1725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "in",
+        "start_seconds": 168.1725,
+        "end_seconds": 168.335
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "@vercel/passport,",
+        "start_seconds": 168.335,
+        "end_seconds": 170.21
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "giving",
+        "start_seconds": 170.21,
+        "end_seconds": 170.5225
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "FastAPI",
+        "start_seconds": 170.5225,
+        "end_seconds": 171.335
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "routes",
+        "start_seconds": 171.335,
+        "end_seconds": 171.5975
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "async",
+        "start_seconds": 171.5975,
+        "end_seconds": 172.19750000000002
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "and",
+        "start_seconds": 172.19750000000002,
+        "end_seconds": 172.3725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "sync",
+        "start_seconds": 172.3725,
+        "end_seconds": 172.61
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "functions",
+        "start_seconds": 172.61,
+        "end_seconds": 173.185
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "like",
+        "start_seconds": 173.185,
+        "end_seconds": 173.38500000000002
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "get_identity",
+        "start_seconds": 173.38500000000002,
+        "end_seconds": 174.31
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "and",
+        "start_seconds": 174.31,
+        "end_seconds": 174.435
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "verify_identity.",
+        "start_seconds": 174.435,
+        "end_seconds": 176.31
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "It",
+        "start_seconds": 176.31,
+        "end_seconds": 176.485
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "automatically",
+        "start_seconds": 176.485,
+        "end_seconds": 177.16
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "strips",
+        "start_seconds": 177.16,
+        "end_seconds": 177.4725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "the",
+        "start_seconds": 177.4725,
+        "end_seconds": 177.56
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "bearer",
+        "start_seconds": 177.56,
+        "end_seconds": 177.935
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "token",
+        "start_seconds": 177.935,
+        "end_seconds": 178.285
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "from",
+        "start_seconds": 178.285,
+        "end_seconds": 178.46
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "logs,",
+        "start_seconds": 178.46,
+        "end_seconds": 179.335
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "but",
+        "start_seconds": 179.335,
+        "end_seconds": 179.4725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "it",
+        "start_seconds": 179.4725,
+        "end_seconds": 179.56
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "only",
+        "start_seconds": 179.56,
+        "end_seconds": 179.86
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "runs",
+        "start_seconds": 179.86,
+        "end_seconds": 180.1725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "on",
+        "start_seconds": 180.1725,
+        "end_seconds": 180.2725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "the",
+        "start_seconds": 180.2725,
+        "end_seconds": 180.36
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Enterprise",
+        "start_seconds": 180.36,
+        "end_seconds": 180.86
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "plan",
+        "start_seconds": 180.86,
+        "end_seconds": 181.585
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "and",
+        "start_seconds": 181.585,
+        "end_seconds": 181.735
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "any",
+        "start_seconds": 181.735,
+        "end_seconds": 181.96
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "non‑development",
+        "start_seconds": 181.96,
+        "end_seconds": 182.6725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "deployment",
+        "start_seconds": 182.6725,
+        "end_seconds": 183.21
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "ignores",
+        "start_seconds": 183.21,
+        "end_seconds": 183.63500000000002
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "local‑development",
+        "start_seconds": 183.63500000000002,
+        "end_seconds": 184.5225
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "identities.",
+        "start_seconds": 184.5225,
+        "end_seconds": 185.94750000000002
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Here’s",
+        "start_seconds": 187.135,
+        "end_seconds": 187.76
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "why",
+        "start_seconds": 187.76,
+        "end_seconds": 187.95999999999998
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "that",
+        "start_seconds": 187.95999999999998,
+        "end_seconds": 188.16
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "matters:",
+        "start_seconds": 188.16,
+        "end_seconds": 189.20999999999998
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Enterprise",
+        "start_seconds": 189.20999999999998,
+        "end_seconds": 189.73499999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "developers",
+        "start_seconds": 189.73499999999999,
+        "end_seconds": 190.35999999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "can",
+        "start_seconds": 190.35999999999999,
+        "end_seconds": 190.51
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "drop",
+        "start_seconds": 190.51,
+        "end_seconds": 190.7225
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "a",
+        "start_seconds": 190.7225,
+        "end_seconds": 190.785
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "lot",
+        "start_seconds": 190.785,
+        "end_seconds": 191.04749999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "of",
+        "start_seconds": 191.04749999999999,
+        "end_seconds": 191.16
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "manual",
+        "start_seconds": 191.16,
+        "end_seconds": 191.60999999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "token",
+        "start_seconds": 191.60999999999999,
+        "end_seconds": 192.01
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "handling,",
+        "start_seconds": 192.01,
+        "end_seconds": 192.885
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "yet",
+        "start_seconds": 192.885,
+        "end_seconds": 193.08499999999998
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "they",
+        "start_seconds": 193.08499999999998,
+        "end_seconds": 193.23499999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "must",
+        "start_seconds": 193.23499999999999,
+        "end_seconds": 193.48499999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "keep",
+        "start_seconds": 193.48499999999999,
+        "end_seconds": 193.67249999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "the",
+        "start_seconds": 193.67249999999999,
+        "end_seconds": 193.81
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "SDK",
+        "start_seconds": 193.81,
+        "end_seconds": 194.51
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "confined",
+        "start_seconds": 194.51,
+        "end_seconds": 195.06
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "to",
+        "start_seconds": 195.06,
+        "end_seconds": 195.16
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "production‑grade",
+        "start_seconds": 195.16,
+        "end_seconds": 195.9725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "environments.",
+        "start_seconds": 195.9725,
+        "end_seconds": 197.31
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "And",
+        "start_seconds": 198.51,
+        "end_seconds": 198.64749999999998
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "that's",
+        "start_seconds": 198.64749999999998,
+        "end_seconds": 198.885
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "your",
+        "start_seconds": 198.885,
+        "end_seconds": 199.01
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Daywire",
+        "start_seconds": 199.01,
+        "end_seconds": 199.435
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "briefing.",
+        "start_seconds": 199.435,
+        "end_seconds": 200.385
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "You'll",
+        "start_seconds": 200.385,
+        "end_seconds": 200.56
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "find",
+        "start_seconds": 200.56,
+        "end_seconds": 200.79749999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "the",
+        "start_seconds": 200.79749999999999,
+        "end_seconds": 200.89749999999998
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "full",
+        "start_seconds": 200.89749999999998,
+        "end_seconds": 201.135
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "stories",
+        "start_seconds": 201.135,
+        "end_seconds": 201.5725
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "and",
+        "start_seconds": 201.5725,
+        "end_seconds": 201.6975
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "sources",
+        "start_seconds": 201.6975,
+        "end_seconds": 202.185
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "in",
+        "start_seconds": 202.185,
+        "end_seconds": 202.285
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "today's",
+        "start_seconds": 202.285,
+        "end_seconds": 202.66
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "newspaper.",
+        "start_seconds": 202.66,
+        "end_seconds": 203.67249999999999
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Thanks",
+        "start_seconds": 203.67249999999999,
+        "end_seconds": 204.01
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "for",
+        "start_seconds": 204.01,
+        "end_seconds": 204.135
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "listening.",
+        "start_seconds": 204.135,
+        "end_seconds": 204.785
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "Take",
+        "start_seconds": 204.785,
+        "end_seconds": 205.08499999999998
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "care,",
+        "start_seconds": 205.08499999999998,
+        "end_seconds": 205.3475
+      },
+      {
+        "segment_id": "vercel-passport-python-sdk-segment",
+        "text": "everyone.",
+        "start_seconds": 205.3475,
+        "end_seconds": 206.51
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
