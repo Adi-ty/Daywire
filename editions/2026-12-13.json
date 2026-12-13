@@ -1,0 +1,3688 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-13",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-13T13:55:24.182306321Z",
+  "coverage": {
+    "from": "2026-12-12T06:00:00+05:30",
+    "until": "2026-12-13T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-3162cb18ba14548e",
+      "source-8addc2b2a9091916"
+    ],
+    "candidate_count": 29,
+    "evidence_count": 25
+  },
+  "content": {
+    "title": "MediaTek mt_wifi driver permits WPA2/WPA3 authentication bypass",
+    "introduction": "Explore this edition’s technology stories, with sources alongside each article.",
+    "articles": [
+      {
+        "id": "mediatek-mt-wifi-auth-bypass-2026",
+        "section": "Security",
+        "headline": "MediaTek mt_wifi driver permits WPA2/WPA3 authentication bypass",
+        "summary": "A set of flaws in MediaTek’s proprietary mt_wifi AP driver lets attackers join WPA2 or WPA3 networks without valid credentials, affecting routers that ship the driver’s 7.6.7.1 and earlier code.",
+        "paragraphs": [
+          "Researchers disclosed multiple vulnerabilities in MediaTek’s mt_wifi driver, the closed‑source component used by many stock router firmwares. The bugs enable full authentication bypass for both WPA2 and WPA3, including reuse of stale SAE handshakes, unauthenticated frame injection, and a pre‑authentication denial‑of‑service that can reboot the router. One of the issues is tracked as CVE‑2025‑20674 and is patched in MediaTek’s source release 7.6.7.3; earlier releases such as 7.6.7.1 remain vulnerable.",
+          "The bypass works without enabling WPS or using legacy ciphers; a single spoofed authentication frame can delete a connected client’s entry, and a handful of frames can force a WPA2 or WPA3 device to associate. The denial‑of‑service requires two frames on WPA2 and three on WPA3, but the impact is a router reboot, effectively taking the network offline.",
+          "Fixes have been merged into MediaTek’s upstream driver, but many router vendors have not yet shipped the updated firmware. Users of routers that rely on mt_wifi 7.6.7.1 or earlier should verify whether a vendor‑provided update includes the 7.6.7.3 source or consider replacing the device."
+        ],
+        "implication": "Routers still running mt_wifi 7.6.7.1 or older are exposed to unauthenticated network access and possible reboot attacks until a vendor releases firmware based on the 7.6.7.3 fix.",
+        "source_ids": [
+          "source-92166f5e6b0d0983",
+          "source-d54896ca92356257"
+        ]
+      },
+      {
+        "id": "tabletop-beamer-ai-2026-12-13",
+        "section": "AI",
+        "headline": "TableTop‑Beamer adds AI‑driven projection effects for board games",
+        "summary": "The open‑source TableTop‑Beamer now supports an AI Xeno Player that reads a board camera feed and projects context‑aware animations onto Nemesis and Nemesis: Lockdown.",
+        "paragraphs": [
+          "When a board camera detects a change—such as a red cube placed on the board—the AI Xeno Player interprets the game state and triggers WebGL‑accelerated projection effects, from alarms to ship‑wide finales. Calibration is automatic: the camera watches projected test patterns, saves the alignment, and the feature remains off by default, requiring users to enable it in Settings → AI and connect a compatible camera."
+        ],
+        "implication": "Players who install a short‑throw projector and camera can experience dynamic, rule‑aware visual feedback without manual scripting, but must opt‑in and maintain a clear board for reliable detection.",
+        "source_ids": [
+          "source-072f3c385730ead7"
+        ]
+      },
+      {
+        "id": "home-assistant-2026-12-2-security-patch",
+        "section": "Security",
+        "headline": "Home Assistant 2026.12.2 patches critical orjson vulnerabilities",
+        "summary": "Home Assistant released version 2026.12.2 to replace the vulnerable orjson library with a fixed fork, affecting all core, OS, and container installations.",
+        "paragraphs": [
+          "On December 11, 2026 the Home Assistant team published a critical security update (2026.12.2) after Trail of Bits disclosed severe flaws in the orjson Python JSON parser used by Home Assistant Core, Supervisor, Music Assistant, and ESPHome. The update swaps orjson for meteorjson, a patched fork supplied by the researchers, and is available through the standard Settings → Check for updates flow for Home Assistant OS, as well as via container image tags.",
+          "Nabu Casa temporarily disabled remote access for versions 2026.12.1 and older, notifying users by email; access can be re‑enabled manually but the update should be applied immediately. No evidence of exploitation exists, but the fix is required to maintain secure remote operation."
+        ],
+        "implication": "Users must upgrade to 2026.12.2 to restore normal remote access and avoid exposure to the disclosed orjson flaws.",
+        "source_ids": [
+          "source-1c17f50e626d680d"
+        ]
+      },
+      {
+        "id": "peer-to-peer-plainweb-2026",
+        "section": "Engineering",
+        "headline": "PlainWeb launches a peer‑to‑peer browser with .plain namespaces",
+        "summary": "PlainWeb’s new pwb‑browser and pwb‑node let users browse and host sites on a decentralized network using the .plain TLD.",
+        "paragraphs": [
+          "The open‑source project replaces traditional URLs with a suite of .plain protocols (search.plain, register.plain, etc.) and runs an embedded node in the browser to join bootstrap peers, fetch content over onion circuits, and render pages with PlainJS. Adding a seed now requires a release key held by maintainers, and the system reveals a machine’s address only to the peer it contacts."
+        ],
+        "implication": "Developers can experiment with fully distributed web apps without relying on central DNS or search services, but must manage release‑key distribution and accept that each peer learns the IP of its direct counterpart.",
+        "source_ids": [
+          "source-1044326e96f96846"
+        ]
+      },
+      {
+        "id": "article-1",
+        "section": "Security",
+        "headline": "Fastify 5.12.9 patches memory‑amplification DoS",
+        "summary": "Fastify versions ≥ 5.0.0 \u003c 5.12.9 can be crashed by tiny request‑body chunks, and the fix lands in 5.12.9.",
+        "paragraphs": [
+          "Fastify stores each incoming request‑body chunk in memory until the full body is received, while its bodyLimit setting only caps total bytes. An attacker who streams a body as one‑byte chunks over a chunked Transfer‑Encoding can inflate memory usage up to 200 × the configured 1 MiB limit, exhausting the heap and terminating the process. The vulnerability (CVE‑2026‑135218) affects all releases from 5.0.0 up to but not including 5.12.9; versions before 5.12.6 amplify memory by about 30 ×.",
+          "The remediation is to upgrade to Fastify 5.12.9 or later and to configure a non‑zero requestTimeout or connectionTimeout so incomplete bodies are discarded. Lowering bodyLimit for endpoints that do not need large payloads also reduces exposure. Deployments that terminate the request at a reverse proxy and forward a Content‑Length header are not vulnerable."
+        ],
+        "implication": "Operators of Fastify‑based services should apply the 5.12.9 update and enable request timeouts to prevent unauthenticated heap exhaustion attacks.",
+        "source_ids": [
+          "source-7386b0574820d38d"
+        ]
+      },
+      {
+        "id": "miser-lisp-compact-executables",
+        "section": "Tools",
+        "headline": "Miser Lisp delivers 1 MiB executables on desktop platforms",
+        "summary": "Miser, a new cross‑platform ANSI Common Lisp, can compile a hello‑world program into a 1 MiB binary while keeping heap requirements low.",
+        "paragraphs": [
+          "The implementation trades raw speed for size: typical list‑processing code runs 2–5× slower than SBCL, but it matches or beats ECL and CLISP, often completing floating‑point and string benchmarks in as little as one‑fiftieth of their wall‑clock time. It also avoids the large fixed‑heap model that many Lisp runtimes impose, letting developers run with modest memory limits.",
+          "For engineers who need tiny binaries for embedded or distribution‑constrained environments, Miser offers a pragmatic alternative, though performance‑critical numeric workloads may still favor faster, larger runtimes."
+        ],
+        "implication": "Miser makes Common Lisp viable for size‑sensitive projects, expanding its use cases beyond traditional desktop or server domains.",
+        "source_ids": [
+          "source-d5b156dbfd7ede11"
+        ]
+      },
+      {
+        "id": "common-lisp-data-structures-brief",
+        "section": "Engineering",
+        "headline": "Common Lisp data structures quick reference published",
+        "summary": "A concise guide lists typical use‑cases for lists, alists, plists, vectors, arrays and structures in Common Lisp.",
+        "paragraphs": [
+          "The guide, posted on Dec 12, 2026, describes each core Lisp container and its typical sweet‑spot: lists for small, prepend‑heavy sequences; alists for tiny key‑value maps or lexical shadowing; plists for flat keyword options; vectors for fast indexed lookup and adjustable growth; arrays for multi‑dimensional grids (non‑sequential); and structures for fixed‑schema objects with low overhead. Sample code shows idiomatic pushnew and pop usage."
+        ],
+        "implication": "Lisp programmers now have a ready reference to match a container to its strengths, helping them choose a suitable data structure early in development.",
+        "source_ids": [
+          "source-1ed91bfd0554dc08"
+        ]
+      },
+      {
+        "id": "realloc-alignment-optimizations-2026-12-13",
+        "section": "Engineering",
+        "headline": "Rethinking realloc: alignment and in‑place growth trade‑offs",
+        "summary": "A recent Lobsters discussion argues that standard realloc’s in‑place resize can waste work for hash tables and non‑trivial C++ objects, and suggests using aligned_alloc or custom growth strategies instead.",
+        "paragraphs": [
+          "The author points out that while realloc works well for simple vectors (Rust Vec, Swift Array, Zig ArrayList), expanding a hash table often copies empty slots unnecessarily, and C++ vectors holding self‑referential types cannot rely on memcpy‑based moves. They propose using aligned_alloc/posix_memalign for guaranteed alignment and, when possible, applying a custom in‑place adjustment algorithm that avoids the memcpy‑heavy slow path."
+        ],
+        "implication": "Developers should evaluate whether their data structures truly benefit from realloc’s fast path or if a tailored allocation routine can reduce copying overhead and broaden type support.",
+        "source_ids": [
+          "source-e1beaaa6cbd794a8"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "auth-bypass-mechanism",
+        "title": "How a malformed authentication frame defeats WPA2/WPA3 in mt_wifi",
+        "paragraphs": [
+          "The mt_wifi driver implements its own authentication state machine instead of delegating to hostapd. When a client sends an authentication request, the driver validates the frame using its own logic, which can be satisfied by a crafted frame that does not follow the normal WPA2/WPA3 handshake. This allows an attacker to send a spoofed authentication frame that the driver accepts as a legitimate association, bypassing the full 4‑way handshake required by WPA2 and WPA3.",
+          "Because the driver does not derive the Pairwise Master Key (PMK) from a proper handshake, an attacker can immediately exchange data frames or later reuse a previously captured SAE exchange to reconnect. The bypass works even when WPS is disabled and no legacy ciphers are enabled, demonstrating a protocol‑logic weakness in the driver’s authentication handling."
+        ],
+        "example": "An attacker captures a legitimate WPA3 association request, modifies the authentication portion so that it satisfies the mt_wifi driver’s own checks, and injects this altered frame into the network. The router treats the frame as a valid authentication, creates a client entry, and permits traffic without any valid credentials.",
+        "takeaway": "When a Wi‑Fi driver performs authentication itself, any shortcut in frame validation can completely undermine WPA2/WPA3 security; relying on a hardened, audited authentication daemon like hostapd avoids such protocol‑logic bypasses.",
+        "article_ids": [
+          "mediatek-mt-wifi-auth-bypass-2026"
+        ],
+        "source_ids": [
+          "source-d54896ca92356257",
+          "source-92166f5e6b0d0983"
+        ]
+      },
+      {
+        "id": "ai-projection-mapping-lesson",
+        "title": "Vision‑driven projection mapping lets board games react automatically",
+        "paragraphs": [
+          "The core problem TableTop‑Beamer solves is turning a static tabletop into a responsive display. A short‑throw projector alone cannot know when a piece moves, so the system adds a board‑mounted camera that continuously scans the surface. The AI Xeno Player analyzes the video feed, identifies game objects such as tokens or cubes, and maps those detections to predefined animation triggers. Calibration is handled automatically: the camera watches a series of projected test patterns, computes the geometric warp, and stores the alignment for instant reuse.",
+          "When the AI recognises a change—e.g., a red cube placed on a Nemesis board—it looks up the corresponding effect (alarm, power‑down, or ship‑wide finale) and streams the WebGL‑accelerated animation onto the exact board region. This closed loop of vision, interpretation, and projection creates rule‑aware visual feedback without any manual scripting."
+        ],
+        "example": "A player drops a red damage cube onto the board; the camera detects the new object, the AI flags a \"damage\" event, and a red alarm flare sweeps across the projected ship diagram in real time.",
+        "takeaway": "Combining real‑time computer vision with calibrated projection lets tabletop games deliver dynamic, context‑sensitive effects, but reliable operation depends on a clear board and proper camera‑projector alignment.",
+        "article_ids": [
+          "tabletop-beamer-ai-2026-12-13"
+        ],
+        "source_ids": [
+          "source-072f3c385730ead7"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-auth-bypass-mechanism-1",
+        "lesson_id": "auth-bypass-mechanism",
+        "prompt": "What primary weakness allows the mt_wifi driver to bypass the WPA2/WPA3 4‑way handshake?",
+        "options": [
+          "The driver implements its own authentication state machine instead of using hostapd",
+          "The driver disables WPA3 encryption by default",
+          "The driver uses a weak pre‑shared key for all clients",
+          "The driver forces the use of legacy ciphers"
+        ],
+        "answer": 0,
+        "explanation": "The lesson explains that the mt_wifi driver’s own authentication logic can be satisfied by a crafted frame, bypassing the normal handshake. This self‑implemented state machine is the root cause of the bypass."
+      },
+      {
+        "id": "quiz-1-auth-bypass-mechanism-2",
+        "lesson_id": "auth-bypass-mechanism",
+        "prompt": "Why does the attacker not need a valid Pairwise Master Key (PMK) after sending the malformed authentication frame?",
+        "options": [
+          "The driver accepts the frame without deriving the PMK from a proper handshake",
+          "The driver automatically generates a PMK from the SSID",
+          "The driver falls back to an open network mode",
+          "The driver uses a hard‑coded PMK for all connections"
+        ],
+        "answer": 0,
+        "explanation": "According to the lesson, because the driver does not derive the PMK from a proper handshake, it accepts the spoofed frame and allows traffic without a valid PMK."
+      },
+      {
+        "id": "quiz-1-auth-bypass-mechanism-3",
+        "lesson_id": "auth-bypass-mechanism",
+        "prompt": "Which mitigation does the lesson recommend to prevent this type of protocol‑logic bypass?",
+        "options": [
+          "Delegate authentication to a hardened, audited daemon like hostapd",
+          "Disable WPA3 and only use WPA2‑PSK",
+          "Enable WPS to enforce stronger device pairing",
+          "Force all clients to use legacy ciphers"
+        ],
+        "answer": 0,
+        "explanation": "The takeaway states that using a hardened, audited authentication daemon such as hostapd avoids the bypass, making this the recommended mitigation."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "ai-projection-mapping-lesson",
+        "prompt": "What component of TableTop‑Beamer provides the information needed to trigger visual effects when a game piece moves?",
+        "options": [
+          "The short‑throw projector",
+          "The board‑mounted camera",
+          "The WebGL rendering engine",
+          "The pre‑programmed animation library"
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that a board‑mounted camera continuously scans the surface and feeds video to the AI Xeno Player, which identifies object changes and triggers animations. The projector only displays the result."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "ai-projection-mapping-lesson",
+        "prompt": "Why is a clear board surface important for reliable operation of the system?",
+        "options": [
+          "It improves the projector's brightness output.",
+          "It reduces the computational load of the AI model.",
+          "It ensures the camera can accurately detect and distinguish game objects.",
+          "It allows the system to use lower‑resolution video feeds."
+        ],
+        "answer": 2,
+        "explanation": "The takeaway states that reliable operation depends on a clear board because the camera must accurately detect objects; a cluttered or obstructed surface would hinder vision‑based detection."
+      }
+    ],
+    "segments": [
+      {
+        "id": "mediatek-wifi-bypass-2026",
+        "title": "MediaTek Wi‑Fi driver lets attackers skip WPA2/WPA3 login",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December thirteen, two thousand twenty six.\n\nWe begin with our lead story. MediaTek’s mt_wifi driver, version seven point six point seven point one and earlier, has a flaw that lets a rogue device join a WPA two or WPA three network without any credentials. A single spoofed authentication frame can erase a client’s entry, and a few more frames can force a device to associate or even reboot the router. The vendor patched the issue in source release seven point six point seven point three, but many routers haven’t received that update yet. If your router still runs the older driver, it’s effectively an open door until the firmware is refreshed.",
+        "article_ids": [
+          "mediatek-mt-wifi-auth-bypass-2026"
+        ]
+      },
+      {
+        "id": "tabletop-beamer-ai-2026-12-13-segment",
+        "title": "TableTop‑Beamer adds AI‑driven projection effects",
+        "text": "Next on the bulletin. TableTop‑Beamer just got a new AI Xeno Player that watches your board camera and paints context‑aware animations right onto the game. \nWhen the camera spots something like a red cube, the AI interprets the move and fires off WebGL‑accelerated effects—alarms, ship‑wide finales, you name it. Calibration runs itself by projecting test patterns, then saving the alignment, and the feature stays off by default until you flip the switch in Settings → AI and hook up a compatible camera. \nHere’s why that matters: you can add dynamic, rule‑aware visuals without writing a single script, as long as you keep the board clear and opt‑in to the feature.",
+        "article_ids": [
+          "tabletop-beamer-ai-2026-12-13"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Home Assistant patches critical JSON parser flaw",
+        "text": "Turning to our next story. Home Assistant rolled out version 2026 point 12 point 2 to close a serious flaw in its JSON parser. The team swapped the vulnerable orjson library for a patched fork called meteorjson, and pushed the fix through the usual Settings → Check for updates path and the container tags. Nabu Casa even paused remote access for any install still on 2026 point 12 point 1 or older, warning users to upgrade right away. No signs of the bug being exploited yet, but the upgrade is the only way to keep remote control safe.",
+        "article_ids": [
+          "home-assistant-2026-12-2-security-patch"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "PlainWeb rolls out peer‑to‑peer browser with .plain namespaces",
+        "text": "Next on the bulletin. PlainWeb just dropped a new browser called pwb‑browser and a companion pwb‑node. Instead of the usual web addresses, it uses a family of .plain protocols like search.plain and register.plain, and each browser runs an embedded node that talks to bootstrap peers over onion circuits. When you add a seed, you need a release key from the maintainers, and the system only reveals a machine’s address to the peer it contacts. \n\nHere’s why that matters: developers can now tinker with fully distributed web apps without any central DNS or search service, but they’ll have to handle the release‑key distribution and accept that each peer learns the IP of its direct counterpart.",
+        "article_ids": [
+          "peer-to-peer-plainweb-2026"
+        ]
+      },
+      {
+        "id": "fastify-memory-amplification-patch",
+        "title": "Fastify 5.12.9 patches memory‑amplification DoS",
+        "text": "And finally, our last story. Fastify 5.12.9 closes a nasty memory‑amplification bug. By sending a request body in one‑byte chunks over a chunked transfer, an attacker could blow memory up to two hundred times the configured one megabyte limit and crash the service. The fix lands in version five point one two point nine, and the recommendation is to upgrade and turn on a non‑zero request timeout or connection timeout. Lowering the body limit where large payloads aren’t needed adds another layer of safety.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "article-1"
+        ]
+      }
+    ],
+    "artwork_brief": "An abstract editorial illustration of a folded newspaper, without text or logos."
+  },
+  "sources": [
+    {
+      "id": "source-d54896ca92356257",
+      "name": "Lobsters",
+      "title": "SAEnguine: Wifi Auth Bypass (and more) on Mediatek Routers",
+      "url": "https://subjective.work/blog/saenguine/en.html",
+      "published_at": null,
+      "discovered_at": "2026-12-12T17:29:40.418-06:00",
+      "discussion_url": "https://lobste.rs/s/enevyf/saenguine_wifi_auth_bypass_more_on"
+    },
+    {
+      "id": "source-7386b0574820d38d",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-135218: fastify vulnerable to Denial of Service via memory amplification from tiny request body chunks",
+      "url": "https://github.com/fastify/fastify/security/advisories/GHSA-5jx6-q7gq-p2vm",
+      "published_at": "2026-12-11T12:16:22Z",
+      "discovered_at": "2026-12-13T13:40:19.439446491Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e1beaaa6cbd794a8",
+      "name": "Lobsters",
+      "title": "We can do better than realloc",
+      "url": "https://belkadan.com/blog/2026/12/realloc/",
+      "published_at": null,
+      "discovered_at": "2026-12-12T13:18:59.65-06:00",
+      "discussion_url": "https://lobste.rs/s/6cvngk/we_can_do_better_than_realloc"
+    },
+    {
+      "id": "source-92166f5e6b0d0983",
+      "name": "Hacker News",
+      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+      "published_at": null,
+      "discovered_at": "2026-12-12T17:42:47Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50867581"
+    },
+    {
+      "id": "source-072f3c385730ead7",
+      "name": "Hacker News",
+      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
+      "url": "https://github.com/McFredward/TableTop-Beamer",
+      "published_at": null,
+      "discovered_at": "2026-12-12T17:02:50Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50867196"
+    },
+    {
+      "id": "source-1c17f50e626d680d",
+      "name": "Hacker News",
+      "title": "Critical security update in Home Assistant 2026.12.2",
+      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+      "published_at": null,
+      "discovered_at": "2026-12-12T17:04:55Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50867211"
+    },
+    {
+      "id": "source-d5b156dbfd7ede11",
+      "name": "Lobsters",
+      "title": "Miser: an economical Common Lisp",
+      "url": "https://www.stylewarning.com/posts/miser/",
+      "published_at": null,
+      "discovered_at": "2026-12-12T11:16:35.583-06:00",
+      "discussion_url": "https://lobste.rs/s/ya5mq2/miser_economical_common_lisp"
+    },
+    {
+      "id": "source-1044326e96f96846",
+      "name": "Hacker News",
+      "title": "Show HN: Building a peer to peer \"internet\"",
+      "url": "https://github.com/plainprince/pwb",
+      "published_at": null,
+      "discovered_at": "2026-12-12T10:35:10Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50864434"
+    },
+    {
+      "id": "source-1ed91bfd0554dc08",
+      "name": "Lobsters",
+      "title": "Common Lisp data structures",
+      "url": "https://scotto.me/blog/2026-12-12-common-lisp-data-structures-v2/",
+      "published_at": null,
+      "discovered_at": "2026-12-12T07:26:46.104-06:00",
+      "discussion_url": "https://lobste.rs/s/3pawso/common_lisp_data_structures"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-13/30ac2e221c9f326bd08cda3c90bba65d037a212f1c0a1aa35b424726dd8c6464.mp3",
+    "duration_seconds": 201.48,
+    "script_hash": "37a9a1a8998c185a54e025766b35d202987f112009a3d82054d873d0c41876aa",
+    "cues": [
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.6375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "everyone,",
+        "start_seconds": 0.6375,
+        "end_seconds": 1.225
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "and",
+        "start_seconds": 1.225,
+        "end_seconds": 1.35
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "welcome",
+        "start_seconds": 1.35,
+        "end_seconds": 1.775
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "to",
+        "start_seconds": 1.775,
+        "end_seconds": 1.9
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "Daywire.",
+        "start_seconds": 1.9,
+        "end_seconds": 2.7
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "Let's",
+        "start_seconds": 2.7,
+        "end_seconds": 2.975
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "make",
+        "start_seconds": 2.975,
+        "end_seconds": 3.2125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "sense",
+        "start_seconds": 3.2125,
+        "end_seconds": 3.5375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "of",
+        "start_seconds": 3.5375,
+        "end_seconds": 3.6125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "the",
+        "start_seconds": 3.6125,
+        "end_seconds": 3.7375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "tech",
+        "start_seconds": 3.7375,
+        "end_seconds": 4.025
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "news.",
+        "start_seconds": 4.025,
+        "end_seconds": 4.675
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "It's",
+        "start_seconds": 4.675,
+        "end_seconds": 4.925
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "December",
+        "start_seconds": 4.925,
+        "end_seconds": 5.4125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "thirteen,",
+        "start_seconds": 5.4125,
+        "end_seconds": 6.0125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "two",
+        "start_seconds": 6.0125,
+        "end_seconds": 6.25
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "thousand",
+        "start_seconds": 6.25,
+        "end_seconds": 6.6125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "twenty",
+        "start_seconds": 6.6125,
+        "end_seconds": 6.9375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "six.",
+        "start_seconds": 6.9375,
+        "end_seconds": 7.8
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "We",
+        "start_seconds": 8.975,
+        "end_seconds": 9.1
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "begin",
+        "start_seconds": 9.1,
+        "end_seconds": 9.475
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "with",
+        "start_seconds": 9.475,
+        "end_seconds": 9.6125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "our",
+        "start_seconds": 9.6125,
+        "end_seconds": 9.75
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "lead",
+        "start_seconds": 9.75,
+        "end_seconds": 10.025
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "story.",
+        "start_seconds": 10.025,
+        "end_seconds": 10.825
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "MediaTek’s",
+        "start_seconds": 10.825,
+        "end_seconds": 11.4875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "mt_wifi",
+        "start_seconds": 11.4875,
+        "end_seconds": 12.25
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "driver,",
+        "start_seconds": 12.25,
+        "end_seconds": 12.875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "version",
+        "start_seconds": 12.875,
+        "end_seconds": 13.2875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "seven",
+        "start_seconds": 13.2875,
+        "end_seconds": 13.65
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "point",
+        "start_seconds": 13.65,
+        "end_seconds": 13.925
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "six",
+        "start_seconds": 13.925,
+        "end_seconds": 14.175
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "point",
+        "start_seconds": 14.175,
+        "end_seconds": 14.45
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "seven",
+        "start_seconds": 14.45,
+        "end_seconds": 14.7
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "point",
+        "start_seconds": 14.7,
+        "end_seconds": 14.975
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "one",
+        "start_seconds": 14.975,
+        "end_seconds": 15.175
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "and",
+        "start_seconds": 15.175,
+        "end_seconds": 15.3
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "earlier,",
+        "start_seconds": 15.3,
+        "end_seconds": 16
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "has",
+        "start_seconds": 16,
+        "end_seconds": 16.1625
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "a",
+        "start_seconds": 16.1625,
+        "end_seconds": 16.2625
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "flaw",
+        "start_seconds": 16.2625,
+        "end_seconds": 16.575
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "that",
+        "start_seconds": 16.575,
+        "end_seconds": 16.6875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "lets",
+        "start_seconds": 16.6875,
+        "end_seconds": 16.8875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "a",
+        "start_seconds": 16.8875,
+        "end_seconds": 16.975
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "rogue",
+        "start_seconds": 16.975,
+        "end_seconds": 17.3
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "device",
+        "start_seconds": 17.3,
+        "end_seconds": 17.725
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "join",
+        "start_seconds": 17.725,
+        "end_seconds": 17.9625
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "a",
+        "start_seconds": 17.9625,
+        "end_seconds": 18.05
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "WPA",
+        "start_seconds": 18.05,
+        "end_seconds": 18.8375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "two",
+        "start_seconds": 18.8375,
+        "end_seconds": 19.1875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "or",
+        "start_seconds": 19.1875,
+        "end_seconds": 19.35
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "WPA",
+        "start_seconds": 19.35,
+        "end_seconds": 20.0875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "three",
+        "start_seconds": 20.0875,
+        "end_seconds": 20.325
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "network",
+        "start_seconds": 20.325,
+        "end_seconds": 20.7375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "without",
+        "start_seconds": 20.7375,
+        "end_seconds": 21.075
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "any",
+        "start_seconds": 21.075,
+        "end_seconds": 21.275
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "credentials.",
+        "start_seconds": 21.275,
+        "end_seconds": 22.4875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "A",
+        "start_seconds": 22.4875,
+        "end_seconds": 22.6125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "single",
+        "start_seconds": 22.6125,
+        "end_seconds": 22.9875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "spoofed",
+        "start_seconds": 22.9875,
+        "end_seconds": 23.375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "authentication",
+        "start_seconds": 23.375,
+        "end_seconds": 24.15
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "frame",
+        "start_seconds": 24.15,
+        "end_seconds": 24.5
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "can",
+        "start_seconds": 24.5,
+        "end_seconds": 24.65
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "erase",
+        "start_seconds": 24.65,
+        "end_seconds": 25.0125
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "a",
+        "start_seconds": 25.0125,
+        "end_seconds": 25.075
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "client’s",
+        "start_seconds": 25.075,
+        "end_seconds": 25.425
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "entry,",
+        "start_seconds": 25.425,
+        "end_seconds": 26.225
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "and",
+        "start_seconds": 26.225,
+        "end_seconds": 26.3375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "a",
+        "start_seconds": 26.3375,
+        "end_seconds": 26.4
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "few",
+        "start_seconds": 26.4,
+        "end_seconds": 26.6
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "more",
+        "start_seconds": 26.6,
+        "end_seconds": 26.8375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "frames",
+        "start_seconds": 26.8375,
+        "end_seconds": 27.3
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "can",
+        "start_seconds": 27.3,
+        "end_seconds": 27.4875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "force",
+        "start_seconds": 27.4875,
+        "end_seconds": 27.7625
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "a",
+        "start_seconds": 27.7625,
+        "end_seconds": 27.825
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "device",
+        "start_seconds": 27.825,
+        "end_seconds": 28.25
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "to",
+        "start_seconds": 28.25,
+        "end_seconds": 28.4
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "associate",
+        "start_seconds": 28.4,
+        "end_seconds": 29.0875
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "or",
+        "start_seconds": 29.0875,
+        "end_seconds": 29.2625
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "even",
+        "start_seconds": 29.2625,
+        "end_seconds": 29.6
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "reboot",
+        "start_seconds": 29.6,
+        "end_seconds": 30
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "the",
+        "start_seconds": 30,
+        "end_seconds": 30.1
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "router.",
+        "start_seconds": 30.1,
+        "end_seconds": 31.0375
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "The",
+        "start_seconds": 31.495,
+        "end_seconds": 31.57
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "vendor",
+        "start_seconds": 31.57,
+        "end_seconds": 31.9575
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "patched",
+        "start_seconds": 31.9575,
+        "end_seconds": 32.2825
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "the",
+        "start_seconds": 32.2825,
+        "end_seconds": 32.395
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "issue",
+        "start_seconds": 32.395,
+        "end_seconds": 32.795
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "in",
+        "start_seconds": 32.795,
+        "end_seconds": 32.9575
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "source",
+        "start_seconds": 32.9575,
+        "end_seconds": 33.295
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "release",
+        "start_seconds": 33.295,
+        "end_seconds": 33.6575
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "seven",
+        "start_seconds": 33.6575,
+        "end_seconds": 34.02
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "point",
+        "start_seconds": 34.02,
+        "end_seconds": 34.3325
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "six",
+        "start_seconds": 34.3325,
+        "end_seconds": 34.645
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "point",
+        "start_seconds": 34.645,
+        "end_seconds": 34.9575
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "seven",
+        "start_seconds": 34.9575,
+        "end_seconds": 35.32
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "point",
+        "start_seconds": 35.32,
+        "end_seconds": 35.6075
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "three,",
+        "start_seconds": 35.6075,
+        "end_seconds": 36.32
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "but",
+        "start_seconds": 36.32,
+        "end_seconds": 36.47
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "many",
+        "start_seconds": 36.47,
+        "end_seconds": 36.745000000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "routers",
+        "start_seconds": 36.745000000000005,
+        "end_seconds": 37.17
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "haven’t",
+        "start_seconds": 37.17,
+        "end_seconds": 37.4575
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "received",
+        "start_seconds": 37.4575,
+        "end_seconds": 37.92
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "that",
+        "start_seconds": 37.92,
+        "end_seconds": 38.17
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "update",
+        "start_seconds": 38.17,
+        "end_seconds": 38.620000000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "yet.",
+        "start_seconds": 38.620000000000005,
+        "end_seconds": 39.370000000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "If",
+        "start_seconds": 39.370000000000005,
+        "end_seconds": 39.57
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "your",
+        "start_seconds": 39.57,
+        "end_seconds": 39.77
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "router",
+        "start_seconds": 39.77,
+        "end_seconds": 40.1075
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "still",
+        "start_seconds": 40.1075,
+        "end_seconds": 40.395
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "runs",
+        "start_seconds": 40.395,
+        "end_seconds": 40.682500000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "the",
+        "start_seconds": 40.682500000000005,
+        "end_seconds": 40.82
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "older",
+        "start_seconds": 40.82,
+        "end_seconds": 41.120000000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "driver,",
+        "start_seconds": 41.120000000000005,
+        "end_seconds": 41.845
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "it’s",
+        "start_seconds": 41.845,
+        "end_seconds": 42.0075
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "effectively",
+        "start_seconds": 42.0075,
+        "end_seconds": 42.5825
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "an",
+        "start_seconds": 42.5825,
+        "end_seconds": 42.7075
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "open",
+        "start_seconds": 42.7075,
+        "end_seconds": 43.07
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "door",
+        "start_seconds": 43.07,
+        "end_seconds": 43.370000000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "until",
+        "start_seconds": 43.370000000000005,
+        "end_seconds": 43.682500000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "the",
+        "start_seconds": 43.682500000000005,
+        "end_seconds": 43.807500000000005
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "firmware",
+        "start_seconds": 43.807500000000005,
+        "end_seconds": 44.32
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "is",
+        "start_seconds": 44.32,
+        "end_seconds": 44.47
+      },
+      {
+        "segment_id": "mediatek-wifi-bypass-2026",
+        "text": "refreshed.",
+        "start_seconds": 44.47,
+        "end_seconds": 45.57
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "Next",
+        "start_seconds": 46.77,
+        "end_seconds": 47.032500000000006
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "on",
+        "start_seconds": 47.032500000000006,
+        "end_seconds": 47.1325
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 47.1325,
+        "end_seconds": 47.220000000000006
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "bulletin.",
+        "start_seconds": 47.220000000000006,
+        "end_seconds": 48.095000000000006
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "TableTop‑Beamer",
+        "start_seconds": 48.095000000000006,
+        "end_seconds": 49.02
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "just",
+        "start_seconds": 49.02,
+        "end_seconds": 49.182500000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "got",
+        "start_seconds": 49.182500000000005,
+        "end_seconds": 49.3325
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "a",
+        "start_seconds": 49.3325,
+        "end_seconds": 49.432500000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "new",
+        "start_seconds": 49.432500000000005,
+        "end_seconds": 49.7325
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "AI",
+        "start_seconds": 49.7325,
+        "end_seconds": 50.1325
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "Xeno",
+        "start_seconds": 50.1325,
+        "end_seconds": 50.470000000000006
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "Player",
+        "start_seconds": 50.470000000000006,
+        "end_seconds": 50.82
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "that",
+        "start_seconds": 50.82,
+        "end_seconds": 50.945
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "watches",
+        "start_seconds": 50.945,
+        "end_seconds": 51.295
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "your",
+        "start_seconds": 51.295,
+        "end_seconds": 51.4825
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "board",
+        "start_seconds": 51.4825,
+        "end_seconds": 51.77
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "camera",
+        "start_seconds": 51.77,
+        "end_seconds": 52.195
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "and",
+        "start_seconds": 52.195,
+        "end_seconds": 52.32
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "paints",
+        "start_seconds": 52.32,
+        "end_seconds": 52.645
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "context‑aware",
+        "start_seconds": 52.645,
+        "end_seconds": 53.52
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "animations",
+        "start_seconds": 53.52,
+        "end_seconds": 54.2325
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "right",
+        "start_seconds": 54.2325,
+        "end_seconds": 54.4825
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "onto",
+        "start_seconds": 54.4825,
+        "end_seconds": 54.682500000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 54.682500000000005,
+        "end_seconds": 54.77
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "game.",
+        "start_seconds": 54.77,
+        "end_seconds": 55.620000000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "When",
+        "start_seconds": 55.620000000000005,
+        "end_seconds": 55.75750000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 55.75750000000001,
+        "end_seconds": 55.845
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "camera",
+        "start_seconds": 55.845,
+        "end_seconds": 56.245000000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "spots",
+        "start_seconds": 56.245000000000005,
+        "end_seconds": 56.620000000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "something",
+        "start_seconds": 56.620000000000005,
+        "end_seconds": 56.97
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "like",
+        "start_seconds": 56.97,
+        "end_seconds": 57.1575
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "a",
+        "start_seconds": 57.1575,
+        "end_seconds": 57.245000000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "red",
+        "start_seconds": 57.245000000000005,
+        "end_seconds": 57.4825
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "cube,",
+        "start_seconds": 57.4825,
+        "end_seconds": 58.120000000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 58.120000000000005,
+        "end_seconds": 58.2825
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "AI",
+        "start_seconds": 58.2825,
+        "end_seconds": 58.69500000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "interprets",
+        "start_seconds": 58.69500000000001,
+        "end_seconds": 59.27
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 59.27,
+        "end_seconds": 59.370000000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "move",
+        "start_seconds": 59.370000000000005,
+        "end_seconds": 59.67
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "and",
+        "start_seconds": 59.67,
+        "end_seconds": 59.807500000000005
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "fires",
+        "start_seconds": 59.807500000000005,
+        "end_seconds": 60.17
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "off",
+        "start_seconds": 60.17,
+        "end_seconds": 60.395
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "WebGL‑accelerated",
+        "start_seconds": 60.395,
+        "end_seconds": 61.7075
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "effects—alarms,",
+        "start_seconds": 61.7075,
+        "end_seconds": 63.2325
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "ship‑wide",
+        "start_seconds": 63.2325,
+        "end_seconds": 63.72
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "finales,",
+        "start_seconds": 63.72,
+        "end_seconds": 64.2825
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "you",
+        "start_seconds": 64.2825,
+        "end_seconds": 64.39500000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "name",
+        "start_seconds": 64.39500000000001,
+        "end_seconds": 64.64500000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "it.",
+        "start_seconds": 64.64500000000001,
+        "end_seconds": 65.3075
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "Calibration",
+        "start_seconds": 65.765,
+        "end_seconds": 66.415
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "runs",
+        "start_seconds": 66.415,
+        "end_seconds": 66.665
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "itself",
+        "start_seconds": 66.665,
+        "end_seconds": 67.09
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "by",
+        "start_seconds": 67.09,
+        "end_seconds": 67.24
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "projecting",
+        "start_seconds": 67.24,
+        "end_seconds": 67.79
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "test",
+        "start_seconds": 67.79,
+        "end_seconds": 68.04
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "patterns,",
+        "start_seconds": 68.04,
+        "end_seconds": 68.79
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "then",
+        "start_seconds": 68.79,
+        "end_seconds": 69.0025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "saving",
+        "start_seconds": 69.0025,
+        "end_seconds": 69.3525
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 69.3525,
+        "end_seconds": 69.465
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "alignment,",
+        "start_seconds": 69.465,
+        "end_seconds": 70.29
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "and",
+        "start_seconds": 70.29,
+        "end_seconds": 70.4025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 70.4025,
+        "end_seconds": 70.5025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "feature",
+        "start_seconds": 70.5025,
+        "end_seconds": 70.865
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "stays",
+        "start_seconds": 70.865,
+        "end_seconds": 71.1775
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "off",
+        "start_seconds": 71.1775,
+        "end_seconds": 71.365
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "by",
+        "start_seconds": 71.365,
+        "end_seconds": 71.515
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "default",
+        "start_seconds": 71.515,
+        "end_seconds": 72.04
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "until",
+        "start_seconds": 72.04,
+        "end_seconds": 72.29
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "you",
+        "start_seconds": 72.29,
+        "end_seconds": 72.4275
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "flip",
+        "start_seconds": 72.4275,
+        "end_seconds": 72.6775
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 72.6775,
+        "end_seconds": 72.8025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "switch",
+        "start_seconds": 72.8025,
+        "end_seconds": 73.1025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "in",
+        "start_seconds": 73.1025,
+        "end_seconds": 73.24
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "Settings",
+        "start_seconds": 73.24,
+        "end_seconds": 73.665
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "→",
+        "start_seconds": 73.665,
+        "end_seconds": 74.2275
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "AI",
+        "start_seconds": 74.2275,
+        "end_seconds": 74.69
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "and",
+        "start_seconds": 74.69,
+        "end_seconds": 74.815
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "hook",
+        "start_seconds": 74.815,
+        "end_seconds": 74.9775
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "up",
+        "start_seconds": 74.9775,
+        "end_seconds": 75.1025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "a",
+        "start_seconds": 75.1025,
+        "end_seconds": 75.165
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "compatible",
+        "start_seconds": 75.165,
+        "end_seconds": 75.74
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "camera.",
+        "start_seconds": 75.74,
+        "end_seconds": 76.7275
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "Here’s",
+        "start_seconds": 76.7275,
+        "end_seconds": 77.39
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "why",
+        "start_seconds": 77.39,
+        "end_seconds": 77.565
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "that",
+        "start_seconds": 77.565,
+        "end_seconds": 77.765
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "matters:",
+        "start_seconds": 77.765,
+        "end_seconds": 78.69
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "you",
+        "start_seconds": 78.69,
+        "end_seconds": 78.815
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "can",
+        "start_seconds": 78.815,
+        "end_seconds": 78.94
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "add",
+        "start_seconds": 78.94,
+        "end_seconds": 79.165
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "dynamic,",
+        "start_seconds": 79.165,
+        "end_seconds": 79.8025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "rule‑aware",
+        "start_seconds": 79.8025,
+        "end_seconds": 80.415
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "visuals",
+        "start_seconds": 80.415,
+        "end_seconds": 80.89
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "without",
+        "start_seconds": 80.89,
+        "end_seconds": 81.215
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "writing",
+        "start_seconds": 81.215,
+        "end_seconds": 81.565
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "a",
+        "start_seconds": 81.565,
+        "end_seconds": 81.67750000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "single",
+        "start_seconds": 81.67750000000001,
+        "end_seconds": 82.0775
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "script,",
+        "start_seconds": 82.0775,
+        "end_seconds": 82.74000000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "as",
+        "start_seconds": 82.74000000000001,
+        "end_seconds": 82.89
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "long",
+        "start_seconds": 82.89,
+        "end_seconds": 83.0775
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "as",
+        "start_seconds": 83.0775,
+        "end_seconds": 83.19
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "you",
+        "start_seconds": 83.19,
+        "end_seconds": 83.315
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "keep",
+        "start_seconds": 83.315,
+        "end_seconds": 83.5275
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 83.5275,
+        "end_seconds": 83.61500000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "board",
+        "start_seconds": 83.61500000000001,
+        "end_seconds": 83.92750000000001
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "clear",
+        "start_seconds": 83.92750000000001,
+        "end_seconds": 84.28999999999999
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "and",
+        "start_seconds": 84.28999999999999,
+        "end_seconds": 84.41499999999999
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "opt‑in",
+        "start_seconds": 84.41499999999999,
+        "end_seconds": 84.815
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "to",
+        "start_seconds": 84.815,
+        "end_seconds": 84.9025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "the",
+        "start_seconds": 84.9025,
+        "end_seconds": 85.0025
+      },
+      {
+        "segment_id": "tabletop-beamer-ai-2026-12-13-segment",
+        "text": "feature.",
+        "start_seconds": 85.0025,
+        "end_seconds": 85.965
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Turning",
+        "start_seconds": 87.165,
+        "end_seconds": 87.465
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 87.465,
+        "end_seconds": 87.6025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 87.6025,
+        "end_seconds": 87.74000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "next",
+        "start_seconds": 87.74000000000001,
+        "end_seconds": 88.015
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 88.015,
+        "end_seconds": 88.84
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Home",
+        "start_seconds": 88.84,
+        "end_seconds": 89.05250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Assistant",
+        "start_seconds": 89.05250000000001,
+        "end_seconds": 89.54
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "rolled",
+        "start_seconds": 89.54,
+        "end_seconds": 89.80250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "out",
+        "start_seconds": 89.80250000000001,
+        "end_seconds": 89.965
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "version",
+        "start_seconds": 89.965,
+        "end_seconds": 90.39
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "2026",
+        "start_seconds": 90.39,
+        "end_seconds": 91.31500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 91.31500000000001,
+        "end_seconds": 91.56500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "12",
+        "start_seconds": 91.56500000000001,
+        "end_seconds": 91.86500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 91.86500000000001,
+        "end_seconds": 92.1525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "2",
+        "start_seconds": 92.1525,
+        "end_seconds": 92.415
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 92.415,
+        "end_seconds": 92.59
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "close",
+        "start_seconds": 92.59,
+        "end_seconds": 92.8525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 92.8525,
+        "end_seconds": 92.965
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "serious",
+        "start_seconds": 92.965,
+        "end_seconds": 93.4775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "flaw",
+        "start_seconds": 93.4775,
+        "end_seconds": 93.79
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 93.79,
+        "end_seconds": 93.9025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "its",
+        "start_seconds": 93.9025,
+        "end_seconds": 94.1025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "JSON",
+        "start_seconds": 94.1025,
+        "end_seconds": 94.84
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "parser.",
+        "start_seconds": 94.84,
+        "end_seconds": 95.79
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 95.79,
+        "end_seconds": 95.89
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "team",
+        "start_seconds": 95.89,
+        "end_seconds": 96.25250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "swapped",
+        "start_seconds": 96.25250000000001,
+        "end_seconds": 96.55250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 96.55250000000001,
+        "end_seconds": 96.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "vulnerable",
+        "start_seconds": 96.64,
+        "end_seconds": 97.17750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "orjson",
+        "start_seconds": 97.17750000000001,
+        "end_seconds": 97.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "library",
+        "start_seconds": 97.64,
+        "end_seconds": 98.06500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 98.06500000000001,
+        "end_seconds": 98.17750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 98.17750000000001,
+        "end_seconds": 98.24000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "patched",
+        "start_seconds": 98.24000000000001,
+        "end_seconds": 98.62750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fork",
+        "start_seconds": 98.62750000000001,
+        "end_seconds": 98.94000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "called",
+        "start_seconds": 98.94000000000001,
+        "end_seconds": 99.19000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "meteorjson,",
+        "start_seconds": 99.19000000000001,
+        "end_seconds": 100.265
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 100.265,
+        "end_seconds": 100.39
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pushed",
+        "start_seconds": 100.39,
+        "end_seconds": 100.62750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 100.62750000000001,
+        "end_seconds": 100.75250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fix",
+        "start_seconds": 100.75250000000001,
+        "end_seconds": 101.09
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "through",
+        "start_seconds": 101.09,
+        "end_seconds": 101.2775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 101.2775,
+        "end_seconds": 101.4025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "usual",
+        "start_seconds": 101.4025,
+        "end_seconds": 101.81500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Settings",
+        "start_seconds": 101.81500000000001,
+        "end_seconds": 102.915
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "→",
+        "start_seconds": 101.81500000000001,
+        "end_seconds": 102.915
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Check",
+        "start_seconds": 101.81500000000001,
+        "end_seconds": 102.915
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 102.915,
+        "end_seconds": 103.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "updates",
+        "start_seconds": 103.04,
+        "end_seconds": 103.55250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "path",
+        "start_seconds": 103.55250000000001,
+        "end_seconds": 103.99000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 103.99000000000001,
+        "end_seconds": 104.1025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 104.1025,
+        "end_seconds": 104.19
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "container",
+        "start_seconds": 104.19,
+        "end_seconds": 104.69
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tags.",
+        "start_seconds": 104.69,
+        "end_seconds": 105.67750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Nabu",
+        "start_seconds": 106.135,
+        "end_seconds": 106.41000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Casa",
+        "start_seconds": 106.41000000000001,
+        "end_seconds": 106.89750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "even",
+        "start_seconds": 106.89750000000001,
+        "end_seconds": 107.235
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "paused",
+        "start_seconds": 107.235,
+        "end_seconds": 107.58500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "remote",
+        "start_seconds": 107.58500000000001,
+        "end_seconds": 107.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "access",
+        "start_seconds": 107.985,
+        "end_seconds": 108.46000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 108.46000000000001,
+        "end_seconds": 108.61
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "any",
+        "start_seconds": 108.61,
+        "end_seconds": 108.885
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "install",
+        "start_seconds": 108.885,
+        "end_seconds": 109.39750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "still",
+        "start_seconds": 109.39750000000001,
+        "end_seconds": 109.78500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 109.78500000000001,
+        "end_seconds": 109.935
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "2026",
+        "start_seconds": 109.935,
+        "end_seconds": 110.86
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 110.86,
+        "end_seconds": 111.135
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "12",
+        "start_seconds": 111.135,
+        "end_seconds": 111.46000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 111.46000000000001,
+        "end_seconds": 111.735
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "1",
+        "start_seconds": 111.735,
+        "end_seconds": 112.01
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 112.01,
+        "end_seconds": 112.16000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "older,",
+        "start_seconds": 112.16000000000001,
+        "end_seconds": 112.86
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "warning",
+        "start_seconds": 112.86,
+        "end_seconds": 113.21000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "users",
+        "start_seconds": 113.21000000000001,
+        "end_seconds": 113.61
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 113.61,
+        "end_seconds": 113.735
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "upgrade",
+        "start_seconds": 113.735,
+        "end_seconds": 114.28500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "right",
+        "start_seconds": 114.28500000000001,
+        "end_seconds": 114.51
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "away.",
+        "start_seconds": 114.51,
+        "end_seconds": 115.47250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "No",
+        "start_seconds": 115.47250000000001,
+        "end_seconds": 115.7475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "signs",
+        "start_seconds": 115.7475,
+        "end_seconds": 116.14750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 116.14750000000001,
+        "end_seconds": 116.22250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 116.22250000000001,
+        "end_seconds": 116.31
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bug",
+        "start_seconds": 116.31,
+        "end_seconds": 116.61
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "being",
+        "start_seconds": 116.61,
+        "end_seconds": 116.91000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "exploited",
+        "start_seconds": 116.91000000000001,
+        "end_seconds": 117.51
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "yet,",
+        "start_seconds": 117.51,
+        "end_seconds": 118.03500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 118.03500000000001,
+        "end_seconds": 118.1725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 118.1725,
+        "end_seconds": 118.2975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "upgrade",
+        "start_seconds": 118.2975,
+        "end_seconds": 118.86
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 118.86,
+        "end_seconds": 118.97250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 118.97250000000001,
+        "end_seconds": 119.1225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "only",
+        "start_seconds": 119.1225,
+        "end_seconds": 119.485
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "way",
+        "start_seconds": 119.485,
+        "end_seconds": 119.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 119.685,
+        "end_seconds": 119.81
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keep",
+        "start_seconds": 119.81,
+        "end_seconds": 120.08500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "remote",
+        "start_seconds": 120.08500000000001,
+        "end_seconds": 120.46000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "control",
+        "start_seconds": 120.46000000000001,
+        "end_seconds": 120.9225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "safe.",
+        "start_seconds": 120.9225,
+        "end_seconds": 121.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Next",
+        "start_seconds": 123.01,
+        "end_seconds": 123.27250000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "on",
+        "start_seconds": 123.27250000000001,
+        "end_seconds": 123.3725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 123.3725,
+        "end_seconds": 123.46000000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bulletin.",
+        "start_seconds": 123.46000000000001,
+        "end_seconds": 124.235
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "PlainWeb",
+        "start_seconds": 124.235,
+        "end_seconds": 124.66000000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "just",
+        "start_seconds": 124.66000000000001,
+        "end_seconds": 124.885
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "dropped",
+        "start_seconds": 124.885,
+        "end_seconds": 125.1725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 125.1725,
+        "end_seconds": 125.235
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "new",
+        "start_seconds": 125.235,
+        "end_seconds": 125.435
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "browser",
+        "start_seconds": 125.435,
+        "end_seconds": 125.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "called",
+        "start_seconds": 125.81,
+        "end_seconds": 126.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "pwb‑browser",
+        "start_seconds": 126.06,
+        "end_seconds": 127.26
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 127.26,
+        "end_seconds": 127.3725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 127.3725,
+        "end_seconds": 127.435
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "companion",
+        "start_seconds": 127.435,
+        "end_seconds": 127.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "pwb‑node.",
+        "start_seconds": 127.985,
+        "end_seconds": 129.41
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Instead",
+        "start_seconds": 129.41,
+        "end_seconds": 129.7225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "of",
+        "start_seconds": 129.7225,
+        "end_seconds": 129.7975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 129.7975,
+        "end_seconds": 129.885
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "usual",
+        "start_seconds": 129.885,
+        "end_seconds": 130.185
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "web",
+        "start_seconds": 130.185,
+        "end_seconds": 130.3475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "addresses,",
+        "start_seconds": 130.3475,
+        "end_seconds": 130.91
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "it",
+        "start_seconds": 130.91,
+        "end_seconds": 131.01
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "uses",
+        "start_seconds": 131.01,
+        "end_seconds": 131.2975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 131.2975,
+        "end_seconds": 131.36
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "family",
+        "start_seconds": 131.36,
+        "end_seconds": 131.7225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "of",
+        "start_seconds": 131.7225,
+        "end_seconds": 131.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": ".plain",
+        "start_seconds": 131.81,
+        "end_seconds": 132.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "protocols",
+        "start_seconds": 132.085,
+        "end_seconds": 132.61
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "like",
+        "start_seconds": 132.61,
+        "end_seconds": 132.8475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "search.plain",
+        "start_seconds": 132.8475,
+        "end_seconds": 133.3975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 133.3975,
+        "end_seconds": 133.51
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "register.plain,",
+        "start_seconds": 133.51,
+        "end_seconds": 134.435
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 134.435,
+        "end_seconds": 134.56
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "each",
+        "start_seconds": 134.56,
+        "end_seconds": 134.785
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "browser",
+        "start_seconds": 134.785,
+        "end_seconds": 135.16
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "runs",
+        "start_seconds": 135.16,
+        "end_seconds": 135.3975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "an",
+        "start_seconds": 135.3975,
+        "end_seconds": 135.4725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "embedded",
+        "start_seconds": 135.4725,
+        "end_seconds": 135.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "node",
+        "start_seconds": 135.935,
+        "end_seconds": 136.2225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 136.2225,
+        "end_seconds": 136.335
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "talks",
+        "start_seconds": 136.335,
+        "end_seconds": 136.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 136.66,
+        "end_seconds": 136.76
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bootstrap",
+        "start_seconds": 136.76,
+        "end_seconds": 137.185
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "peers",
+        "start_seconds": 137.185,
+        "end_seconds": 137.5225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "over",
+        "start_seconds": 137.5225,
+        "end_seconds": 137.76
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "onion",
+        "start_seconds": 137.76,
+        "end_seconds": 138.1225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "circuits.",
+        "start_seconds": 138.1225,
+        "end_seconds": 139.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "When",
+        "start_seconds": 139.06,
+        "end_seconds": 139.1975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "you",
+        "start_seconds": 139.1975,
+        "end_seconds": 139.31
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "add",
+        "start_seconds": 139.31,
+        "end_seconds": 139.4975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 139.4975,
+        "end_seconds": 139.5975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "seed,",
+        "start_seconds": 139.5975,
+        "end_seconds": 140.01
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "you",
+        "start_seconds": 140.01,
+        "end_seconds": 140.1225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "need",
+        "start_seconds": 140.1225,
+        "end_seconds": 140.2725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 140.2725,
+        "end_seconds": 140.335
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "release",
+        "start_seconds": 140.335,
+        "end_seconds": 140.6975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "key",
+        "start_seconds": 140.6975,
+        "end_seconds": 140.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "from",
+        "start_seconds": 140.96,
+        "end_seconds": 141.0975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 141.0975,
+        "end_seconds": 141.1725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "maintainers,",
+        "start_seconds": 141.1725,
+        "end_seconds": 142.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 142.085,
+        "end_seconds": 142.1975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 142.1975,
+        "end_seconds": 142.285
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "system",
+        "start_seconds": 142.285,
+        "end_seconds": 142.6475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "only",
+        "start_seconds": 142.6475,
+        "end_seconds": 142.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "reveals",
+        "start_seconds": 142.96,
+        "end_seconds": 143.3975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 143.3975,
+        "end_seconds": 143.4475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "machine’s",
+        "start_seconds": 143.4475,
+        "end_seconds": 143.885
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "address",
+        "start_seconds": 143.885,
+        "end_seconds": 144.26
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 144.26,
+        "end_seconds": 144.3475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 144.3475,
+        "end_seconds": 144.435
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "peer",
+        "start_seconds": 144.435,
+        "end_seconds": 144.6725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "it",
+        "start_seconds": 144.6725,
+        "end_seconds": 144.76
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "contacts.",
+        "start_seconds": 144.76,
+        "end_seconds": 145.8725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Here’s",
+        "start_seconds": 147.06,
+        "end_seconds": 147.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "why",
+        "start_seconds": 147.66,
+        "end_seconds": 147.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 147.86,
+        "end_seconds": 148.11
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "matters:",
+        "start_seconds": 148.11,
+        "end_seconds": 149.01
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "developers",
+        "start_seconds": 149.01,
+        "end_seconds": 149.61
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 149.61,
+        "end_seconds": 149.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "now",
+        "start_seconds": 149.81,
+        "end_seconds": 150.0475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tinker",
+        "start_seconds": 150.0475,
+        "end_seconds": 150.46
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "with",
+        "start_seconds": 150.46,
+        "end_seconds": 150.6475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "fully",
+        "start_seconds": 150.6475,
+        "end_seconds": 150.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "distributed",
+        "start_seconds": 150.96,
+        "end_seconds": 151.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "web",
+        "start_seconds": 151.66,
+        "end_seconds": 151.885
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "apps",
+        "start_seconds": 151.885,
+        "end_seconds": 152.21
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "without",
+        "start_seconds": 152.21,
+        "end_seconds": 152.5725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "any",
+        "start_seconds": 152.5725,
+        "end_seconds": 152.8975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "central",
+        "start_seconds": 152.8975,
+        "end_seconds": 153.3475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "DNS",
+        "start_seconds": 153.3475,
+        "end_seconds": 153.9475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 153.9475,
+        "end_seconds": 154.1225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "search",
+        "start_seconds": 154.1225,
+        "end_seconds": 154.435
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "service,",
+        "start_seconds": 154.435,
+        "end_seconds": 155.31
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "but",
+        "start_seconds": 155.31,
+        "end_seconds": 155.46
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "they’ll",
+        "start_seconds": 155.46,
+        "end_seconds": 155.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "have",
+        "start_seconds": 155.66,
+        "end_seconds": 155.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 155.86,
+        "end_seconds": 155.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "handle",
+        "start_seconds": 155.985,
+        "end_seconds": 156.385
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 156.385,
+        "end_seconds": 156.485
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "release‑key",
+        "start_seconds": 156.485,
+        "end_seconds": 157.16
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "distribution",
+        "start_seconds": 157.16,
+        "end_seconds": 158.26
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 158.26,
+        "end_seconds": 158.3975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "accept",
+        "start_seconds": 158.3975,
+        "end_seconds": 158.785
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 158.785,
+        "end_seconds": 158.9975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "each",
+        "start_seconds": 158.9975,
+        "end_seconds": 159.3225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "peer",
+        "start_seconds": 159.3225,
+        "end_seconds": 159.6725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "learns",
+        "start_seconds": 159.6725,
+        "end_seconds": 160.01
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 160.01,
+        "end_seconds": 160.1725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "IP",
+        "start_seconds": 160.1725,
+        "end_seconds": 160.685
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "of",
+        "start_seconds": 160.685,
+        "end_seconds": 160.7975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "its",
+        "start_seconds": 160.7975,
+        "end_seconds": 160.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "direct",
+        "start_seconds": 160.985,
+        "end_seconds": 161.41
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "counterpart.",
+        "start_seconds": 161.41,
+        "end_seconds": 162.61
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "And",
+        "start_seconds": 163.785,
+        "end_seconds": 163.91
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "finally,",
+        "start_seconds": 163.91,
+        "end_seconds": 164.3475
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "our",
+        "start_seconds": 164.3475,
+        "end_seconds": 164.485
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "last",
+        "start_seconds": 164.485,
+        "end_seconds": 164.76
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "story.",
+        "start_seconds": 164.76,
+        "end_seconds": 165.535
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "Fastify",
+        "start_seconds": 165.535,
+        "end_seconds": 166.035
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "5.12.9",
+        "start_seconds": 166.035,
+        "end_seconds": 166.885
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "closes",
+        "start_seconds": 166.885,
+        "end_seconds": 167.235
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "a",
+        "start_seconds": 167.235,
+        "end_seconds": 167.335
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "nasty",
+        "start_seconds": 167.335,
+        "end_seconds": 167.76
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "memory‑amplification",
+        "start_seconds": 167.76,
+        "end_seconds": 168.835
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "bug.",
+        "start_seconds": 168.835,
+        "end_seconds": 169.435
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "By",
+        "start_seconds": 169.435,
+        "end_seconds": 169.61
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "sending",
+        "start_seconds": 169.61,
+        "end_seconds": 169.9475
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "a",
+        "start_seconds": 169.9475,
+        "end_seconds": 170.01
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "request",
+        "start_seconds": 170.01,
+        "end_seconds": 170.385
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "body",
+        "start_seconds": 170.385,
+        "end_seconds": 170.66
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "in",
+        "start_seconds": 170.66,
+        "end_seconds": 170.785
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "one‑byte",
+        "start_seconds": 170.785,
+        "end_seconds": 171.2725
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "chunks",
+        "start_seconds": 171.2725,
+        "end_seconds": 171.5975
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "over",
+        "start_seconds": 171.5975,
+        "end_seconds": 171.7975
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "a",
+        "start_seconds": 171.7975,
+        "end_seconds": 171.86
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "chunked",
+        "start_seconds": 171.86,
+        "end_seconds": 172.11
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "transfer,",
+        "start_seconds": 172.11,
+        "end_seconds": 172.91
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "an",
+        "start_seconds": 172.91,
+        "end_seconds": 172.9975
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "attacker",
+        "start_seconds": 172.9975,
+        "end_seconds": 173.41
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "could",
+        "start_seconds": 173.41,
+        "end_seconds": 173.535
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "blow",
+        "start_seconds": 173.535,
+        "end_seconds": 173.76
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "memory",
+        "start_seconds": 173.76,
+        "end_seconds": 174.1225
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "up",
+        "start_seconds": 174.1225,
+        "end_seconds": 174.235
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "to",
+        "start_seconds": 174.235,
+        "end_seconds": 174.36
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "two",
+        "start_seconds": 174.36,
+        "end_seconds": 174.5225
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "hundred",
+        "start_seconds": 174.5225,
+        "end_seconds": 174.785
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "times",
+        "start_seconds": 174.785,
+        "end_seconds": 175.1725
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "the",
+        "start_seconds": 175.1725,
+        "end_seconds": 175.26
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "configured",
+        "start_seconds": 175.26,
+        "end_seconds": 175.735
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "one",
+        "start_seconds": 175.735,
+        "end_seconds": 175.935
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "megabyte",
+        "start_seconds": 175.935,
+        "end_seconds": 176.36
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "limit",
+        "start_seconds": 176.36,
+        "end_seconds": 176.66
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "and",
+        "start_seconds": 176.66,
+        "end_seconds": 176.785
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "crash",
+        "start_seconds": 176.785,
+        "end_seconds": 177.085
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "the",
+        "start_seconds": 177.085,
+        "end_seconds": 177.21
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "service.",
+        "start_seconds": 177.21,
+        "end_seconds": 178.135
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "The",
+        "start_seconds": 178.135,
+        "end_seconds": 178.26
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "fix",
+        "start_seconds": 178.26,
+        "end_seconds": 178.535
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "lands",
+        "start_seconds": 178.535,
+        "end_seconds": 178.8225
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "in",
+        "start_seconds": 178.8225,
+        "end_seconds": 178.935
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "version",
+        "start_seconds": 178.935,
+        "end_seconds": 179.3725
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "five",
+        "start_seconds": 179.3725,
+        "end_seconds": 179.71
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "point",
+        "start_seconds": 179.71,
+        "end_seconds": 179.985
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "one",
+        "start_seconds": 179.985,
+        "end_seconds": 180.21
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "two",
+        "start_seconds": 180.21,
+        "end_seconds": 180.41
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "point",
+        "start_seconds": 180.41,
+        "end_seconds": 180.685
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "nine,",
+        "start_seconds": 180.685,
+        "end_seconds": 181.385
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "and",
+        "start_seconds": 181.385,
+        "end_seconds": 181.4975
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "the",
+        "start_seconds": 181.4975,
+        "end_seconds": 181.585
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "recommendation",
+        "start_seconds": 181.585,
+        "end_seconds": 182.41
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "is",
+        "start_seconds": 182.41,
+        "end_seconds": 182.535
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "to",
+        "start_seconds": 182.535,
+        "end_seconds": 182.66
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "upgrade",
+        "start_seconds": 182.66,
+        "end_seconds": 183.1975
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "and",
+        "start_seconds": 183.1975,
+        "end_seconds": 183.31
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "turn",
+        "start_seconds": 183.31,
+        "end_seconds": 183.6475
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "on",
+        "start_seconds": 183.6475,
+        "end_seconds": 183.7475
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "a",
+        "start_seconds": 183.7475,
+        "end_seconds": 183.81
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "non‑zero",
+        "start_seconds": 183.81,
+        "end_seconds": 184.41
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "request",
+        "start_seconds": 184.41,
+        "end_seconds": 184.81
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "timeout",
+        "start_seconds": 184.81,
+        "end_seconds": 185.2725
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "or",
+        "start_seconds": 185.2725,
+        "end_seconds": 185.41
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "connection",
+        "start_seconds": 185.41,
+        "end_seconds": 185.935
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "timeout.",
+        "start_seconds": 185.935,
+        "end_seconds": 186.8975
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "Lowering",
+        "start_seconds": 187.38,
+        "end_seconds": 187.74249999999998
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "the",
+        "start_seconds": 187.74249999999998,
+        "end_seconds": 187.82999999999998
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "body",
+        "start_seconds": 187.82999999999998,
+        "end_seconds": 188.105
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "limit",
+        "start_seconds": 188.105,
+        "end_seconds": 188.48
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "where",
+        "start_seconds": 188.48,
+        "end_seconds": 188.67999999999998
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "large",
+        "start_seconds": 188.67999999999998,
+        "end_seconds": 189.0675
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "payloads",
+        "start_seconds": 189.0675,
+        "end_seconds": 189.655
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "aren’t",
+        "start_seconds": 189.655,
+        "end_seconds": 189.89249999999998
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "needed",
+        "start_seconds": 189.89249999999998,
+        "end_seconds": 190.2925
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "adds",
+        "start_seconds": 190.2925,
+        "end_seconds": 190.605
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "another",
+        "start_seconds": 190.605,
+        "end_seconds": 190.95499999999998
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "layer",
+        "start_seconds": 190.95499999999998,
+        "end_seconds": 191.26749999999998
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "of",
+        "start_seconds": 191.26749999999998,
+        "end_seconds": 191.38
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "safety.",
+        "start_seconds": 191.38,
+        "end_seconds": 192.38
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "And",
+        "start_seconds": 193.555,
+        "end_seconds": 193.69250000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "that's",
+        "start_seconds": 193.69250000000002,
+        "end_seconds": 193.955
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "your",
+        "start_seconds": 193.955,
+        "end_seconds": 194.155
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "Daywire",
+        "start_seconds": 194.155,
+        "end_seconds": 194.60500000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "briefing.",
+        "start_seconds": 194.60500000000002,
+        "end_seconds": 195.305
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "You'll",
+        "start_seconds": 195.305,
+        "end_seconds": 195.48000000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "find",
+        "start_seconds": 195.48000000000002,
+        "end_seconds": 195.7425
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "the",
+        "start_seconds": 195.7425,
+        "end_seconds": 195.8425
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "full",
+        "start_seconds": 195.8425,
+        "end_seconds": 196.10500000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "stories",
+        "start_seconds": 196.10500000000002,
+        "end_seconds": 196.6175
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "and",
+        "start_seconds": 196.6175,
+        "end_seconds": 196.7425
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "sources",
+        "start_seconds": 196.7425,
+        "end_seconds": 197.25500000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "in",
+        "start_seconds": 197.25500000000002,
+        "end_seconds": 197.38000000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "today's",
+        "start_seconds": 197.38000000000002,
+        "end_seconds": 197.75500000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "newspaper.",
+        "start_seconds": 197.75500000000002,
+        "end_seconds": 198.655
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "Thanks",
+        "start_seconds": 198.655,
+        "end_seconds": 198.98000000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "for",
+        "start_seconds": 198.98000000000002,
+        "end_seconds": 199.10500000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "listening.",
+        "start_seconds": 199.10500000000002,
+        "end_seconds": 199.705
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "Take",
+        "start_seconds": 199.705,
+        "end_seconds": 200.00500000000002
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "care,",
+        "start_seconds": 200.00500000000002,
+        "end_seconds": 200.305
+      },
+      {
+        "segment_id": "fastify-memory-amplification-patch",
+        "text": "everyone.",
+        "start_seconds": 200.305,
+        "end_seconds": 201.33
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
