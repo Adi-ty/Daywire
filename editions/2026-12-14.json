@@ -1,0 +1,3571 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-14",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-14T14:53:36.758436147Z",
+  "coverage": {
+    "from": "2026-12-13T06:00:00+05:30",
+    "until": "2026-12-14T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-9f8f8d14f092e5b8",
+      "source-f094e390935caf4c",
+      "source-a10470e4076daf77"
+    ],
+    "candidate_count": 37,
+    "evidence_count": 30
+  },
+  "content": {
+    "title": "Linux on M4 Macs and AI Toolchain Breakthroughs",
+    "introduction": "Gravity Linux’s alpha release brings Vulkan 1.4 to the newest M4‑class Macs, while a suite of new tools—from Safe C/C++ memory‑safety compilers to pgEdge ColdFront’s writable Iceberg tier—push the boundaries of secure and scalable computing. At the same time, OpenAI’s GPT‑6.3 Astra demonstrates hidden‑memory 3D video generation, highlighting rapid advances and emerging privacy concerns in AI.",
+    "articles": [
+      {
+        "id": "gravity-linux-m4-alpha",
+        "section": "Engineering",
+        "headline": "Gravity Linux launches alpha for M4 Macs with Vulkan 1.4",
+        "summary": "The open‑source distro now runs on all M4‑class Macs, offering Vulkan 1.4 graphics and limited Thunderbolt 4 support.",
+        "paragraphs": [
+          "Gravity Linux announced an alpha release that brings full desktop environments to every M4‑class Mac and the MacBook Neo. The build ships with Vulkan 1.4, enabling ray tracing, mesh shading and, in theory, AAA‑grade gaming via the DXVK and vkd3d‑proton translation layers. Installation is a one‑liner: `curl -fsSL https://install.gravitylinux.org | sh`.",
+          "The release notes call out a concrete hardware caveat: Thunderbolt 4 USB and PCIe tunneling work only on base‑model M4 Macs, while display output functions across the whole line. No hardware testing has been completed yet, so performance expectations remain provisional, especially for Windows‑to‑Linux translation of x86‑64 games on ARM64.",
+          "Audio is handled by the new userspace daemon beatdropd, which the developers claim is the best audio stack on any Linux laptop. The installer also includes the GPU driver that powers the Vulkan 1.4 support, though the M5 Alpha remains blocked pending further validation."
+        ],
+        "implication": "Engineers can now prototype graphics‑intensive workloads on Apple Silicon, but must account for limited Thunderbolt I/O and unverified performance when using translation layers.",
+        "source_ids": [
+          "source-d751d2796df5e043"
+        ]
+      },
+      {
+        "id": "fastify-auth-bypass-fix",
+        "section": "Security",
+        "headline": "Fastify fixes auth bypass on client disconnect",
+        "summary": "Fastify 5.12.9 and the upcoming 6.0.0 release close a high‑severity authentication bypass that could be triggered by an early client disconnect during async hooks.",
+        "paragraphs": [
+          "Versions 5.0.0‑5.12.8 and pre‑release 6.0.0 allowed a protected route to run after an async authentication hook rejected the request if the client closed the connection before the reply was written. The bug stemmed from reply.then resolving on disconnect, letting later onSend or preSerialization hooks continue the lifecycle. Upgrading to 5.12.9 or later makes reply.then wait for an actual send, stopping the route handler. The 4.x line remains vulnerable and unsupported."
+        ],
+        "implication": "Projects that rely on Fastify’s async auth hooks must upgrade immediately or add explicit authorization checks inside handlers to avoid unintended side‑effects.",
+        "source_ids": [
+          "source-9c5868974a187612"
+        ]
+      },
+      {
+        "id": "safe-c-cpp-2026-12-14",
+        "section": "Tools",
+        "headline": "Safe C and Safe C++ add compile‑time memory‑safety checks",
+        "summary": "A new open‑source toolchain lets developers compile a restricted subset of ISO C and C++ that is verified for memory safety, rejecting unsafe constructs like raw new/delete and pointer arithmetic.",
+        "paragraphs": [
+          "The Safe C / Safe C++ front‑ends act as drop‑in replacements for clang, performing static lifetime and bounds analysis and inserting runtime checks only where static proof is unavailable, which the authors report adds between 0 % and 9 % overhead. Adoption is incremental: projects can enable the checker file‑by‑file or annotate unsafe sections with __unsafe, and the tool can also be run in syntax‑only mode to surface violations without changing the build pipeline."
+        ],
+        "implication": "Teams that need stronger guarantees for legacy C/C++ code can start using Safe C/C++ today without rewriting their toolchain, gaining early detection of memory errors while keeping performance impact minimal.",
+        "source_ids": [
+          "source-15fe50c743be82b5"
+        ]
+      },
+      {
+        "id": "pgedge-coldfront-1-0-announcement",
+        "section": "AI",
+        "headline": "pgEdge ColdFront 1.0 adds writable Iceberg tier for historic Postgres data",
+        "summary": "pgEdge released ColdFront 1.0, letting teams move older PostgreSQL rows to Apache Iceberg on object storage while keeping them queryable and updatable via standard SQL.",
+        "paragraphs": [
+          "ColdFront creates a cold tier that stores historic tables in open‑source Iceberg format on S3‑compatible, GCS, or Azure ADLS Gen2 storage. The data remains accessible through the original PostgreSQL tables, so AI agents and analytics tools can read and write without an ETL pipeline, and the same Iceberg files can be consumed by Spark, Trino, DuckDB, Snowflake or Databricks."
+        ],
+        "implication": "Enterprises can lower storage costs and simplify AI pipelines by archiving years of history without breaking existing SQL workloads or needing separate data‑lake ingestion steps.",
+        "source_ids": [
+          "source-c730b0a447e16f68"
+        ]
+      },
+      {
+        "id": "pgassistant-auto-tune-brief",
+        "section": "Tools",
+        "headline": "pgAssistant Auto‑Tune adds policy‑driven execution for PostgreSQL",
+        "summary": "The new pgAssistant Auto‑Tune 4.1 lets teams automatically apply vetted index recommendations across single databases or fleets.",
+        "paragraphs": [
+          "Auto‑Tune introduces a policy layer where administrators select advisors, schemas, tables and action types, then preview generated SQL in dry‑run mode before committing. Execution respects configurable limits, statement timeouts and lock timeouts, giving controlled rollout of index‑only scans and covering indexes suggested by the Index Advisor."
+        ],
+        "implication": "Teams can now close the gap between analysis and implementation without manual scripting, but must define and test policies to avoid unintended schema changes.",
+        "source_ids": [
+          "source-f1751091c85abbe5"
+        ]
+      },
+      {
+        "id": "deterministic-bittorrent-infohashes",
+        "section": "Tools",
+        "headline": "Pirateface CLI standardises BitTorrent infohashes for open‑weight models",
+        "summary": "The pirateface CLI now enforces a deterministic packing spec so that identical model folders produce the same v1 and v2 infohashes across tools.",
+        "paragraphs": [
+          "The new PACKING_SPEC.md defines exact byte ordering, pad‑file conventions and file‑tree sorting; any deviation in these fields changes both infohashes, preventing swarm splits caused by differing implementations. The rule applies only when a torrent contains more than one real file, leaving single‑file torrents unchanged."
+        ],
+        "implication": "Model distributors can rely on a single swarm for a given release, improving download speed and seed availability without needing to coordinate tool versions.",
+        "source_ids": [
+          "source-43b88fb1576c0737"
+        ]
+      },
+      {
+        "id": "anti-b-fabric-cooling",
+        "section": "Engineering",
+        "headline": "New KAUST fabric keeps skin up to 12 °C cooler than cotton",
+        "summary": "KAUST researchers unveiled a roll‑to‑roll electrospun textile that outperforms cotton and commercial cooling fabrics in extreme heat while inhibiting sweat‑borne bacteria.",
+        "paragraphs": [
+          "The Anti‑B material combines chitosan, a seafood‑waste antibacterial polymer, with polyoxymethylene via hydrogen bonding, then is produced in meter‑scale sheets. Outdoor tests at KAUST showed simulated skin up to 12.3 °C cooler than cotton and 6.2 °C cooler than a standard protective fabric, with cooling persisting under cloudy skies and simulated sweating. A volunteer wearing a T‑shirt panel reported up to 5.1 °C lower skin temperature versus a commercial cooling fabric."
+        ],
+        "implication": "Wearable designers can adopt this scalable, water‑repellent fabric to improve thermal comfort and hygiene in hot, humid environments without relying on electricity.",
+        "source_ids": [
+          "source-bedf90e080a84620"
+        ]
+      },
+      {
+        "id": "superpowers-disable-performance",
+        "section": "AI",
+        "headline": "Disabling Superpowers boosts frontier model coding success",
+        "summary": "Turning off the Superpowers skill set raises issue‑resolution rates and cuts costs for strong frontier models like Opus and Sonnet.",
+        "paragraphs": [
+          "Randal Olson’s benchmark of 42 real coding issues shows Opus’s success rate fell from 65.5% to 54.8% and its median cost per issue jumped from $0.75 to $2.19 when Superpowers was enabled; Terra saw a similar dip. The plugin appears to waste effort by re‑telling models steps they already know, while the lighter Luna model benefited modestly. Independent logs from a separate pipeline recorded 3,787 rule‑blocking events over seven weeks, confirming frequent overruns of written process rules."
+        ],
+        "implication": "For teams using strong frontier models, removing Superpowers (or similar rule‑heavy skill packs) can improve accuracy and lower runtime expenses, while lighter models may still profit from the extra guidance.",
+        "source_ids": [
+          "source-b6fd21b072f490e6"
+        ]
+      },
+      {
+        "id": "decentralized-rust-opinion-2026-12-14",
+        "section": "Engineering",
+        "headline": "Rust’s governance model is too monolithic, calls for more fork-friendly experimentation",
+        "summary": "A community essay argues that Rust’s core development process concentrates decision‑making among a handful of maintainers, stifling rapid innovation and suggesting a shift toward decentralized forks.",
+        "paragraphs": [
+          "In a four‑part series on Rust’s response to AI‑driven reimplementations, the latest installment critiques the language’s current governance as “too monolithic,” likening it to GCC’s early‑2000s bottlenecks. The author notes that most contributions must pass through a small group of reviewers and a perma‑unstable rustc_driver, limiting the ability to prototype features such as hot‑reloading or incremental linking.",
+          "Rather than lowering review standards, the piece proposes encouraging independent forks as a sandbox for experimental ideas. By allowing separate development tracks, the community could explore divergent designs without risking the stability of the mainline compiler, while still benefiting from Rust’s memory safety and performance guarantees."
+        ],
+        "implication": "If Rust’s ecosystem adopts a more fork‑centric model, engineers will gain faster access to experimental compiler extensions, though they will need to manage compatibility between forked builds and the official release.",
+        "source_ids": [
+          "source-895a7d965e81d044"
+        ]
+      },
+      {
+        "id": "astra-video-memory-2026-12-14",
+        "section": "AI",
+        "headline": "GPT‑6.3 Astra produces 3D animation using hidden chat memory",
+        "summary": "OpenAI’s GPT‑6.3 Astra can generate full‑motion 3D video, but it silently draws on personal context stored in the ChatGPT memory feature.",
+        "paragraphs": [
+          "Simon Willison observed that Astra’s “Ultra” mode rendered an animated clip of a muscular pelican‑father cycling through a flooded Dubai—a scene that matches a private benchmark he had saved in ChatGPT’s memory. The model assembled the video from 3D assets, as shown by a 130 MB Blender file that contains only the bird’s visible geometry, even though OpenAI retired its dedicated video model, Sora, earlier in the year.",
+          "Willison, on a $200‑per‑month OpenAI plan, notes that the 3× usage allowance for GPT‑6.3 versus 6.2 keeps Ultra‑mode runs comfortably within his credit budget, but the invisible memory injection can steer output toward highly specific, personal prompts."
+        ],
+        "implication": "Developers who rely on Astra for video generation should verify the state of ChatGPT memory, because hidden personal context can materially influence the produced animation.",
+        "source_ids": [
+          "source-e778e8e8502a35e8"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "vulkan-translation-layer-mechanism",
+        "title": "How Vulkan 1.4 and translation layers enable AAA gaming on Apple‑silicon Linux",
+        "paragraphs": [
+          "Gravity Linux’s alpha for M4‑class Macs includes a Vulkan 1.4 driver that provides modern GPU features such as ray tracing and mesh shading. Because most AAA titles are built for Windows‑only DirectX on x86‑64, the distro uses translation layers—DXVK and vkd3d‑proton—to convert DirectX calls into Vulkan commands that can run on the ARM‑based GPU.",
+          "In practice, a Windows game launched under Wine will have its DirectX API calls intercepted by one of these translation layers, which rewrites them as Vulkan 1.4 commands before they reach the GPU. The evidence notes that performance has not yet been verified, so the actual gaming experience may vary."
+        ],
+        "example": "A Windows game started with Wine sends its DirectX rendering calls to the translation layer; the layer translates each call into an equivalent Vulkan command, which the GPU then executes.",
+        "takeaway": "Translation layers allow existing Windows graphics code to run on ARM‑based Linux by converting DirectX to Vulkan, but they add overhead and require performance testing.",
+        "article_ids": [
+          "gravity-linux-m4-alpha"
+        ],
+        "source_ids": [
+          "source-d751d2796df5e043"
+        ]
+      },
+      {
+        "id": "fastify-async-auth-bypass-mechanism",
+        "title": "Why early client disconnects can defeat async authentication hooks in Fastify",
+        "paragraphs": [
+          "Fastify treats a reply as sent the moment the client socket closes, even if the response body has not been written. When an async authentication hook rejects a request with `reply.code(401).send(...)`, the hook returns a promise that resolves when Fastify thinks the reply is sent. If a later async hook (such as `onSend` or `preSerialization`) is still holding the response, the promise resolves on disconnect, allowing the request lifecycle to continue and the protected route handler to execute.",
+          "Because the handler runs after the client has vanished, the attacker receives no feedback—only the side effects of the handler (deleting a record, starting a job, etc.). The fix makes `reply.then` resolve only after an actual write, stopping the lifecycle when the client disconnects."
+        ],
+        "example": "An API endpoint `/delete-user` checks authentication in an async hook, then writes to a database. An attacker opens the connection, receives the 401 rejection, and immediately closes the socket. In vulnerable Fastify versions, the later `onSend` hook still holds the response, causing the delete operation to run despite the rejected auth.",
+        "takeaway": "Never rely solely on async auth hooks to block protected logic; ensure the response is actually sent before any I/O hooks run, or re‑verify authorization inside the handler. Upgrade to Fastify 5.12.9+ to enforce this.",
+        "article_ids": [
+          "fastify-auth-bypass-fix"
+        ],
+        "source_ids": [
+          "source-9c5868974a187612"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-vulkan-translation-layer-mechanism-1",
+        "lesson_id": "vulkan-translation-layer-mechanism",
+        "prompt": "What is the primary role of DXVK and vkd3d‑proton in Gravity Linux’s ARM‑based environment?",
+        "options": [
+          "They provide native DirectX drivers for ARM GPUs.",
+          "They translate DirectX API calls into Vulkan 1.4 commands.",
+          "They emulate x86‑64 instruction sets on ARM processors.",
+          "They compile Windows game binaries into native Linux executables."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that DXVK and vkd3d‑proton are translation layers that rewrite DirectX calls as Vulkan 1.4 commands, enabling Windows games to run on the ARM GPU."
+      },
+      {
+        "id": "quiz-1-vulkan-translation-layer-mechanism-2",
+        "lesson_id": "vulkan-translation-layer-mechanism",
+        "prompt": "Why might performance vary when running a Windows game through the described translation stack on Apple‑silicon Linux?",
+        "options": [
+          "Because the Vulkan driver lacks support for ray tracing.",
+          "Because the translation layers add overhead converting DirectX to Vulkan.",
+          "Because Wine cannot launch Windows executables on ARM hardware.",
+          "Because the GPU driver only supports OpenGL, not Vulkan."
+        ],
+        "answer": 1,
+        "explanation": "The takeaway notes that translation layers add overhead, and performance has not yet been verified, so variability is expected."
+      },
+      {
+        "id": "quiz-1-vulkan-translation-layer-mechanism-3",
+        "lesson_id": "vulkan-translation-layer-mechanism",
+        "prompt": "Which component directly receives the Vulkan commands after translation in the described workflow?",
+        "options": [
+          "The Windows game binary.",
+          "The Wine compatibility layer.",
+          "The Vulkan 1.4 driver on the ARM GPU.",
+          "The DirectX runtime library."
+        ],
+        "answer": 2,
+        "explanation": "After DXVK/vkd3d‑proton translate DirectX calls, the resulting Vulkan commands are sent to the Vulkan 1.4 driver, which then interacts with the GPU."
+      },
+      {
+        "id": "quiz-2-auth-bypass-cause",
+        "lesson_id": "fastify-async-auth-bypass-mechanism",
+        "prompt": "What specific behavior of Fastify allows an async authentication hook rejection to be bypassed when the client disconnects early?",
+        "options": [
+          "Fastify waits for the response body to be fully written before resolving the hook promise.",
+          "Fastify treats the reply as sent as soon as the client socket closes, even if the body is not written.",
+          "Fastify automatically retries the request after a client disconnect.",
+          "Fastify cancels all remaining hooks when a 401 status is set."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that Fastify marks the reply as sent the moment the client socket closes, regardless of whether the response body has been written. This causes the promise from the auth hook to resolve on disconnect, letting later hooks run and bypassing the auth check."
+      },
+      {
+        "id": "quiz-2-mitigation-mechanism",
+        "lesson_id": "fastify-async-auth-bypass-mechanism",
+        "prompt": "Which mitigation directly prevents the protected handler from executing after a client disconnect during an async auth rejection?",
+        "options": [
+          "Re‑verify authorization inside the route handler.",
+          "Increase the timeout for the authentication hook.",
+          "Send a 403 status instead of 401.",
+          "Disable all async hooks for protected routes."
+        ],
+        "answer": 0,
+        "explanation": "The takeaway advises re‑verifying authorization inside the handler (or ensuring the response is actually sent before I/O hooks run). This directly stops the handler from running when the client has already disconnected."
+      }
+    ],
+    "segments": [
+      {
+        "id": "gravity-linux-m4-alpha-story",
+        "title": "Gravity Linux alpha brings Vulkan 1.4 to M4 Macs",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December fourteen, two thousand twenty six.\n\nWe begin with our lead story. Gravity Linux just dropped an alpha that runs full desktop environments on every M4‑class Mac and the MacBook Neo. It bundles Vulkan version one point four, so you get ray tracing, mesh shading and, in theory, AAA‑grade gaming through DXVK and vkd3d‑proton translation layers. Here's the catch: Thunderbolt four USB and PCIe tunneling only work on base‑model M4 Macs, and the team hasn’t finished hardware testing, so performance numbers are still provisional. Expect you can prototype graphics‑heavy workloads, but keep an eye on I/O limits and unverified game performance.",
+        "article_ids": [
+          "gravity-linux-m4-alpha"
+        ]
+      },
+      {
+        "id": "fastify-auth-bypass-fix-segment",
+        "title": "Fastify patches auth bypass on client disconnect",
+        "text": "Next on the bulletin. Fastify just closed a high‑severity auth bypass that could slip through when a client drops the connection during an async authentication hook. The flaw let a protected route keep running because the reply.then promise resolved on disconnect, so later onSend or preSerialization hooks carried on. Upgrading to version five point twelve point nine or the upcoming six point zero point zero makes reply.then wait for a real send, stopping the handler. The older four.x line stays vulnerable and unsupported, so upgrade now or add explicit checks in your handlers.",
+        "article_ids": [
+          "fastify-auth-bypass-fix"
+        ]
+      },
+      {
+        "id": "safe-c-cpp-2026-12-14-segment",
+        "title": "Safe C and Safe C++ add compile‑time memory‑safety checks",
+        "text": "Turning to our next story. Safe C and Safe C++ drop‑in for clang now let you compile a restricted slice of ISO C and C++ that’s proven memory‑safe. The front‑ends run static lifetime and bounds analysis, and only sprinkle runtime checks where static proof can’t be found, typically adding zero to nine percent overhead. You can turn the checker on file‑by‑file or tag risky blocks with __unsafe, and even run a syntax‑only mode to surface violations without touching your build. Here’s why that matters: you get early memory‑error detection in legacy code while keeping performance and toolchain changes to a minimum.",
+        "article_ids": [
+          "safe-c-cpp-2026-12-14"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "pgEdge ColdFront adds writable Iceberg tier",
+        "text": "Next on the bulletin. pgEdge just released ColdFront version one point zero, a new cold tier that moves historic PostgreSQL rows into Apache Iceberg files on S3‑compatible, GCS, or Azure ADLS Gen2 storage.\n\nThe tables stay queryable and even updatable through the same SQL you already use, so AI agents and analytics tools can read and write without an ETL step. Because the Iceberg files follow the open format, they can also be consumed by Spark, Trino, DuckDB, Snowflake or Databricks.\n\nThe practical upside is lower storage costs while keeping existing workloads intact.",
+        "article_ids": [
+          "pgedge-coldfront-1-0-announcement"
+        ]
+      },
+      {
+        "id": "pgassistant-auto-tune-brief-segment",
+        "title": "pgAssistant Auto‑Tune adds policy‑driven execution",
+        "text": "And finally, our last story. pgAssistant Auto‑Tune version four point one now lets you push vetted index recommendations straight from analysis to production. Admins set up a policy that picks which advisors, schemas, tables and action types to run, then get a dry‑run preview of the generated SQL before anything lands. The tool respects configurable limits, statement timeouts and lock timeouts, so you can roll out index‑only scans and covering indexes in a controlled way. Here's why that matters: you can close the gap between insight and implementation without hand‑coding scripts, as long as you test those policies first to avoid surprise schema changes.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "pgassistant-auto-tune-brief"
+        ]
+      }
+    ],
+    "artwork_brief": "A split‑screen illustration: left side shows a sleek MacBook with a glowing Vulkan logo and circuit traces, right side depicts a stylized AI brain emitting 3D holographic frames, both connected by a subtle data‑flow line."
+  },
+  "sources": [
+    {
+      "id": "source-d751d2796df5e043",
+      "name": "Hacker News",
+      "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+      "url": "https://gravitylinux.org/blog/m4-release/",
+      "published_at": null,
+      "discovered_at": "2026-12-13T19:39:58Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50880229"
+    },
+    {
+      "id": "source-895a7d965e81d044",
+      "name": "Lobsters",
+      "title": "Rust needs to decentralize",
+      "url": "https://jyn.dev/rust-needs-to-decentralize/",
+      "published_at": null,
+      "discovered_at": "2026-12-13T12:41:15.007-06:00",
+      "discussion_url": "https://lobste.rs/s/y0zb5t/rust_needs_decentralize"
+    },
+    {
+      "id": "source-c730b0a447e16f68",
+      "name": "PostgreSQL News",
+      "title": "Announcing pgEdge ColdFront 1.0: Keep Postgres Data Writable and Searchable in Open Iceberg Format",
+      "url": "https://www.postgresql.org/about/news/announcing-pgedge-coldfront-10-keep-postgres-data-writable-and-searchable-in-open-iceberg-format-3477/",
+      "published_at": "2026-12-14T00:00:00Z",
+      "discovered_at": "2026-12-14T14:38:20.340417159Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e778e8e8502a35e8",
+      "name": "Simon Willison",
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "published_at": "2026-12-13T22:16:51Z",
+      "discovered_at": "2026-12-14T14:38:18.895643176Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-9c5868974a187612",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-133326: fastify vulnerable to authentication bypass via an early client disconnect during an async hook",
+      "url": "https://github.com/fastify/fastify/security/advisories/GHSA-xf8g-mcp2-r5vm",
+      "published_at": "2026-12-11T12:13:06Z",
+      "discovered_at": "2026-12-14T14:38:19.059387111Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-f1751091c85abbe5",
+      "name": "PostgreSQL News",
+      "title": "Introducing pgAssistant 4.1 and the first release of pgAssistant Auto-Tune",
+      "url": "https://www.postgresql.org/about/news/introducing-pgassistant-41-and-the-first-release-of-pgassistant-auto-tune-3470/",
+      "published_at": "2026-12-14T00:00:00Z",
+      "discovered_at": "2026-12-14T14:38:20.340417159Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-15fe50c743be82b5",
+      "name": "Hacker News",
+      "title": "Memory safe C and C++, checked at compile time",
+      "url": "https://safe-c-project.github.io/",
+      "published_at": null,
+      "discovered_at": "2026-12-13T05:21:47Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50873078"
+    },
+    {
+      "id": "source-bedf90e080a84620",
+      "name": "Hacker News",
+      "title": "Engineered fabric cools skin by up to 12°C in extreme heat",
+      "url": "https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat",
+      "published_at": null,
+      "discovered_at": "2026-12-13T11:30:43Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50875205"
+    },
+    {
+      "id": "source-43b88fb1576c0737",
+      "name": "Hacker News",
+      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "published_at": null,
+      "discovered_at": "2026-12-13T14:26:20Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50876782"
+    },
+    {
+      "id": "source-b6fd21b072f490e6",
+      "name": "Hacker News",
+      "title": "Opus and Sonnet keep breaking written rules in skills",
+      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+      "published_at": null,
+      "discovered_at": "2026-12-13T03:53:26Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50872677"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-14/af062873aa491696a01fe2be40f2e6cddde987a98b841f1946b23dec583837a4.mp3",
+    "duration_seconds": 226.056,
+    "script_hash": "76d0a482353255e9858a240de3335567a199418d6deeef074187893fe1de7e5a",
+    "cues": [
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Hello",
+        "start_seconds": 0.275,
+        "end_seconds": 0.6625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "everyone,",
+        "start_seconds": 0.6625,
+        "end_seconds": 1.3
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "and",
+        "start_seconds": 1.3,
+        "end_seconds": 1.4625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "welcome",
+        "start_seconds": 1.4625,
+        "end_seconds": 1.9
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "to",
+        "start_seconds": 1.9,
+        "end_seconds": 2.025
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Daywire.",
+        "start_seconds": 2.025,
+        "end_seconds": 3.0375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Let's",
+        "start_seconds": 3.0375,
+        "end_seconds": 3.325
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "make",
+        "start_seconds": 3.325,
+        "end_seconds": 3.5625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "sense",
+        "start_seconds": 3.5625,
+        "end_seconds": 3.8875
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "of",
+        "start_seconds": 3.8875,
+        "end_seconds": 3.9625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "the",
+        "start_seconds": 3.9625,
+        "end_seconds": 4.05
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "tech",
+        "start_seconds": 4.05,
+        "end_seconds": 4.3
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "news.",
+        "start_seconds": 4.3,
+        "end_seconds": 5.05
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "It's",
+        "start_seconds": 5.05,
+        "end_seconds": 5.3
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "December",
+        "start_seconds": 5.3,
+        "end_seconds": 5.775
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "fourteen,",
+        "start_seconds": 5.775,
+        "end_seconds": 6.5625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "two",
+        "start_seconds": 6.5625,
+        "end_seconds": 6.8
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "thousand",
+        "start_seconds": 6.8,
+        "end_seconds": 7.1625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "twenty",
+        "start_seconds": 7.1625,
+        "end_seconds": 7.4125
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "six.",
+        "start_seconds": 7.4125,
+        "end_seconds": 8.2
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "We",
+        "start_seconds": 9.4,
+        "end_seconds": 9.5
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "begin",
+        "start_seconds": 9.5,
+        "end_seconds": 9.9
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "with",
+        "start_seconds": 9.9,
+        "end_seconds": 10.0375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "our",
+        "start_seconds": 10.0375,
+        "end_seconds": 10.175
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "lead",
+        "start_seconds": 10.175,
+        "end_seconds": 10.425
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "story.",
+        "start_seconds": 10.425,
+        "end_seconds": 11.412500000000001
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Gravity",
+        "start_seconds": 11.412500000000001,
+        "end_seconds": 11.850000000000001
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Linux",
+        "start_seconds": 11.850000000000001,
+        "end_seconds": 12.2
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "just",
+        "start_seconds": 12.2,
+        "end_seconds": 12.375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "dropped",
+        "start_seconds": 12.375,
+        "end_seconds": 12.6875
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "an",
+        "start_seconds": 12.6875,
+        "end_seconds": 12.775
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "alpha",
+        "start_seconds": 12.775,
+        "end_seconds": 13.15
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "that",
+        "start_seconds": 13.15,
+        "end_seconds": 13.3
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "runs",
+        "start_seconds": 13.3,
+        "end_seconds": 13.6375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "full",
+        "start_seconds": 13.6375,
+        "end_seconds": 13.912500000000001
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "desktop",
+        "start_seconds": 13.912500000000001,
+        "end_seconds": 14.3625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "environments",
+        "start_seconds": 14.3625,
+        "end_seconds": 14.9375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "on",
+        "start_seconds": 14.9375,
+        "end_seconds": 15.0875
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "every",
+        "start_seconds": 15.0875,
+        "end_seconds": 15.4
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "M4‑class",
+        "start_seconds": 15.4,
+        "end_seconds": 16.1
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Mac",
+        "start_seconds": 16.1,
+        "end_seconds": 16.725
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "and",
+        "start_seconds": 16.725,
+        "end_seconds": 16.8625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "the",
+        "start_seconds": 16.8625,
+        "end_seconds": 16.95
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "MacBook",
+        "start_seconds": 16.95,
+        "end_seconds": 17.4
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Neo.",
+        "start_seconds": 17.4,
+        "end_seconds": 18.325000000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "It",
+        "start_seconds": 18.325000000000003,
+        "end_seconds": 18.475
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "bundles",
+        "start_seconds": 18.475,
+        "end_seconds": 18.9375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Vulkan",
+        "start_seconds": 18.9375,
+        "end_seconds": 19.375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "version",
+        "start_seconds": 19.375,
+        "end_seconds": 19.8125
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "one",
+        "start_seconds": 19.8125,
+        "end_seconds": 20.05
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "point",
+        "start_seconds": 20.05,
+        "end_seconds": 20.3375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "four,",
+        "start_seconds": 20.3375,
+        "end_seconds": 21.075000000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "so",
+        "start_seconds": 21.075000000000003,
+        "end_seconds": 21.200000000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "you",
+        "start_seconds": 21.200000000000003,
+        "end_seconds": 21.3
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "get",
+        "start_seconds": 21.3,
+        "end_seconds": 21.475
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "ray",
+        "start_seconds": 21.475,
+        "end_seconds": 21.700000000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "tracing,",
+        "start_seconds": 21.700000000000003,
+        "end_seconds": 22.5
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "mesh",
+        "start_seconds": 22.5,
+        "end_seconds": 22.762500000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "shading",
+        "start_seconds": 22.762500000000003,
+        "end_seconds": 23.425
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "and,",
+        "start_seconds": 23.425,
+        "end_seconds": 23.6125
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "in",
+        "start_seconds": 23.6125,
+        "end_seconds": 23.762500000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "theory,",
+        "start_seconds": 23.762500000000003,
+        "end_seconds": 24.5375
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "AAA‑grade",
+        "start_seconds": 24.5375,
+        "end_seconds": 25.575000000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "gaming",
+        "start_seconds": 25.575000000000003,
+        "end_seconds": 25.975
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "through",
+        "start_seconds": 25.975,
+        "end_seconds": 26.1875
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "DXVK",
+        "start_seconds": 26.1875,
+        "end_seconds": 27.225
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "and",
+        "start_seconds": 27.225,
+        "end_seconds": 27.4125
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "vkd3d‑proton",
+        "start_seconds": 27.4125,
+        "end_seconds": 29
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "translation",
+        "start_seconds": 29,
+        "end_seconds": 29.575000000000003
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "layers.",
+        "start_seconds": 29.575000000000003,
+        "end_seconds": 30.4625
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Here's",
+        "start_seconds": 30.945,
+        "end_seconds": 31.220000000000002
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "the",
+        "start_seconds": 31.220000000000002,
+        "end_seconds": 31.32
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "catch:",
+        "start_seconds": 31.32,
+        "end_seconds": 32.1075
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Thunderbolt",
+        "start_seconds": 32.1075,
+        "end_seconds": 32.67
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "four",
+        "start_seconds": 32.67,
+        "end_seconds": 33.0075
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "USB",
+        "start_seconds": 33.0075,
+        "end_seconds": 33.695
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "and",
+        "start_seconds": 33.695,
+        "end_seconds": 33.8325
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "PCIe",
+        "start_seconds": 33.8325,
+        "end_seconds": 34.545
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "tunneling",
+        "start_seconds": 34.545,
+        "end_seconds": 35.17
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "only",
+        "start_seconds": 35.17,
+        "end_seconds": 35.495000000000005
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "work",
+        "start_seconds": 35.495000000000005,
+        "end_seconds": 35.7075
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "on",
+        "start_seconds": 35.7075,
+        "end_seconds": 35.9075
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "base‑model",
+        "start_seconds": 35.9075,
+        "end_seconds": 36.595
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "M4",
+        "start_seconds": 36.595,
+        "end_seconds": 37.045
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Macs,",
+        "start_seconds": 37.045,
+        "end_seconds": 37.870000000000005
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "and",
+        "start_seconds": 37.870000000000005,
+        "end_seconds": 37.9825
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "the",
+        "start_seconds": 37.9825,
+        "end_seconds": 38.0825
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "team",
+        "start_seconds": 38.0825,
+        "end_seconds": 38.395
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "hasn’t",
+        "start_seconds": 38.395,
+        "end_seconds": 38.8325
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "finished",
+        "start_seconds": 38.8325,
+        "end_seconds": 39.2575
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "hardware",
+        "start_seconds": 39.2575,
+        "end_seconds": 39.695
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "testing,",
+        "start_seconds": 39.695,
+        "end_seconds": 40.52
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "so",
+        "start_seconds": 40.52,
+        "end_seconds": 40.695
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "performance",
+        "start_seconds": 40.695,
+        "end_seconds": 41.245000000000005
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "numbers",
+        "start_seconds": 41.245000000000005,
+        "end_seconds": 41.695
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "are",
+        "start_seconds": 41.695,
+        "end_seconds": 41.82
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "still",
+        "start_seconds": 41.82,
+        "end_seconds": 42.095
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "provisional.",
+        "start_seconds": 42.095,
+        "end_seconds": 43.307500000000005
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "Expect",
+        "start_seconds": 43.307500000000005,
+        "end_seconds": 43.845
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "you",
+        "start_seconds": 43.845,
+        "end_seconds": 43.995000000000005
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "can",
+        "start_seconds": 43.995000000000005,
+        "end_seconds": 44.17
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "prototype",
+        "start_seconds": 44.17,
+        "end_seconds": 44.695
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "graphics‑heavy",
+        "start_seconds": 44.695,
+        "end_seconds": 45.545
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "workloads,",
+        "start_seconds": 45.545,
+        "end_seconds": 46.495000000000005
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "but",
+        "start_seconds": 46.495000000000005,
+        "end_seconds": 46.645
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "keep",
+        "start_seconds": 46.645,
+        "end_seconds": 46.8325
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "an",
+        "start_seconds": 46.8325,
+        "end_seconds": 46.9575
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "eye",
+        "start_seconds": 46.9575,
+        "end_seconds": 47.27
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "on",
+        "start_seconds": 47.27,
+        "end_seconds": 47.4075
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "I/O",
+        "start_seconds": 47.4075,
+        "end_seconds": 47.795
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "limits",
+        "start_seconds": 47.795,
+        "end_seconds": 48.2825
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "and",
+        "start_seconds": 48.2825,
+        "end_seconds": 48.4575
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "unverified",
+        "start_seconds": 48.4575,
+        "end_seconds": 49.245000000000005
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "game",
+        "start_seconds": 49.245000000000005,
+        "end_seconds": 49.47
+      },
+      {
+        "segment_id": "gravity-linux-m4-alpha-story",
+        "text": "performance.",
+        "start_seconds": 49.47,
+        "end_seconds": 50.495000000000005
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "Next",
+        "start_seconds": 51.77,
+        "end_seconds": 52.0575
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "on",
+        "start_seconds": 52.0575,
+        "end_seconds": 52.1575
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "the",
+        "start_seconds": 52.1575,
+        "end_seconds": 52.245
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "bulletin.",
+        "start_seconds": 52.245,
+        "end_seconds": 53.2325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "Fastify",
+        "start_seconds": 53.2325,
+        "end_seconds": 53.82
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "just",
+        "start_seconds": 53.82,
+        "end_seconds": 53.995
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "closed",
+        "start_seconds": 53.995,
+        "end_seconds": 54.345
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "a",
+        "start_seconds": 54.345,
+        "end_seconds": 54.4325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "high‑severity",
+        "start_seconds": 54.4325,
+        "end_seconds": 55.195
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "auth",
+        "start_seconds": 55.195,
+        "end_seconds": 55.42
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "bypass",
+        "start_seconds": 55.42,
+        "end_seconds": 56.1825
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "that",
+        "start_seconds": 56.1825,
+        "end_seconds": 56.3325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "could",
+        "start_seconds": 56.3325,
+        "end_seconds": 56.495
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "slip",
+        "start_seconds": 56.495,
+        "end_seconds": 56.745
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "through",
+        "start_seconds": 56.745,
+        "end_seconds": 57.045
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "when",
+        "start_seconds": 57.045,
+        "end_seconds": 57.1825
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "a",
+        "start_seconds": 57.1825,
+        "end_seconds": 57.2575
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "client",
+        "start_seconds": 57.2575,
+        "end_seconds": 57.645
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "drops",
+        "start_seconds": 57.645,
+        "end_seconds": 57.9325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "the",
+        "start_seconds": 57.9325,
+        "end_seconds": 58.02
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "connection",
+        "start_seconds": 58.02,
+        "end_seconds": 58.57
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "during",
+        "start_seconds": 58.57,
+        "end_seconds": 58.8075
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "an",
+        "start_seconds": 58.8075,
+        "end_seconds": 58.895
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "async",
+        "start_seconds": 58.895,
+        "end_seconds": 59.32
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "authentication",
+        "start_seconds": 59.32,
+        "end_seconds": 60.019999999999996
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "hook.",
+        "start_seconds": 60.019999999999996,
+        "end_seconds": 60.845
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "The",
+        "start_seconds": 60.845,
+        "end_seconds": 60.9825
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "flaw",
+        "start_seconds": 60.9825,
+        "end_seconds": 61.32
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "let",
+        "start_seconds": 61.32,
+        "end_seconds": 61.457499999999996
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "a",
+        "start_seconds": 61.457499999999996,
+        "end_seconds": 61.519999999999996
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "protected",
+        "start_seconds": 61.519999999999996,
+        "end_seconds": 62.07
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "route",
+        "start_seconds": 62.07,
+        "end_seconds": 62.295
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "keep",
+        "start_seconds": 62.295,
+        "end_seconds": 62.545
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "running",
+        "start_seconds": 62.545,
+        "end_seconds": 63.207499999999996
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "because",
+        "start_seconds": 63.207499999999996,
+        "end_seconds": 63.5325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "the",
+        "start_seconds": 63.5325,
+        "end_seconds": 63.620000000000005
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "reply.then",
+        "start_seconds": 63.620000000000005,
+        "end_seconds": 64.17
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "promise",
+        "start_seconds": 64.17,
+        "end_seconds": 64.595
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "resolved",
+        "start_seconds": 64.595,
+        "end_seconds": 65.0825
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "on",
+        "start_seconds": 65.0825,
+        "end_seconds": 65.22
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "disconnect,",
+        "start_seconds": 65.22,
+        "end_seconds": 66.2575
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "so",
+        "start_seconds": 66.2575,
+        "end_seconds": 66.445
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "later",
+        "start_seconds": 66.445,
+        "end_seconds": 66.795
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "onSend",
+        "start_seconds": 66.795,
+        "end_seconds": 67.5325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "or",
+        "start_seconds": 67.5325,
+        "end_seconds": 67.67
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "preSerialization",
+        "start_seconds": 67.67,
+        "end_seconds": 68.62
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "hooks",
+        "start_seconds": 68.62,
+        "end_seconds": 68.895
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "carried",
+        "start_seconds": 68.895,
+        "end_seconds": 69.245
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "on.",
+        "start_seconds": 69.245,
+        "end_seconds": 70.1325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "Upgrading",
+        "start_seconds": 70.1325,
+        "end_seconds": 70.645
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "to",
+        "start_seconds": 70.645,
+        "end_seconds": 70.77
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "version",
+        "start_seconds": 70.77,
+        "end_seconds": 71.1825
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "five",
+        "start_seconds": 71.1825,
+        "end_seconds": 71.545
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "point",
+        "start_seconds": 71.545,
+        "end_seconds": 71.82
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "twelve",
+        "start_seconds": 71.82,
+        "end_seconds": 72.145
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "point",
+        "start_seconds": 72.145,
+        "end_seconds": 72.42
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "nine",
+        "start_seconds": 72.42,
+        "end_seconds": 73.095
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "or",
+        "start_seconds": 73.095,
+        "end_seconds": 73.2325
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "the",
+        "start_seconds": 73.2325,
+        "end_seconds": 73.345
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "upcoming",
+        "start_seconds": 73.345,
+        "end_seconds": 73.895
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "six",
+        "start_seconds": 73.895,
+        "end_seconds": 74.195
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "point",
+        "start_seconds": 74.195,
+        "end_seconds": 74.47
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "zero",
+        "start_seconds": 74.47,
+        "end_seconds": 74.82
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "point",
+        "start_seconds": 74.82,
+        "end_seconds": 75.095
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "zero",
+        "start_seconds": 75.095,
+        "end_seconds": 75.62
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "makes",
+        "start_seconds": 75.62,
+        "end_seconds": 75.92
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "reply.then",
+        "start_seconds": 75.92,
+        "end_seconds": 76.47
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "wait",
+        "start_seconds": 76.47,
+        "end_seconds": 76.745
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "for",
+        "start_seconds": 76.745,
+        "end_seconds": 76.87
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "a",
+        "start_seconds": 76.87,
+        "end_seconds": 76.97
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "real",
+        "start_seconds": 76.97,
+        "end_seconds": 77.2575
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "send,",
+        "start_seconds": 77.2575,
+        "end_seconds": 77.9575
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "stopping",
+        "start_seconds": 77.9575,
+        "end_seconds": 78.4075
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "the",
+        "start_seconds": 78.4075,
+        "end_seconds": 78.495
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "handler.",
+        "start_seconds": 78.495,
+        "end_seconds": 79.4575
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "The",
+        "start_seconds": 79.915,
+        "end_seconds": 80.04
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "older",
+        "start_seconds": 80.04,
+        "end_seconds": 80.4025
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "four.x",
+        "start_seconds": 80.4025,
+        "end_seconds": 80.84
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "line",
+        "start_seconds": 80.84,
+        "end_seconds": 81.2775
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "stays",
+        "start_seconds": 81.2775,
+        "end_seconds": 81.6525
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "vulnerable",
+        "start_seconds": 81.6525,
+        "end_seconds": 82.30250000000001
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "and",
+        "start_seconds": 82.30250000000001,
+        "end_seconds": 82.44000000000001
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "unsupported,",
+        "start_seconds": 82.44000000000001,
+        "end_seconds": 83.55250000000001
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "so",
+        "start_seconds": 83.55250000000001,
+        "end_seconds": 83.75250000000001
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "upgrade",
+        "start_seconds": 83.75250000000001,
+        "end_seconds": 84.265
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "now",
+        "start_seconds": 84.265,
+        "end_seconds": 84.79
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "or",
+        "start_seconds": 84.79,
+        "end_seconds": 84.9775
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "add",
+        "start_seconds": 84.9775,
+        "end_seconds": 85.215
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "explicit",
+        "start_seconds": 85.215,
+        "end_seconds": 85.80250000000001
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "checks",
+        "start_seconds": 85.80250000000001,
+        "end_seconds": 86.165
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "in",
+        "start_seconds": 86.165,
+        "end_seconds": 86.25250000000001
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "your",
+        "start_seconds": 86.25250000000001,
+        "end_seconds": 86.36500000000001
+      },
+      {
+        "segment_id": "fastify-auth-bypass-fix-segment",
+        "text": "handlers.",
+        "start_seconds": 86.36500000000001,
+        "end_seconds": 87.39
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "Turning",
+        "start_seconds": 88.61500000000001,
+        "end_seconds": 88.965
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "to",
+        "start_seconds": 88.965,
+        "end_seconds": 89.05250000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "our",
+        "start_seconds": 89.05250000000001,
+        "end_seconds": 89.17750000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "next",
+        "start_seconds": 89.17750000000001,
+        "end_seconds": 89.42750000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "story.",
+        "start_seconds": 89.42750000000001,
+        "end_seconds": 90.415
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "Safe",
+        "start_seconds": 90.415,
+        "end_seconds": 90.7525
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "C",
+        "start_seconds": 90.7525,
+        "end_seconds": 91.04
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "and",
+        "start_seconds": 91.04,
+        "end_seconds": 91.17750000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "Safe",
+        "start_seconds": 91.17750000000001,
+        "end_seconds": 91.49000000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "C++",
+        "start_seconds": 91.49000000000001,
+        "end_seconds": 92.30250000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "drop‑in",
+        "start_seconds": 92.30250000000001,
+        "end_seconds": 92.74000000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "for",
+        "start_seconds": 92.74000000000001,
+        "end_seconds": 92.86500000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "clang",
+        "start_seconds": 92.86500000000001,
+        "end_seconds": 93.165
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "now",
+        "start_seconds": 93.165,
+        "end_seconds": 93.465
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "let",
+        "start_seconds": 93.465,
+        "end_seconds": 93.61500000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "you",
+        "start_seconds": 93.61500000000001,
+        "end_seconds": 93.715
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "compile",
+        "start_seconds": 93.715,
+        "end_seconds": 94.165
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "a",
+        "start_seconds": 94.165,
+        "end_seconds": 94.24000000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "restricted",
+        "start_seconds": 94.24000000000001,
+        "end_seconds": 94.86500000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "slice",
+        "start_seconds": 94.86500000000001,
+        "end_seconds": 95.265
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "of",
+        "start_seconds": 95.265,
+        "end_seconds": 95.42750000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "ISO",
+        "start_seconds": 95.42750000000001,
+        "end_seconds": 96.015
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "C",
+        "start_seconds": 96.015,
+        "end_seconds": 96.7025
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "and",
+        "start_seconds": 96.7025,
+        "end_seconds": 96.9025
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "C++",
+        "start_seconds": 96.9025,
+        "end_seconds": 97.765
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "that’s",
+        "start_seconds": 97.765,
+        "end_seconds": 98.04
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "proven",
+        "start_seconds": 98.04,
+        "end_seconds": 98.415
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "memory‑safe.",
+        "start_seconds": 98.415,
+        "end_seconds": 99.8775
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "The",
+        "start_seconds": 99.8775,
+        "end_seconds": 100.0275
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "front‑ends",
+        "start_seconds": 100.0275,
+        "end_seconds": 100.69
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "run",
+        "start_seconds": 100.69,
+        "end_seconds": 100.92750000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "static",
+        "start_seconds": 100.92750000000001,
+        "end_seconds": 101.36500000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "lifetime",
+        "start_seconds": 101.36500000000001,
+        "end_seconds": 101.965
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "and",
+        "start_seconds": 101.965,
+        "end_seconds": 102.09
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "bounds",
+        "start_seconds": 102.09,
+        "end_seconds": 102.4025
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "analysis,",
+        "start_seconds": 102.4025,
+        "end_seconds": 103.44
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "and",
+        "start_seconds": 103.44,
+        "end_seconds": 103.565
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "only",
+        "start_seconds": 103.565,
+        "end_seconds": 103.8775
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "sprinkle",
+        "start_seconds": 103.8775,
+        "end_seconds": 104.34
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "runtime",
+        "start_seconds": 104.34,
+        "end_seconds": 104.8275
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "checks",
+        "start_seconds": 104.8275,
+        "end_seconds": 105.315
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "where",
+        "start_seconds": 105.315,
+        "end_seconds": 105.49000000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "static",
+        "start_seconds": 105.49000000000001,
+        "end_seconds": 105.915
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "proof",
+        "start_seconds": 105.915,
+        "end_seconds": 106.30250000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "can’t",
+        "start_seconds": 106.30250000000001,
+        "end_seconds": 106.55250000000001
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "be",
+        "start_seconds": 106.55250000000001,
+        "end_seconds": 106.7025
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "found,",
+        "start_seconds": 106.7025,
+        "end_seconds": 107.5275
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "typically",
+        "start_seconds": 107.5275,
+        "end_seconds": 107.9775
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "adding",
+        "start_seconds": 107.9775,
+        "end_seconds": 108.3275
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "zero",
+        "start_seconds": 108.3275,
+        "end_seconds": 108.7525
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "to",
+        "start_seconds": 108.7525,
+        "end_seconds": 108.89
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "nine",
+        "start_seconds": 108.89,
+        "end_seconds": 109.19
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "percent",
+        "start_seconds": 109.19,
+        "end_seconds": 109.5275
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "overhead.",
+        "start_seconds": 109.5275,
+        "end_seconds": 110.4525
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "You",
+        "start_seconds": 110.935,
+        "end_seconds": 111.035
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "can",
+        "start_seconds": 111.035,
+        "end_seconds": 111.16
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "turn",
+        "start_seconds": 111.16,
+        "end_seconds": 111.3975
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "the",
+        "start_seconds": 111.3975,
+        "end_seconds": 111.4975
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "checker",
+        "start_seconds": 111.4975,
+        "end_seconds": 111.86
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "on",
+        "start_seconds": 111.86,
+        "end_seconds": 112.085
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "file‑by‑file",
+        "start_seconds": 112.085,
+        "end_seconds": 113.1725
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "or",
+        "start_seconds": 113.1725,
+        "end_seconds": 113.3475
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "tag",
+        "start_seconds": 113.3475,
+        "end_seconds": 113.735
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "risky",
+        "start_seconds": 113.735,
+        "end_seconds": 114.035
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "blocks",
+        "start_seconds": 114.035,
+        "end_seconds": 114.3725
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "with",
+        "start_seconds": 114.3725,
+        "end_seconds": 114.4975
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "__unsafe,",
+        "start_seconds": 114.4975,
+        "end_seconds": 115.485
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "and",
+        "start_seconds": 115.485,
+        "end_seconds": 115.61
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "even",
+        "start_seconds": 115.61,
+        "end_seconds": 115.91
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "run",
+        "start_seconds": 115.91,
+        "end_seconds": 116.11
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "a",
+        "start_seconds": 116.11,
+        "end_seconds": 116.2225
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "syntax‑only",
+        "start_seconds": 116.2225,
+        "end_seconds": 117.13499999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "mode",
+        "start_seconds": 117.13499999999999,
+        "end_seconds": 117.36
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "to",
+        "start_seconds": 117.36,
+        "end_seconds": 117.4975
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "surface",
+        "start_seconds": 117.4975,
+        "end_seconds": 117.91
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "violations",
+        "start_seconds": 117.91,
+        "end_seconds": 118.9725
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "without",
+        "start_seconds": 118.9725,
+        "end_seconds": 119.32249999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "touching",
+        "start_seconds": 119.32249999999999,
+        "end_seconds": 119.69749999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "your",
+        "start_seconds": 119.69749999999999,
+        "end_seconds": 119.81
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "build.",
+        "start_seconds": 119.81,
+        "end_seconds": 120.81
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "Here’s",
+        "start_seconds": 120.81,
+        "end_seconds": 121.86
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "why",
+        "start_seconds": 121.86,
+        "end_seconds": 122.035
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "that",
+        "start_seconds": 122.035,
+        "end_seconds": 122.25999999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "matters:",
+        "start_seconds": 122.25999999999999,
+        "end_seconds": 123.185
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "you",
+        "start_seconds": 123.185,
+        "end_seconds": 123.285
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "get",
+        "start_seconds": 123.285,
+        "end_seconds": 123.4975
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "early",
+        "start_seconds": 123.4975,
+        "end_seconds": 123.8975
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "memory‑error",
+        "start_seconds": 123.8975,
+        "end_seconds": 124.66
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "detection",
+        "start_seconds": 124.66,
+        "end_seconds": 125.21
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "in",
+        "start_seconds": 125.21,
+        "end_seconds": 125.335
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "legacy",
+        "start_seconds": 125.335,
+        "end_seconds": 125.735
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "code",
+        "start_seconds": 125.735,
+        "end_seconds": 126.32249999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "while",
+        "start_seconds": 126.32249999999999,
+        "end_seconds": 126.50999999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "keeping",
+        "start_seconds": 126.50999999999999,
+        "end_seconds": 126.86
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "performance",
+        "start_seconds": 126.86,
+        "end_seconds": 127.5475
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "and",
+        "start_seconds": 127.5475,
+        "end_seconds": 127.69749999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "toolchain",
+        "start_seconds": 127.69749999999999,
+        "end_seconds": 128.17249999999999
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "changes",
+        "start_seconds": 128.17249999999999,
+        "end_seconds": 128.7475
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "to",
+        "start_seconds": 128.7475,
+        "end_seconds": 128.8475
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "a",
+        "start_seconds": 128.8475,
+        "end_seconds": 128.91
+      },
+      {
+        "segment_id": "safe-c-cpp-2026-12-14-segment",
+        "text": "minimum.",
+        "start_seconds": 128.91,
+        "end_seconds": 129.785
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Next",
+        "start_seconds": 131.06,
+        "end_seconds": 131.34750000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 131.34750000000003,
+        "end_seconds": 131.44750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 131.44750000000002,
+        "end_seconds": 131.53500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bulletin.",
+        "start_seconds": 131.53500000000003,
+        "end_seconds": 132.57250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pgEdge",
+        "start_seconds": 132.57250000000002,
+        "end_seconds": 133.31
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "just",
+        "start_seconds": 133.31,
+        "end_seconds": 133.53500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "released",
+        "start_seconds": 133.53500000000003,
+        "end_seconds": 134.0225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ColdFront",
+        "start_seconds": 134.0225,
+        "end_seconds": 134.61
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "version",
+        "start_seconds": 134.61,
+        "end_seconds": 135.0225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "one",
+        "start_seconds": 135.0225,
+        "end_seconds": 135.28500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 135.28500000000003,
+        "end_seconds": 135.56
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "zero,",
+        "start_seconds": 135.56,
+        "end_seconds": 136.4225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 136.4225,
+        "end_seconds": 136.5475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "new",
+        "start_seconds": 136.5475,
+        "end_seconds": 136.7725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "cold",
+        "start_seconds": 136.7725,
+        "end_seconds": 137.1225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tier",
+        "start_seconds": 137.1225,
+        "end_seconds": 137.435
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 137.435,
+        "end_seconds": 137.6475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "moves",
+        "start_seconds": 137.6475,
+        "end_seconds": 137.96
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "historic",
+        "start_seconds": 137.96,
+        "end_seconds": 138.47250000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "PostgreSQL",
+        "start_seconds": 138.47250000000003,
+        "end_seconds": 139.94750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "rows",
+        "start_seconds": 139.94750000000002,
+        "end_seconds": 140.32250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 140.32250000000002,
+        "end_seconds": 140.56
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Apache",
+        "start_seconds": 140.56,
+        "end_seconds": 141.07250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Iceberg",
+        "start_seconds": 141.07250000000002,
+        "end_seconds": 141.56
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "files",
+        "start_seconds": 141.56,
+        "end_seconds": 141.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 141.985,
+        "end_seconds": 142.1725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "S3‑compatible,",
+        "start_seconds": 142.1725,
+        "end_seconds": 143.6725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GCS,",
+        "start_seconds": 143.6725,
+        "end_seconds": 144.66000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 144.66000000000003,
+        "end_seconds": 144.82250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Azure",
+        "start_seconds": 144.82250000000002,
+        "end_seconds": 145.335
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ADLS",
+        "start_seconds": 145.335,
+        "end_seconds": 146.41000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Gen2",
+        "start_seconds": 146.41000000000003,
+        "end_seconds": 146.88500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "storage.",
+        "start_seconds": 146.88500000000002,
+        "end_seconds": 147.78500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 149.01000000000002,
+        "end_seconds": 149.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tables",
+        "start_seconds": 149.085,
+        "end_seconds": 149.51000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stay",
+        "start_seconds": 149.51000000000002,
+        "end_seconds": 149.7725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "queryable",
+        "start_seconds": 149.7725,
+        "end_seconds": 150.47250000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 150.47250000000003,
+        "end_seconds": 150.6225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "even",
+        "start_seconds": 150.6225,
+        "end_seconds": 150.88500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "updatable",
+        "start_seconds": 150.88500000000002,
+        "end_seconds": 151.485
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "through",
+        "start_seconds": 151.485,
+        "end_seconds": 151.6725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 151.6725,
+        "end_seconds": 151.7975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "same",
+        "start_seconds": 151.7975,
+        "end_seconds": 152.1475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "SQL",
+        "start_seconds": 152.1475,
+        "end_seconds": 152.53500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 152.53500000000003,
+        "end_seconds": 152.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "already",
+        "start_seconds": 152.685,
+        "end_seconds": 153.06
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "use,",
+        "start_seconds": 153.06,
+        "end_seconds": 153.8725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "so",
+        "start_seconds": 153.8725,
+        "end_seconds": 154.09750000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "AI",
+        "start_seconds": 154.09750000000003,
+        "end_seconds": 154.5225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "agents",
+        "start_seconds": 154.5225,
+        "end_seconds": 155.03500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 155.03500000000003,
+        "end_seconds": 155.16000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "analytics",
+        "start_seconds": 155.16000000000003,
+        "end_seconds": 155.66000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tools",
+        "start_seconds": 155.66000000000003,
+        "end_seconds": 156.06
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 156.06,
+        "end_seconds": 156.2725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "read",
+        "start_seconds": 156.2725,
+        "end_seconds": 156.66000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 156.66000000000003,
+        "end_seconds": 156.78500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "write",
+        "start_seconds": 156.78500000000003,
+        "end_seconds": 157.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "without",
+        "start_seconds": 157.085,
+        "end_seconds": 157.3975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 157.3975,
+        "end_seconds": 157.51000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ETL",
+        "start_seconds": 157.51000000000002,
+        "end_seconds": 158.06
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "step.",
+        "start_seconds": 158.06,
+        "end_seconds": 158.96
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Because",
+        "start_seconds": 158.96,
+        "end_seconds": 159.2475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 159.2475,
+        "end_seconds": 159.3975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Iceberg",
+        "start_seconds": 159.3975,
+        "end_seconds": 159.88500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "files",
+        "start_seconds": 159.88500000000002,
+        "end_seconds": 160.26000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "follow",
+        "start_seconds": 160.26000000000002,
+        "end_seconds": 160.5475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 160.5475,
+        "end_seconds": 160.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "open",
+        "start_seconds": 160.685,
+        "end_seconds": 161.01000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "format,",
+        "start_seconds": 161.01000000000002,
+        "end_seconds": 161.835
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "they",
+        "start_seconds": 161.835,
+        "end_seconds": 161.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 161.985,
+        "end_seconds": 162.11
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "also",
+        "start_seconds": 162.11,
+        "end_seconds": 162.46
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "be",
+        "start_seconds": 162.46,
+        "end_seconds": 162.61
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "consumed",
+        "start_seconds": 162.61,
+        "end_seconds": 163.11
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "by",
+        "start_seconds": 163.11,
+        "end_seconds": 163.31
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Spark,",
+        "start_seconds": 163.31,
+        "end_seconds": 164.1225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Trino,",
+        "start_seconds": 164.1225,
+        "end_seconds": 164.9225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "DuckDB,",
+        "start_seconds": 164.9225,
+        "end_seconds": 165.91000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Snowflake",
+        "start_seconds": 165.91000000000003,
+        "end_seconds": 166.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 166.685,
+        "end_seconds": 166.86
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Databricks.",
+        "start_seconds": 166.86,
+        "end_seconds": 167.88500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 169.085,
+        "end_seconds": 169.16
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "practical",
+        "start_seconds": 169.16,
+        "end_seconds": 169.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "upside",
+        "start_seconds": 169.685,
+        "end_seconds": 170.36
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 170.36,
+        "end_seconds": 170.5475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lower",
+        "start_seconds": 170.5475,
+        "end_seconds": 170.91
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "storage",
+        "start_seconds": 170.91,
+        "end_seconds": 171.285
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "costs",
+        "start_seconds": 171.285,
+        "end_seconds": 171.96
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "while",
+        "start_seconds": 171.96,
+        "end_seconds": 172.11
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keeping",
+        "start_seconds": 172.11,
+        "end_seconds": 172.485
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "existing",
+        "start_seconds": 172.485,
+        "end_seconds": 172.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "workloads",
+        "start_seconds": 172.985,
+        "end_seconds": 173.51000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "intact.",
+        "start_seconds": 173.51000000000002,
+        "end_seconds": 174.46
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "And",
+        "start_seconds": 175.66,
+        "end_seconds": 175.79749999999999
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "finally,",
+        "start_seconds": 175.79749999999999,
+        "end_seconds": 176.35999999999999
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "our",
+        "start_seconds": 176.35999999999999,
+        "end_seconds": 176.51
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "last",
+        "start_seconds": 176.51,
+        "end_seconds": 176.7725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "story.",
+        "start_seconds": 176.7725,
+        "end_seconds": 177.67249999999999
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "pgAssistant",
+        "start_seconds": 177.67249999999999,
+        "end_seconds": 178.56
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "Auto‑Tune",
+        "start_seconds": 178.56,
+        "end_seconds": 179.16
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "version",
+        "start_seconds": 179.16,
+        "end_seconds": 179.5225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "four",
+        "start_seconds": 179.5225,
+        "end_seconds": 179.785
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "point",
+        "start_seconds": 179.785,
+        "end_seconds": 180.01
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "one",
+        "start_seconds": 180.01,
+        "end_seconds": 180.185
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "now",
+        "start_seconds": 180.185,
+        "end_seconds": 180.785
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "lets",
+        "start_seconds": 180.785,
+        "end_seconds": 180.9725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "you",
+        "start_seconds": 180.9725,
+        "end_seconds": 181.06
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "push",
+        "start_seconds": 181.06,
+        "end_seconds": 181.3475
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "vetted",
+        "start_seconds": 181.3475,
+        "end_seconds": 181.685
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "index",
+        "start_seconds": 181.685,
+        "end_seconds": 181.9975
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "recommendations",
+        "start_seconds": 181.9975,
+        "end_seconds": 182.7725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "straight",
+        "start_seconds": 182.7725,
+        "end_seconds": 183.085
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "from",
+        "start_seconds": 183.085,
+        "end_seconds": 183.23499999999999
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "analysis",
+        "start_seconds": 183.23499999999999,
+        "end_seconds": 183.835
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "to",
+        "start_seconds": 183.835,
+        "end_seconds": 183.935
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "production.",
+        "start_seconds": 183.935,
+        "end_seconds": 185.1225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "Admins",
+        "start_seconds": 185.1225,
+        "end_seconds": 185.5975
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "set",
+        "start_seconds": 185.5975,
+        "end_seconds": 185.7475
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "up",
+        "start_seconds": 185.7475,
+        "end_seconds": 185.8725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "a",
+        "start_seconds": 185.8725,
+        "end_seconds": 185.935
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "policy",
+        "start_seconds": 185.935,
+        "end_seconds": 186.385
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "that",
+        "start_seconds": 186.385,
+        "end_seconds": 186.535
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "picks",
+        "start_seconds": 186.535,
+        "end_seconds": 186.8225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "which",
+        "start_seconds": 186.8225,
+        "end_seconds": 186.9975
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "advisors,",
+        "start_seconds": 186.9975,
+        "end_seconds": 187.9475
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "schemas,",
+        "start_seconds": 187.9475,
+        "end_seconds": 188.7725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "tables",
+        "start_seconds": 188.7725,
+        "end_seconds": 189.2475
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "and",
+        "start_seconds": 189.2475,
+        "end_seconds": 189.35999999999999
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "action",
+        "start_seconds": 189.35999999999999,
+        "end_seconds": 189.66
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "types",
+        "start_seconds": 189.66,
+        "end_seconds": 189.96
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "to",
+        "start_seconds": 189.96,
+        "end_seconds": 190.085
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "run,",
+        "start_seconds": 190.085,
+        "end_seconds": 190.81
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "then",
+        "start_seconds": 190.81,
+        "end_seconds": 191.01
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "get",
+        "start_seconds": 191.01,
+        "end_seconds": 191.1225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "a",
+        "start_seconds": 191.1225,
+        "end_seconds": 191.1975
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "dry‑run",
+        "start_seconds": 191.1975,
+        "end_seconds": 191.785
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "preview",
+        "start_seconds": 191.785,
+        "end_seconds": 192.1975
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "of",
+        "start_seconds": 192.1975,
+        "end_seconds": 192.2725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "the",
+        "start_seconds": 192.2725,
+        "end_seconds": 192.3725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "generated",
+        "start_seconds": 192.3725,
+        "end_seconds": 192.96
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "SQL",
+        "start_seconds": 192.96,
+        "end_seconds": 193.335
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "before",
+        "start_seconds": 193.335,
+        "end_seconds": 193.685
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "anything",
+        "start_seconds": 193.685,
+        "end_seconds": 194.035
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "lands.",
+        "start_seconds": 194.035,
+        "end_seconds": 195.0725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "The",
+        "start_seconds": 195.0725,
+        "end_seconds": 195.2225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "tool",
+        "start_seconds": 195.2225,
+        "end_seconds": 195.56
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "respects",
+        "start_seconds": 195.56,
+        "end_seconds": 196.085
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "configurable",
+        "start_seconds": 196.085,
+        "end_seconds": 196.71
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "limits,",
+        "start_seconds": 196.71,
+        "end_seconds": 197.4725
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "statement",
+        "start_seconds": 197.4725,
+        "end_seconds": 197.91
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "timeouts",
+        "start_seconds": 197.91,
+        "end_seconds": 198.4475
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "and",
+        "start_seconds": 198.4475,
+        "end_seconds": 198.585
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "lock",
+        "start_seconds": 198.585,
+        "end_seconds": 198.835
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "timeouts,",
+        "start_seconds": 198.835,
+        "end_seconds": 199.685
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "so",
+        "start_seconds": 199.685,
+        "end_seconds": 199.81
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "you",
+        "start_seconds": 199.81,
+        "end_seconds": 199.91
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "can",
+        "start_seconds": 199.91,
+        "end_seconds": 200.085
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "roll",
+        "start_seconds": 200.085,
+        "end_seconds": 200.385
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "out",
+        "start_seconds": 200.385,
+        "end_seconds": 200.585
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "index‑only",
+        "start_seconds": 200.585,
+        "end_seconds": 201.3225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "scans",
+        "start_seconds": 201.3225,
+        "end_seconds": 202.04749999999999
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "and",
+        "start_seconds": 202.04749999999999,
+        "end_seconds": 202.185
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "covering",
+        "start_seconds": 202.185,
+        "end_seconds": 202.56
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "indexes",
+        "start_seconds": 202.56,
+        "end_seconds": 203.135
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "in",
+        "start_seconds": 203.135,
+        "end_seconds": 203.2225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "a",
+        "start_seconds": 203.2225,
+        "end_seconds": 203.285
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "controlled",
+        "start_seconds": 203.285,
+        "end_seconds": 203.835
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "way.",
+        "start_seconds": 203.835,
+        "end_seconds": 204.5225
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "Here's",
+        "start_seconds": 205.005,
+        "end_seconds": 205.30499999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "why",
+        "start_seconds": 205.30499999999998,
+        "end_seconds": 205.48
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "that",
+        "start_seconds": 205.48,
+        "end_seconds": 205.70499999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "matters:",
+        "start_seconds": 205.70499999999998,
+        "end_seconds": 206.6675
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "you",
+        "start_seconds": 206.6675,
+        "end_seconds": 206.82999999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "can",
+        "start_seconds": 206.82999999999998,
+        "end_seconds": 207.0425
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "close",
+        "start_seconds": 207.0425,
+        "end_seconds": 207.405
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "the",
+        "start_seconds": 207.405,
+        "end_seconds": 207.505
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "gap",
+        "start_seconds": 207.505,
+        "end_seconds": 207.82999999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "between",
+        "start_seconds": 207.82999999999998,
+        "end_seconds": 208.2175
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "insight",
+        "start_seconds": 208.2175,
+        "end_seconds": 208.8175
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "and",
+        "start_seconds": 208.8175,
+        "end_seconds": 208.9425
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "implementation",
+        "start_seconds": 208.9425,
+        "end_seconds": 210.005
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "without",
+        "start_seconds": 210.005,
+        "end_seconds": 210.36749999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "hand‑coding",
+        "start_seconds": 210.36749999999998,
+        "end_seconds": 211.105
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "scripts,",
+        "start_seconds": 211.105,
+        "end_seconds": 212.01749999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "as",
+        "start_seconds": 212.01749999999998,
+        "end_seconds": 212.17999999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "long",
+        "start_seconds": 212.17999999999998,
+        "end_seconds": 212.39249999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "as",
+        "start_seconds": 212.39249999999998,
+        "end_seconds": 212.505
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "you",
+        "start_seconds": 212.505,
+        "end_seconds": 212.64249999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "test",
+        "start_seconds": 212.64249999999998,
+        "end_seconds": 212.95499999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "those",
+        "start_seconds": 212.95499999999998,
+        "end_seconds": 213.17999999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "policies",
+        "start_seconds": 213.17999999999998,
+        "end_seconds": 213.76749999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "first",
+        "start_seconds": 213.76749999999998,
+        "end_seconds": 214.17999999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "to",
+        "start_seconds": 214.17999999999998,
+        "end_seconds": 214.32999999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "avoid",
+        "start_seconds": 214.32999999999998,
+        "end_seconds": 214.755
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "surprise",
+        "start_seconds": 214.755,
+        "end_seconds": 215.30499999999998
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "schema",
+        "start_seconds": 215.30499999999998,
+        "end_seconds": 215.655
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "changes.",
+        "start_seconds": 215.655,
+        "end_seconds": 216.605
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "And",
+        "start_seconds": 217.83,
+        "end_seconds": 217.9675
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "that's",
+        "start_seconds": 217.9675,
+        "end_seconds": 218.205
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "your",
+        "start_seconds": 218.205,
+        "end_seconds": 218.35500000000002
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "Daywire",
+        "start_seconds": 218.35500000000002,
+        "end_seconds": 218.78
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "briefing.",
+        "start_seconds": 218.78,
+        "end_seconds": 219.63
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "You'll",
+        "start_seconds": 219.63,
+        "end_seconds": 219.805
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "find",
+        "start_seconds": 219.805,
+        "end_seconds": 220.04250000000002
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "the",
+        "start_seconds": 220.04250000000002,
+        "end_seconds": 220.1425
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "full",
+        "start_seconds": 220.1425,
+        "end_seconds": 220.405
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "stories",
+        "start_seconds": 220.405,
+        "end_seconds": 220.905
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "and",
+        "start_seconds": 220.905,
+        "end_seconds": 221.04250000000002
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "sources",
+        "start_seconds": 221.04250000000002,
+        "end_seconds": 221.555
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "in",
+        "start_seconds": 221.555,
+        "end_seconds": 221.655
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "today's",
+        "start_seconds": 221.655,
+        "end_seconds": 222.03
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "newspaper.",
+        "start_seconds": 222.03,
+        "end_seconds": 223.04250000000002
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "Thanks",
+        "start_seconds": 223.04250000000002,
+        "end_seconds": 223.33
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "for",
+        "start_seconds": 223.33,
+        "end_seconds": 223.455
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "listening.",
+        "start_seconds": 223.455,
+        "end_seconds": 224.1925
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "Take",
+        "start_seconds": 224.1925,
+        "end_seconds": 224.5175
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "care,",
+        "start_seconds": 224.5175,
+        "end_seconds": 224.955
+      },
+      {
+        "segment_id": "pgassistant-auto-tune-brief-segment",
+        "text": "everyone.",
+        "start_seconds": 224.955,
+        "end_seconds": 225.905
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
