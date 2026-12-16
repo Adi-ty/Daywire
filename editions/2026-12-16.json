@@ -1,0 +1,4017 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-16",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-16T12:07:04.420865809Z",
+  "coverage": {
+    "from": "2026-12-15T06:00:00+05:30",
+    "until": "2026-12-16T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-1331141b491dc772",
+      "source-aac0e6565cdfb04a"
+    ],
+    "candidate_count": 50,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "iOS sandbox breach and AI efficiency breakthroughs",
+    "introduction": "A new iOS 15‑27 sandbox escape chain demonstrates a critical security flaw, while AI tooling sees major gains in speed and energy efficiency across the industry. These developments highlight both the urgent need for tighter mobile defenses and the rapid maturation of AI‑powered development tools.",
+    "articles": [
+      {
+        "id": "ios-sandbox-escape-hotd0g-2026",
+        "section": "Security",
+        "headline": "Hotd0g reveals an iOS 15‑27 sandbox escape chain",
+        "summary": "A researcher published a working exploit that bypasses sandbox checks on iOS 15.0 through 27.3 RC, allowing arbitrary file read/write across app containers.",
+        "paragraphs": [
+          "The open‑source repository “hotd0g” demonstrates a complete sandbox escape for iOS versions 15.0 up to the unreleased 27.3 release candidate. The chain starts with the Siri voice‑shortcut service (com.apple.siri.VoiceShortcuts.xpc) exposing the VCVoiceShortcutManagerAccessWrapper method, which resolves bookmark data without enforcing the expected allowFileBookmarksAccess check. By feeding crafted bookmark data, the exploit obtains an FPSandboxingURLWrapper that can be pointed at any path.",
+          "The attacker then swaps the provider to PhotosFileProvider, which suffers a path‑traversal flaw that lets the wrapper escape its own sandbox tree into /private/var/mobile/Containers and /private/var/mobile/Media. By setting the target item to a relative path like ../../../../Data/Application, the exploit gains read and write access to the containers of other apps, effectively breaking iOS’s mandatory access control model.",
+          "The researcher released the code as a zero‑day after receiving no response from Apple, noting that the vulnerability remains unfixed as of the disclosure date (2026‑12‑15). No CVE identifier has been assigned yet, and remediation will require Apple to add the missing allowFileBookmarksAccess guard and tighten PhotosFileProvider’s path handling."
+        ],
+        "implication": "Developers should assume that any app able to invoke Siri shortcuts could potentially reach arbitrary files on affected iOS versions until Apple patches the missing permission check and path‑validation bug.",
+        "source_ids": [
+          "source-924706e51d050e78"
+        ]
+      },
+      {
+        "id": "vercel-flags-fast-evaluations",
+        "section": "Engineering",
+        "headline": "Vercel Flags evaluates 25 billion feature checks daily under a millisecond",
+        "summary": "Vercel’s feature‑flag service now serves billions of evaluations from an in‑memory datafile, avoiding network hops and updating globally in about a second.",
+        "paragraphs": [
+          "Vercel Flags runs more than 25 billion flag evaluations each day, with each check completing in under a millisecond because the SDK reads a locally cached datafile rather than contacting the network on every request.",
+          "The datafile, assembled after each dashboard edit, is fetched once during builds and then streamed to runtimes; 86 % of streams in late November received a tiny “primed” confirmation instead of the full file, keeping the cache fresh while cutting bandwidth.",
+          "Files can grow to 10 MB and are stored in S3 (the DynamoDB limit is 400 KB), but each application only receives the rules for its environment, preserving speed and regional consistency."
+        ],
+        "implication": "Developers can rely on sub‑millisecond flag checks without adding latency, but must ensure the SDK loads the initial datafile and supports the X‑Revision primed‑response protocol to benefit from the bandwidth savings.",
+        "source_ids": [
+          "source-fa0197286a2a6a37"
+        ]
+      },
+      {
+        "id": "sandboxing-ai-agents-netflix-2026-12-15",
+        "section": "Engineering",
+        "headline": "Netflix adds opt‑out layer to AI‑agent sandbox",
+        "summary": "Netflix’s platform now lets developers temporarily disable the default bubblewrap/seatbelt sandbox for AI agents, collecting feedback to improve coverage without halting work.",
+        "paragraphs": [
+          "The default sandbox tier runs agents locally with OS‑native isolation (bubblewrap on Linux, seatbelt on macOS) and attaches a unique agent identity via a MITM proxy, preventing credential leakage. Developers can opt out when the sandbox interferes with their workflow, and the system records the reason for each opt‑out to guide future policy refinements.",
+          "Activity logs are now collected centrally, giving the platform visibility into agent behavior and enabling rapid, risk‑based policy enforcement across teams. This centralized approach lets Netflix block real threats quickly while keeping most agents productive."
+        ],
+        "implication": "Developers retain local execution of AI agents while Netflix gathers concrete usage data to iteratively tighten isolation controls.",
+        "source_ids": [
+          "source-411285c0e8241ccf"
+        ]
+      },
+      {
+        "id": "lyria-4-rollout-2026",
+        "section": "AI",
+        "headline": "Google DeepMind launches Lyria 4 music model for collaborative editing",
+        "summary": "DeepMind’s Lyria 4 model, now available to Google AI Ultra subscribers and via the Gemini API, lets creators edit songs by uploading audio and swapping stems or sections.",
+        "paragraphs": [
+          "The new model analyses tracks into timestamped sections, identifying instruments, tempo, style and lyrics, then lets users rewrite specific parts without regenerating the whole piece. It launches today in Google Flow Music, Gemini API, Google AI Studio and the Gemini app, with broader access slated for later; vocal uploads and finer‑grained mixing remain in development."
+        ],
+        "implication": "Engineers building music‑centric AI tools can now integrate Lyria 4 for precise, section‑level edits, but must account for current limits on short‑mix tweaks and complex time‑signature changes.",
+        "source_ids": [
+          "source-6b2e7b3a5c370fec"
+        ]
+      },
+      {
+        "id": "go-llm-contributions-policy",
+        "section": "Engineering",
+        "headline": "Go project tightens rules on LLM‑generated code contributions",
+        "summary": "The Go maintainers now require human review and forbid AI tools as co‑authors on all patches, aiming to protect critical software from unchecked machine‑generated changes.",
+        "paragraphs": [
+          "In a recent Go Blog post, the project clarifies that while LLMs can speed prototype work, any contribution to Go itself must be reviewed by a human and signed by a real person under the CLA. The policy distinguishes high‑risk domains—security, banking, healthcare, and core infrastructure—where black‑box testing is insufficient, and it explicitly bars AI tools from being listed as co‑authors."
+        ],
+        "implication": "Go contributors will need to allocate reviewer time for every AI‑assisted patch, which may slow down low‑risk, rapid‑prototype submissions but preserves the reliability of the language’s core libraries.",
+        "source_ids": [
+          "source-6dee9d87e9d020e0"
+        ]
+      },
+      {
+        "id": "github-copilot-fusion-energy-efficiency",
+        "section": "AI",
+        "headline": "GitHub Copilot Fusion cuts coding‑agent energy use by 41% in new benchmark",
+        "summary": "GitHub’s Copilot Fusion model consumes roughly 41% less energy per attempt than its closest rival, Opus 5.5 Max with Claude Code, while also costing 58% less.",
+        "paragraphs": [
+          "In a joint analysis with Microsoft’s AI for Good Lab, GitHub measured Copilot Fusion on the Terminal‑Bench 4.1 suite, averaging 330 attempts across 66 tasks. The study found that Fusion’s dynamic model‑orchestration—choosing a single model for simple work and adding a second for verification when needed—delivered frontier‑level coding performance while using 41% less estimated energy per attempt and 58% less cost than the runner‑up Opus 5.5 Max."
+        ],
+        "implication": "Developers can lower both cloud spend and carbon footprint by opting for Copilot Fusion on token‑intensive coding workloads, especially when energy efficiency is a priority.",
+        "source_ids": [
+          "source-e1430ad15c8a9c93"
+        ]
+      },
+      {
+        "id": "directx-linalg-ga-shader-model-6-10",
+        "section": "AI",
+        "headline": "DirectX Agility SDK 1.621 brings Linear Algebra to Shader Model 6.10",
+        "summary": "Microsoft’s DirectX Agility SDK 1.621 makes the new DirectX Linear Algebra API generally available in Shader Model 6.10, letting HLSL shaders run neural‑network math on RTX GPUs.",
+        "paragraphs": [
+          "The GA release adds Cooperative Vectors and WaveMMA to HLSL, enabling vector‑matrix and matrix‑matrix ops directly in shaders. NVIDIA’s RTX Neural Shading SDK and RTX Neural Texture Compression SDK already use the preview, and Nsight Graphics can capture and replay LinAlg workloads with Agility SDK 1.721."
+        ],
+        "implication": "Developers can now prototype and deploy neural‑network‑based lighting, material synthesis, or texture compression entirely on the GPU without falling back to CUDA, expanding the practical use of AI in real‑time rendering pipelines.",
+        "source_ids": [
+          "source-4e42e9c4c7b8c106"
+        ]
+      },
+      {
+        "id": "nemotron-3-5-decision-brief",
+        "section": "AI",
+        "headline": "NVIDIA releases open 8B decision model for faster AI agent checks",
+        "summary": "NVIDIA’s open‑source Nemotron 3.5 Decision model lets agents run security and routing checks in under half a second, cutting latency dramatically for 5‑10 B‑parameter models.",
+        "paragraphs": [
+          "The 8‑billion‑parameter Nemotron 3.5 Decision, available today, achieves a median decision latency of about 18 ms on an RTX PRO 6000 and 0.48 s per message in a banking‑assistant benchmark, far faster than the 14.2 s taken by Nemotron 3.5 Lightning while catching more prompt‑injection attempts. Its open recipes in NVIDIA NeMo AutoModel and PyTorch let teams fine‑tune labels, rubrics and thresholds for their own use cases."
+        ],
+        "implication": "Teams building agentic AI can replace slower, heavyweight checks with this lightweight decision model, gaining sub‑second response times without sacrificing detection of risky inputs.",
+        "source_ids": [
+          "source-352ed589f222e4a7"
+        ]
+      },
+      {
+        "id": "vercel-workflow-lock-2026-12-16",
+        "section": "Tools",
+        "headline": "Vercel Workflow SDK adds experimental lock for concurrency control",
+        "summary": "Vercel's Workflow SDK now includes experimental_lock() to limit how many workflow runs can access a shared resource at once.",
+        "paragraphs": [
+          "The new experimental_lock() function, shipped in workflow 5.11.0+, lets developers serialize calls (default one holder) or allow up to 256 concurrent holders by passing a concurrency value. A lease (e.g., \"1h\") defines how long a lock lives; slots release automatically when the lease expires, the block ends, or the run crashes, preventing permanent blockage. Install via npm install workflow@latest and wrap the critical code with await using slot = await experimental_lock(key, { concurrency, lease })."
+        ],
+        "implication": "Engineers can now protect rate‑limited APIs or database rows from thundering‑herd traffic, but must treat the feature as experimental and stay within the 1‑256 concurrency limits.",
+        "source_ids": [
+          "source-25de6729ade7132f"
+        ]
+      },
+      {
+        "id": "meesho-mreview-gpt6-1-deployment",
+        "section": "AI",
+        "headline": "Meesho deploys GPT‑6.1‑powered mReview to auto‑approve low‑risk PRs",
+        "summary": "Meesho’s new mReview system, built on GPT‑6.1 Sol and the Codex SDK, automatically approves pull requests flagged as low risk while surfacing higher‑risk changes for human review.",
+        "paragraphs": [
+          "The tool analyses each change, traces its impact across dependent services, and filters out findings that lack supporting code. Duplicate issues are merged and only blockers or warnings are posted to the pull request. When a PR is rated low risk and all comments are resolved, mReview approves it without human intervention, letting developers focus on higher‑impact changes."
+        ],
+        "implication": "Engineers at Meesho can now accelerate delivery of safe changes, reserving manual review time for the few pull requests that truly need deeper scrutiny.",
+        "source_ids": [
+          "source-4e8d7ac29fe69b03"
+        ]
+      },
+      {
+        "id": "ash-droid-jetson-orin-nano",
+        "section": "Engineering",
+        "headline": "Ash‑Droid runs on 8 GB Jetson Orin Nano for real‑world arm tasks",
+        "summary": "Hugging Face shows the Ash‑Droid policy executing pick‑and‑place actions on a low‑cost SO‑101 robot arm using an 8 GB Jetson Orin Nano, with 230 ms latency per decision and ~5 J energy use.",
+        "paragraphs": [
+          "The team fine‑tuned the Ash‑Droid model for the open‑source SO‑101 arm and deployed it on a Jetson Orin Nano Super (8 GB). Each inference, run through TensorRT, takes 230 ms and draws about 21 W, roughly 5 joules per decision, enabling a fully on‑board robot brain without external connectivity."
+        ],
+        "implication": "Edge developers can now run simulation‑trained policies on inexpensive Jetson modules, achieving sub‑second reaction times and low power draw suitable for battery‑operated manipulators.",
+        "source_ids": [
+          "source-b0322f4778df8572"
+        ]
+      },
+      {
+        "id": "deepseek-v4-1-flash-1214-token-pass",
+        "section": "AI",
+        "headline": "DeepSeek V4.1 Flash 1214 rolls out via Vercel Token Pass",
+        "summary": "Vercel now offers the DeepSeek V4.1 Flash 1214 model with parallel tool calling and a 1 M‑token context window to Token Pass subscribers.",
+        "paragraphs": [
+          "Existing users of deepseek‑v4.1‑flash automatically switch to the new 1214 weights without any configuration changes; the model can be selected in any AI Gateway‑connected coding agent such as fx, Pi, Cline, or Command Code. Token Pass is an early‑access plan costing $30 per team per month and includes $150 in monthly credit, with zero data retention for requests."
+        ],
+        "implication": "Teams on the Token Pass can immediately leverage a larger context window and parallel tool calling for more complex code‑generation tasks, but must enroll in the paid subscription to access the upgrade.",
+        "source_ids": [
+          "source-3c16b35ad8eb0c52"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "missing-permission-check-sandbox-bypass",
+        "title": "Missing permission checks can break iOS sandbox isolation",
+        "paragraphs": [
+          "The Hotd0g exploit shows that a single absent guard—allowFileBookmarksAccess—in the Siri shortcut service lets an attacker feed crafted bookmark data to VCVoiceShortcutManagerAccessWrapper. The method then returns an FPSandboxingURLWrapper that can point anywhere, effectively bypassing the intended sandbox boundary.",
+          "When the wrapper is combined with PhotosFileProvider’s path‑traversal flaw, the attacker can escape the provider’s own sandbox tree and read or write files in other apps’ containers. This chain demonstrates how a missing permission check at one layer can cascade into a full sandbox escape."
+        ],
+        "example": "An app that invokes a Siri shortcut could supply a bookmark for \"../../../../Data/Application\"; the unchecked wrapper resolves it and writes a file into another app’s private directory, something normally prohibited by iOS’s mandatory access control.",
+        "takeaway": "Always enforce explicit permission checks before exposing powerful APIs, and validate all path inputs; a single unchecked call can undermine the entire sandbox model.",
+        "article_ids": [
+          "ios-sandbox-escape-hotd0g-2026"
+        ],
+        "source_ids": [
+          "source-924706e51d050e78"
+        ]
+      },
+      {
+        "id": "cache-datafile-flag-evaluations",
+        "title": "Avoiding network hops with a cached flag datafile",
+        "paragraphs": [
+          "Vercel Flags keeps the full set of flag rules in a single datafile that is fetched once during a build or when the SDK first starts. The SDK then reads this file from memory for every evaluation, eliminating a network request on each check. When the dashboard changes a flag, the SDK opens a streaming connection and sends the current file’s revision in an X‑Revision header; if the service sees the revisions match, it replies with a tiny “primed” confirmation instead of the whole file, letting the cache stay fresh with minimal bandwidth.",
+          "Because the datafile can be up to 10 MB, it is stored in S3, but each runtime only receives the slice relevant to its environment. This design lets Vercel serve over 25 billion checks daily with sub‑millisecond latency while keeping update propagation to all regions under a second."
+        ],
+        "example": "A Node.js app starts, the Flags SDK downloads a 4 MB datafile once, and every subsequent feature‑flag call simply reads a JSON object from memory, returning instantly.",
+        "takeaway": "Cache the complete flag rule set locally and use revision‑based primed responses to keep it fresh—this removes per‑request network latency and dramatically reduces bandwidth for high‑volume feature‑flag checks.",
+        "article_ids": [
+          "vercel-flags-fast-evaluations"
+        ],
+        "source_ids": [
+          "source-fa0197286a2a6a37"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-missing-permission-check-sandbox-bypass-1",
+        "lesson_id": "missing-permission-check-sandbox-bypass",
+        "prompt": "What specific guard was missing in the Siri shortcut service that allowed the Hotd0g exploit to bypass the sandbox?",
+        "options": [
+          "allowFileBookmarksAccess",
+          "validateBookmarkSignature",
+          "enforceAppEntitlementCheck",
+          "restrictNetworkAccess"
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that the absent guard is allowFileBookmarksAccess, which let crafted bookmark data be processed without permission checks."
+      },
+      {
+        "id": "quiz-1-missing-permission-check-sandbox-bypass-2",
+        "lesson_id": "missing-permission-check-sandbox-bypass",
+        "prompt": "How does the missing permission check in VCVoiceShortcutManagerAccessWrapper lead to a sandbox escape when combined with PhotosFileProvider’s flaw?",
+        "options": [
+          "It returns an FPSandboxingURLWrapper that can point to any location, enabling path‑traversal to other apps’ containers.",
+          "It disables code signing verification, allowing unsigned binaries to run.",
+          "It grants root privileges to the shortcut process.",
+          "It disables encryption of stored bookmarks, exposing data to attackers."
+        ],
+        "answer": 0,
+        "explanation": "The lesson explains that the unchecked wrapper returns an FPSandboxingURLWrapper that can point anywhere, and when used with the path‑traversal flaw, it lets the attacker read/write files in other apps’ containers."
+      },
+      {
+        "id": "quiz-1-missing-permission-check-sandbox-bypass-3",
+        "lesson_id": "missing-permission-check-sandbox-bypass",
+        "prompt": "According to the takeaway, what is the primary mitigation to prevent the type of sandbox escape described?",
+        "options": [
+          "Enforce explicit permission checks before exposing powerful APIs and validate all path inputs.",
+          "Increase the size of the sandbox directory to accommodate more files.",
+          "Disable Siri shortcuts entirely on iOS devices.",
+          "Require two‑factor authentication for all app installations."
+        ],
+        "answer": 0,
+        "explanation": "The takeaway emphasizes enforcing explicit permission checks and validating path inputs as the key mitigation against such sandbox bypasses."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "cache-datafile-flag-evaluations",
+        "prompt": "What mechanism does Vercel Flags use to avoid downloading the entire datafile after a flag change?",
+        "options": [
+          "It sends the full datafile to each runtime on every change.",
+          "It opens a streaming connection and sends the current file’s revision in an X‑Revision header, receiving a tiny “primed” confirmation when revisions match.",
+          "It relies on each runtime to poll the server for updates every minute.",
+          "It uses a CDN to cache the entire datafile globally without any revision checks."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that after a dashboard change, the SDK opens a streaming connection and includes the current revision in an X‑Revision header; if the service sees the revisions match, it replies with a tiny “primed” confirmation, avoiding a full download."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "cache-datafile-flag-evaluations",
+        "prompt": "Why does Vercel Flags store the datafile in S3 and serve only a slice relevant to each runtime?",
+        "options": [
+          "To ensure every runtime downloads the full 10 MB file for maximum redundancy.",
+          "To reduce bandwidth and memory usage by delivering only the portion needed for a given environment.",
+          "To enable runtimes to modify the datafile locally before evaluation.",
+          "To allow the SDK to bypass any caching mechanisms entirely."
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that because the datafile can be up to 10 MB, it is stored in S3 and each runtime receives only the slice relevant to its environment, which reduces bandwidth and keeps evaluations fast."
+      }
+    ],
+    "segments": [
+      {
+        "id": "radio-1",
+        "title": "iOS sandbox escape chain uncovered",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December sixteen, two thousand twenty six.\n\nWe begin with our lead story. Hotd0g reveals an iOS fifteen to twenty‑seven sandbox escape chain.\nThe researcher posted an open‑source repo that tricks the Siri voice‑shortcut service into handing back a file‑bookmark wrapper without the expected allowFileBookmarksAccess guard. By feeding crafted bookmark data, the wrapper can be pointed at any path, then swapped to the PhotosFileProvider which suffers a path‑traversal flaw. That lets the code climb out of its sandbox into the private containers and media directories, granting read and write access to other apps. Until Apple patches the missing guard and tightens the path handling, any app that can invoke Siri shortcuts could reach arbitrary files.",
+        "article_ids": [
+          "ios-sandbox-escape-hotd0g-2026"
+        ]
+      },
+      {
+        "id": "vercel-flags-fast-evaluations-segment",
+        "title": "Vercel Flags speeds up billions of feature checks",
+        "text": "Next on the bulletin. Vercel Flags is now handling more than twenty‑five billion feature‑flag evaluations each day, and each check finishes in under a millisecond. The secret? The SDK reads a locally cached datafile instead of pinging a remote service on every request. After you edit a flag in the dashboard, the datafile is fetched once during the build and then streamed to runtimes, with eighty‑six percent of late‑November streams getting a tiny “primed” confirmation rather than the full file. Files can grow to ten megabytes and live in S3, but each app only receives the rules for its own environment, keeping latency low and regional consistency high. Here’s why that matters: developers get sub‑millisecond flag checks without added latency, as long as they load the initial datafile and support the X‑Revision primed‑response protocol.",
+        "article_ids": [
+          "vercel-flags-fast-evaluations"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "Netflix lets AI agents skip sandbox on demand",
+        "text": "Turning to our next story. Netflix just added a way for developers to temporarily turn off the default bubblewrap or seatbelt sandbox that isolates AI agents. The opt‑out is logged with a reason, so the platform can see when the sandbox gets in the way and improve its policies. At the same time, all agent activity is now sent to a central log, giving security teams a real‑time view and the ability to block genuine threats fast. The net effect? Teams keep their agents running locally while Netflix gathers the data it needs to tighten isolation over time.",
+        "article_ids": [
+          "sandboxing-ai-agents-netflix-2026-12-15"
+        ]
+      },
+      {
+        "id": "radio-3",
+        "title": "Google DeepMind unveils Lyria 4 for slice‑by‑slice music edits",
+        "text": "Next on the bulletin. Google DeepMind just dropped Lyria 4, a new music model that lets creators swap out parts of a track without re‑making the whole thing. You upload a song, the model breaks it into timestamped sections, tags the instruments, tempo, style and lyrics, then you can rewrite a verse or a drum line on its own. It's rolling out today in Google Flow Music, the Gemini API, Google AI Studio and the Gemini app, with vocal uploads and finer‑grained mixing still in the works.\n\nFor developers, that means you can hook Lyria 4 into your AI‑driven music tools for precise, section‑level edits, but you’ll need to work around the current limits on short‑mix tweaks and complex time‑signature changes.",
+        "article_ids": [
+          "lyria-4-rollout-2026"
+        ]
+      },
+      {
+        "id": "go-llm-policy-update",
+        "title": "Go Tightens LLM Contribution Rules",
+        "text": "And finally, our last story. The Go project just announced a new policy for any code that uses large language models. While you can still prototype with AI, every patch to the language now needs a human reviewer and must be signed by a real person under the contributor license agreement. In high‑risk areas like security, banking, healthcare and core infrastructure, AI tools can’t even be listed as co‑authors. Here’s why that matters: it adds a review step for every AI‑assisted change, slowing rapid prototypes but keeping Go’s core libraries rock solid.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "go-llm-contributions-policy"
+        ]
+      }
+    ],
+    "artwork_brief": "A split-scene illustration: on the left, a stylized iPhone silhouette with a cracked glass effect revealing a maze of app icons leaking data; on the right, a sleek GPU chip surrounded by floating mathematical symbols and a green leaf icon representing reduced energy consumption."
+  },
+  "sources": [
+    {
+      "id": "source-924706e51d050e78",
+      "name": "Hacker News",
+      "title": "Researcher releases iOS zero-day after no response from Apple",
+      "url": "https://github.com/lostfnm/hotd0g",
+      "published_at": null,
+      "discovered_at": "2026-12-15T16:03:32Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50906571"
+    },
+    {
+      "id": "source-fa0197286a2a6a37",
+      "name": "Vercel Blog",
+      "title": "How we make Vercel Flags fast",
+      "url": "https://vercel.com/blog/how-we-make-vercel-flags-fast",
+      "published_at": "2026-12-15T22:05:00Z",
+      "discovered_at": "2026-12-16T11:50:12.070395504Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-411285c0e8241ccf",
+      "name": "Netflix TechBlog",
+      "title": "Isolating, observing and controlling AI agents",
+      "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+      "published_at": "2026-12-15T18:05:53Z",
+      "discovered_at": "2026-12-16T11:50:11.90433892Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-6b2e7b3a5c370fec",
+      "name": "Google DeepMind",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "published_at": "2026-12-15T18:01:30Z",
+      "discovered_at": "2026-12-16T11:50:12.263254697Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-4e42e9c4c7b8c106",
+      "name": "NVIDIA Developer",
+      "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
+      "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
+      "published_at": "2026-12-15T18:00:00Z",
+      "discovered_at": "2026-12-16T11:50:12.466100295Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e1430ad15c8a9c93",
+      "name": "GitHub Engineering",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "published_at": "2026-12-15T16:00:00Z",
+      "discovered_at": "2026-12-16T11:50:12.12399355Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-6dee9d87e9d020e0",
+      "name": "Lobsters",
+      "title": "Go Contributions in the LLM Era",
+      "url": "https://go.dev/blog/llm-era",
+      "published_at": null,
+      "discovered_at": "2026-12-14T20:56:49.28-06:00",
+      "discussion_url": "https://lobste.rs/s/3dxee8/go_contributions_llm_era"
+    },
+    {
+      "id": "source-3c16b35ad8eb0c52",
+      "name": "Vercel Blog",
+      "title": "DeepSeek V4.1 Flash 1214 is now available in Token Pass",
+      "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-is-now-available-in-token-pass",
+      "published_at": "2026-12-15T19:09:00Z",
+      "discovered_at": "2026-12-16T11:50:12.070395504Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-352ed589f222e4a7",
+      "name": "NVIDIA Developer",
+      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "published_at": "2026-12-15T16:00:00Z",
+      "discovered_at": "2026-12-16T11:50:12.466100295Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-b0322f4778df8572",
+      "name": "Hugging Face",
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "published_at": "2026-12-15T15:47:52Z",
+      "discovered_at": "2026-12-16T11:50:11.972735156Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-4e8d7ac29fe69b03",
+      "name": "OpenAI News",
+      "title": "How Meesho lets AI clear low-risk pull requests",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "published_at": "2026-12-15T08:00:00Z",
+      "discovered_at": "2026-12-16T11:50:12.431105261Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-25de6729ade7132f",
+      "name": "Vercel Blog",
+      "title": "Workflow SDK adds concurrency controls",
+      "url": "https://vercel.com/changelog/workflow-sdk-adds-concurrency-controls",
+      "published_at": "2026-12-15T07:00:00Z",
+      "discovered_at": "2026-12-16T11:50:12.070395504Z",
+      "discussion_url": null
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-16/66587d4003dfedd13bdc5bfbdae73600962693c57201f32943db9dc3d14611b6.mp3",
+    "duration_seconds": 213.096,
+    "script_hash": "569759fbb93bf32afebcde6df4c44491fa2aa6d9cc57f3c0df2351a34f1d801b",
+    "cues": [
+      {
+        "segment_id": "radio-1",
+        "text": "Hello",
+        "start_seconds": 0.225,
+        "end_seconds": 0.5625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "everyone,",
+        "start_seconds": 0.5625,
+        "end_seconds": 1.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 1.125,
+        "end_seconds": 1.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "welcome",
+        "start_seconds": 1.25,
+        "end_seconds": 1.65
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 1.65,
+        "end_seconds": 1.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Daywire.",
+        "start_seconds": 1.775,
+        "end_seconds": 2.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Let's",
+        "start_seconds": 2.525,
+        "end_seconds": 2.8
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "make",
+        "start_seconds": 2.8,
+        "end_seconds": 3.0375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sense",
+        "start_seconds": 3.0375,
+        "end_seconds": 3.3625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 3.3625,
+        "end_seconds": 3.4375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 3.4375,
+        "end_seconds": 3.5375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tech",
+        "start_seconds": 3.5375,
+        "end_seconds": 3.8
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "news.",
+        "start_seconds": 3.8,
+        "end_seconds": 4.45
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It's",
+        "start_seconds": 4.45,
+        "end_seconds": 4.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "December",
+        "start_seconds": 4.675,
+        "end_seconds": 5.1875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sixteen,",
+        "start_seconds": 5.1875,
+        "end_seconds": 5.9125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two",
+        "start_seconds": 5.9125,
+        "end_seconds": 6.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "thousand",
+        "start_seconds": 6.15,
+        "end_seconds": 6.5125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 6.5125,
+        "end_seconds": 6.7625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "six.",
+        "start_seconds": 6.7625,
+        "end_seconds": 7.825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "We",
+        "start_seconds": 9,
+        "end_seconds": 9.1
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "begin",
+        "start_seconds": 9.1,
+        "end_seconds": 9.4625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 9.4625,
+        "end_seconds": 9.5875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 9.5875,
+        "end_seconds": 9.725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lead",
+        "start_seconds": 9.725,
+        "end_seconds": 9.950000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 9.950000000000001,
+        "end_seconds": 10.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Hotd0g",
+        "start_seconds": 10.675,
+        "end_seconds": 11.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "reveals",
+        "start_seconds": 11.525,
+        "end_seconds": 11.8625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 11.8625,
+        "end_seconds": 11.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "iOS",
+        "start_seconds": 11.9875,
+        "end_seconds": 12.475000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fifteen",
+        "start_seconds": 12.475000000000001,
+        "end_seconds": 12.9
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 12.9,
+        "end_seconds": 13
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty‑seven",
+        "start_seconds": 13,
+        "end_seconds": 13.65
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sandbox",
+        "start_seconds": 13.65,
+        "end_seconds": 14.1125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "escape",
+        "start_seconds": 14.1125,
+        "end_seconds": 14.4875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "chain.",
+        "start_seconds": 14.4875,
+        "end_seconds": 15.3
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 15.3,
+        "end_seconds": 15.375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "researcher",
+        "start_seconds": 15.375,
+        "end_seconds": 15.8
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "posted",
+        "start_seconds": 15.8,
+        "end_seconds": 16.1375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 16.1375,
+        "end_seconds": 16.2625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "open‑source",
+        "start_seconds": 16.2625,
+        "end_seconds": 16.9
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "repo",
+        "start_seconds": 16.9,
+        "end_seconds": 17.275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 17.275,
+        "end_seconds": 17.425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tricks",
+        "start_seconds": 17.425,
+        "end_seconds": 17.7125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 17.7125,
+        "end_seconds": 17.8375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Siri",
+        "start_seconds": 17.8375,
+        "end_seconds": 18.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "voice‑shortcut",
+        "start_seconds": 18.15,
+        "end_seconds": 18.825000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "service",
+        "start_seconds": 18.825000000000003,
+        "end_seconds": 19.1625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 19.1625,
+        "end_seconds": 19.35
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "handing",
+        "start_seconds": 19.35,
+        "end_seconds": 19.700000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "back",
+        "start_seconds": 19.700000000000003,
+        "end_seconds": 19.9375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 19.9375,
+        "end_seconds": 20.0375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "file‑bookmark",
+        "start_seconds": 20.0375,
+        "end_seconds": 20.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "wrapper",
+        "start_seconds": 20.75,
+        "end_seconds": 21.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "without",
+        "start_seconds": 21.125,
+        "end_seconds": 21.4375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 21.4375,
+        "end_seconds": 21.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "expected",
+        "start_seconds": 21.525,
+        "end_seconds": 22.075000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "allowFileBookmarksAccess",
+        "start_seconds": 22.075000000000003,
+        "end_seconds": 23.3
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "guard.",
+        "start_seconds": 23.3,
+        "end_seconds": 24
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "By",
+        "start_seconds": 24,
+        "end_seconds": 24.1875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "feeding",
+        "start_seconds": 24.1875,
+        "end_seconds": 24.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "crafted",
+        "start_seconds": 24.525,
+        "end_seconds": 24.950000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bookmark",
+        "start_seconds": 24.950000000000003,
+        "end_seconds": 25.375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "data,",
+        "start_seconds": 25.375,
+        "end_seconds": 25.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 25.875,
+        "end_seconds": 25.975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "wrapper",
+        "start_seconds": 25.975,
+        "end_seconds": 26.299999999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 26.299999999999997,
+        "end_seconds": 26.4125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "be",
+        "start_seconds": 26.4125,
+        "end_seconds": 26.5375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pointed",
+        "start_seconds": 26.5375,
+        "end_seconds": 26.950000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "at",
+        "start_seconds": 26.950000000000003,
+        "end_seconds": 27.049999999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "any",
+        "start_seconds": 27.049999999999997,
+        "end_seconds": 27.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "path,",
+        "start_seconds": 27.25,
+        "end_seconds": 27.799999999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "then",
+        "start_seconds": 27.799999999999997,
+        "end_seconds": 28.012500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "swapped",
+        "start_seconds": 28.012500000000003,
+        "end_seconds": 28.35
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 28.35,
+        "end_seconds": 28.4375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 28.4375,
+        "end_seconds": 28.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "PhotosFileProvider",
+        "start_seconds": 28.525,
+        "end_seconds": 29.575000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "which",
+        "start_seconds": 29.575000000000003,
+        "end_seconds": 29.7875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "suffers",
+        "start_seconds": 29.7875,
+        "end_seconds": 30.1875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 30.1875,
+        "end_seconds": 30.2875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "path‑traversal",
+        "start_seconds": 30.2875,
+        "end_seconds": 31.1875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "flaw.",
+        "start_seconds": 31.1875,
+        "end_seconds": 32.2875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "That",
+        "start_seconds": 32.72,
+        "end_seconds": 32.919999999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lets",
+        "start_seconds": 32.919999999999995,
+        "end_seconds": 33.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 33.1575,
+        "end_seconds": 33.245
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "code",
+        "start_seconds": 33.245,
+        "end_seconds": 33.57
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "climb",
+        "start_seconds": 33.57,
+        "end_seconds": 33.8075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "out",
+        "start_seconds": 33.8075,
+        "end_seconds": 33.9325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 33.9325,
+        "end_seconds": 34.0075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "its",
+        "start_seconds": 34.0075,
+        "end_seconds": 34.12
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sandbox",
+        "start_seconds": 34.12,
+        "end_seconds": 34.6825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 34.6825,
+        "end_seconds": 34.857499999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 34.857499999999995,
+        "end_seconds": 34.945
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "private",
+        "start_seconds": 34.945,
+        "end_seconds": 35.294999999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "containers",
+        "start_seconds": 35.294999999999995,
+        "end_seconds": 35.894999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 35.894999999999996,
+        "end_seconds": 36.019999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "media",
+        "start_seconds": 36.019999999999996,
+        "end_seconds": 36.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "directories,",
+        "start_seconds": 36.345,
+        "end_seconds": 37.32
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "granting",
+        "start_seconds": 37.32,
+        "end_seconds": 37.7825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "read",
+        "start_seconds": 37.7825,
+        "end_seconds": 38.169999999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 38.169999999999995,
+        "end_seconds": 38.294999999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "write",
+        "start_seconds": 38.294999999999995,
+        "end_seconds": 38.544999999999995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "access",
+        "start_seconds": 38.544999999999995,
+        "end_seconds": 38.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 38.995,
+        "end_seconds": 39.12
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "other",
+        "start_seconds": 39.12,
+        "end_seconds": 39.394999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "apps.",
+        "start_seconds": 39.394999999999996,
+        "end_seconds": 40.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Until",
+        "start_seconds": 40.22,
+        "end_seconds": 40.519999999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Apple",
+        "start_seconds": 40.519999999999996,
+        "end_seconds": 40.845
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "patches",
+        "start_seconds": 40.845,
+        "end_seconds": 41.25749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 41.25749999999999,
+        "end_seconds": 41.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "missing",
+        "start_seconds": 41.345,
+        "end_seconds": 41.67
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "guard",
+        "start_seconds": 41.67,
+        "end_seconds": 42.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 42.045,
+        "end_seconds": 42.17
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tightens",
+        "start_seconds": 42.17,
+        "end_seconds": 42.5325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 42.5325,
+        "end_seconds": 42.62
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "path",
+        "start_seconds": 42.62,
+        "end_seconds": 42.92
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "handling,",
+        "start_seconds": 42.92,
+        "end_seconds": 43.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "any",
+        "start_seconds": 43.72,
+        "end_seconds": 43.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "app",
+        "start_seconds": 43.995,
+        "end_seconds": 44.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 44.22,
+        "end_seconds": 44.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 44.345,
+        "end_seconds": 44.457499999999996
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "invoke",
+        "start_seconds": 44.457499999999996,
+        "end_seconds": 44.88249999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Siri",
+        "start_seconds": 44.88249999999999,
+        "end_seconds": 45.2325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "shortcuts",
+        "start_seconds": 45.2325,
+        "end_seconds": 45.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "could",
+        "start_seconds": 45.795,
+        "end_seconds": 45.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "reach",
+        "start_seconds": 45.995,
+        "end_seconds": 46.2825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "arbitrary",
+        "start_seconds": 46.2825,
+        "end_seconds": 46.88249999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "files.",
+        "start_seconds": 46.88249999999999,
+        "end_seconds": 48.095
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "Next",
+        "start_seconds": 49.295,
+        "end_seconds": 49.557500000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "on",
+        "start_seconds": 49.557500000000005,
+        "end_seconds": 49.6575
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 49.6575,
+        "end_seconds": 49.745000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "bulletin.",
+        "start_seconds": 49.745000000000005,
+        "end_seconds": 50.445
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "Vercel",
+        "start_seconds": 50.445,
+        "end_seconds": 50.7825
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "Flags",
+        "start_seconds": 50.7825,
+        "end_seconds": 51.245000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "is",
+        "start_seconds": 51.245000000000005,
+        "end_seconds": 51.370000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "now",
+        "start_seconds": 51.370000000000005,
+        "end_seconds": 51.595
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "handling",
+        "start_seconds": 51.595,
+        "end_seconds": 52.045
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "more",
+        "start_seconds": 52.045,
+        "end_seconds": 52.2075
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "than",
+        "start_seconds": 52.2075,
+        "end_seconds": 52.3575
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "twenty‑five",
+        "start_seconds": 52.3575,
+        "end_seconds": 53.0325
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "billion",
+        "start_seconds": 53.0325,
+        "end_seconds": 53.432500000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "feature‑flag",
+        "start_seconds": 53.432500000000005,
+        "end_seconds": 54.0825
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "evaluations",
+        "start_seconds": 54.0825,
+        "end_seconds": 54.82
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "each",
+        "start_seconds": 54.82,
+        "end_seconds": 55.07
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "day,",
+        "start_seconds": 55.07,
+        "end_seconds": 55.57
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "and",
+        "start_seconds": 55.57,
+        "end_seconds": 55.7075
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "each",
+        "start_seconds": 55.7075,
+        "end_seconds": 55.9825
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "check",
+        "start_seconds": 55.9825,
+        "end_seconds": 56.245000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "finishes",
+        "start_seconds": 56.245000000000005,
+        "end_seconds": 56.695
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "in",
+        "start_seconds": 56.695,
+        "end_seconds": 56.845
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "under",
+        "start_seconds": 56.845,
+        "end_seconds": 57.057500000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "a",
+        "start_seconds": 57.057500000000005,
+        "end_seconds": 57.120000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "millisecond.",
+        "start_seconds": 57.120000000000005,
+        "end_seconds": 58.17
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "The",
+        "start_seconds": 58.17,
+        "end_seconds": 58.307500000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "secret?",
+        "start_seconds": 58.307500000000005,
+        "end_seconds": 58.895
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "The",
+        "start_seconds": 58.895,
+        "end_seconds": 59.02
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "SDK",
+        "start_seconds": 59.02,
+        "end_seconds": 59.67
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "reads",
+        "start_seconds": 59.67,
+        "end_seconds": 59.92
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "a",
+        "start_seconds": 59.92,
+        "end_seconds": 60.0325
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "locally",
+        "start_seconds": 60.0325,
+        "end_seconds": 60.4575
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "cached",
+        "start_seconds": 60.4575,
+        "end_seconds": 60.845
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "datafile",
+        "start_seconds": 60.845,
+        "end_seconds": 61.4825
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "instead",
+        "start_seconds": 61.4825,
+        "end_seconds": 61.7825
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "of",
+        "start_seconds": 61.7825,
+        "end_seconds": 61.870000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "pinging",
+        "start_seconds": 61.870000000000005,
+        "end_seconds": 62.182500000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "a",
+        "start_seconds": 62.182500000000005,
+        "end_seconds": 62.245000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "remote",
+        "start_seconds": 62.245000000000005,
+        "end_seconds": 62.6325
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "service",
+        "start_seconds": 62.6325,
+        "end_seconds": 63.095
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "on",
+        "start_seconds": 63.095,
+        "end_seconds": 63.2825
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "every",
+        "start_seconds": 63.2825,
+        "end_seconds": 63.620000000000005
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "request.",
+        "start_seconds": 63.620000000000005,
+        "end_seconds": 64.88250000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "After",
+        "start_seconds": 65.315,
+        "end_seconds": 65.565
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "you",
+        "start_seconds": 65.565,
+        "end_seconds": 65.69
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "edit",
+        "start_seconds": 65.69,
+        "end_seconds": 65.8775
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "a",
+        "start_seconds": 65.8775,
+        "end_seconds": 65.94
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "flag",
+        "start_seconds": 65.94,
+        "end_seconds": 66.2275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "in",
+        "start_seconds": 66.2275,
+        "end_seconds": 66.30250000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 66.30250000000001,
+        "end_seconds": 66.39
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "dashboard,",
+        "start_seconds": 66.39,
+        "end_seconds": 67.065
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 67.065,
+        "end_seconds": 67.165
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "datafile",
+        "start_seconds": 67.165,
+        "end_seconds": 67.67750000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "is",
+        "start_seconds": 67.67750000000001,
+        "end_seconds": 67.8275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "fetched",
+        "start_seconds": 67.8275,
+        "end_seconds": 68.14
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "once",
+        "start_seconds": 68.14,
+        "end_seconds": 68.415
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "during",
+        "start_seconds": 68.415,
+        "end_seconds": 68.6275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 68.6275,
+        "end_seconds": 68.715
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "build",
+        "start_seconds": 68.715,
+        "end_seconds": 68.9775
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "and",
+        "start_seconds": 68.9775,
+        "end_seconds": 69.0775
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "then",
+        "start_seconds": 69.0775,
+        "end_seconds": 69.24000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "streamed",
+        "start_seconds": 69.24000000000001,
+        "end_seconds": 69.565
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "to",
+        "start_seconds": 69.565,
+        "end_seconds": 69.69
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "runtimes,",
+        "start_seconds": 69.69,
+        "end_seconds": 70.61500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "with",
+        "start_seconds": 70.61500000000001,
+        "end_seconds": 70.80250000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "eighty‑six",
+        "start_seconds": 70.80250000000001,
+        "end_seconds": 71.34
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "percent",
+        "start_seconds": 71.34,
+        "end_seconds": 71.67750000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "of",
+        "start_seconds": 71.67750000000001,
+        "end_seconds": 71.79
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "late‑November",
+        "start_seconds": 71.79,
+        "end_seconds": 72.39
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "streams",
+        "start_seconds": 72.39,
+        "end_seconds": 72.815
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "getting",
+        "start_seconds": 72.815,
+        "end_seconds": 73.0275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "a",
+        "start_seconds": 73.0275,
+        "end_seconds": 73.09
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "tiny",
+        "start_seconds": 73.09,
+        "end_seconds": 73.44
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "“primed”",
+        "start_seconds": 73.44,
+        "end_seconds": 73.86500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "confirmation",
+        "start_seconds": 73.86500000000001,
+        "end_seconds": 74.54
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "rather",
+        "start_seconds": 74.54,
+        "end_seconds": 74.8275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "than",
+        "start_seconds": 74.8275,
+        "end_seconds": 74.92750000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 74.92750000000001,
+        "end_seconds": 75.015
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "full",
+        "start_seconds": 75.015,
+        "end_seconds": 75.2525
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "file.",
+        "start_seconds": 75.2525,
+        "end_seconds": 76.1275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "Files",
+        "start_seconds": 76.1275,
+        "end_seconds": 76.49000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "can",
+        "start_seconds": 76.49000000000001,
+        "end_seconds": 76.61500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "grow",
+        "start_seconds": 76.61500000000001,
+        "end_seconds": 76.8275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "to",
+        "start_seconds": 76.8275,
+        "end_seconds": 76.94
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "ten",
+        "start_seconds": 76.94,
+        "end_seconds": 77.19
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "megabytes",
+        "start_seconds": 77.19,
+        "end_seconds": 77.74000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "and",
+        "start_seconds": 77.74000000000001,
+        "end_seconds": 77.86500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "live",
+        "start_seconds": 77.86500000000001,
+        "end_seconds": 78.05250000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "in",
+        "start_seconds": 78.05250000000001,
+        "end_seconds": 78.1275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "S3,",
+        "start_seconds": 78.1275,
+        "end_seconds": 78.94
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "but",
+        "start_seconds": 78.94,
+        "end_seconds": 79.09
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "each",
+        "start_seconds": 79.09,
+        "end_seconds": 79.315
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "app",
+        "start_seconds": 79.315,
+        "end_seconds": 79.54
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "only",
+        "start_seconds": 79.54,
+        "end_seconds": 79.84
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "receives",
+        "start_seconds": 79.84,
+        "end_seconds": 80.2525
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 80.2525,
+        "end_seconds": 80.34
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "rules",
+        "start_seconds": 80.34,
+        "end_seconds": 80.715
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "for",
+        "start_seconds": 80.715,
+        "end_seconds": 80.8275
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "its",
+        "start_seconds": 80.8275,
+        "end_seconds": 80.99000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "own",
+        "start_seconds": 80.99000000000001,
+        "end_seconds": 81.17750000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "environment,",
+        "start_seconds": 81.17750000000001,
+        "end_seconds": 81.915
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "keeping",
+        "start_seconds": 81.915,
+        "end_seconds": 82.24000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "latency",
+        "start_seconds": 82.24000000000001,
+        "end_seconds": 82.7025
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "low",
+        "start_seconds": 82.7025,
+        "end_seconds": 83.04
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "and",
+        "start_seconds": 83.04,
+        "end_seconds": 83.165
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "regional",
+        "start_seconds": 83.165,
+        "end_seconds": 83.59
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "consistency",
+        "start_seconds": 83.59,
+        "end_seconds": 84.265
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "high.",
+        "start_seconds": 84.265,
+        "end_seconds": 85.30250000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "Here’s",
+        "start_seconds": 85.735,
+        "end_seconds": 86.31
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "why",
+        "start_seconds": 86.31,
+        "end_seconds": 86.485
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "that",
+        "start_seconds": 86.485,
+        "end_seconds": 86.71000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "matters:",
+        "start_seconds": 86.71000000000001,
+        "end_seconds": 87.51
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "developers",
+        "start_seconds": 87.51,
+        "end_seconds": 88.08500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "get",
+        "start_seconds": 88.08500000000001,
+        "end_seconds": 88.31
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "sub‑millisecond",
+        "start_seconds": 88.31,
+        "end_seconds": 89.1725
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "flag",
+        "start_seconds": 89.1725,
+        "end_seconds": 89.5475
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "checks",
+        "start_seconds": 89.5475,
+        "end_seconds": 89.885
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "without",
+        "start_seconds": 89.885,
+        "end_seconds": 90.2475
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "added",
+        "start_seconds": 90.2475,
+        "end_seconds": 90.58500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "latency,",
+        "start_seconds": 90.58500000000001,
+        "end_seconds": 91.51
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "as",
+        "start_seconds": 91.51,
+        "end_seconds": 91.66000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "long",
+        "start_seconds": 91.66000000000001,
+        "end_seconds": 91.89750000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "as",
+        "start_seconds": 91.89750000000001,
+        "end_seconds": 92.01
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "they",
+        "start_seconds": 92.01,
+        "end_seconds": 92.16000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "load",
+        "start_seconds": 92.16000000000001,
+        "end_seconds": 92.39750000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 92.39750000000001,
+        "end_seconds": 92.51
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "initial",
+        "start_seconds": 92.51,
+        "end_seconds": 92.91000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "datafile",
+        "start_seconds": 92.91000000000001,
+        "end_seconds": 93.51
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "and",
+        "start_seconds": 93.51,
+        "end_seconds": 93.635
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "support",
+        "start_seconds": 93.635,
+        "end_seconds": 94.08500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "the",
+        "start_seconds": 94.08500000000001,
+        "end_seconds": 94.21000000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "X‑Revision",
+        "start_seconds": 94.21000000000001,
+        "end_seconds": 94.9475
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "primed‑response",
+        "start_seconds": 94.9475,
+        "end_seconds": 95.83500000000001
+      },
+      {
+        "segment_id": "vercel-flags-fast-evaluations-segment",
+        "text": "protocol.",
+        "start_seconds": 95.83500000000001,
+        "end_seconds": 97.08500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Turning",
+        "start_seconds": 98.25999999999999,
+        "end_seconds": 98.585
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 98.585,
+        "end_seconds": 98.6725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "our",
+        "start_seconds": 98.6725,
+        "end_seconds": 98.7975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "next",
+        "start_seconds": 98.7975,
+        "end_seconds": 99.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "story.",
+        "start_seconds": 99.06,
+        "end_seconds": 99.8475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Netflix",
+        "start_seconds": 99.8475,
+        "end_seconds": 100.335
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "just",
+        "start_seconds": 100.335,
+        "end_seconds": 100.57249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "added",
+        "start_seconds": 100.57249999999999,
+        "end_seconds": 100.8475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 100.8475,
+        "end_seconds": 100.91
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "way",
+        "start_seconds": 100.91,
+        "end_seconds": 101.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 101.085,
+        "end_seconds": 101.19749999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "developers",
+        "start_seconds": 101.19749999999999,
+        "end_seconds": 101.735
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 101.735,
+        "end_seconds": 101.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "temporarily",
+        "start_seconds": 101.86,
+        "end_seconds": 102.46
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "turn",
+        "start_seconds": 102.46,
+        "end_seconds": 102.6475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "off",
+        "start_seconds": 102.6475,
+        "end_seconds": 102.82249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 102.82249999999999,
+        "end_seconds": 102.91
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "default",
+        "start_seconds": 102.91,
+        "end_seconds": 103.31
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bubblewrap",
+        "start_seconds": 103.31,
+        "end_seconds": 103.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 103.86,
+        "end_seconds": 104.0225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "seatbelt",
+        "start_seconds": 104.0225,
+        "end_seconds": 104.46
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sandbox",
+        "start_seconds": 104.46,
+        "end_seconds": 105.0225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 105.0225,
+        "end_seconds": 105.16
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "isolates",
+        "start_seconds": 105.16,
+        "end_seconds": 105.7475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "AI",
+        "start_seconds": 105.7475,
+        "end_seconds": 106.11
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "agents.",
+        "start_seconds": 106.11,
+        "end_seconds": 106.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 106.985,
+        "end_seconds": 107.13499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "opt‑out",
+        "start_seconds": 107.13499999999999,
+        "end_seconds": 107.5475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "is",
+        "start_seconds": 107.5475,
+        "end_seconds": 107.685
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "logged",
+        "start_seconds": 107.685,
+        "end_seconds": 108.0225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "with",
+        "start_seconds": 108.0225,
+        "end_seconds": 108.1475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 108.1475,
+        "end_seconds": 108.21
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "reason,",
+        "start_seconds": 108.21,
+        "end_seconds": 108.685
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "so",
+        "start_seconds": 108.685,
+        "end_seconds": 108.7975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 108.7975,
+        "end_seconds": 108.88499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "platform",
+        "start_seconds": 108.88499999999999,
+        "end_seconds": 109.31
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 109.31,
+        "end_seconds": 109.46
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "see",
+        "start_seconds": 109.46,
+        "end_seconds": 109.6475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "when",
+        "start_seconds": 109.6475,
+        "end_seconds": 109.7725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 109.7725,
+        "end_seconds": 109.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sandbox",
+        "start_seconds": 109.86,
+        "end_seconds": 110.38499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "gets",
+        "start_seconds": 110.38499999999999,
+        "end_seconds": 110.5975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "in",
+        "start_seconds": 110.5975,
+        "end_seconds": 110.6725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 110.6725,
+        "end_seconds": 110.75999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "way",
+        "start_seconds": 110.75999999999999,
+        "end_seconds": 111.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 111.06,
+        "end_seconds": 111.1725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "improve",
+        "start_seconds": 111.1725,
+        "end_seconds": 111.5225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "its",
+        "start_seconds": 111.5225,
+        "end_seconds": 111.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "policies.",
+        "start_seconds": 111.66,
+        "end_seconds": 112.61
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "At",
+        "start_seconds": 112.61,
+        "end_seconds": 112.7475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 112.7475,
+        "end_seconds": 112.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "same",
+        "start_seconds": 112.835,
+        "end_seconds": 113.11
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "time,",
+        "start_seconds": 113.11,
+        "end_seconds": 113.50999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "all",
+        "start_seconds": 113.50999999999999,
+        "end_seconds": 113.735
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "agent",
+        "start_seconds": 113.735,
+        "end_seconds": 114.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "activity",
+        "start_seconds": 114.06,
+        "end_seconds": 114.4975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "is",
+        "start_seconds": 114.4975,
+        "end_seconds": 114.61
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "now",
+        "start_seconds": 114.61,
+        "end_seconds": 114.82249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sent",
+        "start_seconds": 114.82249999999999,
+        "end_seconds": 115.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 115.06,
+        "end_seconds": 115.1475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 115.1475,
+        "end_seconds": 115.235
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "central",
+        "start_seconds": 115.235,
+        "end_seconds": 115.63499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "log,",
+        "start_seconds": 115.63499999999999,
+        "end_seconds": 116.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "giving",
+        "start_seconds": 116.085,
+        "end_seconds": 116.36
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "security",
+        "start_seconds": 116.36,
+        "end_seconds": 116.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "teams",
+        "start_seconds": 116.81,
+        "end_seconds": 117.13499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 117.13499999999999,
+        "end_seconds": 117.2475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "real‑time",
+        "start_seconds": 117.2475,
+        "end_seconds": 117.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "view",
+        "start_seconds": 117.86,
+        "end_seconds": 118.185
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 118.185,
+        "end_seconds": 118.2975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 118.2975,
+        "end_seconds": 118.38499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "ability",
+        "start_seconds": 118.38499999999999,
+        "end_seconds": 118.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 118.835,
+        "end_seconds": 118.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "block",
+        "start_seconds": 118.935,
+        "end_seconds": 119.2475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "genuine",
+        "start_seconds": 119.2475,
+        "end_seconds": 119.71
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "threats",
+        "start_seconds": 119.71,
+        "end_seconds": 120.035
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "fast.",
+        "start_seconds": 120.035,
+        "end_seconds": 120.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 120.835,
+        "end_seconds": 120.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "net",
+        "start_seconds": 120.935,
+        "end_seconds": 121.0975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "effect?",
+        "start_seconds": 121.0975,
+        "end_seconds": 122.19749999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Teams",
+        "start_seconds": 122.63,
+        "end_seconds": 123.005
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "keep",
+        "start_seconds": 123.005,
+        "end_seconds": 123.255
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "their",
+        "start_seconds": 123.255,
+        "end_seconds": 123.4675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "agents",
+        "start_seconds": 123.4675,
+        "end_seconds": 123.9175
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "running",
+        "start_seconds": 123.9175,
+        "end_seconds": 124.255
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "locally",
+        "start_seconds": 124.255,
+        "end_seconds": 124.9675
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "while",
+        "start_seconds": 124.9675,
+        "end_seconds": 125.205
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Netflix",
+        "start_seconds": 125.205,
+        "end_seconds": 125.7175
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "gathers",
+        "start_seconds": 125.7175,
+        "end_seconds": 126.155
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 126.155,
+        "end_seconds": 126.255
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "data",
+        "start_seconds": 126.255,
+        "end_seconds": 126.7925
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "it",
+        "start_seconds": 126.7925,
+        "end_seconds": 126.93
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "needs",
+        "start_seconds": 126.93,
+        "end_seconds": 127.205
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 127.205,
+        "end_seconds": 127.3425
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tighten",
+        "start_seconds": 127.3425,
+        "end_seconds": 127.68
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "isolation",
+        "start_seconds": 127.68,
+        "end_seconds": 128.355
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "over",
+        "start_seconds": 128.355,
+        "end_seconds": 128.605
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "time.",
+        "start_seconds": 128.605,
+        "end_seconds": 129.705
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Next",
+        "start_seconds": 130.905,
+        "end_seconds": 131.1675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 131.1675,
+        "end_seconds": 131.2675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 131.2675,
+        "end_seconds": 131.355
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "bulletin.",
+        "start_seconds": 131.355,
+        "end_seconds": 132.055
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Google",
+        "start_seconds": 132.055,
+        "end_seconds": 132.38
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "DeepMind",
+        "start_seconds": 132.38,
+        "end_seconds": 132.855
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "just",
+        "start_seconds": 132.855,
+        "end_seconds": 133.03
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "dropped",
+        "start_seconds": 133.03,
+        "end_seconds": 133.38
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Lyria",
+        "start_seconds": 133.38,
+        "end_seconds": 134.08
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "4,",
+        "start_seconds": 133.38,
+        "end_seconds": 134.155
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 134.155,
+        "end_seconds": 134.255
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "new",
+        "start_seconds": 134.255,
+        "end_seconds": 134.43
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "music",
+        "start_seconds": 134.43,
+        "end_seconds": 134.78
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "model",
+        "start_seconds": 134.78,
+        "end_seconds": 135.0675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "that",
+        "start_seconds": 135.0675,
+        "end_seconds": 135.18
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "lets",
+        "start_seconds": 135.18,
+        "end_seconds": 135.405
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "creators",
+        "start_seconds": 135.405,
+        "end_seconds": 135.8925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "swap",
+        "start_seconds": 135.8925,
+        "end_seconds": 136.23
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "out",
+        "start_seconds": 136.23,
+        "end_seconds": 136.405
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "parts",
+        "start_seconds": 136.405,
+        "end_seconds": 136.6925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "of",
+        "start_seconds": 136.6925,
+        "end_seconds": 136.7675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 136.7675,
+        "end_seconds": 136.83
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "track",
+        "start_seconds": 136.83,
+        "end_seconds": 137.18
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "without",
+        "start_seconds": 137.18,
+        "end_seconds": 137.505
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "re‑making",
+        "start_seconds": 137.505,
+        "end_seconds": 137.9425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 137.9425,
+        "end_seconds": 138.03
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "whole",
+        "start_seconds": 138.03,
+        "end_seconds": 138.2925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "thing.",
+        "start_seconds": 138.2925,
+        "end_seconds": 139.08
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "You",
+        "start_seconds": 139.08,
+        "end_seconds": 139.23
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "upload",
+        "start_seconds": 139.23,
+        "end_seconds": 139.5675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 139.5675,
+        "end_seconds": 139.6425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "song,",
+        "start_seconds": 139.6425,
+        "end_seconds": 140.03
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 140.03,
+        "end_seconds": 140.13
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "model",
+        "start_seconds": 140.13,
+        "end_seconds": 140.48
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "breaks",
+        "start_seconds": 140.48,
+        "end_seconds": 140.7675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "it",
+        "start_seconds": 140.7675,
+        "end_seconds": 140.8425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "into",
+        "start_seconds": 140.8425,
+        "end_seconds": 141.055
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "timestamped",
+        "start_seconds": 141.055,
+        "end_seconds": 141.58
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "sections,",
+        "start_seconds": 141.58,
+        "end_seconds": 142.205
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "tags",
+        "start_seconds": 142.205,
+        "end_seconds": 142.5175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 142.5175,
+        "end_seconds": 142.605
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "instruments,",
+        "start_seconds": 142.605,
+        "end_seconds": 143.205
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "tempo,",
+        "start_seconds": 143.205,
+        "end_seconds": 143.7175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "style",
+        "start_seconds": 143.7175,
+        "end_seconds": 144.0925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 144.0925,
+        "end_seconds": 144.205
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "lyrics,",
+        "start_seconds": 144.205,
+        "end_seconds": 144.705
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "then",
+        "start_seconds": 144.705,
+        "end_seconds": 144.8425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you",
+        "start_seconds": 144.8425,
+        "end_seconds": 144.93
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "can",
+        "start_seconds": 144.93,
+        "end_seconds": 145.055
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "rewrite",
+        "start_seconds": 145.055,
+        "end_seconds": 145.3925
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 145.3925,
+        "end_seconds": 145.455
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "verse",
+        "start_seconds": 145.455,
+        "end_seconds": 145.83
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "or",
+        "start_seconds": 145.83,
+        "end_seconds": 145.9425
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 145.9425,
+        "end_seconds": 146.005
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "drum",
+        "start_seconds": 146.005,
+        "end_seconds": 146.28
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "line",
+        "start_seconds": 146.28,
+        "end_seconds": 146.5175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 146.5175,
+        "end_seconds": 146.6175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "its",
+        "start_seconds": 146.6175,
+        "end_seconds": 146.78
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "own.",
+        "start_seconds": 146.78,
+        "end_seconds": 147.7675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "It's",
+        "start_seconds": 148.17499999999998,
+        "end_seconds": 148.35
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "rolling",
+        "start_seconds": 148.35,
+        "end_seconds": 148.6625
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "out",
+        "start_seconds": 148.6625,
+        "end_seconds": 148.825
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "today",
+        "start_seconds": 148.825,
+        "end_seconds": 149.125
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "in",
+        "start_seconds": 149.125,
+        "end_seconds": 149.275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Google",
+        "start_seconds": 149.275,
+        "end_seconds": 149.61249999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Flow",
+        "start_seconds": 149.61249999999998,
+        "end_seconds": 149.85
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Music,",
+        "start_seconds": 149.85,
+        "end_seconds": 150.475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 150.475,
+        "end_seconds": 150.575
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Gemini",
+        "start_seconds": 150.575,
+        "end_seconds": 151.0375
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "API,",
+        "start_seconds": 151.0375,
+        "end_seconds": 151.8875
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Google",
+        "start_seconds": 151.8875,
+        "end_seconds": 152.23749999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "AI",
+        "start_seconds": 152.23749999999998,
+        "end_seconds": 152.6
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Studio",
+        "start_seconds": 152.6,
+        "end_seconds": 153.1
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 153.1,
+        "end_seconds": 153.2125
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 153.2125,
+        "end_seconds": 153.29999999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Gemini",
+        "start_seconds": 153.29999999999998,
+        "end_seconds": 153.775
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "app,",
+        "start_seconds": 153.775,
+        "end_seconds": 154.25
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "with",
+        "start_seconds": 154.25,
+        "end_seconds": 154.4375
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "vocal",
+        "start_seconds": 154.4375,
+        "end_seconds": 154.79999999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "uploads",
+        "start_seconds": 154.79999999999998,
+        "end_seconds": 155.35
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 155.35,
+        "end_seconds": 155.48749999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "finer‑grained",
+        "start_seconds": 155.48749999999998,
+        "end_seconds": 156.2
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "mixing",
+        "start_seconds": 156.2,
+        "end_seconds": 156.5875
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "still",
+        "start_seconds": 156.5875,
+        "end_seconds": 156.86249999999998
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "in",
+        "start_seconds": 156.86249999999998,
+        "end_seconds": 156.9375
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 156.9375,
+        "end_seconds": 157.025
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "works.",
+        "start_seconds": 157.025,
+        "end_seconds": 158.075
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "For",
+        "start_seconds": 159.25,
+        "end_seconds": 159.3625
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "developers,",
+        "start_seconds": 159.3625,
+        "end_seconds": 160.05
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "that",
+        "start_seconds": 160.05,
+        "end_seconds": 160.26250000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "means",
+        "start_seconds": 160.26250000000002,
+        "end_seconds": 160.5
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you",
+        "start_seconds": 160.5,
+        "end_seconds": 160.6
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "can",
+        "start_seconds": 160.6,
+        "end_seconds": 160.725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "hook",
+        "start_seconds": 160.725,
+        "end_seconds": 160.95000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Lyria",
+        "start_seconds": 160.95000000000002,
+        "end_seconds": 161.63750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "4",
+        "start_seconds": 160.95000000000002,
+        "end_seconds": 161.63750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "into",
+        "start_seconds": 161.63750000000002,
+        "end_seconds": 161.8125
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "your",
+        "start_seconds": 161.8125,
+        "end_seconds": 161.9625
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "AI‑driven",
+        "start_seconds": 161.9625,
+        "end_seconds": 162.70000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "music",
+        "start_seconds": 162.70000000000002,
+        "end_seconds": 163.025
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "tools",
+        "start_seconds": 163.025,
+        "end_seconds": 163.4
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "for",
+        "start_seconds": 163.4,
+        "end_seconds": 163.525
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "precise,",
+        "start_seconds": 163.525,
+        "end_seconds": 164.4375
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "section‑level",
+        "start_seconds": 164.4375,
+        "end_seconds": 165.175
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "edits,",
+        "start_seconds": 165.175,
+        "end_seconds": 165.875
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "but",
+        "start_seconds": 165.875,
+        "end_seconds": 166.01250000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you’ll",
+        "start_seconds": 166.01250000000002,
+        "end_seconds": 166.125
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "need",
+        "start_seconds": 166.125,
+        "end_seconds": 166.32500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "to",
+        "start_seconds": 166.32500000000002,
+        "end_seconds": 166.45000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "work",
+        "start_seconds": 166.45000000000002,
+        "end_seconds": 166.6625
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "around",
+        "start_seconds": 166.6625,
+        "end_seconds": 166.9375
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 166.9375,
+        "end_seconds": 167.025
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "current",
+        "start_seconds": 167.025,
+        "end_seconds": 167.32500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "limits",
+        "start_seconds": 167.32500000000002,
+        "end_seconds": 167.675
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 167.675,
+        "end_seconds": 167.9
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "short‑mix",
+        "start_seconds": 167.9,
+        "end_seconds": 168.475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "tweaks",
+        "start_seconds": 168.475,
+        "end_seconds": 168.9
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 168.9,
+        "end_seconds": 169.025
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "complex",
+        "start_seconds": 169.025,
+        "end_seconds": 169.55
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "time‑signature",
+        "start_seconds": 169.55,
+        "end_seconds": 170.32500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "changes.",
+        "start_seconds": 170.32500000000002,
+        "end_seconds": 171.55
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "And",
+        "start_seconds": 172.7,
+        "end_seconds": 172.8375
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "finally,",
+        "start_seconds": 172.8375,
+        "end_seconds": 173.3125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "our",
+        "start_seconds": 173.3125,
+        "end_seconds": 173.45
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "last",
+        "start_seconds": 173.45,
+        "end_seconds": 173.725
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "story.",
+        "start_seconds": 173.725,
+        "end_seconds": 174.5
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "The",
+        "start_seconds": 174.5,
+        "end_seconds": 174.6
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "Go",
+        "start_seconds": 174.6,
+        "end_seconds": 174.775
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "project",
+        "start_seconds": 174.775,
+        "end_seconds": 175.2
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "just",
+        "start_seconds": 175.2,
+        "end_seconds": 175.3875
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "announced",
+        "start_seconds": 175.3875,
+        "end_seconds": 175.7375
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "a",
+        "start_seconds": 175.7375,
+        "end_seconds": 175.8
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "new",
+        "start_seconds": 175.8,
+        "end_seconds": 175.975
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "policy",
+        "start_seconds": 175.975,
+        "end_seconds": 176.4
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "for",
+        "start_seconds": 176.4,
+        "end_seconds": 176.525
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "any",
+        "start_seconds": 176.525,
+        "end_seconds": 176.725
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "code",
+        "start_seconds": 176.725,
+        "end_seconds": 177.0125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "that",
+        "start_seconds": 177.0125,
+        "end_seconds": 177.125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "uses",
+        "start_seconds": 177.125,
+        "end_seconds": 177.4625
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "large",
+        "start_seconds": 177.4625,
+        "end_seconds": 177.825
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "language",
+        "start_seconds": 177.825,
+        "end_seconds": 178.15
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "models.",
+        "start_seconds": 178.15,
+        "end_seconds": 178.925
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "While",
+        "start_seconds": 178.925,
+        "end_seconds": 179.0625
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "you",
+        "start_seconds": 179.0625,
+        "end_seconds": 179.15
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "can",
+        "start_seconds": 179.15,
+        "end_seconds": 179.275
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "still",
+        "start_seconds": 179.275,
+        "end_seconds": 179.525
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "prototype",
+        "start_seconds": 179.525,
+        "end_seconds": 180.0125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "with",
+        "start_seconds": 180.0125,
+        "end_seconds": 180.175
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "AI,",
+        "start_seconds": 180.175,
+        "end_seconds": 180.725
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "every",
+        "start_seconds": 180.725,
+        "end_seconds": 181.025
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "patch",
+        "start_seconds": 181.025,
+        "end_seconds": 181.325
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "to",
+        "start_seconds": 181.325,
+        "end_seconds": 181.4125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "the",
+        "start_seconds": 181.4125,
+        "end_seconds": 181.5
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "language",
+        "start_seconds": 181.5,
+        "end_seconds": 181.85
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "now",
+        "start_seconds": 181.85,
+        "end_seconds": 182.05
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "needs",
+        "start_seconds": 182.05,
+        "end_seconds": 182.2875
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "a",
+        "start_seconds": 182.2875,
+        "end_seconds": 182.35
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "human",
+        "start_seconds": 182.35,
+        "end_seconds": 182.675
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "reviewer",
+        "start_seconds": 182.675,
+        "end_seconds": 183.1875
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "and",
+        "start_seconds": 183.1875,
+        "end_seconds": 183.3125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "must",
+        "start_seconds": 183.3125,
+        "end_seconds": 183.4875
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "be",
+        "start_seconds": 183.4875,
+        "end_seconds": 183.6125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "signed",
+        "start_seconds": 183.6125,
+        "end_seconds": 183.925
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "by",
+        "start_seconds": 183.925,
+        "end_seconds": 184.0625
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "a",
+        "start_seconds": 184.0625,
+        "end_seconds": 184.125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "real",
+        "start_seconds": 184.125,
+        "end_seconds": 184.375
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "person",
+        "start_seconds": 184.375,
+        "end_seconds": 184.825
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "under",
+        "start_seconds": 184.825,
+        "end_seconds": 185.0125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "the",
+        "start_seconds": 185.0125,
+        "end_seconds": 185.1
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "contributor",
+        "start_seconds": 185.1,
+        "end_seconds": 185.625
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "license",
+        "start_seconds": 185.625,
+        "end_seconds": 186
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "agreement.",
+        "start_seconds": 186,
+        "end_seconds": 186.9
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "In",
+        "start_seconds": 186.9,
+        "end_seconds": 187.025
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "high‑risk",
+        "start_seconds": 187.025,
+        "end_seconds": 187.525
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "areas",
+        "start_seconds": 187.525,
+        "end_seconds": 187.875
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "like",
+        "start_seconds": 187.875,
+        "end_seconds": 188.075
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "security,",
+        "start_seconds": 188.075,
+        "end_seconds": 188.75
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "banking,",
+        "start_seconds": 188.75,
+        "end_seconds": 189.225
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "healthcare",
+        "start_seconds": 189.225,
+        "end_seconds": 189.7125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "and",
+        "start_seconds": 189.7125,
+        "end_seconds": 189.825
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "core",
+        "start_seconds": 189.825,
+        "end_seconds": 190.0375
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "infrastructure,",
+        "start_seconds": 190.0375,
+        "end_seconds": 190.925
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "AI",
+        "start_seconds": 190.925,
+        "end_seconds": 191.3125
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "tools",
+        "start_seconds": 191.3125,
+        "end_seconds": 191.7
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "can’t",
+        "start_seconds": 191.7,
+        "end_seconds": 191.95
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "even",
+        "start_seconds": 191.95,
+        "end_seconds": 192.1875
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "be",
+        "start_seconds": 192.1875,
+        "end_seconds": 192.325
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "listed",
+        "start_seconds": 192.325,
+        "end_seconds": 192.675
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "as",
+        "start_seconds": 192.675,
+        "end_seconds": 192.8375
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "co‑authors.",
+        "start_seconds": 192.8375,
+        "end_seconds": 194.2875
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "Here’s",
+        "start_seconds": 194.745,
+        "end_seconds": 195.22
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "why",
+        "start_seconds": 195.22,
+        "end_seconds": 195.395
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "that",
+        "start_seconds": 195.395,
+        "end_seconds": 195.62
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "matters:",
+        "start_seconds": 195.62,
+        "end_seconds": 196.445
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "it",
+        "start_seconds": 196.445,
+        "end_seconds": 196.54500000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "adds",
+        "start_seconds": 196.54500000000002,
+        "end_seconds": 196.7825
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "a",
+        "start_seconds": 196.7825,
+        "end_seconds": 196.845
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "review",
+        "start_seconds": 196.845,
+        "end_seconds": 197.195
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "step",
+        "start_seconds": 197.195,
+        "end_seconds": 197.495
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "for",
+        "start_seconds": 197.495,
+        "end_seconds": 197.6575
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "every",
+        "start_seconds": 197.6575,
+        "end_seconds": 198.0075
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "AI‑assisted",
+        "start_seconds": 198.0075,
+        "end_seconds": 198.9325
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "change,",
+        "start_seconds": 198.9325,
+        "end_seconds": 199.6825
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "slowing",
+        "start_seconds": 199.6825,
+        "end_seconds": 200.095
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "rapid",
+        "start_seconds": 200.095,
+        "end_seconds": 200.47
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "prototypes",
+        "start_seconds": 200.47,
+        "end_seconds": 201.145
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "but",
+        "start_seconds": 201.145,
+        "end_seconds": 201.29500000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "keeping",
+        "start_seconds": 201.29500000000002,
+        "end_seconds": 201.62
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "Go’s",
+        "start_seconds": 201.62,
+        "end_seconds": 201.845
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "core",
+        "start_seconds": 201.845,
+        "end_seconds": 202.095
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "libraries",
+        "start_seconds": 202.095,
+        "end_seconds": 202.67000000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "rock",
+        "start_seconds": 202.67000000000002,
+        "end_seconds": 202.9575
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "solid.",
+        "start_seconds": 202.9575,
+        "end_seconds": 204.04500000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "And",
+        "start_seconds": 205.22,
+        "end_seconds": 205.3325
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "that's",
+        "start_seconds": 205.3325,
+        "end_seconds": 205.57
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "your",
+        "start_seconds": 205.57,
+        "end_seconds": 205.72
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "Daywire",
+        "start_seconds": 205.72,
+        "end_seconds": 206.17000000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "briefing.",
+        "start_seconds": 206.17000000000002,
+        "end_seconds": 206.945
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "You'll",
+        "start_seconds": 206.945,
+        "end_seconds": 207.12
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "find",
+        "start_seconds": 207.12,
+        "end_seconds": 207.35750000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "the",
+        "start_seconds": 207.35750000000002,
+        "end_seconds": 207.4575
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "full",
+        "start_seconds": 207.4575,
+        "end_seconds": 207.7575
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "stories",
+        "start_seconds": 207.7575,
+        "end_seconds": 208.23250000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "and",
+        "start_seconds": 208.23250000000002,
+        "end_seconds": 208.35750000000002
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "sources",
+        "start_seconds": 208.35750000000002,
+        "end_seconds": 208.845
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "in",
+        "start_seconds": 208.845,
+        "end_seconds": 208.945
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "today's",
+        "start_seconds": 208.945,
+        "end_seconds": 209.32
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "newspaper.",
+        "start_seconds": 209.32,
+        "end_seconds": 210.1575
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "Thanks",
+        "start_seconds": 210.1575,
+        "end_seconds": 210.445
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "for",
+        "start_seconds": 210.445,
+        "end_seconds": 210.57
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "listening.",
+        "start_seconds": 210.57,
+        "end_seconds": 211.12
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "Take",
+        "start_seconds": 211.12,
+        "end_seconds": 211.4075
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "care,",
+        "start_seconds": 211.4075,
+        "end_seconds": 211.77
+      },
+      {
+        "segment_id": "go-llm-policy-update",
+        "text": "everyone.",
+        "start_seconds": 211.77,
+        "end_seconds": 212.945
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
