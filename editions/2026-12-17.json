@@ -1,0 +1,3488 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-17",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-17T06:30:58.607413522Z",
+  "coverage": {
+    "from": "2026-12-16T06:00:00+05:30",
+    "until": "2026-12-17T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-1339d007df05eab4",
+      "source-aaa6c19cded24313",
+      "source-11a94563aec9dbf1"
+    ],
+    "candidate_count": 43,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Gemini Titanium and AI‑Powered Threats Shape Security Landscape",
+    "introduction": "Google’s Gemini Titanium model debuts in the tightly controlled Fairwind Beacon tier, marking a new frontier in partner‑only cyber‑defense capabilities. At the same time, AI‑driven attack platforms like ARTEX are lowering the bar for exploitation, while critical PHP patches are slated for release on 17 December 2026.",
+    "articles": [
+      {
+        "id": "gemini-titanium-fairwind-beacon",
+        "section": "Security",
+        "headline": "Google launches Gemini Titanium for vetted partners",
+        "summary": "Google’s Gemini Titanium model, a frontier‑grade cyber‑defense engine, is now available through the tightly governed Fairwind Beacon tier for approved partners.",
+        "paragraphs": [
+          "Google announced Gemini Titanium on Dec 16, 2026 as its newest cybersecurity‑focused large language model. The model is offered exclusively to partners that pass the Fairwind Beacon tier, a sub‑program of Google’s Fairwind initiative that demands the strongest security controls and additional vetting. Gemini Titanium is positioned as an “all‑around cybersecurity engine” covering vulnerability discovery, exploitation, penetration testing, patching, reverse‑engineering, security‑operations assistance, and AI red‑team support.",
+          "In a Mandiant‑run evaluation, Titanium rebuilt 99.05 % of a standalone program byte‑for‑byte and identified every privilege‑escalation path on a custom nine‑machine, 37‑vulnerability network in under two hours—performance the firm says matches senior red‑team benchmarks. On the WebExploitBench v1.2 and Google’s internal autonomous pentesting benchmark, the model delivered a 14.6‑point uplift over Gemini 4 Neon, marking a clear frontier‑performance gain in black‑box penetration testing.",
+          "The tiered rollout means only organizations that can demonstrate robust security hygiene will gain access, limiting immediate exposure but also setting a high bar for adoption. Partners should prepare for the required vetting process and ensure their environments meet the “strongest security controls” stipulated by the Fairwind Program."
+        ],
+        "implication": "Engineers at vetted firms can now leverage a model that automates high‑fidelity penetration testing and vulnerability analysis, potentially compressing red‑team cycles from days to hours, but only if they meet Fairwind Beacon’s strict security prerequisites.",
+        "source_ids": [
+          "source-ebba7d7b1d91adf3",
+          "source-ec20092f3711ddfa"
+        ]
+      },
+      {
+        "id": "ai-attack-tech-debt-2026",
+        "section": "Security",
+        "headline": "AI‑driven attack platforms exploit lingering tech debt",
+        "summary": "New AI‑powered tools like ARTEX automate vulnerability hunting and credential chaining, letting low‑skill actors breach poorly maintained systems.",
+        "paragraphs": [
+          "The latest wave of AI‑based cyber‑attack services automates the enumeration and exploitation phases by linking together misconfigurations, known vulnerabilities, and exposed credentials. Operators need only connect the service to an LLM account—often a China‑based model with looser usage guardrails—to launch large‑scale intrusions without deep technical expertise. The trade‑off is clear: organizations with outdated infrastructure and hidden security assumptions become prime targets, even if they have never faced sophisticated threats before."
+        ],
+        "implication": "Enterprises should prioritize inventorying legacy assets and tightening credential exposure controls, because the barrier to launch automated attacks has dropped dramatically.",
+        "source_ids": [
+          "source-9f8fa196a1f04f68"
+        ]
+      },
+      {
+        "id": "php-security-release-2026-12-17",
+        "section": "Security",
+        "headline": "PHP team schedules critical security releases for 17 December",
+        "summary": "The PHP security team will publish patches for all supported PHP versions on 17 December 2026, targeting critical flaws that affect non‑default or uncommon configurations.",
+        "paragraphs": [
+          "On Thursday, 17 December 2026, between 14:00 UTC and 14:30 UTC, the PHP project will roll out a set of security updates as part of its regular four‑week release cadence. The announcement, posted on the official PHP site and echoed on Lobsters, notes that the vulnerabilities carry a CRITICAL severity rating but only manifest in installations that use non‑default settings or rare extensions.",
+          "Because the exact CVE identifiers and fixed version numbers will be disclosed alongside the binaries, administrators should monitor the official release page and be ready to apply the patches as soon as they appear. The team urges prompt upgrades to avoid exposure, especially for environments that deviate from the default PHP configuration."
+        ],
+        "implication": "Operators of PHP‑based services should schedule a brief maintenance window on 17 December to apply the forthcoming patches, as the critical issues will not affect standard installations but could compromise custom setups if left unpatched.",
+        "source_ids": [
+          "source-3a3d893f433776c3",
+          "source-c8c26da0c20664a3"
+        ]
+      },
+      {
+        "id": "oidc-token-bindings-beta",
+        "section": "Security",
+        "headline": "Cloudflare Workers adds OIDC token bindings in open beta",
+        "summary": "Cloudflare’s Workers runtime now offers OIDC token bindings that keep both the signed JWT and provider credentials out of a Worker’s memory.",
+        "paragraphs": [
+          "The new oidc_tokens binding returns a raw signed OIDC JWT via getToken() while the signing and token‑exchange happen outside the Worker isolate, preventing leaked tokens from ever reaching untrusted code. Cloudflare recommends using a dedicated gateway Worker with the binding and calling it from other Workers through a Service binding, rather than attaching oidc_tokens to every application Worker."
+        ],
+        "implication": "Developers can isolate short‑lived credentials from sandboxed code, reducing the risk that a leaked token can be abused before expiration.",
+        "source_ids": [
+          "source-5f9ed9728d5f8b83"
+        ]
+      },
+      {
+        "id": "fastify-http2-dos-2026-12-17",
+        "section": "Security",
+        "headline": "Fastify 5.12.10 fixes HTTP/2 stream‑reset denial‑of‑service",
+        "summary": "Fastify versions before 5.12.10 can leak file descriptors and memory when an HTTP/2 client resets a stream, allowing unauthenticated denial‑of‑service attacks.",
+        "paragraphs": [
+          "When Fastify is run with `http2: true`, a client that issues an RST_STREAM while a route is still preparing a stream payload causes Fastify to send the payload to a response that has already closed. Because Node.js never marks the Http2ServerResponse as finished, the payload is never destroyed, leaving open file descriptors and retained buffers. An attacker can repeat the reset on a single connection to exhaust descriptors (EMFILE) or memory, crashing any route that opens files, including those served by @fastify/static. HTTP/1.x traffic is unaffected.",
+          "The vulnerability is fixed in Fastify 5.12.10 and later. Users should upgrade immediately, or alternatively terminate HTTP/2 at a reverse proxy that forwards requests to Fastify over HTTP/1.1, or disable the `http2` option until the upgrade."
+        ],
+        "implication": "Upgrading to Fastify 5.12.10 eliminates the resource‑leak vector, preventing unauthenticated attackers from crashing services that rely on HTTP/2 streaming.",
+        "source_ids": [
+          "source-b185bdae458e05da"
+        ]
+      },
+      {
+        "id": "github-copilot-evals-how-to",
+        "section": "Tools",
+        "headline": "GitHub Copilot adds evals for testing custom skills",
+        "summary": "GitHub’s new Copilot Evals feature lets developers write, run, and review automated checks for their Copilot skills directly from VS Code, the Copilot app, or the CLI.",
+        "paragraphs": [
+          "An eval is a scripted test that runs a skill against defined expectations and compares the output to a reference result. Users create a SKILL.md, write criteria such as “fits in five bullets or fewer,” and then run the eval from the Copilot Evals Canvas or via chat, letting the model suggest fixes and compare performance across different model versions."
+        ],
+        "implication": "Engineers can now validate that Copilot‑generated code meets precise quality gates before committing, reducing trial‑and‑error cycles when building reusable AI‑assisted workflows.",
+        "source_ids": [
+          "source-8b3ae0f2ad6b9568"
+        ]
+      },
+      {
+        "id": "agent-plugins-1-1-hooks",
+        "section": "Tools",
+        "headline": "Agent Plugins 1.1 adds portable hooks for agent workflows",
+        "summary": "Vercel’s Agent Plugins 1.1 introduces a shared hook system that lets plugin authors run checks, supply context, and automate steps across any compatible agent client.",
+        "paragraphs": [
+          "The new hooks.json schema lets a plugin register executable handlers that fire at defined points—such as after a file edit—to run a linter, approve tool calls, or inject additional work before the agent yields control. Because the format is portable, the same plugin can be used by any of the 14 client implementations now supporting Agent Plugins."
+        ],
+        "implication": "Developers can embed organization‑specific quality gates or context providers directly into agents without rewriting them for each client, streamlining consistent tooling across heterogeneous environments.",
+        "source_ids": [
+          "source-18d4f049776febce"
+        ]
+      },
+      {
+        "id": "oci-skill-distribution-nvidia",
+        "section": "AI",
+        "headline": "NVIDIA adds OCI‑based signing to agentic skill packages",
+        "summary": "NVIDIA now ships verified AI plugins such as DOCA and FLARE as versioned OCI artifacts, letting enterprises pull signed skills from the NGC catalog without using public GitHub.",
+        "paragraphs": [
+          "Each skill bundle includes a cryptographic signature, a plugin card, a signed benchmark report, an SBOM, and a VEX statement, and can be retrieved from an internal NGC registry. The OCI format provides a single source of truth for versioned releases, enabling regulated or air‑gapped environments to enforce approval workflows before agents install the artifact."
+        ],
+        "implication": "Teams can enforce strict provenance checks for AI plugins by integrating NGC’s OCI registry into their CI pipelines, reducing the risk of unverified code reaching production agents.",
+        "source_ids": [
+          "source-72803fcbe3840937"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "gemini-titanium-binary-reconstruction",
+        "title": "How Gemini Titanium Reconstructs Executables to Reveal Privilege Escalation Paths",
+        "paragraphs": [
+          "In Mandiant’s isolated evaluation, Gemini Titanium was able to rebuild a standalone program to 99.05 % of its original byte‑for‑byte representation. This high‑fidelity reconstruction allowed the model to analyze the program’s behavior without needing the original source code.",
+          "After reconstructing the binary, Gemini Titanium performed a simulated analysis to enumerate all privilege‑escalation routes on a custom nine‑machine network containing 37 known vulnerabilities. The model identified every escalation path within two hours, matching the performance reported for senior red‑team assessments."
+        ],
+        "example": "Consider a compiled utility that checks a user’s privileges before performing a privileged operation. Gemini Titanium reconstructs the binary’s code, then examines the reconstructed logic to locate where the privilege check occurs and whether it can be bypassed, highlighting the exact point an attacker could exploit.",
+        "takeaway": "By accurately reconstructing binaries and systematically enumerating privilege‑escalation routes, Gemini Titanium can surface hidden attack vectors quickly, reducing the time required for thorough red‑team assessments.",
+        "article_ids": [
+          "gemini-titanium-fairwind-beacon"
+        ],
+        "source_ids": [
+          "source-ebba7d7b1d91adf3",
+          "source-ec20092f3711ddfa"
+        ]
+      },
+      {
+        "id": "ai-attack-automation-tech-debt-2026",
+        "title": "Why AI‑driven attack platforms thrive on legacy misconfigurations",
+        "paragraphs": [
+          "AI‑powered attack services such as ARTEX lower the skill barrier by automatically scanning for low‑level misconfigurations, known vulnerabilities, and exposed credentials, then chaining them together to gain admin access. Because the automation handles the time‑consuming enumeration and exploitation steps, even small, budget‑constrained groups can launch large‑scale intrusions that previously required dedicated expertise.",
+          "The root cause of this success is “tech debt”: organizations that continue to run outdated infrastructure, hide security controls, or rely on legacy assumptions about attacker resources. When those hidden gaps are fed into an AI engine, the platform can rapidly locate and exploit them, turning what was once a low‑probability risk into a high‑probability breach."
+        ],
+        "example": "A fictional midsize firm still runs an unpatched internal web server and stores admin passwords in a shared spreadsheet. An AI attack service connects to a Chinese LLM, feeds the server’s banner, and instantly produces a script that logs in with the leaked credentials and installs a backdoor.",
+        "takeaway": "Legacy systems and hidden credential stores act as cheap, high‑impact footholds for automated AI attacks; regularly inventory, patch, and centralize credential management to shrink the attack surface.",
+        "article_ids": [
+          "ai-attack-tech-debt-2026"
+        ],
+        "source_ids": [
+          "source-9f8fa196a1f04f68"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-binary-fidelity",
+        "lesson_id": "gemini-titanium-binary-reconstruction",
+        "prompt": "What reconstruction accuracy did Gemini Titanium achieve in Mandiant’s isolated evaluation?",
+        "options": [
+          "95.00 % byte‑for‑byte similarity",
+          "99.05 % byte‑for‑byte similarity",
+          "100 % exact replica",
+          "90.12 % similarity"
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that Gemini Titanium rebuilt a standalone program to 99.05 % of its original byte‑for‑byte representation, making option 1 the correct figure."
+      },
+      {
+        "id": "quiz-1-privilege-enumeration-time",
+        "lesson_id": "gemini-titanium-binary-reconstruction",
+        "prompt": "How long did Gemini Titanium take to enumerate all privilege‑escalation routes on the custom nine‑machine network?",
+        "options": [
+          "30 minutes",
+          "Two hours",
+          "Four hours",
+          "One day"
+        ],
+        "answer": 1,
+        "explanation": "The lesson notes that the model identified every escalation path within two hours, so the correct answer is the second option."
+      },
+      {
+        "id": "quiz-1-analysis-advantage",
+        "lesson_id": "gemini-titanium-binary-reconstruction",
+        "prompt": "According to the takeaway, what primary benefit does Gemini Titanium’s binary reconstruction provide for red‑team assessments?",
+        "options": [
+          "It eliminates the need for any vulnerability scanning tools.",
+          "It reduces the time required to surface hidden attack vectors.",
+          "It guarantees zero false positives in privilege‑check detection.",
+          "It automatically patches the identified vulnerabilities."
+        ],
+        "answer": 1,
+        "explanation": "The takeaway emphasizes that accurate reconstruction and systematic enumeration “reduce the time required for thorough red‑team assessments,” making the second option the correct benefit."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "ai-attack-automation-tech-debt-2026",
+        "prompt": "According to the lesson, what primary factor enables small, budget‑constrained groups to launch large‑scale intrusions using AI‑driven attack platforms?",
+        "options": [
+          "The availability of open‑source exploit code",
+          "Automation of enumeration and exploitation of legacy misconfigurations",
+          "Higher bandwidth connections for faster attacks",
+          "Use of zero‑day vulnerabilities discovered by the AI"
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that AI platforms automate the time‑consuming steps of scanning for low‑level misconfigurations and exploiting them, allowing even small groups to conduct large‑scale intrusions. The other options are not mentioned as the primary enabler."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "ai-attack-automation-tech-debt-2026",
+        "prompt": "What does the lesson identify as the root cause that turns low‑probability risks into high‑probability breaches when fed into an AI engine?",
+        "options": [
+          "Frequent software updates",
+          "Tech debt from outdated infrastructure and hidden credential stores",
+          "Strict network segmentation",
+          "Multi‑factor authentication on all accounts"
+        ],
+        "answer": 1,
+        "explanation": "The lesson explicitly calls \"tech debt\"—outdated infrastructure, hidden security controls, and legacy credential stores—as the root cause that, when supplied to an AI engine, raises breach probability. The other options describe protective measures, not the cause."
+      }
+    ],
+    "segments": [
+      {
+        "id": "gemini-titanium-brief",
+        "title": "Google launches Gemini Titanium for vetted partners",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December seventeen, two thousand twenty six.\n\nWe begin with our lead story. Google unveiled Gemini Titanium on Dec sixteen, twenty twenty‑six as a cyber‑defense large language model, but only for partners that clear the Fairwind Beacon tier.\n\nIn Mandiant’s evaluation the model rebuilt a program 99.05 percent of the way, byte‑for‑byte, and traced every privilege‑escalation path across a nine‑machine, thirty‑seven‑vulnerability network in under two hours. That speed could compress red‑team cycles from days to hours, yet only firms that meet the strict security controls will get access.",
+        "article_ids": [
+          "gemini-titanium-fairwind-beacon"
+        ]
+      },
+      {
+        "id": "ai-attack-tech-debt-2026-segment",
+        "title": "AI attack platforms target legacy systems",
+        "text": "Next on the bulletin. AI‑driven attack platforms are now automating the hunt for misconfigurations, known flaws and exposed credentials. The service hooks up to a large language model—often a China‑based model with looser guardrails—and then runs the whole exploit chain with minimal human input. That means even low‑skill actors can breach poorly maintained infrastructure at scale. Here's why that matters: organizations still running legacy assets or keeping hidden security assumptions become low‑hanging fruit, so inventorying old systems and locking down credential exposure is more urgent than ever.",
+        "article_ids": [
+          "ai-attack-tech-debt-2026"
+        ]
+      },
+      {
+        "id": "php-security-release-2026-12-17-segment",
+        "title": "PHP team rolls out critical patches on December seventeenth",
+        "text": "Turning to our next story. The PHP team is set to push critical security updates on Thursday, December seventeenth, between fourteen hundred and fourteen thirty UTC. These patches target flaws that only appear in non‑default settings or rare extensions, so a vanilla PHP install stays untouched. Administrators will get the exact CVE numbers and fixed version numbers alongside the binaries, so you’ll want to watch the official release page and have a short maintenance window ready. Here’s why that matters: apply the updates promptly if you run custom configurations, or you could be left exposed.\n",
+        "article_ids": [
+          "php-security-release-2026-12-17"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Cloudflare Workers adds OIDC token bindings in open beta",
+        "text": "Next on the bulletin. Cloudflare Workers now lets you pull an OIDC token without ever loading the signed JWT or provider keys into your code. The new oidc_tokens binding hands you a raw signed OIDC JWT via getToken, while the signing and token‑exchange happen outside the Worker isolate. That means the short‑lived credentials stay in a dedicated gateway Worker, and you call it from other Workers through a Service binding instead of sprinkling the binding everywhere. Here’s why that matters: you keep sensitive tokens out of untrusted sandbox code, lowering the chance a leak can be abused before it expires.",
+        "article_ids": [
+          "oidc-token-bindings-beta"
+        ]
+      },
+      {
+        "id": "fastify-http2-dos-2026-12-17-segment",
+        "title": "Fastify patches HTTP two denial‑of‑service",
+        "text": "And finally, our last story. Fastify version five point twelve point ten closes a nasty leak in its HTTP two mode. When a client sends an RST_STREAM while Fastify is still building a payload, the server keeps the payload alive, leaving file descriptors and memory hanging. An attacker can repeat that reset on a single connection, eventually hitting the open file limit or exhausting memory and crashing routes that open files. The fix stops the response from staying open, so the leak disappears. Upgrade to version five point twelve point ten or later, or disable HTTP two until you can update, to keep your service from being taken down by an unauthenticated reset.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "fastify-http2-dos-2026-12-17"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized illustration showing a sleek, metallic titanium shield emblazoned with a glowing Gemini constellation, positioned in front of a digital horizon where abstract AI‑generated code streams converge toward a vulnerable server silhouette, highlighting the clash between advanced defense and emerging AI‑powered threats."
+  },
+  "sources": [
+    {
+      "id": "source-3a3d893f433776c3",
+      "name": "PHP Announcements",
+      "title": "Upcoming Critical PHP Security Release",
+      "url": "https://www.php.net/index.php",
+      "published_at": "2026-12-16T18:30:14Z",
+      "discovered_at": "2026-12-17T06:16:29.933537063Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-b185bdae458e05da",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-154395: fastify vulnerable to Denial of Service via stream payloads leaked after an HTTP/2 stream reset",
+      "url": "https://github.com/fastify/fastify/security/advisories/GHSA-7qrp-hgc9-5878",
+      "published_at": "2026-12-16T18:27:58Z",
+      "discovered_at": "2026-12-17T06:16:29.938468307Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-ebba7d7b1d91adf3",
+      "name": "Google AI",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "published_at": "2026-12-16T16:00:00Z",
+      "discovered_at": "2026-12-17T06:16:30.414243563Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-18d4f049776febce",
+      "name": "Vercel Blog",
+      "title": "Agent Plugins 1.1 brings portable hooks to agents",
+      "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+      "published_at": "2026-12-16T21:00:00Z",
+      "discovered_at": "2026-12-17T06:16:29.955559653Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-8b3ae0f2ad6b9568",
+      "name": "GitHub Engineering",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "published_at": "2026-12-16T17:31:44Z",
+      "discovered_at": "2026-12-17T06:16:30.278848012Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-72803fcbe3840937",
+      "name": "NVIDIA Developer",
+      "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+      "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+      "published_at": "2026-12-16T17:00:00Z",
+      "discovered_at": "2026-12-17T06:16:30.867275765Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-ec20092f3711ddfa",
+      "name": "Google DeepMind",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "published_at": "2026-12-16T16:00:35Z",
+      "discovered_at": "2026-12-17T06:16:30.691375381Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-5f9ed9728d5f8b83",
+      "name": "Cloudflare Blog",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "published_at": "2026-12-16T14:00:00Z",
+      "discovered_at": "2026-12-17T06:16:29.359849659Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-9f8fa196a1f04f68",
+      "name": "Hacker News",
+      "title": "AI attack tools are making margin calls on tech debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "published_at": null,
+      "discovered_at": "2026-12-16T03:26:39Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50914441"
+    },
+    {
+      "id": "source-c8c26da0c20664a3",
+      "name": "Lobsters",
+      "title": "Upcoming Critical PHP Security Release",
+      "url": "https://www.php.net/archive/2026.php",
+      "published_at": null,
+      "discovered_at": "2026-12-16T17:51:47.134-06:00",
+      "discussion_url": "https://lobste.rs/s/ir1lv5/upcoming_critical_php_security_release"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-17/9788adeb5bc8e03541bd5e4d3aff4025331951d5f9fcd00c02d1fe8e48c28756.mp3",
+    "duration_seconds": 210.96,
+    "script_hash": "c0efa4096b134bda672f0643bd0bb186de9779965b4e720b0e1049a54c5440bc",
+    "cues": [
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Hello",
+        "start_seconds": 0.2,
+        "end_seconds": 0.5875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "everyone,",
+        "start_seconds": 0.5875,
+        "end_seconds": 1.2
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "and",
+        "start_seconds": 1.2,
+        "end_seconds": 1.3375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "welcome",
+        "start_seconds": 1.3375,
+        "end_seconds": 1.775
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "to",
+        "start_seconds": 1.775,
+        "end_seconds": 1.9
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Daywire.",
+        "start_seconds": 1.9,
+        "end_seconds": 2.775
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Let's",
+        "start_seconds": 2.775,
+        "end_seconds": 3.05
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "make",
+        "start_seconds": 3.05,
+        "end_seconds": 3.2875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "sense",
+        "start_seconds": 3.2875,
+        "end_seconds": 3.6125
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "of",
+        "start_seconds": 3.6125,
+        "end_seconds": 3.6875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "the",
+        "start_seconds": 3.6875,
+        "end_seconds": 3.7875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "tech",
+        "start_seconds": 3.7875,
+        "end_seconds": 4.075
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "news.",
+        "start_seconds": 4.075,
+        "end_seconds": 4.8
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "It's",
+        "start_seconds": 4.8,
+        "end_seconds": 5.05
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "December",
+        "start_seconds": 5.05,
+        "end_seconds": 5.5625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "seventeen,",
+        "start_seconds": 5.5625,
+        "end_seconds": 6.3625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "two",
+        "start_seconds": 6.3625,
+        "end_seconds": 6.6
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "thousand",
+        "start_seconds": 6.6,
+        "end_seconds": 6.9875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "twenty",
+        "start_seconds": 6.9875,
+        "end_seconds": 7.2375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "six.",
+        "start_seconds": 7.2375,
+        "end_seconds": 8.35
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "We",
+        "start_seconds": 9.5,
+        "end_seconds": 9.625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "begin",
+        "start_seconds": 9.625,
+        "end_seconds": 10.075000000000001
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "with",
+        "start_seconds": 10.075000000000001,
+        "end_seconds": 10.2125
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "our",
+        "start_seconds": 10.2125,
+        "end_seconds": 10.4
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "lead",
+        "start_seconds": 10.4,
+        "end_seconds": 10.675
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "story.",
+        "start_seconds": 10.675,
+        "end_seconds": 11.6875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Google",
+        "start_seconds": 11.6875,
+        "end_seconds": 12.075000000000001
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "unveiled",
+        "start_seconds": 12.075000000000001,
+        "end_seconds": 12.637500000000001
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Gemini",
+        "start_seconds": 12.637500000000001,
+        "end_seconds": 13.125
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Titanium",
+        "start_seconds": 13.125,
+        "end_seconds": 13.775
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "on",
+        "start_seconds": 13.775,
+        "end_seconds": 13.975000000000001
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Dec",
+        "start_seconds": 13.975000000000001,
+        "end_seconds": 14.2125
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "sixteen,",
+        "start_seconds": 14.2125,
+        "end_seconds": 15.0625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "twenty",
+        "start_seconds": 15.0625,
+        "end_seconds": 15.375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "twenty‑six",
+        "start_seconds": 15.375,
+        "end_seconds": 16.1125
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "as",
+        "start_seconds": 16.1125,
+        "end_seconds": 16.25
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "a",
+        "start_seconds": 16.25,
+        "end_seconds": 16.3625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "cyber‑defense",
+        "start_seconds": 16.3625,
+        "end_seconds": 17.2875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "large",
+        "start_seconds": 17.2875,
+        "end_seconds": 17.675
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "language",
+        "start_seconds": 17.675,
+        "end_seconds": 18.075000000000003
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "model,",
+        "start_seconds": 18.075000000000003,
+        "end_seconds": 18.775
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "but",
+        "start_seconds": 18.775,
+        "end_seconds": 18.925
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "only",
+        "start_seconds": 18.925,
+        "end_seconds": 19.225
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "for",
+        "start_seconds": 19.225,
+        "end_seconds": 19.387500000000003
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "partners",
+        "start_seconds": 19.387500000000003,
+        "end_seconds": 19.925
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "that",
+        "start_seconds": 19.925,
+        "end_seconds": 20.137500000000003
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "clear",
+        "start_seconds": 20.137500000000003,
+        "end_seconds": 20.475
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "the",
+        "start_seconds": 20.475,
+        "end_seconds": 20.6125
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Fairwind",
+        "start_seconds": 20.6125,
+        "end_seconds": 21.1
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Beacon",
+        "start_seconds": 21.1,
+        "end_seconds": 21.512500000000003
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "tier.",
+        "start_seconds": 21.512500000000003,
+        "end_seconds": 22.700000000000003
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "In",
+        "start_seconds": 23.849999999999998,
+        "end_seconds": 23.95
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "Mandiant’s",
+        "start_seconds": 23.95,
+        "end_seconds": 24.3375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "evaluation",
+        "start_seconds": 24.3375,
+        "end_seconds": 25.049999999999997
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "the",
+        "start_seconds": 25.049999999999997,
+        "end_seconds": 25.15
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "model",
+        "start_seconds": 25.15,
+        "end_seconds": 25.525
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "rebuilt",
+        "start_seconds": 25.525,
+        "end_seconds": 25.912499999999998
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "a",
+        "start_seconds": 25.912499999999998,
+        "end_seconds": 25.974999999999998
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "program",
+        "start_seconds": 25.974999999999998,
+        "end_seconds": 26.4
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "99.05",
+        "start_seconds": 26.4,
+        "end_seconds": 28.5625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "percent",
+        "start_seconds": 26.4,
+        "end_seconds": 28.5625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "of",
+        "start_seconds": 28.5625,
+        "end_seconds": 28.6375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "the",
+        "start_seconds": 28.6375,
+        "end_seconds": 28.724999999999998
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "way,",
+        "start_seconds": 28.724999999999998,
+        "end_seconds": 29.174999999999997
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "byte‑for‑byte,",
+        "start_seconds": 29.174999999999997,
+        "end_seconds": 30.275
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "and",
+        "start_seconds": 30.275,
+        "end_seconds": 30.4
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "traced",
+        "start_seconds": 30.4,
+        "end_seconds": 30.7625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "every",
+        "start_seconds": 30.7625,
+        "end_seconds": 31.075
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "privilege‑escalation",
+        "start_seconds": 31.075,
+        "end_seconds": 32.175
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "path",
+        "start_seconds": 32.175,
+        "end_seconds": 32.525
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "across",
+        "start_seconds": 32.525,
+        "end_seconds": 32.8625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "a",
+        "start_seconds": 32.8625,
+        "end_seconds": 32.9625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "nine‑machine,",
+        "start_seconds": 32.9625,
+        "end_seconds": 34.1125
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "thirty‑seven‑vulnerability",
+        "start_seconds": 34.1125,
+        "end_seconds": 35.675
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "network",
+        "start_seconds": 35.675,
+        "end_seconds": 36.099999999999994
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "in",
+        "start_seconds": 36.099999999999994,
+        "end_seconds": 36.1875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "under",
+        "start_seconds": 36.1875,
+        "end_seconds": 36.4375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "two",
+        "start_seconds": 36.4375,
+        "end_seconds": 36.662499999999994
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "hours.",
+        "start_seconds": 36.662499999999994,
+        "end_seconds": 37.7375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "That",
+        "start_seconds": 37.7375,
+        "end_seconds": 38.025
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "speed",
+        "start_seconds": 38.025,
+        "end_seconds": 38.4
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "could",
+        "start_seconds": 38.4,
+        "end_seconds": 38.525
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "compress",
+        "start_seconds": 38.525,
+        "end_seconds": 38.9625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "red‑team",
+        "start_seconds": 38.9625,
+        "end_seconds": 39.55
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "cycles",
+        "start_seconds": 39.55,
+        "end_seconds": 39.974999999999994
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "from",
+        "start_seconds": 39.974999999999994,
+        "end_seconds": 40.175
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "days",
+        "start_seconds": 40.175,
+        "end_seconds": 40.55
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "to",
+        "start_seconds": 40.55,
+        "end_seconds": 40.6875
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "hours,",
+        "start_seconds": 40.6875,
+        "end_seconds": 41.5
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "yet",
+        "start_seconds": 41.5,
+        "end_seconds": 41.65
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "only",
+        "start_seconds": 41.65,
+        "end_seconds": 41.9625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "firms",
+        "start_seconds": 41.9625,
+        "end_seconds": 42.4
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "that",
+        "start_seconds": 42.4,
+        "end_seconds": 42.55
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "meet",
+        "start_seconds": 42.55,
+        "end_seconds": 42.7375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "the",
+        "start_seconds": 42.7375,
+        "end_seconds": 42.8375
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "strict",
+        "start_seconds": 42.8375,
+        "end_seconds": 43.175
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "security",
+        "start_seconds": 43.175,
+        "end_seconds": 43.65
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "controls",
+        "start_seconds": 43.65,
+        "end_seconds": 44.15
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "will",
+        "start_seconds": 44.15,
+        "end_seconds": 44.275
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "get",
+        "start_seconds": 44.275,
+        "end_seconds": 44.4625
+      },
+      {
+        "segment_id": "gemini-titanium-brief",
+        "text": "access.",
+        "start_seconds": 44.4625,
+        "end_seconds": 45.775
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "Next",
+        "start_seconds": 46.925000000000004,
+        "end_seconds": 47.1875
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "on",
+        "start_seconds": 47.1875,
+        "end_seconds": 47.2875
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "the",
+        "start_seconds": 47.2875,
+        "end_seconds": 47.375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "bulletin.",
+        "start_seconds": 47.375,
+        "end_seconds": 48.3375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "AI‑driven",
+        "start_seconds": 48.3375,
+        "end_seconds": 49.0375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "attack",
+        "start_seconds": 49.0375,
+        "end_seconds": 49.35
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "platforms",
+        "start_seconds": 49.35,
+        "end_seconds": 50.025
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "are",
+        "start_seconds": 50.025,
+        "end_seconds": 50.125
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "now",
+        "start_seconds": 50.125,
+        "end_seconds": 50.3375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "automating",
+        "start_seconds": 50.3375,
+        "end_seconds": 50.8875
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "the",
+        "start_seconds": 50.8875,
+        "end_seconds": 50.975
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "hunt",
+        "start_seconds": 50.975,
+        "end_seconds": 51.225
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "for",
+        "start_seconds": 51.225,
+        "end_seconds": 51.35
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "misconfigurations,",
+        "start_seconds": 51.35,
+        "end_seconds": 52.7625
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "known",
+        "start_seconds": 52.7625,
+        "end_seconds": 53.0875
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "flaws",
+        "start_seconds": 53.0875,
+        "end_seconds": 53.575
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "and",
+        "start_seconds": 53.575,
+        "end_seconds": 53.6875
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "exposed",
+        "start_seconds": 53.6875,
+        "end_seconds": 54.25
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "credentials.",
+        "start_seconds": 54.25,
+        "end_seconds": 55.425
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "The",
+        "start_seconds": 55.425,
+        "end_seconds": 55.525000000000006
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "service",
+        "start_seconds": 55.525000000000006,
+        "end_seconds": 55.900000000000006
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "hooks",
+        "start_seconds": 55.900000000000006,
+        "end_seconds": 56.1375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "up",
+        "start_seconds": 56.1375,
+        "end_seconds": 56.325
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "to",
+        "start_seconds": 56.325,
+        "end_seconds": 56.45
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "a",
+        "start_seconds": 56.45,
+        "end_seconds": 56.55
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "large",
+        "start_seconds": 56.55,
+        "end_seconds": 56.925
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "language",
+        "start_seconds": 56.925,
+        "end_seconds": 57.3
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "model—often",
+        "start_seconds": 57.3,
+        "end_seconds": 58.1375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "a",
+        "start_seconds": 58.1375,
+        "end_seconds": 58.2375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "China‑based",
+        "start_seconds": 58.2375,
+        "end_seconds": 58.925
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "model",
+        "start_seconds": 58.925,
+        "end_seconds": 59.275000000000006
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "with",
+        "start_seconds": 59.275000000000006,
+        "end_seconds": 59.45
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "looser",
+        "start_seconds": 59.45,
+        "end_seconds": 59.775000000000006
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "guardrails—and",
+        "start_seconds": 59.775000000000006,
+        "end_seconds": 60.837500000000006
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "then",
+        "start_seconds": 60.837500000000006,
+        "end_seconds": 61.025000000000006
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "runs",
+        "start_seconds": 61.025000000000006,
+        "end_seconds": 61.325
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "the",
+        "start_seconds": 61.325,
+        "end_seconds": 61.425
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "whole",
+        "start_seconds": 61.425,
+        "end_seconds": 61.7
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "exploit",
+        "start_seconds": 61.7,
+        "end_seconds": 62.212500000000006
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "chain",
+        "start_seconds": 62.212500000000006,
+        "end_seconds": 62.6
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "with",
+        "start_seconds": 62.6,
+        "end_seconds": 62.7875
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "minimal",
+        "start_seconds": 62.7875,
+        "end_seconds": 63.175
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "human",
+        "start_seconds": 63.175,
+        "end_seconds": 63.55
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "input.",
+        "start_seconds": 63.55,
+        "end_seconds": 64.4375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "That",
+        "start_seconds": 64.4375,
+        "end_seconds": 64.6625
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "means",
+        "start_seconds": 64.6625,
+        "end_seconds": 64.9375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "even",
+        "start_seconds": 64.9375,
+        "end_seconds": 65.25
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "low‑skill",
+        "start_seconds": 65.25,
+        "end_seconds": 65.8
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "actors",
+        "start_seconds": 65.8,
+        "end_seconds": 66.275
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "can",
+        "start_seconds": 66.275,
+        "end_seconds": 66.425
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "breach",
+        "start_seconds": 66.425,
+        "end_seconds": 66.7125
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "poorly",
+        "start_seconds": 66.7125,
+        "end_seconds": 67.1
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "maintained",
+        "start_seconds": 67.1,
+        "end_seconds": 67.675
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "infrastructure",
+        "start_seconds": 67.675,
+        "end_seconds": 68.375
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "at",
+        "start_seconds": 68.375,
+        "end_seconds": 68.5
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "scale.",
+        "start_seconds": 68.5,
+        "end_seconds": 69.6625
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "Here's",
+        "start_seconds": 70.095,
+        "end_seconds": 70.39500000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "why",
+        "start_seconds": 70.39500000000001,
+        "end_seconds": 70.595
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "that",
+        "start_seconds": 70.595,
+        "end_seconds": 70.82000000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "matters:",
+        "start_seconds": 70.82000000000001,
+        "end_seconds": 71.72
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "organizations",
+        "start_seconds": 71.72,
+        "end_seconds": 72.6075
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "still",
+        "start_seconds": 72.6075,
+        "end_seconds": 72.89500000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "running",
+        "start_seconds": 72.89500000000001,
+        "end_seconds": 73.22
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "legacy",
+        "start_seconds": 73.22,
+        "end_seconds": 73.6825
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "assets",
+        "start_seconds": 73.6825,
+        "end_seconds": 74.2825
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "or",
+        "start_seconds": 74.2825,
+        "end_seconds": 74.44500000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "keeping",
+        "start_seconds": 74.44500000000001,
+        "end_seconds": 74.845
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "hidden",
+        "start_seconds": 74.845,
+        "end_seconds": 75.17
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "security",
+        "start_seconds": 75.17,
+        "end_seconds": 75.72
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "assumptions",
+        "start_seconds": 75.72,
+        "end_seconds": 76.39500000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "become",
+        "start_seconds": 76.39500000000001,
+        "end_seconds": 76.7825
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "low‑hanging",
+        "start_seconds": 76.7825,
+        "end_seconds": 77.52000000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "fruit,",
+        "start_seconds": 77.52000000000001,
+        "end_seconds": 78.2325
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "so",
+        "start_seconds": 78.2325,
+        "end_seconds": 78.45750000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "inventorying",
+        "start_seconds": 78.45750000000001,
+        "end_seconds": 79.22
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "old",
+        "start_seconds": 79.22,
+        "end_seconds": 79.50750000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "systems",
+        "start_seconds": 79.50750000000001,
+        "end_seconds": 80.07000000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "and",
+        "start_seconds": 80.07000000000001,
+        "end_seconds": 80.19500000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "locking",
+        "start_seconds": 80.19500000000001,
+        "end_seconds": 80.595
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "down",
+        "start_seconds": 80.595,
+        "end_seconds": 80.92
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "credential",
+        "start_seconds": 80.92,
+        "end_seconds": 81.42
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "exposure",
+        "start_seconds": 81.42,
+        "end_seconds": 82.1075
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "is",
+        "start_seconds": 82.1075,
+        "end_seconds": 82.2825
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "more",
+        "start_seconds": 82.2825,
+        "end_seconds": 82.52000000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "urgent",
+        "start_seconds": 82.52000000000001,
+        "end_seconds": 82.94500000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "than",
+        "start_seconds": 82.94500000000001,
+        "end_seconds": 83.13250000000001
+      },
+      {
+        "segment_id": "ai-attack-tech-debt-2026-segment",
+        "text": "ever.",
+        "start_seconds": 83.13250000000001,
+        "end_seconds": 84.32000000000001
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "Turning",
+        "start_seconds": 85.47,
+        "end_seconds": 85.82
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "to",
+        "start_seconds": 85.82,
+        "end_seconds": 85.9575
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "our",
+        "start_seconds": 85.9575,
+        "end_seconds": 86.095
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "next",
+        "start_seconds": 86.095,
+        "end_seconds": 86.36999999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "story.",
+        "start_seconds": 86.36999999999999,
+        "end_seconds": 87.345
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "The",
+        "start_seconds": 87.345,
+        "end_seconds": 87.445
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "PHP",
+        "start_seconds": 87.445,
+        "end_seconds": 88.1075
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "team",
+        "start_seconds": 88.1075,
+        "end_seconds": 88.445
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "is",
+        "start_seconds": 88.445,
+        "end_seconds": 88.57
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "set",
+        "start_seconds": 88.57,
+        "end_seconds": 88.795
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "to",
+        "start_seconds": 88.795,
+        "end_seconds": 88.895
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "push",
+        "start_seconds": 88.895,
+        "end_seconds": 89.1325
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "critical",
+        "start_seconds": 89.1325,
+        "end_seconds": 89.57
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "security",
+        "start_seconds": 89.57,
+        "end_seconds": 90.095
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "updates",
+        "start_seconds": 90.095,
+        "end_seconds": 90.55749999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "on",
+        "start_seconds": 90.55749999999999,
+        "end_seconds": 90.7575
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "Thursday,",
+        "start_seconds": 90.7575,
+        "end_seconds": 91.42
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "December",
+        "start_seconds": 91.42,
+        "end_seconds": 91.895
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "seventeenth,",
+        "start_seconds": 91.895,
+        "end_seconds": 92.795
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "between",
+        "start_seconds": 92.795,
+        "end_seconds": 93.1575
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "fourteen",
+        "start_seconds": 93.1575,
+        "end_seconds": 93.61999999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "hundred",
+        "start_seconds": 93.61999999999999,
+        "end_seconds": 94.045
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "and",
+        "start_seconds": 94.045,
+        "end_seconds": 94.18249999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "fourteen",
+        "start_seconds": 94.18249999999999,
+        "end_seconds": 94.7325
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "thirty",
+        "start_seconds": 94.7325,
+        "end_seconds": 95.07
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "UTC.",
+        "start_seconds": 95.07,
+        "end_seconds": 96.3575
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "These",
+        "start_seconds": 96.3575,
+        "end_seconds": 96.645
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "patches",
+        "start_seconds": 96.645,
+        "end_seconds": 97.07
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "target",
+        "start_seconds": 97.07,
+        "end_seconds": 97.47
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "flaws",
+        "start_seconds": 97.47,
+        "end_seconds": 97.895
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "that",
+        "start_seconds": 97.895,
+        "end_seconds": 98.02
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "only",
+        "start_seconds": 98.02,
+        "end_seconds": 98.32
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "appear",
+        "start_seconds": 98.32,
+        "end_seconds": 98.695
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "in",
+        "start_seconds": 98.695,
+        "end_seconds": 98.8575
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "non‑default",
+        "start_seconds": 98.8575,
+        "end_seconds": 99.6575
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "settings",
+        "start_seconds": 99.6575,
+        "end_seconds": 100.145
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "or",
+        "start_seconds": 100.145,
+        "end_seconds": 100.295
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "rare",
+        "start_seconds": 100.295,
+        "end_seconds": 100.52
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "extensions,",
+        "start_seconds": 100.52,
+        "end_seconds": 101.57
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "so",
+        "start_seconds": 101.57,
+        "end_seconds": 101.6825
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "a",
+        "start_seconds": 101.6825,
+        "end_seconds": 101.745
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "vanilla",
+        "start_seconds": 101.745,
+        "end_seconds": 102.1575
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "PHP",
+        "start_seconds": 102.1575,
+        "end_seconds": 102.945
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "install",
+        "start_seconds": 102.945,
+        "end_seconds": 103.48249999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "stays",
+        "start_seconds": 103.48249999999999,
+        "end_seconds": 103.91999999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "untouched.",
+        "start_seconds": 103.91999999999999,
+        "end_seconds": 105.2825
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "Administrators",
+        "start_seconds": 105.69,
+        "end_seconds": 106.46499999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "will",
+        "start_seconds": 106.46499999999999,
+        "end_seconds": 106.615
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "get",
+        "start_seconds": 106.615,
+        "end_seconds": 106.78999999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 106.78999999999999,
+        "end_seconds": 106.94
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "exact",
+        "start_seconds": 106.94,
+        "end_seconds": 107.49
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "CVE",
+        "start_seconds": 107.49,
+        "end_seconds": 108.08999999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "numbers",
+        "start_seconds": 108.08999999999999,
+        "end_seconds": 108.565
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "and",
+        "start_seconds": 108.565,
+        "end_seconds": 108.71499999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "fixed",
+        "start_seconds": 108.71499999999999,
+        "end_seconds": 109.065
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "version",
+        "start_seconds": 109.065,
+        "end_seconds": 109.44
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "numbers",
+        "start_seconds": 109.44,
+        "end_seconds": 109.865
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "alongside",
+        "start_seconds": 109.865,
+        "end_seconds": 110.4275
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 110.4275,
+        "end_seconds": 110.515
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "binaries,",
+        "start_seconds": 110.515,
+        "end_seconds": 111.49
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "so",
+        "start_seconds": 111.49,
+        "end_seconds": 111.615
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "you’ll",
+        "start_seconds": 111.615,
+        "end_seconds": 111.765
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "want",
+        "start_seconds": 111.765,
+        "end_seconds": 111.9275
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "to",
+        "start_seconds": 111.9275,
+        "end_seconds": 112.015
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "watch",
+        "start_seconds": 112.015,
+        "end_seconds": 112.315
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 112.315,
+        "end_seconds": 112.46499999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "official",
+        "start_seconds": 112.46499999999999,
+        "end_seconds": 112.91499999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "release",
+        "start_seconds": 112.91499999999999,
+        "end_seconds": 113.315
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "page",
+        "start_seconds": 113.315,
+        "end_seconds": 113.74
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "and",
+        "start_seconds": 113.74,
+        "end_seconds": 113.865
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "have",
+        "start_seconds": 113.865,
+        "end_seconds": 114.02749999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "a",
+        "start_seconds": 114.02749999999999,
+        "end_seconds": 114.14
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "short",
+        "start_seconds": 114.14,
+        "end_seconds": 114.46499999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "maintenance",
+        "start_seconds": 114.46499999999999,
+        "end_seconds": 115.0025
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "window",
+        "start_seconds": 115.0025,
+        "end_seconds": 115.365
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "ready.",
+        "start_seconds": 115.365,
+        "end_seconds": 116.2525
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "Here’s",
+        "start_seconds": 116.2525,
+        "end_seconds": 117.065
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "why",
+        "start_seconds": 117.065,
+        "end_seconds": 117.24
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "that",
+        "start_seconds": 117.24,
+        "end_seconds": 117.46499999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "matters:",
+        "start_seconds": 117.46499999999999,
+        "end_seconds": 118.3275
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "apply",
+        "start_seconds": 118.3275,
+        "end_seconds": 118.65249999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 118.65249999999999,
+        "end_seconds": 118.78999999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "updates",
+        "start_seconds": 118.78999999999999,
+        "end_seconds": 119.3025
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "promptly",
+        "start_seconds": 119.3025,
+        "end_seconds": 119.815
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "if",
+        "start_seconds": 119.815,
+        "end_seconds": 119.94
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "you",
+        "start_seconds": 119.94,
+        "end_seconds": 120.065
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "run",
+        "start_seconds": 120.065,
+        "end_seconds": 120.3275
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "custom",
+        "start_seconds": 120.3275,
+        "end_seconds": 120.74
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "configurations,",
+        "start_seconds": 120.74,
+        "end_seconds": 121.78999999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "or",
+        "start_seconds": 121.78999999999999,
+        "end_seconds": 121.965
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "you",
+        "start_seconds": 121.965,
+        "end_seconds": 122.115
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "could",
+        "start_seconds": 122.115,
+        "end_seconds": 122.22749999999999
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "be",
+        "start_seconds": 122.22749999999999,
+        "end_seconds": 122.365
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "left",
+        "start_seconds": 122.365,
+        "end_seconds": 122.615
+      },
+      {
+        "segment_id": "php-security-release-2026-12-17-segment",
+        "text": "exposed.",
+        "start_seconds": 122.615,
+        "end_seconds": 124.065
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Next",
+        "start_seconds": 125.215,
+        "end_seconds": 125.4525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 125.4525,
+        "end_seconds": 125.5525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 125.5525,
+        "end_seconds": 125.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bulletin.",
+        "start_seconds": 125.64,
+        "end_seconds": 126.5275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Cloudflare",
+        "start_seconds": 126.5275,
+        "end_seconds": 126.99
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Workers",
+        "start_seconds": 126.99,
+        "end_seconds": 127.34
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "now",
+        "start_seconds": 127.34,
+        "end_seconds": 127.54
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lets",
+        "start_seconds": 127.54,
+        "end_seconds": 127.7025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 127.7025,
+        "end_seconds": 127.79
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pull",
+        "start_seconds": 127.79,
+        "end_seconds": 127.9775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 127.9775,
+        "end_seconds": 128.1025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "OIDC",
+        "start_seconds": 128.1025,
+        "end_seconds": 128.79
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "token",
+        "start_seconds": 128.79,
+        "end_seconds": 129.14
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "without",
+        "start_seconds": 129.14,
+        "end_seconds": 129.465
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ever",
+        "start_seconds": 129.465,
+        "end_seconds": 129.69
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "loading",
+        "start_seconds": 129.69,
+        "end_seconds": 129.9525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 129.9525,
+        "end_seconds": 130.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "signed",
+        "start_seconds": 130.04,
+        "end_seconds": 130.34
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "JWT",
+        "start_seconds": 130.34,
+        "end_seconds": 131.0775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 131.0775,
+        "end_seconds": 131.215
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "provider",
+        "start_seconds": 131.215,
+        "end_seconds": 131.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keys",
+        "start_seconds": 131.64,
+        "end_seconds": 131.9025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 131.9025,
+        "end_seconds": 132.0775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "your",
+        "start_seconds": 132.0775,
+        "end_seconds": 132.19
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "code.",
+        "start_seconds": 132.19,
+        "end_seconds": 132.99
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 132.99,
+        "end_seconds": 133.09
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "new",
+        "start_seconds": 133.09,
+        "end_seconds": 133.265
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "oidc_tokens",
+        "start_seconds": 133.265,
+        "end_seconds": 133.865
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "binding",
+        "start_seconds": 133.865,
+        "end_seconds": 134.215
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hands",
+        "start_seconds": 134.215,
+        "end_seconds": 134.4525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 134.4525,
+        "end_seconds": 134.5275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 134.5275,
+        "end_seconds": 134.59
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "raw",
+        "start_seconds": 134.59,
+        "end_seconds": 134.815
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "signed",
+        "start_seconds": 134.815,
+        "end_seconds": 135.1275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "OIDC",
+        "start_seconds": 135.1275,
+        "end_seconds": 135.84
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "JWT",
+        "start_seconds": 135.84,
+        "end_seconds": 136.465
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "via",
+        "start_seconds": 136.465,
+        "end_seconds": 136.665
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "getToken,",
+        "start_seconds": 136.665,
+        "end_seconds": 137.565
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "while",
+        "start_seconds": 137.565,
+        "end_seconds": 137.7025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 137.7025,
+        "end_seconds": 137.8025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "signing",
+        "start_seconds": 137.8025,
+        "end_seconds": 138.1525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 138.1525,
+        "end_seconds": 138.265
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "token‑exchange",
+        "start_seconds": 138.265,
+        "end_seconds": 139.115
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "happen",
+        "start_seconds": 139.115,
+        "end_seconds": 139.4025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "outside",
+        "start_seconds": 139.4025,
+        "end_seconds": 139.7775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 139.7775,
+        "end_seconds": 139.865
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Worker",
+        "start_seconds": 139.865,
+        "end_seconds": 140.165
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "isolate.",
+        "start_seconds": 140.165,
+        "end_seconds": 141.115
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "That",
+        "start_seconds": 141.115,
+        "end_seconds": 141.3025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "means",
+        "start_seconds": 141.3025,
+        "end_seconds": 141.5275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 141.5275,
+        "end_seconds": 141.6275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "short‑lived",
+        "start_seconds": 141.6275,
+        "end_seconds": 142.165
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "credentials",
+        "start_seconds": 142.165,
+        "end_seconds": 142.69
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stay",
+        "start_seconds": 142.69,
+        "end_seconds": 142.9775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 142.9775,
+        "end_seconds": 143.0525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 143.0525,
+        "end_seconds": 143.115
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dedicated",
+        "start_seconds": 143.115,
+        "end_seconds": 143.69
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "gateway",
+        "start_seconds": 143.69,
+        "end_seconds": 144.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Worker,",
+        "start_seconds": 144.04,
+        "end_seconds": 144.79
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 144.79,
+        "end_seconds": 144.9025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 144.9025,
+        "end_seconds": 144.99
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "call",
+        "start_seconds": 144.99,
+        "end_seconds": 145.2025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "it",
+        "start_seconds": 145.2025,
+        "end_seconds": 145.2775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 145.2775,
+        "end_seconds": 145.415
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "other",
+        "start_seconds": 145.415,
+        "end_seconds": 145.64
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Workers",
+        "start_seconds": 145.64,
+        "end_seconds": 146.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "through",
+        "start_seconds": 146.04,
+        "end_seconds": 146.2275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 146.2275,
+        "end_seconds": 146.3275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Service",
+        "start_seconds": 146.3275,
+        "end_seconds": 146.74
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "binding",
+        "start_seconds": 146.74,
+        "end_seconds": 147.29
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "instead",
+        "start_seconds": 147.29,
+        "end_seconds": 147.6275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 147.6275,
+        "end_seconds": 147.715
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sprinkling",
+        "start_seconds": 147.715,
+        "end_seconds": 148.2275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 148.2275,
+        "end_seconds": 148.315
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "binding",
+        "start_seconds": 148.315,
+        "end_seconds": 148.74
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "everywhere.",
+        "start_seconds": 148.74,
+        "end_seconds": 149.9525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 150.385,
+        "end_seconds": 151.01
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 151.01,
+        "end_seconds": 151.185
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 151.185,
+        "end_seconds": 151.435
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 151.435,
+        "end_seconds": 152.285
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 152.285,
+        "end_seconds": 152.435
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keep",
+        "start_seconds": 152.435,
+        "end_seconds": 152.6975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sensitive",
+        "start_seconds": 152.6975,
+        "end_seconds": 153.26
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tokens",
+        "start_seconds": 153.26,
+        "end_seconds": 153.71
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "out",
+        "start_seconds": 153.71,
+        "end_seconds": 153.8975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 153.8975,
+        "end_seconds": 154.035
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "untrusted",
+        "start_seconds": 154.035,
+        "end_seconds": 154.7225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sandbox",
+        "start_seconds": 154.7225,
+        "end_seconds": 155.335
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "code,",
+        "start_seconds": 155.335,
+        "end_seconds": 155.9975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lowering",
+        "start_seconds": 155.9975,
+        "end_seconds": 156.42249999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 156.42249999999999,
+        "end_seconds": 156.5225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "chance",
+        "start_seconds": 156.5225,
+        "end_seconds": 156.91
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 156.91,
+        "end_seconds": 157.0225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "leak",
+        "start_seconds": 157.0225,
+        "end_seconds": 157.285
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 157.285,
+        "end_seconds": 157.435
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "be",
+        "start_seconds": 157.435,
+        "end_seconds": 157.585
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "abused",
+        "start_seconds": 157.585,
+        "end_seconds": 158.16
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "before",
+        "start_seconds": 158.16,
+        "end_seconds": 158.4975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "it",
+        "start_seconds": 158.4975,
+        "end_seconds": 158.585
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "expires.",
+        "start_seconds": 158.585,
+        "end_seconds": 160.035
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "And",
+        "start_seconds": 161.16000000000003,
+        "end_seconds": 161.28500000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "finally,",
+        "start_seconds": 161.28500000000003,
+        "end_seconds": 161.7475
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "our",
+        "start_seconds": 161.7475,
+        "end_seconds": 161.88500000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "last",
+        "start_seconds": 161.88500000000002,
+        "end_seconds": 162.1725
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "story.",
+        "start_seconds": 162.1725,
+        "end_seconds": 163.0475
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "Fastify",
+        "start_seconds": 163.0475,
+        "end_seconds": 163.56
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "version",
+        "start_seconds": 163.56,
+        "end_seconds": 163.9225
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "five",
+        "start_seconds": 163.9225,
+        "end_seconds": 164.21
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "point",
+        "start_seconds": 164.21,
+        "end_seconds": 164.4225
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "twelve",
+        "start_seconds": 164.4225,
+        "end_seconds": 164.685
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "point",
+        "start_seconds": 164.685,
+        "end_seconds": 164.96
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "ten",
+        "start_seconds": 164.96,
+        "end_seconds": 165.2975
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "closes",
+        "start_seconds": 165.2975,
+        "end_seconds": 165.6475
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "a",
+        "start_seconds": 165.6475,
+        "end_seconds": 165.71
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "nasty",
+        "start_seconds": 165.71,
+        "end_seconds": 166.11
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "leak",
+        "start_seconds": 166.11,
+        "end_seconds": 166.2975
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "in",
+        "start_seconds": 166.2975,
+        "end_seconds": 166.3725
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "its",
+        "start_seconds": 166.3725,
+        "end_seconds": 166.485
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "HTTP",
+        "start_seconds": 166.485,
+        "end_seconds": 167.2725
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "two",
+        "start_seconds": 167.2725,
+        "end_seconds": 167.485
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "mode.",
+        "start_seconds": 167.485,
+        "end_seconds": 168.31
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "When",
+        "start_seconds": 168.31,
+        "end_seconds": 168.44750000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "a",
+        "start_seconds": 168.44750000000002,
+        "end_seconds": 168.51000000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "client",
+        "start_seconds": 168.51000000000002,
+        "end_seconds": 168.86
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "sends",
+        "start_seconds": 168.86,
+        "end_seconds": 169.07250000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "an",
+        "start_seconds": 169.07250000000002,
+        "end_seconds": 169.16000000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "RST_STREAM",
+        "start_seconds": 169.16000000000003,
+        "end_seconds": 169.8725
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "while",
+        "start_seconds": 169.8725,
+        "end_seconds": 170.06
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "Fastify",
+        "start_seconds": 170.06,
+        "end_seconds": 170.63500000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "is",
+        "start_seconds": 170.63500000000002,
+        "end_seconds": 170.72250000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "still",
+        "start_seconds": 170.72250000000003,
+        "end_seconds": 170.96
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "building",
+        "start_seconds": 170.96,
+        "end_seconds": 171.2725
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "a",
+        "start_seconds": 171.2725,
+        "end_seconds": 171.335
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "payload,",
+        "start_seconds": 171.335,
+        "end_seconds": 172.13500000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 172.13500000000002,
+        "end_seconds": 172.2725
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "server",
+        "start_seconds": 172.2725,
+        "end_seconds": 172.61
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "keeps",
+        "start_seconds": 172.61,
+        "end_seconds": 172.8725
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 172.8725,
+        "end_seconds": 172.96
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "payload",
+        "start_seconds": 172.96,
+        "end_seconds": 173.38500000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "alive,",
+        "start_seconds": 173.38500000000002,
+        "end_seconds": 174.13500000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "leaving",
+        "start_seconds": 174.13500000000002,
+        "end_seconds": 174.47250000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "file",
+        "start_seconds": 174.47250000000003,
+        "end_seconds": 174.78500000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "descriptors",
+        "start_seconds": 174.78500000000003,
+        "end_seconds": 175.435
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "and",
+        "start_seconds": 175.435,
+        "end_seconds": 175.56
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "memory",
+        "start_seconds": 175.56,
+        "end_seconds": 175.935
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "hanging.",
+        "start_seconds": 175.935,
+        "end_seconds": 176.86
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "An",
+        "start_seconds": 176.86,
+        "end_seconds": 176.96
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "attacker",
+        "start_seconds": 176.96,
+        "end_seconds": 177.435
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "can",
+        "start_seconds": 177.435,
+        "end_seconds": 177.56
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "repeat",
+        "start_seconds": 177.56,
+        "end_seconds": 177.91000000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "that",
+        "start_seconds": 177.91000000000003,
+        "end_seconds": 178.085
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "reset",
+        "start_seconds": 178.085,
+        "end_seconds": 178.44750000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "on",
+        "start_seconds": 178.44750000000002,
+        "end_seconds": 178.5475
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "a",
+        "start_seconds": 178.5475,
+        "end_seconds": 178.6225
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "single",
+        "start_seconds": 178.6225,
+        "end_seconds": 178.91000000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "connection,",
+        "start_seconds": 178.91000000000003,
+        "end_seconds": 179.78500000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "eventually",
+        "start_seconds": 179.78500000000003,
+        "end_seconds": 180.31
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "hitting",
+        "start_seconds": 180.31,
+        "end_seconds": 180.57250000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 180.57250000000002,
+        "end_seconds": 180.685
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "open",
+        "start_seconds": 180.685,
+        "end_seconds": 181.0225
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "file",
+        "start_seconds": 181.0225,
+        "end_seconds": 181.335
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "limit",
+        "start_seconds": 181.335,
+        "end_seconds": 181.69750000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "or",
+        "start_seconds": 181.69750000000002,
+        "end_seconds": 181.835
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "exhausting",
+        "start_seconds": 181.835,
+        "end_seconds": 182.38500000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "memory",
+        "start_seconds": 182.38500000000002,
+        "end_seconds": 182.835
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "and",
+        "start_seconds": 182.835,
+        "end_seconds": 182.96
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "crashing",
+        "start_seconds": 182.96,
+        "end_seconds": 183.41000000000003
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "routes",
+        "start_seconds": 183.41000000000003,
+        "end_seconds": 183.71
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "that",
+        "start_seconds": 183.71,
+        "end_seconds": 183.86
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "open",
+        "start_seconds": 183.86,
+        "end_seconds": 184.19750000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "files.",
+        "start_seconds": 184.19750000000002,
+        "end_seconds": 185.3975
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "The",
+        "start_seconds": 185.80499999999998,
+        "end_seconds": 185.9175
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "fix",
+        "start_seconds": 185.9175,
+        "end_seconds": 186.17999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "stops",
+        "start_seconds": 186.17999999999998,
+        "end_seconds": 186.53
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 186.53,
+        "end_seconds": 186.63
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "response",
+        "start_seconds": 186.63,
+        "end_seconds": 187.17999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "from",
+        "start_seconds": 187.17999999999998,
+        "end_seconds": 187.38
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "staying",
+        "start_seconds": 187.38,
+        "end_seconds": 187.78
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "open,",
+        "start_seconds": 187.78,
+        "end_seconds": 188.355
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "so",
+        "start_seconds": 188.355,
+        "end_seconds": 188.53
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 188.53,
+        "end_seconds": 188.655
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "leak",
+        "start_seconds": 188.655,
+        "end_seconds": 188.905
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "disappears.",
+        "start_seconds": 188.905,
+        "end_seconds": 190.2175
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "Upgrade",
+        "start_seconds": 190.2175,
+        "end_seconds": 190.67999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "to",
+        "start_seconds": 190.67999999999998,
+        "end_seconds": 190.80499999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "version",
+        "start_seconds": 190.80499999999998,
+        "end_seconds": 191.24249999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "five",
+        "start_seconds": 191.24249999999998,
+        "end_seconds": 191.605
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "point",
+        "start_seconds": 191.605,
+        "end_seconds": 191.88
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "twelve",
+        "start_seconds": 191.88,
+        "end_seconds": 192.20499999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "point",
+        "start_seconds": 192.20499999999998,
+        "end_seconds": 192.49249999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "ten",
+        "start_seconds": 192.49249999999998,
+        "end_seconds": 192.9175
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "or",
+        "start_seconds": 192.9175,
+        "end_seconds": 193.07999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "later,",
+        "start_seconds": 193.07999999999998,
+        "end_seconds": 193.655
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "or",
+        "start_seconds": 193.655,
+        "end_seconds": 193.78
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "disable",
+        "start_seconds": 193.78,
+        "end_seconds": 194.2925
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "HTTP",
+        "start_seconds": 194.2925,
+        "end_seconds": 195.255
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "two",
+        "start_seconds": 195.255,
+        "end_seconds": 195.67999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "until",
+        "start_seconds": 195.67999999999998,
+        "end_seconds": 195.92999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "you",
+        "start_seconds": 195.92999999999998,
+        "end_seconds": 196.03
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "can",
+        "start_seconds": 196.03,
+        "end_seconds": 196.155
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "update,",
+        "start_seconds": 196.155,
+        "end_seconds": 196.855
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "to",
+        "start_seconds": 196.855,
+        "end_seconds": 196.95499999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "keep",
+        "start_seconds": 196.95499999999998,
+        "end_seconds": 197.14249999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "your",
+        "start_seconds": 197.14249999999998,
+        "end_seconds": 197.2925
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "service",
+        "start_seconds": 197.2925,
+        "end_seconds": 197.70499999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "from",
+        "start_seconds": 197.70499999999998,
+        "end_seconds": 197.88
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "being",
+        "start_seconds": 197.88,
+        "end_seconds": 198.155
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "taken",
+        "start_seconds": 198.155,
+        "end_seconds": 198.505
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "down",
+        "start_seconds": 198.505,
+        "end_seconds": 198.82999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "by",
+        "start_seconds": 198.82999999999998,
+        "end_seconds": 199.005
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "an",
+        "start_seconds": 199.005,
+        "end_seconds": 199.14249999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "unauthenticated",
+        "start_seconds": 199.14249999999998,
+        "end_seconds": 200.07999999999998
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "reset.",
+        "start_seconds": 200.07999999999998,
+        "end_seconds": 201.355
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "And",
+        "start_seconds": 202.48000000000002,
+        "end_seconds": 202.5925
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "that's",
+        "start_seconds": 202.5925,
+        "end_seconds": 202.83
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "your",
+        "start_seconds": 202.83,
+        "end_seconds": 202.98000000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "Daywire",
+        "start_seconds": 202.98000000000002,
+        "end_seconds": 203.43
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "briefing.",
+        "start_seconds": 203.43,
+        "end_seconds": 204.305
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "You'll",
+        "start_seconds": 204.305,
+        "end_seconds": 204.48000000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "find",
+        "start_seconds": 204.48000000000002,
+        "end_seconds": 204.7425
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "the",
+        "start_seconds": 204.7425,
+        "end_seconds": 204.8425
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "full",
+        "start_seconds": 204.8425,
+        "end_seconds": 205.1425
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "stories",
+        "start_seconds": 205.1425,
+        "end_seconds": 205.68
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "and",
+        "start_seconds": 205.68,
+        "end_seconds": 205.8175
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "sources",
+        "start_seconds": 205.8175,
+        "end_seconds": 206.33
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "in",
+        "start_seconds": 206.33,
+        "end_seconds": 206.455
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "today's",
+        "start_seconds": 206.455,
+        "end_seconds": 206.85500000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "newspaper.",
+        "start_seconds": 206.85500000000002,
+        "end_seconds": 207.7675
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "Thanks",
+        "start_seconds": 207.7675,
+        "end_seconds": 208.055
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "for",
+        "start_seconds": 208.055,
+        "end_seconds": 208.18
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "listening.",
+        "start_seconds": 208.18,
+        "end_seconds": 208.7675
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "Take",
+        "start_seconds": 208.7675,
+        "end_seconds": 209.0925
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "care,",
+        "start_seconds": 209.0925,
+        "end_seconds": 209.48000000000002
+      },
+      {
+        "segment_id": "fastify-http2-dos-2026-12-17-segment",
+        "text": "everyone.",
+        "start_seconds": 209.48000000000002,
+        "end_seconds": 210.805
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
