@@ -1,0 +1,3844 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-18",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-18T05:56:14.738564572Z",
+  "coverage": {
+    "from": "2026-12-17T06:00:00+05:30",
+    "until": "2026-12-18T06:00:00+05:30",
+    "status": "complete",
+    "unavailable_sources": [],
+    "candidate_count": 47,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Critical fixes and core scheduling upgrades reshape the stack",
+    "introduction": "Node.js 26.15.1 patches a remote‑code‑execution flaw in JSON.parse, while Kubernetes 1.38 introduces beta Workload‑Aware Scheduling, unifying advanced job placement features. Together they highlight a shift toward hardening foundational platforms and improving resource efficiency at scale.",
+    "articles": [
+      {
+        "id": "nodejs-26-15-1-json-parse-fix",
+        "section": "Security",
+        "headline": "Node.js 26.15.1 patches critical JSON.parse memory corruption",
+        "summary": "Node.js 26.15.1 resolves CVE‑2026‑143945, a remote‑code‑execution flaw in JSON.parse that affected all 26.x releases up to 26.15.0.",
+        "paragraphs": [
+          "The OpenJS Security Advisory (source-de4835637fec836b) confirms that Node.js 26.15.1 incorporates an upstream V8 fix for a memory‑corruption bug in JSON.parse. The vulnerability, tracked as CVE‑2026‑143945, allowed an unauthenticated attacker to trigger arbitrary code execution by sending deeply nested, malformed JSON to any server running a vulnerable 26.x version. The advisory notes that Node.js 24 and 22 are unaffected because they bundle older V8 releases without the flawed code.",
+          "Affected releases include all 26.x builds up to 26.15.0 and early 27‑alpha builds (up to 27.0.0‑alpha.0.3.0). The patch is delivered in 26.15.1 and 27.0.0‑alpha.0.4.0. No other mitigation is provided; upgrading is the sole remediation. Commercial support for post‑maintenance LTS versions remains available via the OpenJS Ecosystem Sustainability Program, but the security fix itself is part of the standard release.",
+          "For developers maintaining production services on the 26.x line, the immediate action is to upgrade to 26.15.1 (or later) and verify that the deployment pipeline pulls the corrected binaries. This eliminates the remote‑code‑execution vector without requiring code changes."
+        ],
+        "implication": "Upgrading to Node.js 26.15.1 removes the only known exploit path for CVE‑2026‑143945, securing any service that parses external JSON with the vulnerable runtime.",
+        "source_ids": [
+          "source-de4835637fec836b"
+        ]
+      },
+      {
+        "id": "mistral-5-nano-flash-preview",
+        "section": "AI",
+        "headline": "Mistral AI previews 5 Nano and 5 Flash open models",
+        "summary": "Mistral AI released preview versions of its ultra‑efficient 5 Nano and 5 Flash models, offering higher coding‑task performance at lower token costs for paid Mistral Vibe users.",
+        "paragraphs": [
+          "The two models, built with NVIDIA and the Nemotron Coalition, are positioned as the best open‑weight models per weight, with 5 Flash outperforming Mistral Large 4 by 45 percentage points on a real‑world PR‑based coding benchmark and beating DeepSeek and Kimi. Pricing starts at $0.21 per input M for Flash and $0.105 for Nano, with lower cached‑input rates; both are available as previews for trial, deployment, and customization today."
+        ],
+        "implication": "Engineers can experiment with higher‑accuracy, lower‑cost open models for code‑base navigation and feature shipping, but must treat the releases as previews and expect further improvements before production use.",
+        "source_ids": [
+          "source-d2c5683a0005f254"
+        ]
+      },
+      {
+        "id": "opencode-rune-migration-2026-12-18",
+        "section": "Tools",
+        "headline": "OpenCode Desktop drops Electron for Rune runtime",
+        "summary": "OpenCode’s desktop client now runs on the Rust‑based Rune runtime, using verified binary deltas for updates and expanding image generation limits.",
+        "paragraphs": [
+          "The beta desktop channel is retired; the standard OpenCode and OpenCode Dev builds now embed the Web UI on Rune instead of Electron/SolidJS. Updates are delivered as verified binary deltas, avoiding full re‑downloads, and Linux AppImages and tar.zst installs can patch in place. New limits let generate_image accept up to 16 reference images (previously 8) with selectable 1K‑4K resolutions, and all returned images are retained. GUI plugins must switch imports to @opencode/plugin/gui‑experimental/*, though server and TUI entry points remain compatible."
+        ],
+        "implication": "Developers will see faster desktop updates and need to adjust any custom Electron‑based plugins to the new Psychoscript import path, while benefiting from higher‑capacity image generation.",
+        "source_ids": [
+          "source-a510a3146ad2bf78"
+        ]
+      },
+      {
+        "id": "macos-securityd-keychain-master-key-leak",
+        "section": "Security",
+        "headline": "macOS securityd exposes System keychain master key to local processes",
+        "summary": "A bug in macOS securityd lets any local process retrieve the System keychain’s master key, enabling offline decryption of all keychain items.",
+        "paragraphs": [
+          "The vulnerability, present from macOS 15.7.4 through the beta macOS 27.3 beta 2 (26C5047e), stems from the legacy CSSM API where securityd’s CSSM_DeriveKey call ignores the credential argument. An attacker can call the MIG routine ucsp_server_extractMasterKey, which forwards the request without authorization, causing securityd to automatically unlock the master key from /var/db/SystemKey. Proof‑of‑concept tools (poc1 and poc2) demonstrate extraction of the master key and decryption of Wi‑Fi passwords and private keys without further interaction with securityd.",
+          "Apple fixed the issue in the final release of macOS 27.3, as noted in the security release notes on 2026‑12‑14."
+        ],
+        "implication": "Local users on affected macOS versions can now read any System keychain entry, so administrators should upgrade to macOS 27.3 immediately to restore proper credential checks.",
+        "source_ids": [
+          "source-0064c0b349cd0ee0"
+        ]
+      },
+      {
+        "id": "article-1",
+        "section": "Security",
+        "headline": "1Password autofill menu leaks data on unlocked vaults",
+        "summary": "A test shows 1Password’s browser extension exposed names, emails and partial card numbers to any visited page while the vault was unlocked.",
+        "paragraphs": [
+          "The leak occurs via the inline autofill menu, which draws its entries inside a closed shadow root; although the page’s JavaScript cannot directly inspect that shadow DOM, it can still trigger the menu and read the revealed values. Version 8.12.48.25 stopped the card‑digit exposure, and 8.12.50.20 fixed name leakage, but email addresses continue to leak by default unless users disable the “Show emails and usernames in autofill suggestions” setting."
+        ],
+        "implication": "To stop email harvesting, users must upgrade to at least 8.12.50.20 and turn off the email‑suggestion option in Settings → Autofill \u0026 save → Suggestions.",
+        "source_ids": [
+          "source-293e9cf8213772ef"
+        ]
+      },
+      {
+        "id": "google-gcp-gemini-suspension-2026",
+        "section": "Security",
+        "headline": "Google suspends entire GCP project over alleged Gemini terms breach",
+        "summary": "A developer’s GCP project was halted after Google flagged its use of the Gemini AI platform as a possible violation of service‑specific terms.",
+        "paragraphs": [
+          "The project’s suspension triggered a rapid response: after the author posted the incident on Hacker News, a Google representative lifted the block within two hours. The notice cited section 17 of the Cloud Service Specific Terms, which forbids using Google’s AI services to build competing models or reverse‑engineer them. No specific offending activity was disclosed, and the shutdown affected all resources—including Secret Manager, Firebase Auth, and billing data—forcing the team to rebuild critical components manually."
+        ],
+        "implication": "Developers should audit any Gemini‑related workloads for compliance with section 17 before scaling, as even indirect or exploratory use can trigger full‑project suspension.",
+        "source_ids": [
+          "source-095028da83b4b782"
+        ]
+      },
+      {
+        "id": "workload-aware-scheduling-beta-2026-12-18",
+        "section": "Engineering",
+        "headline": "Kubernetes v1.38 ships beta Workload‑Aware Scheduling core",
+        "summary": "Kubernetes v1.38 graduates topology‑aware scheduling, CompositePodGroup API, gang scheduling and workload‑aware preemption to beta, exposing a unified WAS core for jobs and deployments.",
+        "paragraphs": [
+          "All feature gates for the Workload‑Aware Scheduling (WAS) stack are disabled by default, and the scheduling.k8s.io/v1beta1 API group remains off until explicitly enabled. The Job integration is beta‑ready, while Deployment support arrives in alpha, and the scheduler now reports PodGroupError on the PodGroup object, fixing a race that could revert status flags."
+        ],
+        "implication": "Clusters that enable the WAS feature gates can experiment with coordinated placement of distributed workloads, but must opt‑in and handle the beta‑level stability and limited Deployment support.",
+        "source_ids": [
+          "source-01f05b5c69055d9e"
+        ]
+      },
+      {
+        "id": "copilot-fusion-model-preview",
+        "section": "AI",
+        "headline": "GitHub Copilot Fusion adds public preview for local model routing",
+        "summary": "GitHub announced that Copilot Fusion can now route Standard‑effort requests to on‑premise models, expanding the service beyond cloud‑only providers.",
+        "paragraphs": [
+          "At GitHub Copilot Day on December 15, 2026 the team revealed that Copilot Fusion – the system that selects a model or mix of models for each coding task – is entering public preview with experimental support for local models. Administrators can enable the feature in the Copilot app under Settings ▶ Experimental, and the CLI can be configured to send Standard‑effort prompts to MAI Code 1.1 Flash on Windows or to Qwen 3.8 Flash Next via Ollama.",
+          "The preview respects the organization’s plan limits: only models included in the plan appear in the picker, and enterprise admins may disable specific models without affecting other Copilot features. If a disabled model is required for the Max effort level, that option simply vanishes from the UI."
+        ],
+        "implication": "Teams can now experiment with self‑hosted LLMs for routine coding assistance, reducing reliance on external providers while staying within existing Copilot licensing constraints.",
+        "source_ids": [
+          "source-ef9e4bc38abeaba4"
+        ]
+      },
+      {
+        "id": "quickjs-snapshot-runtime",
+        "section": "Tools",
+        "headline": "Vercel Workflow SDK adds optional QuickJS snapshot runtime",
+        "summary": "Vercel’s Workflow SDK can now run with QuickJS, removing the default 25,000‑event cap and keeping resume times constant for long‑running agents and chat workflows.",
+        "paragraphs": [
+          "Starting with workflow 5.2.3, developers may opt into the QuickJS runtime by setting the WORKFLOW_VM=quickjs environment variable at deployment. QuickJS snapshots the execution state when a run suspends and restores it on the next resume, so only events logged since the last snapshot need replaying. This eliminates the quadratic slowdown that occurs on the default node:vm runtime as the event log grows, effectively lifting the 25,000‑event limit for runs that accumulate events without a natural end.",
+          "Per‑run selection is available from workflow 5.9.0 onward by passing runtime:'quickjs' to start(). Existing runs retain their original runtime. QuickJS does omit a few globals and can be slower for short runs, but most workflow code works unchanged. See the QuickJS runtime documentation for details."
+        ],
+        "implication": "Long‑lived Vercel workflows can now scale to unlimited event counts without performance degradation, provided they adopt QuickJS and meet the version prerequisites.",
+        "source_ids": [
+          "source-40de347a1f183841"
+        ]
+      },
+      {
+        "id": "nvidia-cccl-mixed-precision",
+        "section": "Tools",
+        "headline": "NVIDIA adds header‑only mixed‑precision types to CCCL",
+        "summary": "CUDA Core Compute Libraries now ship float‑float, double‑double, and integer‑based FP64 emulation as header‑only types for host and device code.",
+        "paragraphs": [
+          "The new CCCL types live in the cuda:: namespace and require only the compile‑time flag ‑DCCCL_ENABLE_FPTOOL. They let developers replace native float or double with higher‑precision composites or with an integer‑based FP64 emulator that runs on integer units, offering a 26 % performance boost in a Black‑Scholes benchmark while keeping math functions in native double.",
+          "Because the types are header‑only, no separate library build is needed, but users must validate numerical accuracy with representative inputs before adopting them in performance‑critical paths."
+        ],
+        "implication": "Engineers can gain speed on FP64‑heavy kernels by switching to the integer‑based emulator where double units are saturated, provided they verify that the reduced special‑value handling meets their correctness requirements.",
+        "source_ids": [
+          "source-b3cf887e888918dd"
+        ]
+      },
+      {
+        "id": "threaded-animations-safari-27-3",
+        "section": "Engineering",
+        "headline": "Safari 27.3 adds Threaded Animations for smoother, battery‑friendly UI",
+        "summary": "WebKit’s new Threaded Animations system in Safari 27.3 off‑loads CSS and Web Animations work to a background thread, keeping animations smooth even when the main thread is busy.",
+        "paragraphs": [
+          "The feature, first piloted on scroll‑driven animations in Safari 26.4, now applies to all accelerated animations. By bypassing style‑resolution and layout on each frame, the system can run at the display’s native refresh rate—120 Hz on ProMotion screens and 90 Hz on visionOS—while using less power. No code changes are required, but only animations that meet WebKit’s acceleration criteria will benefit."
+        ],
+        "implication": "Developers can expect noticeably smoother scroll‑driven and time‑based animations on supported Apple devices without any refactoring, though legacy animations that fall outside the acceleration criteria will continue to run on the main thread.",
+        "source_ids": [
+          "source-9cce302dc8cde864"
+        ]
+      },
+      {
+        "id": "mojo-1-3-enums-unions",
+        "section": "Engineering",
+        "headline": "Mojo 1.3 adds enums, unions and guard statements",
+        "summary": "Mojo 1.3.0 introduces enum and union type declarations, guard statements, and typed exception handlers, expanding the language’s compile‑time safety features.",
+        "paragraphs": [
+          "The release lets developers declare an enum whose value is one of a fixed set of named cases and a union whose cases can each carry data, both usable with pattern‑matching via match and case. Guard statements provide early exits when a Boolean or pattern fails, keeping the main code path less indented. Additionally, try blocks can now specify multiple typed handlers, and the compiler reports unhandled error types at compile time."
+        ],
+        "implication": "Codebases can now model richer domain concepts and enforce error handling at compile time, reducing runtime crashes and simplifying control flow.",
+        "source_ids": [
+          "source-7f313bc976df277f"
+        ]
+      }
+    ],
+    "lessons": [],
+    "quiz": [],
+    "segments": [
+      {
+        "id": "nodejs-26-15-1-json-parse-fix-segment",
+        "title": "Node.js 26.15.1 fixes critical JSON.parse flaw",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December eighteen, two thousand twenty six.\n\nWe begin with our lead story. Node jay ess version twenty six point fifteen point one patches a critical JSON parse memory corruption bug.\n\nThe fix pulls in an upstream V eight update that stops a remote‑code‑execution path where a maliciously nested JSON payload could crash the runtime and run arbitrary code. It only affects the 26.x line up through version twenty six point fifteen point zero and early 27‑alpha builds. Here's why that matters: upgrading to version twenty six point fifteen point one—or any later release—closes the only known exploit, so services that parse external JSON can stay secure without code changes.",
+        "article_ids": [
+          "nodejs-26-15-1-json-parse-fix"
+        ]
+      },
+      {
+        "id": "mistral-5-nano-flash-preview-segment",
+        "title": "Mistral AI rolls out 5 Nano and 5 Flash previews",
+        "text": "Next on the bulletin. Mistral AI just dropped preview versions of its ultra‑efficient 5 Nano and 5 Flash models. Both run on NVIDIA hardware and the Nemotron Coalition, and they’re being pitched as the best open‑weight models for their size. 5 Flash beats Mistral Large four by forty‑five percent on a real‑world PR‑based coding benchmark and even outperforms DeepSeek and Kimi. Pricing starts at twenty‑one cents per input million for Flash and ten‑point‑five cents for Nano, with lower cached‑input rates. Engineers can now tinker with higher‑accuracy, lower‑cost open models for code navigation, but remember these are still previews and may change before they’re production‑ready.",
+        "article_ids": [
+          "mistral-5-nano-flash-preview"
+        ]
+      },
+      {
+        "id": "opencode-rune-migration-2026-12-18-segment",
+        "title": "OpenCode Desktop Switches to Rune Runtime",
+        "text": "Turning to our next story. OpenCode’s desktop client has dropped Electron and now runs on the Rust‑based Rune runtime. The beta channel is gone, and the regular and Dev builds embed the web UI on Rune, delivering updates as verified binary deltas instead of full re‑downloads. That means patches are smaller and install faster on Linux AppImages and tar.zst packages. Image generation limits have doubled to sixteen reference images and support 1K‑4K resolutions, with all results kept. If you built custom Electron plugins, you’ll need to retarget imports to the new @opencode/plugin/gui‑experimental path. Here’s why that matters: you get quicker updates and more powerful image generation, but you’ll have to adjust any existing plugins.",
+        "article_ids": [
+          "opencode-rune-migration-2026-12-18"
+        ]
+      },
+      {
+        "id": "macos-securityd-keychain-leak-story",
+        "title": "macOS securityd leaks System keychain master key",
+        "text": "Next on the bulletin. macOS securityd exposes the System keychain master key to any local process.\n\nA bug in the legacy CSSM API lets securityd’s CSSM_DeriveKey ignore the credential you pass, so a malicious app can call the MIG routine ucsp_server_extractMasterKey and pull the master key straight from /var/db/SystemKey. Researchers showed it works on versions from 15.7.4 up through the beta 27.3 beta 2, and they could decrypt Wi‑Fi passwords and private keys without further interaction. Apple patched the flaw in the final release of macOS 27.3 on December fourteenth, so updating now restores proper credential checks.",
+        "article_ids": [
+          "macos-securityd-keychain-master-key-leak"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "1Password autofill menu leaks data on unlocked vaults",
+        "text": "And finally, our last story. 1Password’s browser extension was found leaking personal info from its autofill menu.\nThe inline menu lives inside a closed shadow root, so a page can’t see the DOM directly, but it can still trigger the menu and read the values that appear. Version eight point twelve point forty eight point twenty five stopped card‑digit exposure, and version eight point twelve point fifty point twenty fixed name leakage, yet email addresses keep surfacing unless you turn off the “Show emails and usernames in autofill suggestions” option in Settings → Autofill and save → Suggestions.\nHere’s why that matters: upgrade to at least version eight point twelve point fifty point twenty and disable that setting to stop unwanted email harvesting.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "article-1"
+        ]
+      }
+    ],
+    "artwork_brief": "A split‑screen illustration: on the left, a stylized Node.js logo cracking like a shield with binary code spilling out; on the right, a Kubernetes octopus with glowing nodes arranging themselves into a balanced, layered diagram, symbolizing intelligent workload placement."
+  },
+  "sources": [
+    {
+      "id": "source-de4835637fec836b",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-143945: Node.js is vulnerable to remote code execution via memory corruption in JSON.parse() of malformed nested input",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "published_at": "2026-12-17T18:44:42Z",
+      "discovered_at": "2026-12-18T05:41:17.091249461Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-ef9e4bc38abeaba4",
+      "name": "GitHub Engineering",
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "published_at": "2026-12-17T23:34:10Z",
+      "discovered_at": "2026-12-18T05:41:17.178446847Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-40de347a1f183841",
+      "name": "Vercel Blog",
+      "title": "Workflow SDK now supports unlimited events per run",
+      "url": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+      "published_at": "2026-12-17T20:12:00Z",
+      "discovered_at": "2026-12-18T05:41:17.103808964Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-01f05b5c69055d9e",
+      "name": "Kubernetes Blog",
+      "title": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta",
+      "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+      "published_at": "2026-12-17T10:30:00-08:00",
+      "discovered_at": "2026-12-18T05:41:18.101463973Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-d2c5683a0005f254",
+      "name": "Hacker News",
+      "title": "Mistral 5 Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "published_at": null,
+      "discovered_at": "2026-12-17T18:33:57Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50940325"
+    },
+    {
+      "id": "source-b3cf887e888918dd",
+      "name": "NVIDIA Developer",
+      "title": "Flexible Floating Point Precision and Analysis in CCCL",
+      "url": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
+      "published_at": "2026-12-17T17:39:15Z",
+      "discovered_at": "2026-12-18T05:41:17.741915151Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-9cce302dc8cde864",
+      "name": "WebKit",
+      "title": "Threaded Animations in Safari 27.3",
+      "url": "https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/",
+      "published_at": "2026-12-17T13:00:44Z",
+      "discovered_at": "2026-12-18T05:41:18.165914382Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-a510a3146ad2bf78",
+      "name": "Hacker News",
+      "title": "Goodbye Electron: Native desktop and web on Rune",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "published_at": null,
+      "discovered_at": "2026-12-17T15:01:06Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50936753"
+    },
+    {
+      "id": "source-7f313bc976df277f",
+      "name": "Lobsters",
+      "title": "Mojo v1.3.0",
+      "url": "https://mojolang.org/releases/v1.3.0/",
+      "published_at": null,
+      "discovered_at": "2026-12-17T13:00:41.517-06:00",
+      "discussion_url": "https://lobste.rs/s/kzymf0/mojo_v1_3_0"
+    },
+    {
+      "id": "source-0064c0b349cd0ee0",
+      "name": "Lobsters",
+      "title": "macOS securityd hands the System keychain master key to any process",
+      "url": "https://seriot.ch/security/macos_securityd_system.html",
+      "published_at": null,
+      "discovered_at": "2026-12-17T16:02:08.841-06:00",
+      "discussion_url": "https://lobste.rs/s/qfliod/macos_securityd_hands_system_keychain"
+    },
+    {
+      "id": "source-095028da83b4b782",
+      "name": "Hacker News",
+      "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+      "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+      "published_at": null,
+      "discovered_at": "2026-12-17T16:45:43Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50938539"
+    },
+    {
+      "id": "source-293e9cf8213772ef",
+      "name": "Hacker News",
+      "title": "1Password autofill leaked name, email and partial card numbers",
+      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "published_at": null,
+      "discovered_at": "2026-12-17T17:43:42Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50939439"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-18/6237412977289db49e8a834144032ad428e9f78e0780a1de856a8aef62ea38bd.mp3",
+    "duration_seconds": 214.44,
+    "script_hash": "a55687a2b73641ba940936adc57918bfa774a9f8b8d0c1c03f313d115474d948",
+    "cues": [
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.575
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "everyone,",
+        "start_seconds": 0.575,
+        "end_seconds": 1.125
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "and",
+        "start_seconds": 1.125,
+        "end_seconds": 1.25
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "welcome",
+        "start_seconds": 1.25,
+        "end_seconds": 1.625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "to",
+        "start_seconds": 1.625,
+        "end_seconds": 1.725
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "Daywire.",
+        "start_seconds": 1.725,
+        "end_seconds": 2.525
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "Let's",
+        "start_seconds": 2.525,
+        "end_seconds": 2.7125
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "make",
+        "start_seconds": 2.7125,
+        "end_seconds": 2.925
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "sense",
+        "start_seconds": 2.925,
+        "end_seconds": 3.2125
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "of",
+        "start_seconds": 3.2125,
+        "end_seconds": 3.2875
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "the",
+        "start_seconds": 3.2875,
+        "end_seconds": 3.375
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "tech",
+        "start_seconds": 3.375,
+        "end_seconds": 3.625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "news.",
+        "start_seconds": 3.625,
+        "end_seconds": 4.25
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "It's",
+        "start_seconds": 4.25,
+        "end_seconds": 4.45
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "December",
+        "start_seconds": 4.45,
+        "end_seconds": 4.875
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "eighteen,",
+        "start_seconds": 4.875,
+        "end_seconds": 5.4
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "two",
+        "start_seconds": 5.4,
+        "end_seconds": 5.6
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "thousand",
+        "start_seconds": 5.6,
+        "end_seconds": 5.9625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "twenty",
+        "start_seconds": 5.9625,
+        "end_seconds": 6.2
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "six.",
+        "start_seconds": 6.2,
+        "end_seconds": 7.1
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "We",
+        "start_seconds": 8.275,
+        "end_seconds": 8.375
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "begin",
+        "start_seconds": 8.375,
+        "end_seconds": 8.7375
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "with",
+        "start_seconds": 8.7375,
+        "end_seconds": 8.8625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "our",
+        "start_seconds": 8.8625,
+        "end_seconds": 9
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "lead",
+        "start_seconds": 9,
+        "end_seconds": 9.225000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "story.",
+        "start_seconds": 9.225000000000001,
+        "end_seconds": 10.137500000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "Node",
+        "start_seconds": 10.137500000000001,
+        "end_seconds": 10.4
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "jay",
+        "start_seconds": 10.4,
+        "end_seconds": 10.675
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "ess",
+        "start_seconds": 10.675,
+        "end_seconds": 10.875
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "version",
+        "start_seconds": 10.875,
+        "end_seconds": 11.225000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "twenty",
+        "start_seconds": 11.225000000000001,
+        "end_seconds": 11.525
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "six",
+        "start_seconds": 11.525,
+        "end_seconds": 11.8
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "point",
+        "start_seconds": 11.8,
+        "end_seconds": 12.075000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "fifteen",
+        "start_seconds": 12.075000000000001,
+        "end_seconds": 12.450000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "point",
+        "start_seconds": 12.450000000000001,
+        "end_seconds": 12.725000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "one",
+        "start_seconds": 12.725000000000001,
+        "end_seconds": 13.0875
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "patches",
+        "start_seconds": 13.0875,
+        "end_seconds": 13.4375
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "a",
+        "start_seconds": 13.4375,
+        "end_seconds": 13.5
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "critical",
+        "start_seconds": 13.5,
+        "end_seconds": 13.9625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "JSON",
+        "start_seconds": 13.9625,
+        "end_seconds": 14.700000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "parse",
+        "start_seconds": 14.700000000000001,
+        "end_seconds": 15
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "memory",
+        "start_seconds": 15,
+        "end_seconds": 15.350000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "corruption",
+        "start_seconds": 15.350000000000001,
+        "end_seconds": 15.825000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "bug.",
+        "start_seconds": 15.825000000000001,
+        "end_seconds": 16.65
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "The",
+        "start_seconds": 17.825000000000003,
+        "end_seconds": 17.900000000000002
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "fix",
+        "start_seconds": 17.900000000000002,
+        "end_seconds": 18.175
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "pulls",
+        "start_seconds": 18.175,
+        "end_seconds": 18.5
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "in",
+        "start_seconds": 18.5,
+        "end_seconds": 18.587500000000002
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "an",
+        "start_seconds": 18.587500000000002,
+        "end_seconds": 18.675
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "upstream",
+        "start_seconds": 18.675,
+        "end_seconds": 19.25
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "V",
+        "start_seconds": 19.25,
+        "end_seconds": 19.425
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "eight",
+        "start_seconds": 19.425,
+        "end_seconds": 19.625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "update",
+        "start_seconds": 19.625,
+        "end_seconds": 20.1
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "that",
+        "start_seconds": 20.1,
+        "end_seconds": 20.2375
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "stops",
+        "start_seconds": 20.2375,
+        "end_seconds": 20.512500000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "a",
+        "start_seconds": 20.512500000000003,
+        "end_seconds": 20.575000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "remote‑code‑execution",
+        "start_seconds": 20.575000000000003,
+        "end_seconds": 21.700000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "path",
+        "start_seconds": 21.700000000000003,
+        "end_seconds": 22.3625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "where",
+        "start_seconds": 22.3625,
+        "end_seconds": 22.512500000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "a",
+        "start_seconds": 22.512500000000003,
+        "end_seconds": 22.5625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "maliciously",
+        "start_seconds": 22.5625,
+        "end_seconds": 23.1
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "nested",
+        "start_seconds": 23.1,
+        "end_seconds": 23.450000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "JSON",
+        "start_seconds": 23.450000000000003,
+        "end_seconds": 24.1
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "payload",
+        "start_seconds": 24.1,
+        "end_seconds": 24.575000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "could",
+        "start_seconds": 24.575000000000003,
+        "end_seconds": 24.700000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "crash",
+        "start_seconds": 24.700000000000003,
+        "end_seconds": 25
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "the",
+        "start_seconds": 25,
+        "end_seconds": 25.1
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "runtime",
+        "start_seconds": 25.1,
+        "end_seconds": 25.625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "and",
+        "start_seconds": 25.625,
+        "end_seconds": 25.75
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "run",
+        "start_seconds": 25.75,
+        "end_seconds": 26.025000000000002
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "arbitrary",
+        "start_seconds": 26.025000000000002,
+        "end_seconds": 26.575000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "code.",
+        "start_seconds": 26.575000000000003,
+        "end_seconds": 27.425
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "It",
+        "start_seconds": 27.425,
+        "end_seconds": 27.5375
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "only",
+        "start_seconds": 27.5375,
+        "end_seconds": 27.825000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "affects",
+        "start_seconds": 27.825000000000003,
+        "end_seconds": 28.1625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "the",
+        "start_seconds": 28.1625,
+        "end_seconds": 28.25
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "26.x",
+        "start_seconds": 28.25,
+        "end_seconds": 29.05
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "line",
+        "start_seconds": 29.05,
+        "end_seconds": 29.262500000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "up",
+        "start_seconds": 29.262500000000003,
+        "end_seconds": 29.450000000000003
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "through",
+        "start_seconds": 29.450000000000003,
+        "end_seconds": 29.625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "version",
+        "start_seconds": 29.625,
+        "end_seconds": 30.05
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "twenty",
+        "start_seconds": 30.05,
+        "end_seconds": 30.35
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "six",
+        "start_seconds": 30.35,
+        "end_seconds": 30.625
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "point",
+        "start_seconds": 30.625,
+        "end_seconds": 30.900000000000002
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "fifteen",
+        "start_seconds": 30.900000000000002,
+        "end_seconds": 31.275000000000002
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "point",
+        "start_seconds": 31.275000000000002,
+        "end_seconds": 31.55
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "zero",
+        "start_seconds": 31.55,
+        "end_seconds": 32.150000000000006
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "and",
+        "start_seconds": 32.150000000000006,
+        "end_seconds": 32.3
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "early",
+        "start_seconds": 32.3,
+        "end_seconds": 32.575
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "27‑alpha",
+        "start_seconds": 32.575,
+        "end_seconds": 33.475
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "builds.",
+        "start_seconds": 33.475,
+        "end_seconds": 34.4375
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "Here's",
+        "start_seconds": 34.895,
+        "end_seconds": 35.1075
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "why",
+        "start_seconds": 35.1075,
+        "end_seconds": 35.27
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "that",
+        "start_seconds": 35.27,
+        "end_seconds": 35.470000000000006
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "matters:",
+        "start_seconds": 35.470000000000006,
+        "end_seconds": 36.295
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "upgrading",
+        "start_seconds": 36.295,
+        "end_seconds": 36.795
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "to",
+        "start_seconds": 36.795,
+        "end_seconds": 36.92
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "version",
+        "start_seconds": 36.92,
+        "end_seconds": 37.27
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "twenty",
+        "start_seconds": 37.27,
+        "end_seconds": 37.57
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "six",
+        "start_seconds": 37.57,
+        "end_seconds": 37.845000000000006
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "point",
+        "start_seconds": 37.845000000000006,
+        "end_seconds": 38.095000000000006
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "fifteen",
+        "start_seconds": 38.095000000000006,
+        "end_seconds": 38.495000000000005
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "point",
+        "start_seconds": 38.495000000000005,
+        "end_seconds": 38.77
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "one—or",
+        "start_seconds": 38.77,
+        "end_seconds": 39.395
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "any",
+        "start_seconds": 39.395,
+        "end_seconds": 39.595000000000006
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "later",
+        "start_seconds": 39.595000000000006,
+        "end_seconds": 39.870000000000005
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "release—closes",
+        "start_seconds": 39.870000000000005,
+        "end_seconds": 40.907500000000006
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "the",
+        "start_seconds": 40.907500000000006,
+        "end_seconds": 41.02
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "only",
+        "start_seconds": 41.02,
+        "end_seconds": 41.32
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "known",
+        "start_seconds": 41.32,
+        "end_seconds": 41.545
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "exploit,",
+        "start_seconds": 41.545,
+        "end_seconds": 42.17
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "so",
+        "start_seconds": 42.17,
+        "end_seconds": 42.3575
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "services",
+        "start_seconds": 42.3575,
+        "end_seconds": 42.870000000000005
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "that",
+        "start_seconds": 42.870000000000005,
+        "end_seconds": 43.02
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "parse",
+        "start_seconds": 43.02,
+        "end_seconds": 43.345
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "external",
+        "start_seconds": 43.345,
+        "end_seconds": 43.795
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "JSON",
+        "start_seconds": 43.795,
+        "end_seconds": 44.52
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "can",
+        "start_seconds": 44.52,
+        "end_seconds": 44.67
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "stay",
+        "start_seconds": 44.67,
+        "end_seconds": 44.92
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "secure",
+        "start_seconds": 44.92,
+        "end_seconds": 45.32000000000001
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "without",
+        "start_seconds": 45.32000000000001,
+        "end_seconds": 45.645
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "code",
+        "start_seconds": 45.645,
+        "end_seconds": 45.92
+      },
+      {
+        "segment_id": "nodejs-26-15-1-json-parse-fix-segment",
+        "text": "changes.",
+        "start_seconds": 45.92,
+        "end_seconds": 47.02
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Next",
+        "start_seconds": 48.22,
+        "end_seconds": 48.457499999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "on",
+        "start_seconds": 48.457499999999996,
+        "end_seconds": 48.5575
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "the",
+        "start_seconds": 48.5575,
+        "end_seconds": 48.644999999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "bulletin.",
+        "start_seconds": 48.644999999999996,
+        "end_seconds": 49.495
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Mistral",
+        "start_seconds": 49.495,
+        "end_seconds": 49.845
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "AI",
+        "start_seconds": 49.845,
+        "end_seconds": 50.245
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "just",
+        "start_seconds": 50.245,
+        "end_seconds": 50.4075
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "dropped",
+        "start_seconds": 50.4075,
+        "end_seconds": 50.67
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "preview",
+        "start_seconds": 50.67,
+        "end_seconds": 51.045
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "versions",
+        "start_seconds": 51.045,
+        "end_seconds": 51.4325
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "of",
+        "start_seconds": 51.4325,
+        "end_seconds": 51.5075
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "its",
+        "start_seconds": 51.5075,
+        "end_seconds": 51.62
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "ultra‑efficient",
+        "start_seconds": 51.62,
+        "end_seconds": 52.345
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "5",
+        "start_seconds": 52.345,
+        "end_seconds": 52.57
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Nano",
+        "start_seconds": 52.57,
+        "end_seconds": 52.8575
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "and",
+        "start_seconds": 52.8575,
+        "end_seconds": 52.97
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "5",
+        "start_seconds": 52.97,
+        "end_seconds": 53.269999999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Flash",
+        "start_seconds": 53.269999999999996,
+        "end_seconds": 53.57
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "models.",
+        "start_seconds": 53.57,
+        "end_seconds": 54.42
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Both",
+        "start_seconds": 54.42,
+        "end_seconds": 54.644999999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "run",
+        "start_seconds": 54.644999999999996,
+        "end_seconds": 54.832499999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "on",
+        "start_seconds": 54.832499999999996,
+        "end_seconds": 54.9325
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "NVIDIA",
+        "start_seconds": 54.9325,
+        "end_seconds": 55.269999999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "hardware",
+        "start_seconds": 55.269999999999996,
+        "end_seconds": 55.745
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "and",
+        "start_seconds": 55.745,
+        "end_seconds": 55.8575
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "the",
+        "start_seconds": 55.8575,
+        "end_seconds": 55.9325
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Nemotron",
+        "start_seconds": 55.9325,
+        "end_seconds": 56.345
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Coalition,",
+        "start_seconds": 56.345,
+        "end_seconds": 57.144999999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "and",
+        "start_seconds": 57.144999999999996,
+        "end_seconds": 57.2575
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "they’re",
+        "start_seconds": 57.2575,
+        "end_seconds": 57.37
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "being",
+        "start_seconds": 57.37,
+        "end_seconds": 57.644999999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "pitched",
+        "start_seconds": 57.644999999999996,
+        "end_seconds": 57.9325
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "as",
+        "start_seconds": 57.9325,
+        "end_seconds": 58.0325
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "the",
+        "start_seconds": 58.0325,
+        "end_seconds": 58.12
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "best",
+        "start_seconds": 58.12,
+        "end_seconds": 58.37
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "open‑weight",
+        "start_seconds": 58.37,
+        "end_seconds": 58.8575
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "models",
+        "start_seconds": 58.8575,
+        "end_seconds": 59.22
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "for",
+        "start_seconds": 59.22,
+        "end_seconds": 59.332499999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "their",
+        "start_seconds": 59.332499999999996,
+        "end_seconds": 59.495
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "size.",
+        "start_seconds": 59.495,
+        "end_seconds": 60.3825
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "5",
+        "start_seconds": 60.3825,
+        "end_seconds": 60.695
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Flash",
+        "start_seconds": 60.695,
+        "end_seconds": 60.995
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "beats",
+        "start_seconds": 60.995,
+        "end_seconds": 61.269999999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Mistral",
+        "start_seconds": 61.269999999999996,
+        "end_seconds": 61.62
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Large",
+        "start_seconds": 61.62,
+        "end_seconds": 61.957499999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "four",
+        "start_seconds": 61.957499999999996,
+        "end_seconds": 62.245
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "by",
+        "start_seconds": 62.245,
+        "end_seconds": 62.4075
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "forty‑five",
+        "start_seconds": 62.4075,
+        "end_seconds": 62.945
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "percent",
+        "start_seconds": 62.945,
+        "end_seconds": 63.332499999999996
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "on",
+        "start_seconds": 63.332499999999996,
+        "end_seconds": 63.4325
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "a",
+        "start_seconds": 63.4325,
+        "end_seconds": 63.495
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "real‑world",
+        "start_seconds": 63.495,
+        "end_seconds": 64.02
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "PR‑based",
+        "start_seconds": 64.02,
+        "end_seconds": 64.645
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "coding",
+        "start_seconds": 64.645,
+        "end_seconds": 64.97
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "benchmark",
+        "start_seconds": 64.97,
+        "end_seconds": 65.52
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "and",
+        "start_seconds": 65.52,
+        "end_seconds": 65.6325
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "even",
+        "start_seconds": 65.6325,
+        "end_seconds": 65.87
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "outperforms",
+        "start_seconds": 65.87,
+        "end_seconds": 66.5075
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "DeepSeek",
+        "start_seconds": 66.5075,
+        "end_seconds": 67.02
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "and",
+        "start_seconds": 67.02,
+        "end_seconds": 67.145
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Kimi.",
+        "start_seconds": 67.145,
+        "end_seconds": 68.0825
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Pricing",
+        "start_seconds": 68.515,
+        "end_seconds": 68.915
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "starts",
+        "start_seconds": 68.915,
+        "end_seconds": 69.2025
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "at",
+        "start_seconds": 69.2025,
+        "end_seconds": 69.29
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "twenty‑one",
+        "start_seconds": 69.29,
+        "end_seconds": 69.74000000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "cents",
+        "start_seconds": 69.74000000000001,
+        "end_seconds": 70.04
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "per",
+        "start_seconds": 70.04,
+        "end_seconds": 70.215
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "input",
+        "start_seconds": 70.215,
+        "end_seconds": 70.56500000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "million",
+        "start_seconds": 70.56500000000001,
+        "end_seconds": 70.94000000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "for",
+        "start_seconds": 70.94000000000001,
+        "end_seconds": 71.09
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Flash",
+        "start_seconds": 71.09,
+        "end_seconds": 71.515
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "and",
+        "start_seconds": 71.515,
+        "end_seconds": 71.64
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "ten‑point‑five",
+        "start_seconds": 71.64,
+        "end_seconds": 72.465
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "cents",
+        "start_seconds": 72.465,
+        "end_seconds": 72.69000000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "for",
+        "start_seconds": 72.69000000000001,
+        "end_seconds": 72.81500000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Nano,",
+        "start_seconds": 72.81500000000001,
+        "end_seconds": 73.34
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "with",
+        "start_seconds": 73.34,
+        "end_seconds": 73.515
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "lower",
+        "start_seconds": 73.515,
+        "end_seconds": 73.81500000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "cached‑input",
+        "start_seconds": 73.81500000000001,
+        "end_seconds": 74.515
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "rates.",
+        "start_seconds": 74.515,
+        "end_seconds": 75.44000000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "Engineers",
+        "start_seconds": 75.44000000000001,
+        "end_seconds": 76.06500000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "can",
+        "start_seconds": 76.06500000000001,
+        "end_seconds": 76.24000000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "now",
+        "start_seconds": 76.24000000000001,
+        "end_seconds": 76.415
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "tinker",
+        "start_seconds": 76.415,
+        "end_seconds": 76.7275
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "with",
+        "start_seconds": 76.7275,
+        "end_seconds": 76.86500000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "higher‑accuracy,",
+        "start_seconds": 76.86500000000001,
+        "end_seconds": 78.14
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "lower‑cost",
+        "start_seconds": 78.14,
+        "end_seconds": 78.80250000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "open",
+        "start_seconds": 78.80250000000001,
+        "end_seconds": 79.11500000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "models",
+        "start_seconds": 79.11500000000001,
+        "end_seconds": 79.515
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "for",
+        "start_seconds": 79.515,
+        "end_seconds": 79.64
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "code",
+        "start_seconds": 79.64,
+        "end_seconds": 79.87750000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "navigation,",
+        "start_seconds": 79.87750000000001,
+        "end_seconds": 80.765
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "but",
+        "start_seconds": 80.765,
+        "end_seconds": 80.9025
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "remember",
+        "start_seconds": 80.9025,
+        "end_seconds": 81.265
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "these",
+        "start_seconds": 81.265,
+        "end_seconds": 81.465
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "are",
+        "start_seconds": 81.465,
+        "end_seconds": 81.56500000000001
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "still",
+        "start_seconds": 81.56500000000001,
+        "end_seconds": 81.84
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "previews",
+        "start_seconds": 81.84,
+        "end_seconds": 82.415
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "and",
+        "start_seconds": 82.415,
+        "end_seconds": 82.5275
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "may",
+        "start_seconds": 82.5275,
+        "end_seconds": 82.7025
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "change",
+        "start_seconds": 82.7025,
+        "end_seconds": 83.09
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "before",
+        "start_seconds": 83.09,
+        "end_seconds": 83.4025
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "they’re",
+        "start_seconds": 83.4025,
+        "end_seconds": 83.54
+      },
+      {
+        "segment_id": "mistral-5-nano-flash-preview-segment",
+        "text": "production‑ready.",
+        "start_seconds": 83.54,
+        "end_seconds": 84.915
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Turning",
+        "start_seconds": 86.115,
+        "end_seconds": 86.365
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "to",
+        "start_seconds": 86.365,
+        "end_seconds": 86.4525
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "our",
+        "start_seconds": 86.4525,
+        "end_seconds": 86.5775
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "next",
+        "start_seconds": 86.5775,
+        "end_seconds": 86.8275
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "story.",
+        "start_seconds": 86.8275,
+        "end_seconds": 87.64
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "OpenCode’s",
+        "start_seconds": 87.64,
+        "end_seconds": 88.21499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "desktop",
+        "start_seconds": 88.21499999999999,
+        "end_seconds": 88.66499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "client",
+        "start_seconds": 88.66499999999999,
+        "end_seconds": 88.97749999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "has",
+        "start_seconds": 88.97749999999999,
+        "end_seconds": 89.115
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "dropped",
+        "start_seconds": 89.115,
+        "end_seconds": 89.3775
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Electron",
+        "start_seconds": 89.3775,
+        "end_seconds": 89.91499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "and",
+        "start_seconds": 89.91499999999999,
+        "end_seconds": 90.02749999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "now",
+        "start_seconds": 90.02749999999999,
+        "end_seconds": 90.21499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "runs",
+        "start_seconds": 90.21499999999999,
+        "end_seconds": 90.5025
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "on",
+        "start_seconds": 90.5025,
+        "end_seconds": 90.60249999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "the",
+        "start_seconds": 90.60249999999999,
+        "end_seconds": 90.69
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Rust‑based",
+        "start_seconds": 90.69,
+        "end_seconds": 91.21499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Rune",
+        "start_seconds": 91.21499999999999,
+        "end_seconds": 91.41499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "runtime.",
+        "start_seconds": 91.41499999999999,
+        "end_seconds": 92.41499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "The",
+        "start_seconds": 92.41499999999999,
+        "end_seconds": 92.515
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "beta",
+        "start_seconds": 92.515,
+        "end_seconds": 92.78999999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "channel",
+        "start_seconds": 92.78999999999999,
+        "end_seconds": 93.1275
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "is",
+        "start_seconds": 93.1275,
+        "end_seconds": 93.265
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "gone,",
+        "start_seconds": 93.265,
+        "end_seconds": 93.65249999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "and",
+        "start_seconds": 93.65249999999999,
+        "end_seconds": 93.7525
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "the",
+        "start_seconds": 93.7525,
+        "end_seconds": 93.83999999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "regular",
+        "start_seconds": 93.83999999999999,
+        "end_seconds": 94.2525
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "and",
+        "start_seconds": 94.2525,
+        "end_seconds": 94.365
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Dev",
+        "start_seconds": 94.365,
+        "end_seconds": 94.58999999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "builds",
+        "start_seconds": 94.58999999999999,
+        "end_seconds": 94.8775
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "embed",
+        "start_seconds": 94.8775,
+        "end_seconds": 95.1275
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "the",
+        "start_seconds": 95.1275,
+        "end_seconds": 95.21499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "web",
+        "start_seconds": 95.21499999999999,
+        "end_seconds": 95.44
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "UI",
+        "start_seconds": 95.44,
+        "end_seconds": 95.72749999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "on",
+        "start_seconds": 95.72749999999999,
+        "end_seconds": 95.89
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Rune,",
+        "start_seconds": 95.89,
+        "end_seconds": 96.28999999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "delivering",
+        "start_seconds": 96.28999999999999,
+        "end_seconds": 96.69
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "updates",
+        "start_seconds": 96.69,
+        "end_seconds": 97.16499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "as",
+        "start_seconds": 97.16499999999999,
+        "end_seconds": 97.315
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "verified",
+        "start_seconds": 97.315,
+        "end_seconds": 97.78999999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "binary",
+        "start_seconds": 97.78999999999999,
+        "end_seconds": 98.14
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "deltas",
+        "start_seconds": 98.14,
+        "end_seconds": 98.565
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "instead",
+        "start_seconds": 98.565,
+        "end_seconds": 98.8775
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "of",
+        "start_seconds": 98.8775,
+        "end_seconds": 98.96499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "full",
+        "start_seconds": 98.96499999999999,
+        "end_seconds": 99.1275
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "re‑downloads.",
+        "start_seconds": 99.1275,
+        "end_seconds": 100.265
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "That",
+        "start_seconds": 100.265,
+        "end_seconds": 100.4275
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "means",
+        "start_seconds": 100.4275,
+        "end_seconds": 100.66499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "patches",
+        "start_seconds": 100.66499999999999,
+        "end_seconds": 101.065
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "are",
+        "start_seconds": 101.065,
+        "end_seconds": 101.2025
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "smaller",
+        "start_seconds": 101.2025,
+        "end_seconds": 101.69
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "and",
+        "start_seconds": 101.69,
+        "end_seconds": 101.8025
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "install",
+        "start_seconds": 101.8025,
+        "end_seconds": 102.24
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "faster",
+        "start_seconds": 102.24,
+        "end_seconds": 102.6775
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "on",
+        "start_seconds": 102.6775,
+        "end_seconds": 102.78999999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Linux",
+        "start_seconds": 102.78999999999999,
+        "end_seconds": 103.07749999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "AppImages",
+        "start_seconds": 103.07749999999999,
+        "end_seconds": 103.63999999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "and",
+        "start_seconds": 103.63999999999999,
+        "end_seconds": 103.76499999999999
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "tar.zst",
+        "start_seconds": 103.76499999999999,
+        "end_seconds": 104.715
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "packages.",
+        "start_seconds": 104.715,
+        "end_seconds": 105.9275
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Image",
+        "start_seconds": 106.36,
+        "end_seconds": 106.635
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "generation",
+        "start_seconds": 106.635,
+        "end_seconds": 107.16000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "limits",
+        "start_seconds": 107.16000000000001,
+        "end_seconds": 107.47250000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "have",
+        "start_seconds": 107.47250000000001,
+        "end_seconds": 107.61
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "doubled",
+        "start_seconds": 107.61,
+        "end_seconds": 107.935
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "to",
+        "start_seconds": 107.935,
+        "end_seconds": 108.06
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "sixteen",
+        "start_seconds": 108.06,
+        "end_seconds": 108.485
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "reference",
+        "start_seconds": 108.485,
+        "end_seconds": 108.84750000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "images",
+        "start_seconds": 108.84750000000001,
+        "end_seconds": 109.33500000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "and",
+        "start_seconds": 109.33500000000001,
+        "end_seconds": 109.46000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "support",
+        "start_seconds": 109.46000000000001,
+        "end_seconds": 109.7975
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "1K‑4K",
+        "start_seconds": 109.7975,
+        "end_seconds": 110.685
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "resolutions,",
+        "start_seconds": 110.685,
+        "end_seconds": 111.39750000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "with",
+        "start_seconds": 111.39750000000001,
+        "end_seconds": 111.53500000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "all",
+        "start_seconds": 111.53500000000001,
+        "end_seconds": 111.71000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "results",
+        "start_seconds": 111.71000000000001,
+        "end_seconds": 112.16000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "kept.",
+        "start_seconds": 112.16000000000001,
+        "end_seconds": 112.935
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "If",
+        "start_seconds": 112.935,
+        "end_seconds": 113.0725
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "you",
+        "start_seconds": 113.0725,
+        "end_seconds": 113.16000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "built",
+        "start_seconds": 113.16000000000001,
+        "end_seconds": 113.385
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "custom",
+        "start_seconds": 113.385,
+        "end_seconds": 113.72250000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Electron",
+        "start_seconds": 113.72250000000001,
+        "end_seconds": 114.185
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "plugins,",
+        "start_seconds": 114.185,
+        "end_seconds": 114.66000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "you’ll",
+        "start_seconds": 114.66000000000001,
+        "end_seconds": 114.77250000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "need",
+        "start_seconds": 114.77250000000001,
+        "end_seconds": 114.9475
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "to",
+        "start_seconds": 114.9475,
+        "end_seconds": 115.03500000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "retarget",
+        "start_seconds": 115.03500000000001,
+        "end_seconds": 115.485
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "imports",
+        "start_seconds": 115.485,
+        "end_seconds": 115.91000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "to",
+        "start_seconds": 115.91000000000001,
+        "end_seconds": 115.9975
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "the",
+        "start_seconds": 115.9975,
+        "end_seconds": 116.08500000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "new",
+        "start_seconds": 116.08500000000001,
+        "end_seconds": 116.31
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "@opencode/plugin/gui‑experimental",
+        "start_seconds": 116.31,
+        "end_seconds": 118.83500000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "path.",
+        "start_seconds": 118.83500000000001,
+        "end_seconds": 119.5725
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "Here’s",
+        "start_seconds": 119.5725,
+        "end_seconds": 120.03500000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "why",
+        "start_seconds": 120.03500000000001,
+        "end_seconds": 120.1975
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "that",
+        "start_seconds": 120.1975,
+        "end_seconds": 120.385
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "matters:",
+        "start_seconds": 120.385,
+        "end_seconds": 121.21000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "you",
+        "start_seconds": 121.21000000000001,
+        "end_seconds": 121.2975
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "get",
+        "start_seconds": 121.2975,
+        "end_seconds": 121.435
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "quicker",
+        "start_seconds": 121.435,
+        "end_seconds": 121.76
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "updates",
+        "start_seconds": 121.76,
+        "end_seconds": 122.2475
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "and",
+        "start_seconds": 122.2475,
+        "end_seconds": 122.3475
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "more",
+        "start_seconds": 122.3475,
+        "end_seconds": 122.56
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "powerful",
+        "start_seconds": 122.56,
+        "end_seconds": 123.035
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "image",
+        "start_seconds": 123.035,
+        "end_seconds": 123.33500000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "generation,",
+        "start_seconds": 123.33500000000001,
+        "end_seconds": 123.9725
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "but",
+        "start_seconds": 123.9725,
+        "end_seconds": 124.0975
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "you’ll",
+        "start_seconds": 124.0975,
+        "end_seconds": 124.21000000000001
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "have",
+        "start_seconds": 124.21000000000001,
+        "end_seconds": 124.385
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "to",
+        "start_seconds": 124.385,
+        "end_seconds": 124.535
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "adjust",
+        "start_seconds": 124.535,
+        "end_seconds": 124.935
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "any",
+        "start_seconds": 124.935,
+        "end_seconds": 125.135
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "existing",
+        "start_seconds": 125.135,
+        "end_seconds": 125.56
+      },
+      {
+        "segment_id": "opencode-rune-migration-2026-12-18-segment",
+        "text": "plugins.",
+        "start_seconds": 125.56,
+        "end_seconds": 126.635
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "Next",
+        "start_seconds": 127.835,
+        "end_seconds": 128.1225
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "on",
+        "start_seconds": 128.1225,
+        "end_seconds": 128.2225
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 128.2225,
+        "end_seconds": 128.31
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "bulletin.",
+        "start_seconds": 128.31,
+        "end_seconds": 129.23499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "macOS",
+        "start_seconds": 129.23499999999999,
+        "end_seconds": 129.76
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "securityd",
+        "start_seconds": 129.76,
+        "end_seconds": 130.35999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "exposes",
+        "start_seconds": 130.35999999999999,
+        "end_seconds": 130.98499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 130.98499999999999,
+        "end_seconds": 131.1225
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "System",
+        "start_seconds": 131.1225,
+        "end_seconds": 131.48499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "keychain",
+        "start_seconds": 131.48499999999999,
+        "end_seconds": 131.935
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "master",
+        "start_seconds": 131.935,
+        "end_seconds": 132.35999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "key",
+        "start_seconds": 132.35999999999999,
+        "end_seconds": 132.60999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "to",
+        "start_seconds": 132.60999999999999,
+        "end_seconds": 132.76
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "any",
+        "start_seconds": 132.76,
+        "end_seconds": 132.98499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "local",
+        "start_seconds": 132.98499999999999,
+        "end_seconds": 133.285
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "process.",
+        "start_seconds": 133.285,
+        "end_seconds": 134.435
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "A",
+        "start_seconds": 135.60999999999999,
+        "end_seconds": 135.66
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "bug",
+        "start_seconds": 135.66,
+        "end_seconds": 135.8475
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "in",
+        "start_seconds": 135.8475,
+        "end_seconds": 135.92249999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 135.92249999999999,
+        "end_seconds": 136.01
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "legacy",
+        "start_seconds": 136.01,
+        "end_seconds": 136.4475
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "CSSM",
+        "start_seconds": 136.4475,
+        "end_seconds": 137.10999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "API",
+        "start_seconds": 137.10999999999999,
+        "end_seconds": 137.58499999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "lets",
+        "start_seconds": 137.58499999999998,
+        "end_seconds": 137.76
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "securityd’s",
+        "start_seconds": 137.76,
+        "end_seconds": 138.26
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "CSSM_DeriveKey",
+        "start_seconds": 138.26,
+        "end_seconds": 139.185
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "ignore",
+        "start_seconds": 139.185,
+        "end_seconds": 139.4975
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 139.4975,
+        "end_seconds": 139.58499999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "credential",
+        "start_seconds": 139.58499999999998,
+        "end_seconds": 139.98499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "you",
+        "start_seconds": 139.98499999999999,
+        "end_seconds": 140.08499999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "pass,",
+        "start_seconds": 140.08499999999998,
+        "end_seconds": 140.91
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "so",
+        "start_seconds": 140.91,
+        "end_seconds": 141.02249999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "a",
+        "start_seconds": 141.02249999999998,
+        "end_seconds": 141.0725
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "malicious",
+        "start_seconds": 141.0725,
+        "end_seconds": 141.41
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "app",
+        "start_seconds": 141.41,
+        "end_seconds": 141.5975
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "can",
+        "start_seconds": 141.5975,
+        "end_seconds": 141.70999999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "call",
+        "start_seconds": 141.70999999999998,
+        "end_seconds": 141.89749999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 141.89749999999998,
+        "end_seconds": 142.01
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "MIG",
+        "start_seconds": 142.01,
+        "end_seconds": 142.45999999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "routine",
+        "start_seconds": 142.45999999999998,
+        "end_seconds": 142.83499999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "ucsp_server_extractMasterKey",
+        "start_seconds": 142.83499999999998,
+        "end_seconds": 144.48499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "and",
+        "start_seconds": 144.48499999999999,
+        "end_seconds": 144.60999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "pull",
+        "start_seconds": 144.60999999999999,
+        "end_seconds": 144.77249999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 144.77249999999998,
+        "end_seconds": 144.85999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "master",
+        "start_seconds": 144.85999999999999,
+        "end_seconds": 145.23499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "key",
+        "start_seconds": 145.23499999999999,
+        "end_seconds": 145.41
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "straight",
+        "start_seconds": 145.41,
+        "end_seconds": 145.67249999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "from",
+        "start_seconds": 145.67249999999999,
+        "end_seconds": 145.83499999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "/var/db/SystemKey.",
+        "start_seconds": 145.83499999999998,
+        "end_seconds": 148.48499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "Researchers",
+        "start_seconds": 148.48499999999999,
+        "end_seconds": 148.98499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "showed",
+        "start_seconds": 148.98499999999999,
+        "end_seconds": 149.2225
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "it",
+        "start_seconds": 149.2225,
+        "end_seconds": 149.29749999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "works",
+        "start_seconds": 149.29749999999999,
+        "end_seconds": 149.52249999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "on",
+        "start_seconds": 149.52249999999998,
+        "end_seconds": 149.635
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "versions",
+        "start_seconds": 149.635,
+        "end_seconds": 150.04749999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "from",
+        "start_seconds": 150.04749999999999,
+        "end_seconds": 150.20999999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "15.7.4",
+        "start_seconds": 150.20999999999998,
+        "end_seconds": 151.0975
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "up",
+        "start_seconds": 151.0975,
+        "end_seconds": 151.23499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "through",
+        "start_seconds": 151.23499999999999,
+        "end_seconds": 151.3475
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 151.3475,
+        "end_seconds": 151.435
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "beta",
+        "start_seconds": 151.435,
+        "end_seconds": 151.70999999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "27.3",
+        "start_seconds": 151.70999999999998,
+        "end_seconds": 153.435
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "beta",
+        "start_seconds": 151.70999999999998,
+        "end_seconds": 153.435
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "2,",
+        "start_seconds": 151.70999999999998,
+        "end_seconds": 153.535
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "and",
+        "start_seconds": 153.535,
+        "end_seconds": 153.64749999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "they",
+        "start_seconds": 153.64749999999998,
+        "end_seconds": 153.73499999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "could",
+        "start_seconds": 153.73499999999999,
+        "end_seconds": 153.85999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "decrypt",
+        "start_seconds": 153.85999999999999,
+        "end_seconds": 154.285
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "Wi‑Fi",
+        "start_seconds": 154.285,
+        "end_seconds": 154.685
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "passwords",
+        "start_seconds": 154.685,
+        "end_seconds": 155.27249999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "and",
+        "start_seconds": 155.27249999999998,
+        "end_seconds": 155.385
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "private",
+        "start_seconds": 155.385,
+        "end_seconds": 155.70999999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "keys",
+        "start_seconds": 155.70999999999998,
+        "end_seconds": 156.02249999999998
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "without",
+        "start_seconds": 156.02249999999998,
+        "end_seconds": 156.35999999999999
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "further",
+        "start_seconds": 156.35999999999999,
+        "end_seconds": 156.6225
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "interaction.",
+        "start_seconds": 156.6225,
+        "end_seconds": 157.8475
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "Apple",
+        "start_seconds": 158.305,
+        "end_seconds": 158.58
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "patched",
+        "start_seconds": 158.58,
+        "end_seconds": 158.8675
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 158.8675,
+        "end_seconds": 158.955
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "flaw",
+        "start_seconds": 158.955,
+        "end_seconds": 159.255
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "in",
+        "start_seconds": 159.255,
+        "end_seconds": 159.3425
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "the",
+        "start_seconds": 159.3425,
+        "end_seconds": 159.43
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "final",
+        "start_seconds": 159.43,
+        "end_seconds": 159.78
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "release",
+        "start_seconds": 159.78,
+        "end_seconds": 160.1425
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "of",
+        "start_seconds": 160.1425,
+        "end_seconds": 160.255
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "macOS",
+        "start_seconds": 160.255,
+        "end_seconds": 162.0675
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "27.3",
+        "start_seconds": 160.255,
+        "end_seconds": 162.0675
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "on",
+        "start_seconds": 162.0675,
+        "end_seconds": 162.16750000000002
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "December",
+        "start_seconds": 162.16750000000002,
+        "end_seconds": 162.60500000000002
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "fourteenth,",
+        "start_seconds": 162.60500000000002,
+        "end_seconds": 163.455
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "so",
+        "start_seconds": 163.455,
+        "end_seconds": 163.63
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "updating",
+        "start_seconds": 163.63,
+        "end_seconds": 164.08
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "now",
+        "start_seconds": 164.08,
+        "end_seconds": 164.28
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "restores",
+        "start_seconds": 164.28,
+        "end_seconds": 164.755
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "proper",
+        "start_seconds": 164.755,
+        "end_seconds": 165.13
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "credential",
+        "start_seconds": 165.13,
+        "end_seconds": 165.60500000000002
+      },
+      {
+        "segment_id": "macos-securityd-keychain-leak-story",
+        "text": "checks.",
+        "start_seconds": 165.60500000000002,
+        "end_seconds": 166.53
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "And",
+        "start_seconds": 167.70499999999998,
+        "end_seconds": 167.82999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "finally,",
+        "start_seconds": 167.82999999999998,
+        "end_seconds": 168.2925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 168.2925,
+        "end_seconds": 168.42999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "last",
+        "start_seconds": 168.42999999999998,
+        "end_seconds": 168.7175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 168.7175,
+        "end_seconds": 169.64249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "1Password’s",
+        "start_seconds": 169.64249999999998,
+        "end_seconds": 170.42999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "browser",
+        "start_seconds": 170.42999999999998,
+        "end_seconds": 170.80499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "extension",
+        "start_seconds": 170.80499999999998,
+        "end_seconds": 171.38
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "was",
+        "start_seconds": 171.38,
+        "end_seconds": 171.55499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "found",
+        "start_seconds": 171.55499999999998,
+        "end_seconds": 171.855
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "leaking",
+        "start_seconds": 171.855,
+        "end_seconds": 172.155
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "personal",
+        "start_seconds": 172.155,
+        "end_seconds": 172.605
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "info",
+        "start_seconds": 172.605,
+        "end_seconds": 173.005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 173.005,
+        "end_seconds": 173.14249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "its",
+        "start_seconds": 173.14249999999998,
+        "end_seconds": 173.255
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "autofill",
+        "start_seconds": 173.255,
+        "end_seconds": 173.78
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "menu.",
+        "start_seconds": 173.78,
+        "end_seconds": 174.605
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 174.605,
+        "end_seconds": 174.70499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "inline",
+        "start_seconds": 174.70499999999998,
+        "end_seconds": 174.98
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "menu",
+        "start_seconds": 174.98,
+        "end_seconds": 175.32999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lives",
+        "start_seconds": 175.32999999999998,
+        "end_seconds": 175.57999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "inside",
+        "start_seconds": 175.57999999999998,
+        "end_seconds": 175.9425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 175.9425,
+        "end_seconds": 176.005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "closed",
+        "start_seconds": 176.005,
+        "end_seconds": 176.4675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "shadow",
+        "start_seconds": 176.4675,
+        "end_seconds": 176.855
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "root,",
+        "start_seconds": 176.855,
+        "end_seconds": 177.355
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "so",
+        "start_seconds": 177.355,
+        "end_seconds": 177.49249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 177.49249999999998,
+        "end_seconds": 177.55499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "page",
+        "start_seconds": 177.55499999999998,
+        "end_seconds": 177.905
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can’t",
+        "start_seconds": 177.905,
+        "end_seconds": 178.17999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "see",
+        "start_seconds": 178.17999999999998,
+        "end_seconds": 178.3425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 178.3425,
+        "end_seconds": 178.42999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "DOM",
+        "start_seconds": 178.42999999999998,
+        "end_seconds": 178.70499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "directly,",
+        "start_seconds": 178.70499999999998,
+        "end_seconds": 179.38
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 179.38,
+        "end_seconds": 179.51749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "it",
+        "start_seconds": 179.51749999999998,
+        "end_seconds": 179.5925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 179.5925,
+        "end_seconds": 179.73
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "still",
+        "start_seconds": 179.73,
+        "end_seconds": 180.005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "trigger",
+        "start_seconds": 180.005,
+        "end_seconds": 180.26749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 180.26749999999998,
+        "end_seconds": 180.355
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "menu",
+        "start_seconds": 180.355,
+        "end_seconds": 180.755
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 180.755,
+        "end_seconds": 180.88
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "read",
+        "start_seconds": 180.88,
+        "end_seconds": 181.0675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 181.0675,
+        "end_seconds": 181.155
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "values",
+        "start_seconds": 181.155,
+        "end_seconds": 181.61749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 181.61749999999998,
+        "end_seconds": 181.74249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "appear.",
+        "start_seconds": 181.74249999999998,
+        "end_seconds": 182.7175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Version",
+        "start_seconds": 183.175,
+        "end_seconds": 183.425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "eight",
+        "start_seconds": 183.425,
+        "end_seconds": 183.60000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 183.60000000000002,
+        "end_seconds": 183.78750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twelve",
+        "start_seconds": 183.78750000000002,
+        "end_seconds": 184.05
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 184.05,
+        "end_seconds": 184.3
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "forty",
+        "start_seconds": 184.3,
+        "end_seconds": 184.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "eight",
+        "start_seconds": 184.625,
+        "end_seconds": 184.8
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 184.8,
+        "end_seconds": 184.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 184.9875,
+        "end_seconds": 185.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "five",
+        "start_seconds": 185.25,
+        "end_seconds": 185.5625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stopped",
+        "start_seconds": 185.5625,
+        "end_seconds": 185.82500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "card‑digit",
+        "start_seconds": 185.82500000000002,
+        "end_seconds": 186.3125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "exposure,",
+        "start_seconds": 186.3125,
+        "end_seconds": 187.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 187.25,
+        "end_seconds": 187.3625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "version",
+        "start_seconds": 187.3625,
+        "end_seconds": 187.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "eight",
+        "start_seconds": 187.625,
+        "end_seconds": 187.8
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 187.8,
+        "end_seconds": 187.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twelve",
+        "start_seconds": 187.9875,
+        "end_seconds": 188.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 188.25,
+        "end_seconds": 188.47500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fifty",
+        "start_seconds": 188.47500000000002,
+        "end_seconds": 188.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 188.775,
+        "end_seconds": 188.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 188.9875,
+        "end_seconds": 189.275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fixed",
+        "start_seconds": 189.275,
+        "end_seconds": 189.51250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "name",
+        "start_seconds": 189.51250000000002,
+        "end_seconds": 189.70000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "leakage,",
+        "start_seconds": 189.70000000000002,
+        "end_seconds": 190.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "yet",
+        "start_seconds": 190.525,
+        "end_seconds": 190.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "email",
+        "start_seconds": 190.675,
+        "end_seconds": 190.9625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "addresses",
+        "start_seconds": 190.9625,
+        "end_seconds": 191.425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "keep",
+        "start_seconds": 191.425,
+        "end_seconds": 191.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "surfacing",
+        "start_seconds": 191.625,
+        "end_seconds": 192.03750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "unless",
+        "start_seconds": 192.03750000000002,
+        "end_seconds": 192.26250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 192.26250000000002,
+        "end_seconds": 192.35000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "turn",
+        "start_seconds": 192.35000000000002,
+        "end_seconds": 192.51250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "off",
+        "start_seconds": 192.51250000000002,
+        "end_seconds": 192.66250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 192.66250000000002,
+        "end_seconds": 192.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "“Show",
+        "start_seconds": 192.75,
+        "end_seconds": 193.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "emails",
+        "start_seconds": 193.025,
+        "end_seconds": 193.38750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 193.38750000000002,
+        "end_seconds": 193.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "usernames",
+        "start_seconds": 193.5,
+        "end_seconds": 193.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 193.9875,
+        "end_seconds": 194.07500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "autofill",
+        "start_seconds": 194.07500000000002,
+        "end_seconds": 194.57500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "suggestions”",
+        "start_seconds": 194.57500000000002,
+        "end_seconds": 195.60000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "option",
+        "start_seconds": 195.60000000000002,
+        "end_seconds": 195.88750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 195.88750000000002,
+        "end_seconds": 196
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Settings",
+        "start_seconds": 196,
+        "end_seconds": 197.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "→",
+        "start_seconds": 196,
+        "end_seconds": 197.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Autofill",
+        "start_seconds": 196,
+        "end_seconds": 197.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 196,
+        "end_seconds": 197.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "save",
+        "start_seconds": 196,
+        "end_seconds": 197.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "→",
+        "start_seconds": 197.4,
+        "end_seconds": 197.45000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Suggestions.",
+        "start_seconds": 197.45000000000002,
+        "end_seconds": 198.47500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 198.47500000000002,
+        "end_seconds": 198.8125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 198.8125,
+        "end_seconds": 198.9375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 198.9375,
+        "end_seconds": 199.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 199.125,
+        "end_seconds": 199.70000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "upgrade",
+        "start_seconds": 199.70000000000002,
+        "end_seconds": 200.10000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 200.10000000000002,
+        "end_seconds": 200.1875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "at",
+        "start_seconds": 200.1875,
+        "end_seconds": 200.26250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "least",
+        "start_seconds": 200.26250000000002,
+        "end_seconds": 200.4875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "version",
+        "start_seconds": 200.4875,
+        "end_seconds": 200.8
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "eight",
+        "start_seconds": 200.8,
+        "end_seconds": 200.97500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 200.97500000000002,
+        "end_seconds": 201.16250000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twelve",
+        "start_seconds": 201.16250000000002,
+        "end_seconds": 201.45000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 201.45000000000002,
+        "end_seconds": 201.70000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fifty",
+        "start_seconds": 201.70000000000002,
+        "end_seconds": 202
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 202,
+        "end_seconds": 202.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 202.25,
+        "end_seconds": 202.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 202.675,
+        "end_seconds": 202.78750000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "disable",
+        "start_seconds": 202.78750000000002,
+        "end_seconds": 203.2125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 203.2125,
+        "end_seconds": 203.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "setting",
+        "start_seconds": 203.4,
+        "end_seconds": 203.70000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 203.70000000000002,
+        "end_seconds": 203.82500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stop",
+        "start_seconds": 203.82500000000002,
+        "end_seconds": 204.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "unwanted",
+        "start_seconds": 204.15,
+        "end_seconds": 204.70000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "email",
+        "start_seconds": 204.70000000000002,
+        "end_seconds": 205.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "harvesting.",
+        "start_seconds": 205.025,
+        "end_seconds": 206.20000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "And",
+        "start_seconds": 207.375,
+        "end_seconds": 207.4875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that's",
+        "start_seconds": 207.4875,
+        "end_seconds": 207.7125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "your",
+        "start_seconds": 207.7125,
+        "end_seconds": 207.82500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Daywire",
+        "start_seconds": 207.82500000000002,
+        "end_seconds": 208.175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "briefing.",
+        "start_seconds": 208.175,
+        "end_seconds": 208.975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "You'll",
+        "start_seconds": 208.975,
+        "end_seconds": 209.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "find",
+        "start_seconds": 209.125,
+        "end_seconds": 209.3625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 209.3625,
+        "end_seconds": 209.45000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "full",
+        "start_seconds": 209.45000000000002,
+        "end_seconds": 209.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "stories",
+        "start_seconds": 209.675,
+        "end_seconds": 210.0625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 210.0625,
+        "end_seconds": 210.175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sources",
+        "start_seconds": 210.175,
+        "end_seconds": 210.65
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 210.65,
+        "end_seconds": 210.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "today's",
+        "start_seconds": 210.75,
+        "end_seconds": 211.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "newspaper.",
+        "start_seconds": 211.125,
+        "end_seconds": 211.85
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Thanks",
+        "start_seconds": 211.85,
+        "end_seconds": 212.0625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 212.0625,
+        "end_seconds": 212.175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "listening.",
+        "start_seconds": 212.175,
+        "end_seconds": 212.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Take",
+        "start_seconds": 212.675,
+        "end_seconds": 212.925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "care,",
+        "start_seconds": 212.925,
+        "end_seconds": 213.2125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "everyone.",
+        "start_seconds": 213.2125,
+        "end_seconds": 214.275
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
