@@ -1,0 +1,4164 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-19",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-19T05:46:33.973659947Z",
+  "coverage": {
+    "from": "2026-12-18T06:00:00+05:30",
+    "until": "2026-12-19T06:00:00+05:30",
+    "status": "complete",
+    "unavailable_sources": [],
+    "candidate_count": 42,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "AI acceleration and infrastructure upgrades hit the fast lane",
+    "introduction": "Google’s Gemini Helium promises faster, cheaper coding assistance while Model Specializer streamlines AI prototyping with conversational‑turn automation. At the same time, Kubernetes 1.38 adds per‑file UID controls, NVIDIA Dynamo 1.8.0 introduces a Rust sidecar, and OpenAI’s GPT‑Live 1.2 brings full‑duplex video, reshaping how developers build and run AI services.",
+    "articles": [
+      {
+        "id": "gemini-helium-launch-2026",
+        "section": "AI",
+        "headline": "Google rolls out Gemini Helium for faster, lower‑cost coding assistance",
+        "summary": "Google’s new Gemini Helium model is now available via the Gemini API, AI Studio and Search, promising higher speed, reduced latency and cheaper operation for complex coding and workflow tasks.",
+        "paragraphs": [
+          "On Dec 18, 2026 Google announced Gemini Helium, a model positioned as the successor to Gemini Hydrogen for high‑volume, parallel‑subagent workloads. Internal benchmarks cited in the launch note a 54 % drop in repeat file reads and a 40 % reduction in developer‑cancelled edits compared with Hydrogen, while cutting unrequested actions and fabricated claims by roughly half. In a separate internal test, Helium generated a 3‑D game arena 36.1 % faster and with 56.7 % fewer input tokens, underscoring its efficiency gains for token‑heavy prompts.",
+          "Helium is immediately usable through the Gemini API, Google AI Studio, the Gemini app and Google Search. Google labels the model’s generative output as experimental, and the announcement repeats that summaries were produced by Google AI. The model also tops the Artificial Analysis Intelligence Index v5.1 with a score of 55, a modest rise from Hydrogen’s 50, but still behind larger frontier models."
+        ],
+        "implication": "Developers can now prototype complex code changes or multi‑step workflows with lower latency and cost, but should treat Helium’s output as experimental and verify any generated code before deployment.",
+        "source_ids": [
+          "source-d5f66f509930544b"
+        ]
+      },
+      {
+        "id": "nomodem-esp32-s3-lte",
+        "section": "Engineering",
+        "headline": "ESP32‑S3 runs LTE without a modem or SIM",
+        "summary": "A hobbyist project shows a $5 ESP32‑S3 microcontroller can act as a full‑stack LTE transceiver using only raw I/Q samples.",
+        "paragraphs": [
+          "The NoModem repository demonstrates that the ESP32‑S3’s Wi‑Fi radio can be repurposed to transmit and receive LTE signals. By feeding raw I/Q samples into the chip’s 40 MS/s DAC and processing them with its two 240 MHz cores, the board performs FFTs, channel estimation, and decoding entirely in software, eliminating the need for a dedicated modem chip or SIM card.",
+          "Testing was limited to a lab environment where a licensed LTE band‑1 cell was made available; the scanner logged 30 cells with zero false detections, and a transmit burst took 41 ms to search and 534 ms to identify. The implementation currently supports 10 MHz LTE carriers, with a planned 20 MHz path pending a band‑7 test cell.",
+          "Because the approach relies on raw radio access, it is only legal where explicit transmission permission is granted. Developers must set the LTE_SOCKETS_LAB flag and ensure they are operating on an authorized test cell."
+        ],
+        "implication": "Engineers can prototype LTE functionality on inexpensive hardware, but deployment remains confined to controlled labs due to regulatory constraints.",
+        "source_ids": [
+          "source-38ecc9cd9f7ba667"
+        ]
+      },
+      {
+        "id": "muse-glimmer-1-5-release",
+        "section": "AI",
+        "headline": "Meta launches Muse Glimmer 1.5, a 30B multimodal model for consumer GPUs",
+        "summary": "Muse Glimmer 1.5 arrives as Meta’s most capable local model, offering strong agentic and coding performance on supported GPUs and Macs.",
+        "paragraphs": [
+          "The 30‑billion‑parameter dense model runs on a single consumer GPU or compatible Mac, and can analyze screen content, invoke connected tools, and execute actions locally. Benchmarks show it outpacing Qwen‑4‑35B‑A3B and Inkling 2 on a range of agentic, coding, and multimodal tasks, though performance varies by benchmark and requires the ExecuTorch on‑device inference framework."
+        ],
+        "implication": "Engineers can now prototype autonomous agents and code‑assist tools without cloud APIs, provided they meet the hardware and ExecuTorch prerequisites.",
+        "source_ids": [
+          "source-3989a83618124f0d"
+        ]
+      },
+      {
+        "id": "model-specializer-rapid-prototyping",
+        "section": "AI",
+        "headline": "Google Model Specializer speeds AI prototyping to under 1.5 hours",
+        "summary": "Google Research’s Model Specializer automates the end‑to‑end workflow for domain‑specific models, cutting setup time to a few conversational turns and delivering a 12‑point boost on a biomedical entity‑extraction benchmark.",
+        "paragraphs": [
+          "The new system co‑defines problems with users, then applies best‑practice data validation, routes tasks between Supervised Fine‑Tuning and Automated Prompt Optimization, and completes the full pipeline in roughly five conversational turns and under 1.5 hours (as fast as 45 minutes on some tasks). In a simulated evaluation on the TNER BC5CDR biomedical NLP task, Model Specializer tuned Gemini 3.1 Flash Lite to raise exact‑match macro‑F1 by 12.32 points by cleaning label formats and preventing data leakage."
+        ],
+        "implication": "Engineers can iterate on niche AI use cases within a workday, making rapid hypothesis testing feasible without dedicated ML staffing, especially for biomedical text mining projects.",
+        "source_ids": [
+          "source-8581291c60b6bb20"
+        ]
+      },
+      {
+        "id": "k8s-atomic-write-volume-user-fields-beta",
+        "section": "Engineering",
+        "headline": "Kubernetes 1.38 adds beta support for per‑file UID ownership on volumes",
+        "summary": "Kubernetes v1.38 enables the AtomicWriteVolumeUserFields feature by default, letting users set UID ownership for individual files in ConfigMap, Secret, DownwardAPI and projected volumes.",
+        "paragraphs": [
+          "The new beta feature, gated by AtomicWriteVolumeUserFields, introduces a defaultUser field at the volume level and a per‑item user field that overrides it. When specified, these fields set the owner UID of each file at creation time, eliminating the need for initContainers that run as root to perform chown operations.",
+          "This change directly benefits workloads that enforce strict file ownership, such as MongoDB replica‑set key files or SSHD host keys, especially in clusters adhering to the restricted Pod Security Standard where running privileged initContainers is prohibited.",
+          "The feature is enabled by default in v1.38; no additional flags are required. Users must update their pod specs to include the new user fields where needed."
+        ],
+        "implication": "Clusters can now meet file‑ownership policies natively, simplifying security‑compliant deployments without extra initContainers.",
+        "source_ids": [
+          "source-d4cf6d9f914c009c"
+        ]
+      },
+      {
+        "id": "nvidia-dynamo-sidecar-1-8-0",
+        "section": "Engineering",
+        "headline": "NVIDIA Dynamo 1.8.0 adds Rust sidecar for containerized inference engines",
+        "summary": "Dynamo 1.8.0 lets teams run unmodified inference engine containers alongside a Rust sidecar in the same Kubernetes pod, improving token throughput under load.",
+        "paragraphs": [
+          "The new sidecar deployment option isolates the engine in its own container while a lightweight Rust sidecar registers the engine via a versioned gRPC API and forwards requests. In an AgentX benchmark on NVIDIA GB200 NVL72 the sidecar achieved 20 % higher token output than the traditional in‑process backend at high concurrency, adding only 2 ms of extra latency per request."
+        ],
+        "implication": "Deployments that were limited by Python’s GIL can now scale more predictably by moving the request path to Rust, letting engineers reuse existing engine images without modifying Dynamo versions.",
+        "source_ids": [
+          "source-d19121d78f4ce345"
+        ]
+      },
+      {
+        "id": "custom-codeql-queries-2026-12-19",
+        "section": "Tools",
+        "headline": "GitHub adds custom CodeQL query support to Code Scanning",
+        "summary": "GitHub now lets repository maintainers attach their own CodeQL queries to the built‑in Code Scanning workflow.",
+        "paragraphs": [
+          "The new advanced setup lets you edit the github/codeql-action/init step to reference additional query suites or bespoke query packs, and then run them alongside the default analysis. For compiled languages you can keep the existing language and build‑mode matrix, but may need to switch to autobuild or manual mode to supply explicit build steps; irrelevant paths can be filtered out later with a filter‑sarif action."
+        ],
+        "implication": "Teams can tailor static analysis to their unique code patterns, catching bugs that generic queries miss without abandoning GitHub’s free Code Scanning service.",
+        "source_ids": [
+          "source-335585030f1da7f4"
+        ]
+      },
+      {
+        "id": "gpt-live-1-2-full-duplex-video",
+        "section": "AI",
+        "headline": "OpenAI adds full‑duplex video to GPT‑Live 1.2",
+        "summary": "OpenAI’s GPT‑Live 1.2 can now see, hear, and speak simultaneously, enabling real‑time visual assistance.",
+        "paragraphs": [
+          "The new GPT‑Live 1.2 model adds native full‑duplex video, letting ChatGPT process camera input while maintaining a spoken conversation. OpenAI reports the model tied or beat every competitor on four of five video benchmarks, and highlights use cases such as step‑by‑step assembly guidance and on‑the‑fly translation of signage. Users control the camera, which only activates when live video is explicitly turned on."
+        ],
+        "implication": "Developers can build applications that combine continuous visual feedback with voice interaction, opening more natural assistive‑technology experiences for users with visual impairments.",
+        "source_ids": [
+          "source-59a3bc9939b05d6b"
+        ]
+      },
+      {
+        "id": "anthropic-rattle-parser-bugs-2026-12-19",
+        "section": "Engineering",
+        "headline": "Three syntax edge‑cases break Anthropic’s verified Rattle parser",
+        "summary": "Anthropic’s research‑preview Rattle language and its formally verified parser mis‑reject valid code due to ambiguous keyword handling.",
+        "paragraphs": [
+          "The parser, proved to match a grammar‑specification written in the AnTT proof assistant, rejects programs that use certain identifiers—always, canceled, panics_only_if, spec, total_if—as ordinary names after a trait bound, and it also confuses the keyword for when it appears as a contract target clause rather than a higher‑ranked bound. The bugs were discovered a day after the preview release and stem from the specification’s wording rather than the parser implementation."
+        ],
+        "implication": "Developers experimenting with Rattle should avoid those keywords in trait bounds and contract clauses until the specification is tightened, or apply a temporary workaround by renaming them.",
+        "source_ids": [
+          "source-b57b68ee5697aa9b"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "reduce-redundant-file-reads",
+        "title": "How Gemini Helium cuts redundant file reads in code‑editing workflows",
+        "paragraphs": [
+          "When an AI model edits code it often needs to reread the same files multiple times to understand context, which adds latency and token cost. Gemini Helium’s architecture introduces a tighter integration with the file‑system API, allowing it to cache the parsed abstract syntax tree after the first read and reuse that representation for subsequent edits within the same session.",
+          "In Google’s internal coding tests, this caching reduced repeat file reads by 54 % compared with the previous Gemini Hydrogen model. The result is fewer API calls, lower token consumption, and faster turnaround for developers who rely on AI‑assisted refactoring."
+        ],
+        "example": "A developer asks Helium to rename a function across three files. Helium reads each file once, builds a shared AST, applies the rename in memory, and writes the updated files back—avoiding a second read of any file.",
+        "takeaway": "Efficient context caching can dramatically cut redundant I/O in AI‑driven code tools, delivering speed and cost benefits without sacrificing accuracy.",
+        "article_ids": [
+          "gemini-helium-launch-2026"
+        ],
+        "source_ids": [
+          "source-d5f66f509930544b"
+        ]
+      },
+      {
+        "id": "software-defined-lte-on-esp32",
+        "title": "How raw I/Q access lets a $5 ESP32‑S3 become a full‑stack LTE modem",
+        "paragraphs": [
+          "Traditional LTE phones rely on a dedicated modem ASIC and a physical SIM, which adds cost and design complexity. The NoModem project shows that the barrier can be removed by treating the ESP32‑S3’s Wi‑Fi radio as a generic RF front‑end and feeding it raw I/Q samples. The microcontroller’s two 240 MHz cores and 512 KB RAM then perform the heavy‑lifting—FFT, channel estimation, decoding, and uplink signal generation—in software, effectively turning a cheap Wi‑Fi chip into a software‑defined LTE transceiver.",
+          "Because the board works directly with the DAC/ADC at 40 MS/s, it can be tuned to LTE bands and operate on licensed frequencies only when explicit permission is granted. In the lab test, the scanner logged 30 cells with zero false detections, and a transmit burst required 41 ms to search and 534 ms to identify, all without any external modem hardware."
+        ],
+        "example": "A hobbyist connects an ESP32‑S3 to a lab‑approved LTE band‑1 antenna, sets LTE_SOCKETS_LAB=1, and runs the NoModem software. The device captures raw I/Q samples, runs an FFT to locate a cell, and then transmits a short data burst using the same DAC output that would normally drive Wi‑Fi packets.",
+        "takeaway": "By exposing raw radio samples and leveraging on‑chip processing power, inexpensive microcontrollers can emulate full LTE stacks, opening rapid‑prototyping opportunities while still requiring strict regulatory compliance for any transmission.",
+        "article_ids": [
+          "nomodem-esp32-s3-lte"
+        ],
+        "source_ids": [
+          "source-38ecc9cd9f7ba667"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-redundant-reads-mechanism",
+        "lesson_id": "reduce-redundant-file-reads",
+        "prompt": "What mechanism does Gemini Helium use to avoid rereading the same file multiple times during a code‑editing session?",
+        "options": [
+          "It stores the raw file bytes in a temporary database.",
+          "It caches the parsed abstract syntax tree after the first read.",
+          "It compresses the file contents before each read.",
+          "It delegates file access to a separate microservice."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that Helium caches the parsed abstract syntax tree (AST) after the first read and reuses that representation, which eliminates redundant reads."
+      },
+      {
+        "id": "quiz-1-performance-impact",
+        "lesson_id": "reduce-redundant-file-reads",
+        "prompt": "By what percentage did Gemini Helium reduce repeat file reads compared with Gemini Hydrogen in internal tests?",
+        "options": [
+          "27 %",
+          "54 %",
+          "68 %",
+          "82 %"
+        ],
+        "answer": 1,
+        "explanation": "The article reports a 54 % reduction in repeat file reads when using Helium versus Hydrogen."
+      },
+      {
+        "id": "quiz-1-benefit-of-ast-caching",
+        "lesson_id": "reduce-redundant-file-reads",
+        "prompt": "Which of the following is a direct benefit of caching the AST as described in the lesson?",
+        "options": [
+          "Increased token consumption due to larger payloads.",
+          "Higher latency because of extra processing steps.",
+          "Fewer API calls and lower token consumption.",
+          "Reduced accuracy of code edits."
+        ],
+        "answer": 2,
+        "explanation": "Caching the AST leads to fewer API calls and lower token consumption, as the lesson notes, while maintaining accuracy."
+      },
+      {
+        "id": "quiz-2-1",
+        "lesson_id": "software-defined-lte-on-esp32",
+        "prompt": "What primary function does the ESP32‑S3 perform to replace a traditional LTE modem ASIC?",
+        "options": [
+          "It provides a physical SIM slot for network authentication",
+          "It supplies raw I/Q samples to external processing hardware",
+          "It runs LTE signal processing (FFT, channel estimation, decoding, uplink generation) in software on its own cores",
+          "It amplifies the Wi‑Fi signal to meet LTE power requirements"
+        ],
+        "answer": 2,
+        "explanation": "The lesson explains that the ESP32‑S3’s two 240 MHz cores and RAM execute the heavy‑lifting LTE processing (FFT, channel estimation, decoding, uplink generation) in software, replacing the dedicated modem ASIC."
+      },
+      {
+        "id": "quiz-2-2",
+        "lesson_id": "software-defined-lte-on-esp32",
+        "prompt": "According to the article, how does the NoModem project ensure regulatory compliance when transmitting on LTE bands?",
+        "options": [
+          "By using a built‑in hardware filter that blocks all non‑LTE frequencies",
+          "By requiring a physical SIM card that is verified by the network",
+          "By operating only when the user sets an environment variable granting explicit permission for lab‑approved LTE bands",
+          "By limiting transmission power to Wi‑Fi levels automatically"
+        ],
+        "answer": 2,
+        "explanation": "The lesson states that the board works directly with the DAC/ADC at 40 MS/s and can be tuned to LTE bands, but transmission is allowed only when explicit permission is granted (e.g., setting LTE_SOCKETS_LAB=1), ensuring compliance with licensing requirements."
+      }
+    ],
+    "segments": [
+      {
+        "id": "gemini-helium-launch-2026-segment",
+        "title": "Google launches Gemini Helium",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December nineteen, two thousand twenty six.\n\nWe begin with our lead story. Google unveiled Gemini Helium, a new coding assistant that promises speed and cheaper operation. The model cuts repeat file reads by fifty‑four percent and slashes developer‑cancelled edits by forty percent compared with its predecessor, Hydrogen. In internal tests it built a three‑dimensional game arena thirty‑six point one percent faster while using fifty‑six point seven percent fewer input tokens. It’s already reachable through the Gemini API, AI Studio, the Gemini app and Search, but Google flags the output as experimental, so developers should still double‑check any code it generates.\n\nThe takeaway? Helium can speed up prototyping and lower costs, but treat its suggestions as a draft, not production‑ready code.",
+        "article_ids": [
+          "gemini-helium-launch-2026"
+        ]
+      },
+      {
+        "id": "nomodem-esp32-s3-lte-segment",
+        "title": "ESP32‑S3 runs LTE without a modem or SIM",
+        "text": "Next on the bulletin. A hobbyist has shown you can turn a $5 ESP32‑S3 into a full‑stack LTE transceiver using only raw I slash Q samples. The board feeds those samples into its 40 MS per second DAC and lets its two 240 MHz cores handle FFTs, channel estimation and decoding, so no separate modem chip or SIM is needed. Tests ran in a lab on a licensed LTE band‑one cell, logging thirty cells with zero false detections and taking about half a second to identify a burst. The trick works on 10 MHz carriers now, with a 20 MHz path planned, but it’s only legal where you have explicit transmission permission.\n\nThe practical takeaway: you can prototype LTE on cheap hardware, but you’ll still be limited to controlled test environments.",
+        "article_ids": [
+          "nomodem-esp32-s3-lte"
+        ]
+      },
+      {
+        "id": "muse-glimmer-1-5-release-segment",
+        "title": "Meta unveils Muse Glimmer 1.5 for consumer GPUs",
+        "text": "Turning to our next story. Meta just dropped Muse Glimmer version one point five, a thirty‑billion‑parameter multimodal model that runs on a single consumer GPU or a compatible Mac. It can read what’s on your screen, call out to connected tools, and even take actions locally, all without sending data to the cloud. In early benchmarks it beats Qwen‑4‑35B‑A3B and Inkling 2 on agentic, coding and multimodal tasks, though results differ by test. The catch? You need the ExecuTorch on‑device inference framework and hardware that meets its specs. Here’s why that matters: developers can now prototype autonomous agents and code‑assist tools entirely offline, but only if they’ve got the right GPU and the ExecuTorch stack installed.",
+        "article_ids": [
+          "muse-glimmer-1-5-release"
+        ]
+      },
+      {
+        "id": "model-specializer-rapid-prototyping-segment",
+        "title": "Google Model Specializer speeds AI prototyping",
+        "text": "Next on the bulletin. Google Research just rolled out Model Specializer, a tool that lets you go from idea to a working domain‑specific model in under one and a half hours. It walks you through problem definition, validates your data, then decides whether to use supervised fine‑tuning or automated prompt optimization, all in about five conversational turns. In a test on the TNER BC5CDR biomedical benchmark, it lifted exact‑match macro‑F1 by twelve point three two by cleaning labels and stopping data leakage. The takeaway? You can now prototype niche AI, like biomedical text mining, within a single workday without a full‑time ML team, as long as you have the right compute resources.",
+        "article_ids": [
+          "model-specializer-rapid-prototyping"
+        ]
+      },
+      {
+        "id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "title": "Kubernetes 1.38 adds per‑file UID ownership on volumes",
+        "text": "And finally, our last story. Kubernetes version one point three eight now lets you set a UID for each file inside ConfigMap, Secret, Downward API and projected volumes. The beta feature, called AtomicWriteVolumeUserFields, adds a defaultUser at the volume level and a per‑item user field that overrides it, so the owner UID is applied when the file is created. That means you can drop the root‑running initContainer you’d normally need for chown, which is a big help for workloads like MongoDB key files or SSHD host keys that must obey strict file‑ownership policies. Here’s why that matters: clusters can stay compliant with the restricted Pod Security Standard without extra containers, simplifying deployment and reducing attack surface.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "k8s-atomic-write-volume-user-fields-beta"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized illustration showing a sleek, futuristic workstation where a glowing Gemini Helium model icon streams code into a terminal, a Kubernetes pod icon with tiny file symbols bearing user IDs, and a video camera lens overlayed on a GPT‑Live avatar, all connected by subtle circuit lines."
+  },
+  "sources": [
+    {
+      "id": "source-b57b68ee5697aa9b",
+      "name": "Lobsters",
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "published_at": null,
+      "discovered_at": "2026-12-18T17:19:45.451-06:00",
+      "discussion_url": "https://lobste.rs/s/22yiyc/three_bugs_anthropic_s_verified_rattle"
+    },
+    {
+      "id": "source-d4cf6d9f914c009c",
+      "name": "Kubernetes Blog",
+      "title": "Kubernetes v1.38: A Better Way to Configure File Owner of Volume Files",
+      "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
+      "published_at": "2026-12-18T10:30:00-08:00",
+      "discovered_at": "2026-12-19T05:31:12.781195031Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-d19121d78f4ce345",
+      "name": "NVIDIA Developer",
+      "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+      "published_at": "2026-12-18T17:00:00Z",
+      "discovered_at": "2026-12-19T05:31:12.461824715Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-335585030f1da7f4",
+      "name": "GitHub Engineering",
+      "title": "Adding custom CodeQL queries to Code Scanning",
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "published_at": "2026-12-18T16:00:00Z",
+      "discovered_at": "2026-12-19T05:31:11.93241513Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-8581291c60b6bb20",
+      "name": "Google Research",
+      "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+      "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+      "published_at": "2026-12-18T16:53:57Z",
+      "discovered_at": "2026-12-19T05:31:12.027742277Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-59a3bc9939b05d6b",
+      "name": "OpenAI News",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "published_at": "2026-12-18T08:00:00Z",
+      "discovered_at": "2026-12-19T05:31:12.340377342Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-d5f66f509930544b",
+      "name": "Hacker News",
+      "title": "Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "published_at": null,
+      "discovered_at": "2026-12-18T16:33:12Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50953587"
+    },
+    {
+      "id": "source-38ecc9cd9f7ba667",
+      "name": "Hacker News",
+      "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "published_at": null,
+      "discovered_at": "2026-12-18T05:40:48Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50947421"
+    },
+    {
+      "id": "source-3989a83618124f0d",
+      "name": "Hacker News",
+      "title": "Muse Glimmer 1.5",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "published_at": null,
+      "discovered_at": "2026-12-18T21:24:54Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50957517"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-19/60122747093fec93c7a7c22e343fb736ea961c2cd317bd0351e8420e6325b863.mp3",
+    "duration_seconds": 243.216,
+    "script_hash": "91ea5460beab101a6125963d67fa6b26ce7ecdd35b3e776145cebf79dabc83b6",
+    "cues": [
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Hello",
+        "start_seconds": 0.225,
+        "end_seconds": 0.6375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "everyone,",
+        "start_seconds": 0.6375,
+        "end_seconds": 1.325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "and",
+        "start_seconds": 1.325,
+        "end_seconds": 1.5125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "welcome",
+        "start_seconds": 1.5125,
+        "end_seconds": 1.95
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "to",
+        "start_seconds": 1.95,
+        "end_seconds": 2.075
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Daywire.",
+        "start_seconds": 2.075,
+        "end_seconds": 2.8375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Let's",
+        "start_seconds": 2.8375,
+        "end_seconds": 3.125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "make",
+        "start_seconds": 3.125,
+        "end_seconds": 3.3625
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "sense",
+        "start_seconds": 3.3625,
+        "end_seconds": 3.725
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "of",
+        "start_seconds": 3.725,
+        "end_seconds": 3.8125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "the",
+        "start_seconds": 3.8125,
+        "end_seconds": 3.9375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "tech",
+        "start_seconds": 3.9375,
+        "end_seconds": 4.25
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "news.",
+        "start_seconds": 4.25,
+        "end_seconds": 4.85
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "It's",
+        "start_seconds": 4.85,
+        "end_seconds": 5.1
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "December",
+        "start_seconds": 5.1,
+        "end_seconds": 5.65
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "nineteen,",
+        "start_seconds": 5.65,
+        "end_seconds": 6.3875
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "two",
+        "start_seconds": 6.3875,
+        "end_seconds": 6.6375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "thousand",
+        "start_seconds": 6.6375,
+        "end_seconds": 7.0375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "twenty",
+        "start_seconds": 7.0375,
+        "end_seconds": 7.3375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "six.",
+        "start_seconds": 7.3375,
+        "end_seconds": 8.5
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "We",
+        "start_seconds": 9.625,
+        "end_seconds": 9.725
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "begin",
+        "start_seconds": 9.725,
+        "end_seconds": 10.087499999999999
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "with",
+        "start_seconds": 10.087499999999999,
+        "end_seconds": 10.212499999999999
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "our",
+        "start_seconds": 10.212499999999999,
+        "end_seconds": 10.35
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "lead",
+        "start_seconds": 10.35,
+        "end_seconds": 10.575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "story.",
+        "start_seconds": 10.575,
+        "end_seconds": 11.3125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Google",
+        "start_seconds": 11.3125,
+        "end_seconds": 11.649999999999999
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "unveiled",
+        "start_seconds": 11.649999999999999,
+        "end_seconds": 12.1
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Gemini",
+        "start_seconds": 12.1,
+        "end_seconds": 12.475
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Helium,",
+        "start_seconds": 12.475,
+        "end_seconds": 13.024999999999999
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "a",
+        "start_seconds": 13.024999999999999,
+        "end_seconds": 13.1
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "new",
+        "start_seconds": 13.1,
+        "end_seconds": 13.274999999999999
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "coding",
+        "start_seconds": 13.274999999999999,
+        "end_seconds": 13.612499999999999
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "assistant",
+        "start_seconds": 13.612499999999999,
+        "end_seconds": 14.0125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "that",
+        "start_seconds": 14.0125,
+        "end_seconds": 14.112499999999999
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "promises",
+        "start_seconds": 14.112499999999999,
+        "end_seconds": 14.575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "speed",
+        "start_seconds": 14.575,
+        "end_seconds": 14.8875
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "and",
+        "start_seconds": 14.8875,
+        "end_seconds": 15
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "cheaper",
+        "start_seconds": 15,
+        "end_seconds": 15.2875
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "operation.",
+        "start_seconds": 15.2875,
+        "end_seconds": 16.299999999999997
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "The",
+        "start_seconds": 16.299999999999997,
+        "end_seconds": 16.4
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "model",
+        "start_seconds": 16.4,
+        "end_seconds": 16.674999999999997
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "cuts",
+        "start_seconds": 16.674999999999997,
+        "end_seconds": 16.9375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "repeat",
+        "start_seconds": 16.9375,
+        "end_seconds": 17.25
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "file",
+        "start_seconds": 17.25,
+        "end_seconds": 17.549999999999997
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "reads",
+        "start_seconds": 17.549999999999997,
+        "end_seconds": 17.875
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "by",
+        "start_seconds": 17.875,
+        "end_seconds": 18.025
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "fifty‑four",
+        "start_seconds": 18.025,
+        "end_seconds": 18.525
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "percent",
+        "start_seconds": 18.525,
+        "end_seconds": 18.9
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "and",
+        "start_seconds": 18.9,
+        "end_seconds": 19.025
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "slashes",
+        "start_seconds": 19.025,
+        "end_seconds": 19.424999999999997
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "developer‑cancelled",
+        "start_seconds": 19.424999999999997,
+        "end_seconds": 20.325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "edits",
+        "start_seconds": 20.325,
+        "end_seconds": 20.6
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "by",
+        "start_seconds": 20.6,
+        "end_seconds": 20.7625
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "forty",
+        "start_seconds": 20.7625,
+        "end_seconds": 21.049999999999997
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "percent",
+        "start_seconds": 21.049999999999997,
+        "end_seconds": 21.4
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "compared",
+        "start_seconds": 21.4,
+        "end_seconds": 21.7875
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "with",
+        "start_seconds": 21.7875,
+        "end_seconds": 21.9125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "its",
+        "start_seconds": 21.9125,
+        "end_seconds": 22.025
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "predecessor,",
+        "start_seconds": 22.025,
+        "end_seconds": 22.625
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Hydrogen.",
+        "start_seconds": 22.625,
+        "end_seconds": 23.475
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "In",
+        "start_seconds": 23.475,
+        "end_seconds": 23.5625
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "internal",
+        "start_seconds": 23.5625,
+        "end_seconds": 23.875
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "tests",
+        "start_seconds": 23.875,
+        "end_seconds": 24.225
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "it",
+        "start_seconds": 24.225,
+        "end_seconds": 24.325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "built",
+        "start_seconds": 24.325,
+        "end_seconds": 24.5375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "a",
+        "start_seconds": 24.5375,
+        "end_seconds": 24.6375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "three‑dimensional",
+        "start_seconds": 24.6375,
+        "end_seconds": 25.299999999999997
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "game",
+        "start_seconds": 25.299999999999997,
+        "end_seconds": 25.537499999999998
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "arena",
+        "start_seconds": 25.537499999999998,
+        "end_seconds": 25.8125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "thirty‑six",
+        "start_seconds": 25.8125,
+        "end_seconds": 26.375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "point",
+        "start_seconds": 26.375,
+        "end_seconds": 26.6125
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "one",
+        "start_seconds": 26.6125,
+        "end_seconds": 26.75
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "percent",
+        "start_seconds": 26.75,
+        "end_seconds": 27.075
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "faster",
+        "start_seconds": 27.075,
+        "end_seconds": 27.575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "while",
+        "start_seconds": 27.575,
+        "end_seconds": 27.724999999999998
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "using",
+        "start_seconds": 27.724999999999998,
+        "end_seconds": 28.037499999999998
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "fifty‑six",
+        "start_seconds": 28.037499999999998,
+        "end_seconds": 28.625
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "point",
+        "start_seconds": 28.625,
+        "end_seconds": 28.912499999999998
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "seven",
+        "start_seconds": 28.912499999999998,
+        "end_seconds": 29.25
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "percent",
+        "start_seconds": 29.25,
+        "end_seconds": 29.599999999999998
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "fewer",
+        "start_seconds": 29.599999999999998,
+        "end_seconds": 29.8875
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "input",
+        "start_seconds": 29.8875,
+        "end_seconds": 30.224999999999998
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "tokens.",
+        "start_seconds": 30.224999999999998,
+        "end_seconds": 31.4375
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "It’s",
+        "start_seconds": 31.87,
+        "end_seconds": 32.019999999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "already",
+        "start_seconds": 32.019999999999996,
+        "end_seconds": 32.394999999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "reachable",
+        "start_seconds": 32.394999999999996,
+        "end_seconds": 32.8575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "through",
+        "start_seconds": 32.8575,
+        "end_seconds": 33.07
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "the",
+        "start_seconds": 33.07,
+        "end_seconds": 33.207499999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Gemini",
+        "start_seconds": 33.207499999999996,
+        "end_seconds": 33.7325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "API,",
+        "start_seconds": 33.7325,
+        "end_seconds": 34.6075
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "AI",
+        "start_seconds": 34.6075,
+        "end_seconds": 35.1325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Studio,",
+        "start_seconds": 35.1325,
+        "end_seconds": 35.795
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "the",
+        "start_seconds": 35.795,
+        "end_seconds": 35.9325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Gemini",
+        "start_seconds": 35.9325,
+        "end_seconds": 36.47
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "app",
+        "start_seconds": 36.47,
+        "end_seconds": 36.795
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "and",
+        "start_seconds": 36.795,
+        "end_seconds": 36.97
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Search,",
+        "start_seconds": 36.97,
+        "end_seconds": 37.495
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "but",
+        "start_seconds": 37.495,
+        "end_seconds": 37.6575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Google",
+        "start_seconds": 37.6575,
+        "end_seconds": 38.07
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "flags",
+        "start_seconds": 38.07,
+        "end_seconds": 38.545
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "the",
+        "start_seconds": 38.545,
+        "end_seconds": 38.695
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "output",
+        "start_seconds": 38.695,
+        "end_seconds": 39.17
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "as",
+        "start_seconds": 39.17,
+        "end_seconds": 39.32
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "experimental,",
+        "start_seconds": 39.32,
+        "end_seconds": 40.32
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "so",
+        "start_seconds": 40.32,
+        "end_seconds": 40.495
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "developers",
+        "start_seconds": 40.495,
+        "end_seconds": 41.07
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "should",
+        "start_seconds": 41.07,
+        "end_seconds": 41.269999999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "still",
+        "start_seconds": 41.269999999999996,
+        "end_seconds": 41.582499999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "double‑check",
+        "start_seconds": 41.582499999999996,
+        "end_seconds": 42.2325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "any",
+        "start_seconds": 42.2325,
+        "end_seconds": 42.5575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "code",
+        "start_seconds": 42.5575,
+        "end_seconds": 42.894999999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "it",
+        "start_seconds": 42.894999999999996,
+        "end_seconds": 43.0325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "generates.",
+        "start_seconds": 43.0325,
+        "end_seconds": 44.519999999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "The",
+        "start_seconds": 45.67,
+        "end_seconds": 45.7825
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "takeaway?",
+        "start_seconds": 45.7825,
+        "end_seconds": 46.4825
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "Helium",
+        "start_seconds": 46.4825,
+        "end_seconds": 46.97
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "can",
+        "start_seconds": 46.97,
+        "end_seconds": 47.1825
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "speed",
+        "start_seconds": 47.1825,
+        "end_seconds": 47.5075
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "up",
+        "start_seconds": 47.5075,
+        "end_seconds": 47.6825
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "prototyping",
+        "start_seconds": 47.6825,
+        "end_seconds": 48.57
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "and",
+        "start_seconds": 48.57,
+        "end_seconds": 48.72
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "lower",
+        "start_seconds": 48.72,
+        "end_seconds": 49.0575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "costs,",
+        "start_seconds": 49.0575,
+        "end_seconds": 49.595
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "but",
+        "start_seconds": 49.595,
+        "end_seconds": 49.7575
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "treat",
+        "start_seconds": 49.7575,
+        "end_seconds": 50.019999999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "its",
+        "start_seconds": 50.019999999999996,
+        "end_seconds": 50.17
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "suggestions",
+        "start_seconds": 50.17,
+        "end_seconds": 50.8825
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "as",
+        "start_seconds": 50.8825,
+        "end_seconds": 51.019999999999996
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "a",
+        "start_seconds": 51.019999999999996,
+        "end_seconds": 51.1325
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "draft,",
+        "start_seconds": 51.1325,
+        "end_seconds": 51.745
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "not",
+        "start_seconds": 51.745,
+        "end_seconds": 51.97
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "production‑ready",
+        "start_seconds": 51.97,
+        "end_seconds": 52.7825
+      },
+      {
+        "segment_id": "gemini-helium-launch-2026-segment",
+        "text": "code.",
+        "start_seconds": 52.7825,
+        "end_seconds": 53.945
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "Next",
+        "start_seconds": 55.120000000000005,
+        "end_seconds": 55.3825
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "on",
+        "start_seconds": 55.3825,
+        "end_seconds": 55.4825
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "the",
+        "start_seconds": 55.4825,
+        "end_seconds": 55.57
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "bulletin.",
+        "start_seconds": 55.57,
+        "end_seconds": 56.3575
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "A",
+        "start_seconds": 56.3575,
+        "end_seconds": 56.445
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "hobbyist",
+        "start_seconds": 56.445,
+        "end_seconds": 56.907500000000006
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "has",
+        "start_seconds": 56.907500000000006,
+        "end_seconds": 57.045
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "shown",
+        "start_seconds": 57.045,
+        "end_seconds": 57.282500000000006
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "you",
+        "start_seconds": 57.282500000000006,
+        "end_seconds": 57.370000000000005
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "can",
+        "start_seconds": 57.370000000000005,
+        "end_seconds": 57.495000000000005
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "turn",
+        "start_seconds": 57.495000000000005,
+        "end_seconds": 57.657500000000006
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "a",
+        "start_seconds": 57.657500000000006,
+        "end_seconds": 57.7575
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "$5",
+        "start_seconds": 57.7575,
+        "end_seconds": 58.470000000000006
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "ESP32‑S3",
+        "start_seconds": 58.470000000000006,
+        "end_seconds": 59.782500000000006
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "into",
+        "start_seconds": 59.782500000000006,
+        "end_seconds": 59.9825
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "a",
+        "start_seconds": 59.9825,
+        "end_seconds": 60.0825
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "full‑stack",
+        "start_seconds": 60.0825,
+        "end_seconds": 60.67
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "LTE",
+        "start_seconds": 60.67,
+        "end_seconds": 61.145
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "transceiver",
+        "start_seconds": 61.145,
+        "end_seconds": 61.795
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "using",
+        "start_seconds": 61.795,
+        "end_seconds": 62.120000000000005
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "only",
+        "start_seconds": 62.120000000000005,
+        "end_seconds": 62.42
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "raw",
+        "start_seconds": 62.42,
+        "end_seconds": 62.645
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "I",
+        "start_seconds": 62.645,
+        "end_seconds": 62.807500000000005
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "slash",
+        "start_seconds": 62.807500000000005,
+        "end_seconds": 63.19500000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "Q",
+        "start_seconds": 63.19500000000001,
+        "end_seconds": 63.42
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "samples.",
+        "start_seconds": 63.42,
+        "end_seconds": 64.37
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "The",
+        "start_seconds": 64.37,
+        "end_seconds": 64.47
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "board",
+        "start_seconds": 64.47,
+        "end_seconds": 64.745
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "feeds",
+        "start_seconds": 64.745,
+        "end_seconds": 64.995
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "those",
+        "start_seconds": 64.995,
+        "end_seconds": 65.22
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "samples",
+        "start_seconds": 65.22,
+        "end_seconds": 65.6575
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "into",
+        "start_seconds": 65.6575,
+        "end_seconds": 65.8575
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "its",
+        "start_seconds": 65.8575,
+        "end_seconds": 66.0575
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "40",
+        "start_seconds": 66.0575,
+        "end_seconds": 66.745
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "MS",
+        "start_seconds": 66.0575,
+        "end_seconds": 66.745
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "per",
+        "start_seconds": 66.745,
+        "end_seconds": 66.92
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "second",
+        "start_seconds": 66.92,
+        "end_seconds": 67.245
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "DAC",
+        "start_seconds": 67.245,
+        "end_seconds": 67.82000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "and",
+        "start_seconds": 67.82000000000001,
+        "end_seconds": 67.9325
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "lets",
+        "start_seconds": 67.9325,
+        "end_seconds": 68.1075
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "its",
+        "start_seconds": 68.1075,
+        "end_seconds": 68.2825
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "two",
+        "start_seconds": 68.2825,
+        "end_seconds": 68.50750000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "240",
+        "start_seconds": 68.50750000000001,
+        "end_seconds": 69.82000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "MHz",
+        "start_seconds": 68.50750000000001,
+        "end_seconds": 69.82000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "cores",
+        "start_seconds": 69.82000000000001,
+        "end_seconds": 70.12
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "handle",
+        "start_seconds": 70.12,
+        "end_seconds": 70.52000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "FFTs,",
+        "start_seconds": 70.52000000000001,
+        "end_seconds": 71.4325
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "channel",
+        "start_seconds": 71.4325,
+        "end_seconds": 71.795
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "estimation",
+        "start_seconds": 71.795,
+        "end_seconds": 72.44500000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "and",
+        "start_seconds": 72.44500000000001,
+        "end_seconds": 72.5575
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "decoding,",
+        "start_seconds": 72.5575,
+        "end_seconds": 73.22
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "so",
+        "start_seconds": 73.22,
+        "end_seconds": 73.39500000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "no",
+        "start_seconds": 73.39500000000001,
+        "end_seconds": 73.63250000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "separate",
+        "start_seconds": 73.63250000000001,
+        "end_seconds": 74.02000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "modem",
+        "start_seconds": 74.02000000000001,
+        "end_seconds": 74.3575
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "chip",
+        "start_seconds": 74.3575,
+        "end_seconds": 74.64500000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "or",
+        "start_seconds": 74.64500000000001,
+        "end_seconds": 74.8075
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "SIM",
+        "start_seconds": 74.8075,
+        "end_seconds": 75.095
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "is",
+        "start_seconds": 75.095,
+        "end_seconds": 75.245
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "needed.",
+        "start_seconds": 75.245,
+        "end_seconds": 76.2825
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "Tests",
+        "start_seconds": 76.71499999999999,
+        "end_seconds": 77.0775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "ran",
+        "start_seconds": 77.0775,
+        "end_seconds": 77.44
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "in",
+        "start_seconds": 77.44,
+        "end_seconds": 77.53999999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "a",
+        "start_seconds": 77.53999999999999,
+        "end_seconds": 77.65249999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "lab",
+        "start_seconds": 77.65249999999999,
+        "end_seconds": 78.065
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "on",
+        "start_seconds": 78.065,
+        "end_seconds": 78.21499999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "a",
+        "start_seconds": 78.21499999999999,
+        "end_seconds": 78.3275
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "licensed",
+        "start_seconds": 78.3275,
+        "end_seconds": 78.9525
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "LTE",
+        "start_seconds": 78.9525,
+        "end_seconds": 79.58999999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "band‑one",
+        "start_seconds": 79.58999999999999,
+        "end_seconds": 80.265
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "cell,",
+        "start_seconds": 80.265,
+        "end_seconds": 80.77749999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "logging",
+        "start_seconds": 80.77749999999999,
+        "end_seconds": 81.24
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "thirty",
+        "start_seconds": 81.24,
+        "end_seconds": 81.60249999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "cells",
+        "start_seconds": 81.60249999999999,
+        "end_seconds": 82.015
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "with",
+        "start_seconds": 82.015,
+        "end_seconds": 82.2025
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "zero",
+        "start_seconds": 82.2025,
+        "end_seconds": 82.6275
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "false",
+        "start_seconds": 82.6275,
+        "end_seconds": 82.94
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "detections",
+        "start_seconds": 82.94,
+        "end_seconds": 83.6275
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "and",
+        "start_seconds": 83.6275,
+        "end_seconds": 83.765
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "taking",
+        "start_seconds": 83.765,
+        "end_seconds": 84.0775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "about",
+        "start_seconds": 84.0775,
+        "end_seconds": 84.3275
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "half",
+        "start_seconds": 84.3275,
+        "end_seconds": 84.5775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "a",
+        "start_seconds": 84.5775,
+        "end_seconds": 84.6775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "second",
+        "start_seconds": 84.6775,
+        "end_seconds": 85.03999999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "to",
+        "start_seconds": 85.03999999999999,
+        "end_seconds": 85.1775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "identify",
+        "start_seconds": 85.1775,
+        "end_seconds": 85.78999999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "a",
+        "start_seconds": 85.78999999999999,
+        "end_seconds": 85.89
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "burst.",
+        "start_seconds": 85.89,
+        "end_seconds": 86.71499999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "The",
+        "start_seconds": 86.71499999999999,
+        "end_seconds": 86.85249999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "trick",
+        "start_seconds": 86.85249999999999,
+        "end_seconds": 87.14
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "works",
+        "start_seconds": 87.14,
+        "end_seconds": 87.44
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "on",
+        "start_seconds": 87.44,
+        "end_seconds": 87.65249999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "10",
+        "start_seconds": 87.65249999999999,
+        "end_seconds": 88.44
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "MHz",
+        "start_seconds": 87.65249999999999,
+        "end_seconds": 88.44
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "carriers",
+        "start_seconds": 88.44,
+        "end_seconds": 88.94
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "now,",
+        "start_seconds": 88.94,
+        "end_seconds": 89.2525
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "with",
+        "start_seconds": 89.2525,
+        "end_seconds": 89.3775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "a",
+        "start_seconds": 89.3775,
+        "end_seconds": 89.47749999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "20",
+        "start_seconds": 89.47749999999999,
+        "end_seconds": 90.3775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "MHz",
+        "start_seconds": 89.47749999999999,
+        "end_seconds": 90.3775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "path",
+        "start_seconds": 90.3775,
+        "end_seconds": 90.69
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "planned,",
+        "start_seconds": 90.69,
+        "end_seconds": 91.265
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "but",
+        "start_seconds": 91.265,
+        "end_seconds": 91.40249999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "it’s",
+        "start_seconds": 91.40249999999999,
+        "end_seconds": 91.515
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "only",
+        "start_seconds": 91.515,
+        "end_seconds": 91.85249999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "legal",
+        "start_seconds": 91.85249999999999,
+        "end_seconds": 92.24
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "where",
+        "start_seconds": 92.24,
+        "end_seconds": 92.44
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "you",
+        "start_seconds": 92.44,
+        "end_seconds": 92.59
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "have",
+        "start_seconds": 92.59,
+        "end_seconds": 92.78999999999999
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "explicit",
+        "start_seconds": 92.78999999999999,
+        "end_seconds": 93.34
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "transmission",
+        "start_seconds": 93.34,
+        "end_seconds": 93.965
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "permission.",
+        "start_seconds": 93.965,
+        "end_seconds": 95.215
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "The",
+        "start_seconds": 96.36500000000001,
+        "end_seconds": 96.44000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "practical",
+        "start_seconds": 96.44000000000001,
+        "end_seconds": 97.00250000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "takeaway:",
+        "start_seconds": 97.00250000000001,
+        "end_seconds": 97.765
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "you",
+        "start_seconds": 97.765,
+        "end_seconds": 97.915
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "can",
+        "start_seconds": 97.915,
+        "end_seconds": 98.12750000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "prototype",
+        "start_seconds": 98.12750000000001,
+        "end_seconds": 98.7775
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "LTE",
+        "start_seconds": 98.7775,
+        "end_seconds": 99.515
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "on",
+        "start_seconds": 99.515,
+        "end_seconds": 99.74000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "cheap",
+        "start_seconds": 99.74000000000001,
+        "end_seconds": 100.06500000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "hardware,",
+        "start_seconds": 100.06500000000001,
+        "end_seconds": 100.59
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "but",
+        "start_seconds": 100.59,
+        "end_seconds": 100.74000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "you’ll",
+        "start_seconds": 100.74000000000001,
+        "end_seconds": 100.92750000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "still",
+        "start_seconds": 100.92750000000001,
+        "end_seconds": 101.24000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "be",
+        "start_seconds": 101.24000000000001,
+        "end_seconds": 101.42750000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "limited",
+        "start_seconds": 101.42750000000001,
+        "end_seconds": 101.86500000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "to",
+        "start_seconds": 101.86500000000001,
+        "end_seconds": 101.99000000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "controlled",
+        "start_seconds": 101.99000000000001,
+        "end_seconds": 102.55250000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "test",
+        "start_seconds": 102.55250000000001,
+        "end_seconds": 102.86500000000001
+      },
+      {
+        "segment_id": "nomodem-esp32-s3-lte-segment",
+        "text": "environments.",
+        "start_seconds": 102.86500000000001,
+        "end_seconds": 104.36500000000001
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Turning",
+        "start_seconds": 105.49,
+        "end_seconds": 105.765
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "to",
+        "start_seconds": 105.765,
+        "end_seconds": 105.85249999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "our",
+        "start_seconds": 105.85249999999999,
+        "end_seconds": 105.97749999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "next",
+        "start_seconds": 105.97749999999999,
+        "end_seconds": 106.22749999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "story.",
+        "start_seconds": 106.22749999999999,
+        "end_seconds": 106.94
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Meta",
+        "start_seconds": 106.94,
+        "end_seconds": 107.19
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "just",
+        "start_seconds": 107.19,
+        "end_seconds": 107.35249999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "dropped",
+        "start_seconds": 107.35249999999999,
+        "end_seconds": 107.615
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Muse",
+        "start_seconds": 107.615,
+        "end_seconds": 107.89
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Glimmer",
+        "start_seconds": 107.89,
+        "end_seconds": 108.16499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "version",
+        "start_seconds": 108.16499999999999,
+        "end_seconds": 108.49
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "one",
+        "start_seconds": 108.49,
+        "end_seconds": 108.715
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "point",
+        "start_seconds": 108.715,
+        "end_seconds": 108.965
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "five,",
+        "start_seconds": 108.965,
+        "end_seconds": 109.49
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "a",
+        "start_seconds": 109.49,
+        "end_seconds": 109.60249999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "thirty‑billion‑parameter",
+        "start_seconds": 109.60249999999999,
+        "end_seconds": 110.7525
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "multimodal",
+        "start_seconds": 110.7525,
+        "end_seconds": 111.24
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "model",
+        "start_seconds": 111.24,
+        "end_seconds": 111.5275
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "that",
+        "start_seconds": 111.5275,
+        "end_seconds": 111.66499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "runs",
+        "start_seconds": 111.66499999999999,
+        "end_seconds": 111.9025
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "on",
+        "start_seconds": 111.9025,
+        "end_seconds": 112.0025
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "a",
+        "start_seconds": 112.0025,
+        "end_seconds": 112.0775
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "single",
+        "start_seconds": 112.0775,
+        "end_seconds": 112.39
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "consumer",
+        "start_seconds": 112.39,
+        "end_seconds": 112.84
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "GPU",
+        "start_seconds": 112.84,
+        "end_seconds": 113.365
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "or",
+        "start_seconds": 113.365,
+        "end_seconds": 113.47749999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "a",
+        "start_seconds": 113.47749999999999,
+        "end_seconds": 113.53999999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "compatible",
+        "start_seconds": 113.53999999999999,
+        "end_seconds": 114.065
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Mac.",
+        "start_seconds": 114.065,
+        "end_seconds": 114.69
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "It",
+        "start_seconds": 114.69,
+        "end_seconds": 114.8025
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "can",
+        "start_seconds": 114.8025,
+        "end_seconds": 114.91499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "read",
+        "start_seconds": 114.91499999999999,
+        "end_seconds": 115.10249999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "what’s",
+        "start_seconds": 115.10249999999999,
+        "end_seconds": 115.2525
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "on",
+        "start_seconds": 115.2525,
+        "end_seconds": 115.35249999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "your",
+        "start_seconds": 115.35249999999999,
+        "end_seconds": 115.465
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "screen,",
+        "start_seconds": 115.465,
+        "end_seconds": 115.78999999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "call",
+        "start_seconds": 115.78999999999999,
+        "end_seconds": 115.97749999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "out",
+        "start_seconds": 115.97749999999999,
+        "end_seconds": 116.10249999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "to",
+        "start_seconds": 116.10249999999999,
+        "end_seconds": 116.19
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "connected",
+        "start_seconds": 116.19,
+        "end_seconds": 116.53999999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "tools,",
+        "start_seconds": 116.53999999999999,
+        "end_seconds": 117.10249999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "and",
+        "start_seconds": 117.10249999999999,
+        "end_seconds": 117.2025
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "even",
+        "start_seconds": 117.2025,
+        "end_seconds": 117.41499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "take",
+        "start_seconds": 117.41499999999999,
+        "end_seconds": 117.615
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "actions",
+        "start_seconds": 117.615,
+        "end_seconds": 118.015
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "locally,",
+        "start_seconds": 118.015,
+        "end_seconds": 118.41499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "all",
+        "start_seconds": 118.41499999999999,
+        "end_seconds": 118.5775
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "without",
+        "start_seconds": 118.5775,
+        "end_seconds": 118.815
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "sending",
+        "start_seconds": 118.815,
+        "end_seconds": 119.115
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "data",
+        "start_seconds": 119.115,
+        "end_seconds": 119.41499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "to",
+        "start_seconds": 119.41499999999999,
+        "end_seconds": 119.5025
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "the",
+        "start_seconds": 119.5025,
+        "end_seconds": 119.59
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "cloud.",
+        "start_seconds": 119.59,
+        "end_seconds": 120.28999999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "In",
+        "start_seconds": 120.28999999999999,
+        "end_seconds": 120.41499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "early",
+        "start_seconds": 120.41499999999999,
+        "end_seconds": 120.69
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "benchmarks",
+        "start_seconds": 120.69,
+        "end_seconds": 121.0775
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "it",
+        "start_seconds": 121.0775,
+        "end_seconds": 121.1525
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "beats",
+        "start_seconds": 121.1525,
+        "end_seconds": 121.41499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Qwen‑4‑35B‑A3B",
+        "start_seconds": 121.41499999999999,
+        "end_seconds": 123.3775
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "and",
+        "start_seconds": 123.3775,
+        "end_seconds": 123.5025
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Inkling",
+        "start_seconds": 123.5025,
+        "end_seconds": 124.0775
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "2",
+        "start_seconds": 123.5025,
+        "end_seconds": 124.0775
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "on",
+        "start_seconds": 124.0775,
+        "end_seconds": 124.2025
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "agentic,",
+        "start_seconds": 124.2025,
+        "end_seconds": 124.69
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "coding",
+        "start_seconds": 124.69,
+        "end_seconds": 125.0275
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "and",
+        "start_seconds": 125.0275,
+        "end_seconds": 125.1275
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "multimodal",
+        "start_seconds": 125.1275,
+        "end_seconds": 125.66499999999999
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "tasks,",
+        "start_seconds": 125.66499999999999,
+        "end_seconds": 126.265
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "though",
+        "start_seconds": 126.265,
+        "end_seconds": 126.39
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "results",
+        "start_seconds": 126.39,
+        "end_seconds": 126.84
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "differ",
+        "start_seconds": 126.84,
+        "end_seconds": 127.09
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "by",
+        "start_seconds": 127.09,
+        "end_seconds": 127.2775
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "test.",
+        "start_seconds": 127.2775,
+        "end_seconds": 128.2275
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "The",
+        "start_seconds": 128.66,
+        "end_seconds": 128.7725
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "catch?",
+        "start_seconds": 128.7725,
+        "end_seconds": 129.335
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "You",
+        "start_seconds": 129.335,
+        "end_seconds": 129.46
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "need",
+        "start_seconds": 129.46,
+        "end_seconds": 129.66
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "the",
+        "start_seconds": 129.66,
+        "end_seconds": 129.785
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "ExecuTorch",
+        "start_seconds": 129.785,
+        "end_seconds": 130.66
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "on‑device",
+        "start_seconds": 130.66,
+        "end_seconds": 131.26
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "inference",
+        "start_seconds": 131.26,
+        "end_seconds": 131.6975
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "framework",
+        "start_seconds": 131.6975,
+        "end_seconds": 132.26
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "and",
+        "start_seconds": 132.26,
+        "end_seconds": 132.385
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "hardware",
+        "start_seconds": 132.385,
+        "end_seconds": 132.91
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "that",
+        "start_seconds": 132.91,
+        "end_seconds": 133.11
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "meets",
+        "start_seconds": 133.11,
+        "end_seconds": 133.36
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "its",
+        "start_seconds": 133.36,
+        "end_seconds": 133.535
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "specs.",
+        "start_seconds": 133.535,
+        "end_seconds": 134.4475
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "Here’s",
+        "start_seconds": 134.4475,
+        "end_seconds": 135.11
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "why",
+        "start_seconds": 135.11,
+        "end_seconds": 135.285
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "that",
+        "start_seconds": 135.285,
+        "end_seconds": 135.535
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "matters:",
+        "start_seconds": 135.535,
+        "end_seconds": 136.16
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "developers",
+        "start_seconds": 136.16,
+        "end_seconds": 136.785
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "can",
+        "start_seconds": 136.785,
+        "end_seconds": 136.96
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "now",
+        "start_seconds": 136.96,
+        "end_seconds": 137.1725
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "prototype",
+        "start_seconds": 137.1725,
+        "end_seconds": 137.7475
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "autonomous",
+        "start_seconds": 137.7475,
+        "end_seconds": 138.3725
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "agents",
+        "start_seconds": 138.3725,
+        "end_seconds": 138.86
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "and",
+        "start_seconds": 138.86,
+        "end_seconds": 138.9975
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "code‑assist",
+        "start_seconds": 138.9975,
+        "end_seconds": 139.7725
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "tools",
+        "start_seconds": 139.7725,
+        "end_seconds": 140.21
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "entirely",
+        "start_seconds": 140.21,
+        "end_seconds": 140.885
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "offline,",
+        "start_seconds": 140.885,
+        "end_seconds": 141.61
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "but",
+        "start_seconds": 141.61,
+        "end_seconds": 141.76
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "only",
+        "start_seconds": 141.76,
+        "end_seconds": 142.085
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "if",
+        "start_seconds": 142.085,
+        "end_seconds": 142.235
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "they’ve",
+        "start_seconds": 142.235,
+        "end_seconds": 142.46
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "got",
+        "start_seconds": 142.46,
+        "end_seconds": 142.66
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "the",
+        "start_seconds": 142.66,
+        "end_seconds": 142.7975
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "right",
+        "start_seconds": 142.7975,
+        "end_seconds": 143.0975
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "GPU",
+        "start_seconds": 143.0975,
+        "end_seconds": 143.8475
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "and",
+        "start_seconds": 143.8475,
+        "end_seconds": 143.9725
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "the",
+        "start_seconds": 143.9725,
+        "end_seconds": 144.06
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "ExecuTorch",
+        "start_seconds": 144.06,
+        "end_seconds": 144.8725
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "stack",
+        "start_seconds": 144.8725,
+        "end_seconds": 145.235
+      },
+      {
+        "segment_id": "muse-glimmer-1-5-release-segment",
+        "text": "installed.",
+        "start_seconds": 145.235,
+        "end_seconds": 146.66
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "Next",
+        "start_seconds": 147.835,
+        "end_seconds": 148.1225
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "on",
+        "start_seconds": 148.1225,
+        "end_seconds": 148.2475
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "the",
+        "start_seconds": 148.2475,
+        "end_seconds": 148.335
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "bulletin.",
+        "start_seconds": 148.335,
+        "end_seconds": 149.1475
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "Google",
+        "start_seconds": 149.1475,
+        "end_seconds": 149.485
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "Research",
+        "start_seconds": 149.485,
+        "end_seconds": 149.985
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "just",
+        "start_seconds": 149.985,
+        "end_seconds": 150.235
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "rolled",
+        "start_seconds": 150.235,
+        "end_seconds": 150.5475
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "out",
+        "start_seconds": 150.5475,
+        "end_seconds": 150.76000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "Model",
+        "start_seconds": 150.76000000000002,
+        "end_seconds": 151.11
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "Specializer,",
+        "start_seconds": 151.11,
+        "end_seconds": 151.935
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "a",
+        "start_seconds": 151.935,
+        "end_seconds": 152.0475
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "tool",
+        "start_seconds": 152.0475,
+        "end_seconds": 152.38500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "that",
+        "start_seconds": 152.38500000000002,
+        "end_seconds": 152.53500000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "lets",
+        "start_seconds": 152.53500000000003,
+        "end_seconds": 152.7475
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "you",
+        "start_seconds": 152.7475,
+        "end_seconds": 152.835
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "go",
+        "start_seconds": 152.835,
+        "end_seconds": 153.01000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "from",
+        "start_seconds": 153.01000000000002,
+        "end_seconds": 153.19750000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "idea",
+        "start_seconds": 153.19750000000002,
+        "end_seconds": 153.63500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "to",
+        "start_seconds": 153.63500000000002,
+        "end_seconds": 153.76000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "a",
+        "start_seconds": 153.76000000000002,
+        "end_seconds": 153.86
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "working",
+        "start_seconds": 153.86,
+        "end_seconds": 154.235
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "domain‑specific",
+        "start_seconds": 154.235,
+        "end_seconds": 155.16000000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "model",
+        "start_seconds": 155.16000000000003,
+        "end_seconds": 155.53500000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "in",
+        "start_seconds": 155.53500000000003,
+        "end_seconds": 155.6225
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "under",
+        "start_seconds": 155.6225,
+        "end_seconds": 155.835
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "one",
+        "start_seconds": 155.835,
+        "end_seconds": 155.97250000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "and",
+        "start_seconds": 155.97250000000003,
+        "end_seconds": 156.07250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "a",
+        "start_seconds": 156.07250000000002,
+        "end_seconds": 156.13500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "half",
+        "start_seconds": 156.13500000000002,
+        "end_seconds": 156.38500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "hours.",
+        "start_seconds": 156.38500000000002,
+        "end_seconds": 157.185
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "It",
+        "start_seconds": 157.185,
+        "end_seconds": 157.335
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "walks",
+        "start_seconds": 157.335,
+        "end_seconds": 157.61
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "you",
+        "start_seconds": 157.61,
+        "end_seconds": 157.735
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "through",
+        "start_seconds": 157.735,
+        "end_seconds": 157.935
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "problem",
+        "start_seconds": 157.935,
+        "end_seconds": 158.36
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "definition,",
+        "start_seconds": 158.36,
+        "end_seconds": 159.07250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "validates",
+        "start_seconds": 159.07250000000002,
+        "end_seconds": 159.6225
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "your",
+        "start_seconds": 159.6225,
+        "end_seconds": 159.76000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "data,",
+        "start_seconds": 159.76000000000002,
+        "end_seconds": 160.235
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "then",
+        "start_seconds": 160.235,
+        "end_seconds": 160.41000000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "decides",
+        "start_seconds": 160.41000000000003,
+        "end_seconds": 160.91000000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "whether",
+        "start_seconds": 160.91000000000003,
+        "end_seconds": 161.21
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "to",
+        "start_seconds": 161.21,
+        "end_seconds": 161.335
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "use",
+        "start_seconds": 161.335,
+        "end_seconds": 161.57250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "supervised",
+        "start_seconds": 161.57250000000002,
+        "end_seconds": 162.26000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "fine‑tuning",
+        "start_seconds": 162.26000000000002,
+        "end_seconds": 163.0225
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "or",
+        "start_seconds": 163.0225,
+        "end_seconds": 163.19750000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "automated",
+        "start_seconds": 163.19750000000002,
+        "end_seconds": 163.78500000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "prompt",
+        "start_seconds": 163.78500000000003,
+        "end_seconds": 164.11
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "optimization,",
+        "start_seconds": 164.11,
+        "end_seconds": 165.1225
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "all",
+        "start_seconds": 165.1225,
+        "end_seconds": 165.38500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "in",
+        "start_seconds": 165.38500000000002,
+        "end_seconds": 165.51000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "about",
+        "start_seconds": 165.51000000000002,
+        "end_seconds": 165.86
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "five",
+        "start_seconds": 165.86,
+        "end_seconds": 166.235
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "conversational",
+        "start_seconds": 166.235,
+        "end_seconds": 167.03500000000003
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "turns.",
+        "start_seconds": 167.03500000000003,
+        "end_seconds": 168.2475
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "In",
+        "start_seconds": 168.68,
+        "end_seconds": 168.7675
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "a",
+        "start_seconds": 168.7675,
+        "end_seconds": 168.8675
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "test",
+        "start_seconds": 168.8675,
+        "end_seconds": 169.2175
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "on",
+        "start_seconds": 169.2175,
+        "end_seconds": 169.31750000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "the",
+        "start_seconds": 169.31750000000002,
+        "end_seconds": 169.44250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "TNER",
+        "start_seconds": 169.44250000000002,
+        "end_seconds": 170.155
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "BC5CDR",
+        "start_seconds": 170.155,
+        "end_seconds": 171.25500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "biomedical",
+        "start_seconds": 171.25500000000002,
+        "end_seconds": 171.93
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "benchmark,",
+        "start_seconds": 171.93,
+        "end_seconds": 172.73000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "it",
+        "start_seconds": 172.73000000000002,
+        "end_seconds": 172.85500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "lifted",
+        "start_seconds": 172.85500000000002,
+        "end_seconds": 173.18
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "exact‑match",
+        "start_seconds": 173.18,
+        "end_seconds": 173.955
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "macro‑F1",
+        "start_seconds": 173.955,
+        "end_seconds": 174.955
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "by",
+        "start_seconds": 174.955,
+        "end_seconds": 175.13000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "twelve",
+        "start_seconds": 175.13000000000002,
+        "end_seconds": 175.455
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "point",
+        "start_seconds": 175.455,
+        "end_seconds": 175.705
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "three",
+        "start_seconds": 175.705,
+        "end_seconds": 175.94250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "two",
+        "start_seconds": 175.94250000000002,
+        "end_seconds": 176.205
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "by",
+        "start_seconds": 176.205,
+        "end_seconds": 176.38000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "cleaning",
+        "start_seconds": 176.38000000000002,
+        "end_seconds": 176.75500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "labels",
+        "start_seconds": 176.75500000000002,
+        "end_seconds": 177.23000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "and",
+        "start_seconds": 177.23000000000002,
+        "end_seconds": 177.35500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "stopping",
+        "start_seconds": 177.35500000000002,
+        "end_seconds": 177.805
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "data",
+        "start_seconds": 177.805,
+        "end_seconds": 178.10500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "leakage.",
+        "start_seconds": 178.10500000000002,
+        "end_seconds": 179.055
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "The",
+        "start_seconds": 179.055,
+        "end_seconds": 179.155
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "takeaway?",
+        "start_seconds": 179.155,
+        "end_seconds": 179.93
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "You",
+        "start_seconds": 179.93,
+        "end_seconds": 180.055
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "can",
+        "start_seconds": 180.055,
+        "end_seconds": 180.23000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "now",
+        "start_seconds": 180.23000000000002,
+        "end_seconds": 180.405
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "prototype",
+        "start_seconds": 180.405,
+        "end_seconds": 180.93
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "niche",
+        "start_seconds": 180.93,
+        "end_seconds": 181.19250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "AI,",
+        "start_seconds": 181.19250000000002,
+        "end_seconds": 181.68
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "like",
+        "start_seconds": 181.68,
+        "end_seconds": 181.905
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "biomedical",
+        "start_seconds": 181.905,
+        "end_seconds": 182.60500000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "text",
+        "start_seconds": 182.60500000000002,
+        "end_seconds": 182.93
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "mining,",
+        "start_seconds": 182.93,
+        "end_seconds": 183.2425
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "within",
+        "start_seconds": 183.2425,
+        "end_seconds": 183.44250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "a",
+        "start_seconds": 183.44250000000002,
+        "end_seconds": 183.54250000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "single",
+        "start_seconds": 183.54250000000002,
+        "end_seconds": 183.93
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "workday",
+        "start_seconds": 183.93,
+        "end_seconds": 184.38000000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "without",
+        "start_seconds": 184.38000000000002,
+        "end_seconds": 184.66750000000002
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "a",
+        "start_seconds": 184.66750000000002,
+        "end_seconds": 184.78
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "full‑time",
+        "start_seconds": 184.78,
+        "end_seconds": 185.455
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "ML",
+        "start_seconds": 185.455,
+        "end_seconds": 185.8425
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "team,",
+        "start_seconds": 185.8425,
+        "end_seconds": 186.405
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "as",
+        "start_seconds": 186.405,
+        "end_seconds": 186.555
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "long",
+        "start_seconds": 186.555,
+        "end_seconds": 186.78
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "as",
+        "start_seconds": 186.78,
+        "end_seconds": 186.905
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "you",
+        "start_seconds": 186.905,
+        "end_seconds": 187.03
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "have",
+        "start_seconds": 187.03,
+        "end_seconds": 187.2425
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "the",
+        "start_seconds": 187.2425,
+        "end_seconds": 187.3675
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "right",
+        "start_seconds": 187.3675,
+        "end_seconds": 187.655
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "compute",
+        "start_seconds": 187.655,
+        "end_seconds": 188.08
+      },
+      {
+        "segment_id": "model-specializer-rapid-prototyping-segment",
+        "text": "resources.",
+        "start_seconds": 188.08,
+        "end_seconds": 189.50500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "And",
+        "start_seconds": 190.63000000000002,
+        "end_seconds": 190.7675
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "finally,",
+        "start_seconds": 190.7675,
+        "end_seconds": 191.33
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "our",
+        "start_seconds": 191.33,
+        "end_seconds": 191.48000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "last",
+        "start_seconds": 191.48000000000002,
+        "end_seconds": 191.78
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "story.",
+        "start_seconds": 191.78,
+        "end_seconds": 192.555
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Kubernetes",
+        "start_seconds": 192.555,
+        "end_seconds": 193.155
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "version",
+        "start_seconds": 193.155,
+        "end_seconds": 193.555
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "one",
+        "start_seconds": 193.555,
+        "end_seconds": 193.78
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "point",
+        "start_seconds": 193.78,
+        "end_seconds": 194.055
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "three",
+        "start_seconds": 194.055,
+        "end_seconds": 194.28
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "eight",
+        "start_seconds": 194.28,
+        "end_seconds": 194.48000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "now",
+        "start_seconds": 194.48000000000002,
+        "end_seconds": 194.73000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "lets",
+        "start_seconds": 194.73000000000002,
+        "end_seconds": 194.8925
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "you",
+        "start_seconds": 194.8925,
+        "end_seconds": 194.98000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "set",
+        "start_seconds": 194.98000000000002,
+        "end_seconds": 195.1175
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "a",
+        "start_seconds": 195.1175,
+        "end_seconds": 195.18
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "UID",
+        "start_seconds": 195.18,
+        "end_seconds": 195.655
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "for",
+        "start_seconds": 195.655,
+        "end_seconds": 195.805
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "each",
+        "start_seconds": 195.805,
+        "end_seconds": 196.055
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "file",
+        "start_seconds": 196.055,
+        "end_seconds": 196.38000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "inside",
+        "start_seconds": 196.38000000000002,
+        "end_seconds": 196.78
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "ConfigMap,",
+        "start_seconds": 196.78,
+        "end_seconds": 197.7175
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Secret,",
+        "start_seconds": 197.7175,
+        "end_seconds": 198.155
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Downward",
+        "start_seconds": 198.155,
+        "end_seconds": 198.58
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "API",
+        "start_seconds": 198.58,
+        "end_seconds": 199.205
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "and",
+        "start_seconds": 199.205,
+        "end_seconds": 199.33
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "projected",
+        "start_seconds": 199.33,
+        "end_seconds": 199.85500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "volumes.",
+        "start_seconds": 199.85500000000002,
+        "end_seconds": 200.905
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "The",
+        "start_seconds": 200.905,
+        "end_seconds": 201.00500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "beta",
+        "start_seconds": 201.00500000000002,
+        "end_seconds": 201.3425
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "feature,",
+        "start_seconds": 201.3425,
+        "end_seconds": 201.78
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "called",
+        "start_seconds": 201.78,
+        "end_seconds": 202.03
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "AtomicWriteVolumeUserFields,",
+        "start_seconds": 202.03,
+        "end_seconds": 203.705
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "adds",
+        "start_seconds": 203.705,
+        "end_seconds": 203.94250000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "a",
+        "start_seconds": 203.94250000000002,
+        "end_seconds": 204.00500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "defaultUser",
+        "start_seconds": 204.00500000000002,
+        "end_seconds": 204.66750000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "at",
+        "start_seconds": 204.66750000000002,
+        "end_seconds": 204.7425
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "the",
+        "start_seconds": 204.7425,
+        "end_seconds": 204.83
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "volume",
+        "start_seconds": 204.83,
+        "end_seconds": 205.23000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "level",
+        "start_seconds": 205.23000000000002,
+        "end_seconds": 205.555
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "and",
+        "start_seconds": 205.555,
+        "end_seconds": 205.66750000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "a",
+        "start_seconds": 205.66750000000002,
+        "end_seconds": 205.73000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "per‑item",
+        "start_seconds": 205.73000000000002,
+        "end_seconds": 206.28
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "user",
+        "start_seconds": 206.28,
+        "end_seconds": 206.6175
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "field",
+        "start_seconds": 206.6175,
+        "end_seconds": 206.8925
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "that",
+        "start_seconds": 206.8925,
+        "end_seconds": 207.03
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "overrides",
+        "start_seconds": 207.03,
+        "end_seconds": 207.63000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "it,",
+        "start_seconds": 207.63000000000002,
+        "end_seconds": 207.955
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "so",
+        "start_seconds": 207.955,
+        "end_seconds": 208.0925
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "the",
+        "start_seconds": 208.0925,
+        "end_seconds": 208.2425
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "owner",
+        "start_seconds": 208.2425,
+        "end_seconds": 208.58
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "UID",
+        "start_seconds": 208.58,
+        "end_seconds": 209.10500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "is",
+        "start_seconds": 209.10500000000002,
+        "end_seconds": 209.23000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "applied",
+        "start_seconds": 209.23000000000002,
+        "end_seconds": 209.69250000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "when",
+        "start_seconds": 209.69250000000002,
+        "end_seconds": 209.81750000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "the",
+        "start_seconds": 209.81750000000002,
+        "end_seconds": 209.91750000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "file",
+        "start_seconds": 209.91750000000002,
+        "end_seconds": 210.23000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "is",
+        "start_seconds": 210.23000000000002,
+        "end_seconds": 210.38000000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "created.",
+        "start_seconds": 210.38000000000002,
+        "end_seconds": 211.56750000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "That",
+        "start_seconds": 211.95000000000002,
+        "end_seconds": 212.0875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "means",
+        "start_seconds": 212.0875,
+        "end_seconds": 212.32500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "you",
+        "start_seconds": 212.32500000000002,
+        "end_seconds": 212.425
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "can",
+        "start_seconds": 212.425,
+        "end_seconds": 212.57500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "drop",
+        "start_seconds": 212.57500000000002,
+        "end_seconds": 212.875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "the",
+        "start_seconds": 212.875,
+        "end_seconds": 213.01250000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "root‑running",
+        "start_seconds": 213.01250000000002,
+        "end_seconds": 213.525
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "initContainer",
+        "start_seconds": 213.525,
+        "end_seconds": 214.275
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "you’d",
+        "start_seconds": 214.275,
+        "end_seconds": 214.475
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "normally",
+        "start_seconds": 214.475,
+        "end_seconds": 214.9
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "need",
+        "start_seconds": 214.9,
+        "end_seconds": 215.125
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "for",
+        "start_seconds": 215.125,
+        "end_seconds": 215.2875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "chown,",
+        "start_seconds": 215.2875,
+        "end_seconds": 215.975
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "which",
+        "start_seconds": 215.975,
+        "end_seconds": 216.1625
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "is",
+        "start_seconds": 216.1625,
+        "end_seconds": 216.26250000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "a",
+        "start_seconds": 216.26250000000002,
+        "end_seconds": 216.3375
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "big",
+        "start_seconds": 216.3375,
+        "end_seconds": 216.57500000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "help",
+        "start_seconds": 216.57500000000002,
+        "end_seconds": 216.85
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "for",
+        "start_seconds": 216.85,
+        "end_seconds": 217
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "workloads",
+        "start_seconds": 217,
+        "end_seconds": 217.525
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "like",
+        "start_seconds": 217.525,
+        "end_seconds": 217.75
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "MongoDB",
+        "start_seconds": 217.75,
+        "end_seconds": 218.375
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "key",
+        "start_seconds": 218.375,
+        "end_seconds": 218.6125
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "files",
+        "start_seconds": 218.6125,
+        "end_seconds": 219.025
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "or",
+        "start_seconds": 219.025,
+        "end_seconds": 219.175
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "SSHD",
+        "start_seconds": 219.175,
+        "end_seconds": 219.875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "host",
+        "start_seconds": 219.875,
+        "end_seconds": 220.175
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "keys",
+        "start_seconds": 220.175,
+        "end_seconds": 220.4625
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "that",
+        "start_seconds": 220.4625,
+        "end_seconds": 220.5875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "must",
+        "start_seconds": 220.5875,
+        "end_seconds": 220.7875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "obey",
+        "start_seconds": 220.7875,
+        "end_seconds": 221.0625
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "strict",
+        "start_seconds": 221.0625,
+        "end_seconds": 221.425
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "file‑ownership",
+        "start_seconds": 221.425,
+        "end_seconds": 222.125
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "policies.",
+        "start_seconds": 222.125,
+        "end_seconds": 223.1875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Here’s",
+        "start_seconds": 223.1875,
+        "end_seconds": 223.675
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "why",
+        "start_seconds": 223.675,
+        "end_seconds": 223.85
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "that",
+        "start_seconds": 223.85,
+        "end_seconds": 224.05
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "matters:",
+        "start_seconds": 224.05,
+        "end_seconds": 224.775
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "clusters",
+        "start_seconds": 224.775,
+        "end_seconds": 225.25
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "can",
+        "start_seconds": 225.25,
+        "end_seconds": 225.4
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "stay",
+        "start_seconds": 225.4,
+        "end_seconds": 225.625
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "compliant",
+        "start_seconds": 225.625,
+        "end_seconds": 226.1625
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "with",
+        "start_seconds": 226.1625,
+        "end_seconds": 226.26250000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "the",
+        "start_seconds": 226.26250000000002,
+        "end_seconds": 226.35
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "restricted",
+        "start_seconds": 226.35,
+        "end_seconds": 226.85
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Pod",
+        "start_seconds": 226.85,
+        "end_seconds": 227.125
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Security",
+        "start_seconds": 227.125,
+        "end_seconds": 227.675
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Standard",
+        "start_seconds": 227.675,
+        "end_seconds": 228.13750000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "without",
+        "start_seconds": 228.13750000000002,
+        "end_seconds": 228.4875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "extra",
+        "start_seconds": 228.4875,
+        "end_seconds": 228.875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "containers,",
+        "start_seconds": 228.875,
+        "end_seconds": 229.76250000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "simplifying",
+        "start_seconds": 229.76250000000002,
+        "end_seconds": 230.4
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "deployment",
+        "start_seconds": 230.4,
+        "end_seconds": 231.01250000000002
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "and",
+        "start_seconds": 231.01250000000002,
+        "end_seconds": 231.15
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "reducing",
+        "start_seconds": 231.15,
+        "end_seconds": 231.675
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "attack",
+        "start_seconds": 231.675,
+        "end_seconds": 232.05
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "surface.",
+        "start_seconds": 232.05,
+        "end_seconds": 233.25
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "And",
+        "start_seconds": 234.39999999999998,
+        "end_seconds": 234.54999999999998
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "that's",
+        "start_seconds": 234.54999999999998,
+        "end_seconds": 234.85
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "your",
+        "start_seconds": 234.85,
+        "end_seconds": 235.0375
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Daywire",
+        "start_seconds": 235.0375,
+        "end_seconds": 235.52499999999998
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "briefing.",
+        "start_seconds": 235.52499999999998,
+        "end_seconds": 236.25
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "You'll",
+        "start_seconds": 236.25,
+        "end_seconds": 236.46249999999998
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "find",
+        "start_seconds": 236.46249999999998,
+        "end_seconds": 236.7625
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "the",
+        "start_seconds": 236.7625,
+        "end_seconds": 236.875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "full",
+        "start_seconds": 236.875,
+        "end_seconds": 237.21249999999998
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "stories",
+        "start_seconds": 237.21249999999998,
+        "end_seconds": 237.75
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "and",
+        "start_seconds": 237.75,
+        "end_seconds": 237.8875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "sources",
+        "start_seconds": 237.8875,
+        "end_seconds": 238.45
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "in",
+        "start_seconds": 238.45,
+        "end_seconds": 238.6
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "today's",
+        "start_seconds": 238.6,
+        "end_seconds": 239.0375
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "newspaper.",
+        "start_seconds": 239.0375,
+        "end_seconds": 239.8875
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Thanks",
+        "start_seconds": 239.8875,
+        "end_seconds": 240.25
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "for",
+        "start_seconds": 240.25,
+        "end_seconds": 240.39999999999998
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "listening.",
+        "start_seconds": 240.39999999999998,
+        "end_seconds": 240.98749999999998
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "Take",
+        "start_seconds": 240.98749999999998,
+        "end_seconds": 241.3125
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "care,",
+        "start_seconds": 241.3125,
+        "end_seconds": 241.725
+      },
+      {
+        "segment_id": "k8s-atomic-write-volume-user-fields-beta-segment",
+        "text": "everyone.",
+        "start_seconds": 241.725,
+        "end_seconds": 243.04999999999998
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
