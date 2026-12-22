@@ -1,0 +1,3773 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-22",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-22T07:09:31.989551076Z",
+  "coverage": {
+    "from": "2026-12-21T06:00:00+05:30",
+    "until": "2026-12-22T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-db01cf9ad4823af0"
+    ],
+    "candidate_count": 42,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Anthropic rolls out Claude Opus 5.6 and Sonnet 5.6 with doubled holiday limits",
+    "introduction": "Explore this edition’s technology stories, with sources alongside each article.",
+    "articles": [
+      {
+        "id": "anthropic-claude-5-6-launch",
+        "section": "AI",
+        "headline": "Anthropic rolls out Claude Opus 5.6 and Sonnet 5.6 with doubled holiday limits",
+        "summary": "Anthropic released two upgraded Claude models on Dec 21, keeping prices steady while temporarily lifting usage caps for paid customers.",
+        "paragraphs": [
+          "On December 21, Anthropic announced Claude Opus 5.6 and Claude Sonnet 5.6, describing them as “much more intelligent” for coding, analysis, and design. The vendor kept pricing identical to the prior 5.5 versions but offered a two‑fold increase in usage limits for eligible paid plans from Dec 21 through Jan 3, with a free reset for subscribers during the holiday window. Benchmarks supplied by Anthropic show Opus 5.6 improving agentic coding scores from 57.6 % to 73.0 % and Sonnet 5.6 lifting the same metric from 52.1 % to 67.9 %, while also narrowing the cost per task to roughly two‑thirds of Opus 5.5 on a computational materials science benchmark.",
+          "The rollout also introduced a new source‑available license, MITNC‑1.0, that explicitly excludes Anthropic from downstream use, a move noted by Simon Willison as a response to concerns about recursive self‑improvement (RSI). While the models are positioned as the new frontier for free‑tier access—Sonnet 5.6 now powers the consumer‑facing Claude product—the license restriction means external researchers cannot freely incorporate the models into open‑source projects."
+        ],
+        "implication": "Developers can immediately test the higher‑performing Opus 5.6 and Sonnet 5.6 under the same cost structure, but must account for the temporary usage boost and the MITNC‑1.0 license that blocks redistribution of Anthropic‑derived code.",
+        "source_ids": [
+          "source-c4be88a329f7690a",
+          "source-5685e97eef09b169"
+        ]
+      },
+      {
+        "id": "git-2-98-history-squash",
+        "section": "Engineering",
+        "headline": "Git 2.98 adds connectivity checks and a history‑squash command",
+        "summary": "Git 2.98 introduces a transfer.connectivityCheck option for more efficient fetches and pushes, and a new experimental git history squash subcommand for compacting commit ranges.",
+        "paragraphs": [
+          "The 2.98.0 feature release, announced on 2026‑12‑21, adds an alternative transfer mode selected via the new transfer.connectivityCheck setting. In incremental mode Git walks commits from oldest to newest, comparing top‑level trees and descending only into entries with differing object IDs, so even large unchanged directories incur only a single comparison before object verification.",
+          "The same release expands the experimental git history command (first seen in 2.54) with a squash subcommand. Users can collapse a range of commits (base..tip) into a single commit while preserving the oldest author and newest snapshot. The command cannot yet replay merges and will abort if a branch diverges inside the range; flags like --update-refs=head and --dry-run control ref updates."
+        ],
+        "implication": "Developers can now verify repository integrity with fewer object reads and streamline linear history rewrites without a full interactive rebase, though they must still avoid ranges that contain branch splits.",
+        "source_ids": [
+          "source-48857fa8de9b8c02"
+        ]
+      },
+      {
+        "id": "vercel-ci-oidc-support",
+        "section": "Engineering",
+        "headline": "Vercel CI adds OIDC‑based cloud credentials",
+        "summary": "Vercel CI tasks can now obtain short‑lived OIDC tokens to authenticate with AWS, Google Cloud, and Azure, eliminating the need for stored access keys.",
+        "paragraphs": [
+          "The Vercel platform introduced a new tag‑based mechanism—ci:oidc:aws, ci:oidc:gcp, and ci:oidc:azure—that instructs the CI runner to exchange its internal VERCEL_OIDC_TOKEN for a cloud‑specific credential before the task starts. The resulting token, valid for one hour, is written to the standard location used by each provider’s SDKs (an AWS profile, Google Application Default Credentials, or an Azure federated token file), allowing existing tooling to operate unchanged.",
+          "Because the token encodes the team, repository, branch, and task, cloud‑side trust policies can restrict which CI runs receive access. The feature also works with any OIDC‑aware service, such as HashiCorp Vault, by using the generic ci:oidc:token tag and exchanging the token for the required audience.",
+          "Developers must add the appropriate tag to a task definition in turbo.json and ensure their cloud provider trusts the Vercel OIDC issuer. No permanent secrets are stored in Vercel’s environment, reducing credential leakage risk."
+        ],
+        "implication": "CI pipelines can now authenticate to major cloud providers without persisting long‑lived keys, tightening security while keeping existing toolchains intact.",
+        "source_ids": [
+          "source-a9854fca037869a6"
+        ]
+      },
+      {
+        "id": "kubectl-kuberc-stable-2026-12-22",
+        "section": "Tools",
+        "headline": "kubectl user preferences (kuberc) become stable in Kubernetes 1.38",
+        "summary": "Kubernetes 1.38 promotes the kuberc configuration file to stable, letting users opt‑in to aliases, flag defaults, and credential‑plugin policies.",
+        "paragraphs": [
+          "The stable kuberc file resides at ~/.kube/kuberc and is generated automatically the first time kubectl v1.38 or later runs ‘kubectl kuberc view’ if the file is missing. It supports per‑user aliases, default flag values, and an allowlist that restricts which binaries may act as credential plugins, all without altering existing scripts because the feature is optional."
+        ],
+        "implication": "Engineers can now tailor kubectl behavior on a per‑workstation basis while preserving the CLI’s backward‑compatibility guarantees.",
+        "source_ids": [
+          "source-e669418c5b4349cc"
+        ]
+      },
+      {
+        "id": "meta-pqc-acceleration-2026",
+        "section": "Security",
+        "headline": "Meta speeds up shift to hybrid post‑quantum cryptography",
+        "summary": "Meta announced an accelerated rollout of vetted hybrid post‑quantum encryption for services like WhatsApp, driven by recent AI‑derived estimates of quantum‑break costs.",
+        "paragraphs": [
+          "The engineering blog explains that AI labs have lowered the projected compute needed to break current public‑key algorithms, prompting Meta to move from classical‑only keys to hybrid post‑quantum schemes. Hybrid protection is already live on WhatsApp’s transport layer and is being extended to one‑to‑one end‑to‑end messages, with broader deployment planned for early 2027."
+        ],
+        "implication": "Engineers building or reviewing Meta‑hosted services must adopt the managed hybrid libraries and expect code‑review tooling to flag any remaining classical‑only key usage.",
+        "source_ids": [
+          "source-c3ced925936c5379"
+        ]
+      },
+      {
+        "id": "global-rate-limiting-early-access",
+        "section": "Security",
+        "headline": "Cloudflare adds global rate limiting in early access",
+        "summary": "Cloudflare’s new global rate limiting aggregates request counts across all 340+ data centers, letting customers enforce limits on API keys, session IDs and other non‑IP characteristics.",
+        "paragraphs": [
+          "The feature, released as part of Advanced Rate Limiting, replaces per‑data‑center counters with a single sliding‑window tally that every location consults, eliminating the trial‑and‑error needed to guess per‑region limits for globally used identifiers. IP‑based rules remain unchanged because they already hit a single center. Early access requires an account‑team invitation; the option is not yet available to all users."
+        ],
+        "implication": "Customers can now set tighter, origin‑capacity‑aligned caps for globally shared keys without over‑provisioning per‑region limits.",
+        "source_ids": [
+          "source-e1ac2f73eb91cd74"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "incremental-connectivity-check",
+        "title": "How Git’s incremental connectivity check reduces object reads",
+        "paragraphs": [
+          "When Git fetches or pushes with the new transfer.connectivityCheck setting in incremental mode, it walks the incoming commits from oldest to newest, comparing each commit’s top‑level tree with its parents’ trees. It only descends into sub‑directories whose object IDs differ, meaning an unchanged directory—no matter how large—requires just a single tree comparison before the objects it references are verified.",
+          "This selective descent cuts the number of object reads dramatically. Instead of scanning every file in every commit, Git skips over unchanged parts, checking only the objects that actually changed. The result is faster integrity verification, especially for repositories with deep histories and massive, stable directories."
+        ],
+        "example": "Running `git fetch --transfer.connectivityCheck=incremental` on a repository with a 5 GB unchanged \"docs\" folder will compare the folder’s top‑level tree once, then verify only the new or modified files, avoiding millions of unnecessary reads.",
+        "takeaway": "Use the incremental connectivity check to speed up fetches and pushes by minimizing object I/O, but remember it only works when the repository’s large sub‑directories remain unchanged between commits.",
+        "article_ids": [
+          "git-2-98-history-squash"
+        ],
+        "source_ids": [
+          "source-48857fa8de9b8c02"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-incremental-mode-walk-order",
+        "lesson_id": "incremental-connectivity-check",
+        "prompt": "In incremental connectivity check mode, how does Git determine the order in which it examines incoming commits?",
+        "options": [
+          "From newest to oldest commit",
+          "From oldest to newest commit",
+          "Random order based on object IDs",
+          "All commits are examined simultaneously"
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that Git walks the incoming commits from oldest to newest when performing the incremental connectivity check."
+      },
+      {
+        "id": "quiz-1-tree-comparison-criterion",
+        "lesson_id": "incremental-connectivity-check",
+        "prompt": "What condition causes Git to descend into a sub‑directory during the incremental connectivity check?",
+        "options": [
+          "The sub‑directory contains any file larger than 1 MB",
+          "The sub‑directory's top‑level tree object ID differs from its parent’s tree",
+          "The sub‑directory was modified in the last commit only",
+          "The sub‑directory has more than 100 files"
+        ],
+        "answer": 1,
+        "explanation": "Git only descends into sub‑directories whose object IDs differ, meaning the top‑level tree of that directory is different from its parent’s tree."
+      },
+      {
+        "id": "quiz-1-effect-of-unchanged-large-directory",
+        "lesson_id": "incremental-connectivity-check",
+        "prompt": "When a large directory remains unchanged between commits, what is the impact of using incremental connectivity check?",
+        "options": [
+          "Git reads every file in the directory to verify integrity",
+          "Git performs a single tree comparison for the directory and skips reading its files",
+          "Git skips the directory entirely, assuming it is safe",
+          "Git treats the directory as changed and reads all its objects"
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that an unchanged directory requires only a single tree comparison before its referenced objects are verified, avoiding millions of unnecessary reads."
+      }
+    ],
+    "segments": [
+      {
+        "id": "radio-1",
+        "title": "Anthropic lifts holiday limits with Claude Opus 5.6 and Sonnet 5.6",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December twenty two, two thousand twenty six.\n\nWe begin with our lead story. Anthropic just rolled out Claude Opus 5.6 and Claude Sonnet 5.6, promising a big jump in coding and analysis smarts. They kept the same price as the 5.5 models but doubled the usage caps for paid plans from December twenty‑first through January third, with a free reset for subscribers over the holidays. Benchmarks show Opus 5.6 climbing from fifty‑seven point six percent to seventy‑three point zero percent on agentic coding, and Sonnet 5.6 moving from fifty‑two point one percent to sixty‑seven point nine percent. The catch? Both models now ship under a source‑available MITNC‑1.0 license that bars downstream redistribution, so you can test the boost but can’t bundle the models into open‑source projects.",
+        "article_ids": [
+          "anthropic-claude-5-6-launch"
+        ]
+      },
+      {
+        "id": "git-2-98-history-squash-segment",
+        "title": "Git 2.98 adds connectivity checks, history‑squash",
+        "text": "Next on the bulletin. Git version two point nine eight drops in a new transfer connectivity check option and an experimental history squash subcommand.\n\nThe connectivity check lets Git walk commits from oldest to newest, comparing only top‑level trees and diving deeper just when object IDs differ, so large unchanged folders cost just one comparison. The history squash command can collapse a linear range of commits—base dot dot tip—into a single commit, keeping the original author and the latest snapshot, but it won’t replay merges and will abort if the branch diverges inside the range. Here’s why that matters: you can verify repository integrity with fewer object reads and tidy up a linear history without a full interactive rebase, as long as you stay clear of branch splits.",
+        "article_ids": [
+          "git-2-98-history-squash"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "Vercel CI adds OIDC cloud credentials",
+        "text": "Turning to our next story. Vercel CI can now hand out short‑lived OIDC tokens so your builds talk to AWS, Google Cloud or Azure without any stored keys.\n\nAdd a ci:oidc tag in your turbo.json, and the runner swaps its internal VERCEL_OIDC_TOKEN for a provider‑specific credential that lives for one hour. The token carries team, repo and branch info, so cloud policies can decide which runs get access. No permanent secrets sit in Vercel’s environment, which means less chance of credential leakage.\n\nHere’s the takeaway: you keep your existing toolchain, but tighten security by eliminating long‑lived keys.",
+        "article_ids": [
+          "vercel-ci-oidc-support"
+        ]
+      },
+      {
+        "id": "radio-3",
+        "title": "kubectl user preferences become stable",
+        "text": "Next on the bulletin. Kubernetes version one point three eight lifts the kuberc file out of preview and makes it a first‑class feature. The file lives in your home directory at ~/.kube/kuberc and is created the first time you run kubectl kuberc view on a fresh install. From there you can define per‑user aliases, set default flag values, and build an allowlist that decides which binaries may act as credential plugins. Here’s why that matters: you can fine‑tune the CLI on each workstation without breaking existing scripts, and the change remains optional, preserving the usual backward‑compatibility guarantees.",
+        "article_ids": [
+          "kubectl-kuberc-stable-2026-12-22"
+        ]
+      },
+      {
+        "id": "radio-4",
+        "title": "Meta speeds up hybrid post‑quantum rollout",
+        "text": "And finally, our last story. Meta is fast‑tracking a hybrid post‑quantum encryption upgrade across its services. AI labs have shown the compute needed to crack today’s public‑key math is dropping faster than expected, so Meta is swapping pure classical keys for a mix that adds quantum‑resistant algorithms. The new hybrid layer is already live on WhatsApp’s transport and is being rolled out to one‑to‑one end‑to‑end chats, with a wider push slated for early 2027. Engineers working on Meta‑hosted apps will need to switch to the managed hybrid libraries, and code‑review tools will start flagging any lingering classic‑only keys.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "meta-pqc-acceleration-2026"
+        ]
+      }
+    ],
+    "artwork_brief": "An abstract editorial illustration of a folded newspaper, without text or logos."
+  },
+  "sources": [
+    {
+      "id": "source-c4be88a329f7690a",
+      "name": "Simon Willison",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "published_at": "2026-12-21T23:47:39Z",
+      "discovered_at": "2026-12-22T06:53:31.328589775Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-48857fa8de9b8c02",
+      "name": "GitHub Engineering",
+      "title": "Highlights from Git 2.98",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "published_at": "2026-12-21T17:30:16Z",
+      "discovered_at": "2026-12-22T06:53:31.8178472Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e669418c5b4349cc",
+      "name": "Kubernetes Blog",
+      "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable",
+      "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+      "published_at": "2026-12-21T10:30:00-08:00",
+      "discovered_at": "2026-12-22T06:53:32.830718292Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-c3ced925936c5379",
+      "name": "Meta Engineering",
+      "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
+      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+      "published_at": "2026-12-21T17:00:08Z",
+      "discovered_at": "2026-12-22T06:53:32.490643665Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e1ac2f73eb91cd74",
+      "name": "Cloudflare Blog",
+      "title": "Introducing global rate limiting",
+      "url": "https://blog.cloudflare.com/global-rate-limiting/",
+      "published_at": "2026-12-21T14:00:00Z",
+      "discovered_at": "2026-12-22T06:53:31.093418232Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-a9854fca037869a6",
+      "name": "Vercel Blog",
+      "title": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with OIDC",
+      "url": "https://vercel.com/changelog/vercel-ci-tasks-can-now-access-aws-google-cloud-and-azure-with-oidc",
+      "published_at": "2026-12-21T13:00:00Z",
+      "discovered_at": "2026-12-22T06:53:31.691637126Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-5685e97eef09b169",
+      "name": "Hacker News",
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "published_at": null,
+      "discovered_at": "2026-12-21T19:36:02Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=50995718"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-22/6837abfb75293ebb45adcc7652aa2993a2ac89dc0f73d048c07a908bccee9e96.mp3",
+    "duration_seconds": 207.12,
+    "script_hash": "6bb26712a9e096954d31183e461ba89f720ad6cfd4048dd2bf25df808ee03854",
+    "cues": [
+      {
+        "segment_id": "radio-1",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "everyone,",
+        "start_seconds": 0.625,
+        "end_seconds": 1.1625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 1.1625,
+        "end_seconds": 1.275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "welcome",
+        "start_seconds": 1.275,
+        "end_seconds": 1.65
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 1.65,
+        "end_seconds": 1.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Daywire.",
+        "start_seconds": 1.775,
+        "end_seconds": 2.5875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Let's",
+        "start_seconds": 2.5875,
+        "end_seconds": 2.8125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "make",
+        "start_seconds": 2.8125,
+        "end_seconds": 3.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sense",
+        "start_seconds": 3.025,
+        "end_seconds": 3.3375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 3.3375,
+        "end_seconds": 3.4125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 3.4125,
+        "end_seconds": 3.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tech",
+        "start_seconds": 3.5,
+        "end_seconds": 3.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "news.",
+        "start_seconds": 3.75,
+        "end_seconds": 4.375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It's",
+        "start_seconds": 4.375,
+        "end_seconds": 4.575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "December",
+        "start_seconds": 4.575,
+        "end_seconds": 4.975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 4.975,
+        "end_seconds": 5.2875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two,",
+        "start_seconds": 5.2875,
+        "end_seconds": 5.6
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two",
+        "start_seconds": 5.6,
+        "end_seconds": 5.8
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "thousand",
+        "start_seconds": 5.8,
+        "end_seconds": 6.1125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty",
+        "start_seconds": 6.1125,
+        "end_seconds": 6.35
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "six.",
+        "start_seconds": 6.35,
+        "end_seconds": 7.175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "We",
+        "start_seconds": 8.35,
+        "end_seconds": 8.45
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "begin",
+        "start_seconds": 8.45,
+        "end_seconds": 8.7625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 8.7625,
+        "end_seconds": 8.8875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "our",
+        "start_seconds": 8.8875,
+        "end_seconds": 9.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lead",
+        "start_seconds": 9.025,
+        "end_seconds": 9.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "story.",
+        "start_seconds": 9.25,
+        "end_seconds": 9.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Anthropic",
+        "start_seconds": 9.9875,
+        "end_seconds": 10.55
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "just",
+        "start_seconds": 10.55,
+        "end_seconds": 10.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "rolled",
+        "start_seconds": 10.775,
+        "end_seconds": 11.0875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "out",
+        "start_seconds": 11.0875,
+        "end_seconds": 11.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Claude",
+        "start_seconds": 11.25,
+        "end_seconds": 11.5125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Opus",
+        "start_seconds": 11.5125,
+        "end_seconds": 12.5125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "5.6",
+        "start_seconds": 11.5125,
+        "end_seconds": 12.5125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 12.5125,
+        "end_seconds": 12.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Claude",
+        "start_seconds": 12.625,
+        "end_seconds": 12.925
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Sonnet",
+        "start_seconds": 12.925,
+        "end_seconds": 14.075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "5.6,",
+        "start_seconds": 12.925,
+        "end_seconds": 14.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "promising",
+        "start_seconds": 14.125,
+        "end_seconds": 14.5625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 14.5625,
+        "end_seconds": 14.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "big",
+        "start_seconds": 14.625,
+        "end_seconds": 14.8625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "jump",
+        "start_seconds": 14.8625,
+        "end_seconds": 15.1125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 15.1125,
+        "end_seconds": 15.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "coding",
+        "start_seconds": 15.25,
+        "end_seconds": 15.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 15.625,
+        "end_seconds": 15.7375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "analysis",
+        "start_seconds": 15.7375,
+        "end_seconds": 16.25
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "smarts.",
+        "start_seconds": 16.25,
+        "end_seconds": 17.05
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "They",
+        "start_seconds": 17.05,
+        "end_seconds": 17.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "kept",
+        "start_seconds": 17.225,
+        "end_seconds": 17.4375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 17.4375,
+        "end_seconds": 17.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "same",
+        "start_seconds": 17.525,
+        "end_seconds": 17.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "price",
+        "start_seconds": 17.775,
+        "end_seconds": 18.1
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 18.1,
+        "end_seconds": 18.2375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 18.2375,
+        "end_seconds": 18.3375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "5.5",
+        "start_seconds": 18.3375,
+        "end_seconds": 19.175
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "models",
+        "start_seconds": 19.175,
+        "end_seconds": 19.575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 19.575,
+        "end_seconds": 19.725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "doubled",
+        "start_seconds": 19.725,
+        "end_seconds": 19.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 19.9875,
+        "end_seconds": 20.075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "usage",
+        "start_seconds": 20.075,
+        "end_seconds": 20.425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "caps",
+        "start_seconds": 20.425,
+        "end_seconds": 20.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 20.75,
+        "end_seconds": 20.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "paid",
+        "start_seconds": 20.875,
+        "end_seconds": 21.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "plans",
+        "start_seconds": 21.15,
+        "end_seconds": 21.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 21.525,
+        "end_seconds": 21.6625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "December",
+        "start_seconds": 21.6625,
+        "end_seconds": 22.1
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty‑first",
+        "start_seconds": 22.1,
+        "end_seconds": 22.7
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "through",
+        "start_seconds": 22.7,
+        "end_seconds": 22.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "January",
+        "start_seconds": 22.875,
+        "end_seconds": 23.35
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "third,",
+        "start_seconds": 23.35,
+        "end_seconds": 23.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 23.875,
+        "end_seconds": 24.0125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 24.0125,
+        "end_seconds": 24.0875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "free",
+        "start_seconds": 24.0875,
+        "end_seconds": 24.325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "reset",
+        "start_seconds": 24.325,
+        "end_seconds": 24.725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 24.725,
+        "end_seconds": 24.85
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "subscribers",
+        "start_seconds": 24.85,
+        "end_seconds": 25.475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "over",
+        "start_seconds": 25.475,
+        "end_seconds": 25.6875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 25.6875,
+        "end_seconds": 25.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "holidays.",
+        "start_seconds": 25.775,
+        "end_seconds": 26.8375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Benchmarks",
+        "start_seconds": 27.270000000000003,
+        "end_seconds": 27.770000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "show",
+        "start_seconds": 27.770000000000003,
+        "end_seconds": 27.995
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Opus",
+        "start_seconds": 27.995,
+        "end_seconds": 29.220000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "5.6",
+        "start_seconds": 27.995,
+        "end_seconds": 29.220000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "climbing",
+        "start_seconds": 29.220000000000002,
+        "end_seconds": 29.57
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 29.57,
+        "end_seconds": 29.745
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fifty‑seven",
+        "start_seconds": 29.745,
+        "end_seconds": 30.270000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 30.270000000000003,
+        "end_seconds": 30.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "six",
+        "start_seconds": 30.545,
+        "end_seconds": 30.720000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "percent",
+        "start_seconds": 30.720000000000002,
+        "end_seconds": 31.095000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 31.095000000000002,
+        "end_seconds": 31.220000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "seventy‑three",
+        "start_seconds": 31.220000000000002,
+        "end_seconds": 31.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 31.795,
+        "end_seconds": 32.045
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "zero",
+        "start_seconds": 32.045,
+        "end_seconds": 32.345
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "percent",
+        "start_seconds": 32.345,
+        "end_seconds": 32.682500000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 32.682500000000005,
+        "end_seconds": 32.807500000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "agentic",
+        "start_seconds": 32.807500000000005,
+        "end_seconds": 33.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "coding,",
+        "start_seconds": 33.22,
+        "end_seconds": 33.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 33.595,
+        "end_seconds": 33.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Sonnet",
+        "start_seconds": 33.72,
+        "end_seconds": 34.92
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "5.6",
+        "start_seconds": 33.72,
+        "end_seconds": 34.92
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "moving",
+        "start_seconds": 34.92,
+        "end_seconds": 35.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 35.22,
+        "end_seconds": 35.395
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fifty‑two",
+        "start_seconds": 35.395,
+        "end_seconds": 35.870000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 35.870000000000005,
+        "end_seconds": 36.0825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "one",
+        "start_seconds": 36.0825,
+        "end_seconds": 36.2075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "percent",
+        "start_seconds": 36.2075,
+        "end_seconds": 36.57
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 36.57,
+        "end_seconds": 36.695
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sixty‑seven",
+        "start_seconds": 36.695,
+        "end_seconds": 37.27
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 37.27,
+        "end_seconds": 37.4825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "nine",
+        "start_seconds": 37.4825,
+        "end_seconds": 37.6575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "percent.",
+        "start_seconds": 37.6575,
+        "end_seconds": 38.445
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "The",
+        "start_seconds": 38.445,
+        "end_seconds": 38.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "catch?",
+        "start_seconds": 38.545,
+        "end_seconds": 38.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Both",
+        "start_seconds": 38.97,
+        "end_seconds": 39.245000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "models",
+        "start_seconds": 39.245000000000005,
+        "end_seconds": 39.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "now",
+        "start_seconds": 39.595,
+        "end_seconds": 39.7825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ship",
+        "start_seconds": 39.7825,
+        "end_seconds": 40.0075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "under",
+        "start_seconds": 40.0075,
+        "end_seconds": 40.182500000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 40.182500000000005,
+        "end_seconds": 40.245000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "source‑available",
+        "start_seconds": 40.245000000000005,
+        "end_seconds": 40.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "MITNC‑1.0",
+        "start_seconds": 40.97,
+        "end_seconds": 42.120000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "license",
+        "start_seconds": 42.120000000000005,
+        "end_seconds": 42.557500000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 42.557500000000005,
+        "end_seconds": 42.695
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bars",
+        "start_seconds": 42.695,
+        "end_seconds": 43.02
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "downstream",
+        "start_seconds": 43.02,
+        "end_seconds": 43.57
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "redistribution,",
+        "start_seconds": 43.57,
+        "end_seconds": 44.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "so",
+        "start_seconds": 44.47,
+        "end_seconds": 44.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 44.595,
+        "end_seconds": 44.682500000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 44.682500000000005,
+        "end_seconds": 44.795
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "test",
+        "start_seconds": 44.795,
+        "end_seconds": 45.057500000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 45.057500000000005,
+        "end_seconds": 45.145
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "boost",
+        "start_seconds": 45.145,
+        "end_seconds": 45.4575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 45.4575,
+        "end_seconds": 45.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can’t",
+        "start_seconds": 45.595,
+        "end_seconds": 45.870000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bundle",
+        "start_seconds": 45.870000000000005,
+        "end_seconds": 46.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 46.1575,
+        "end_seconds": 46.245000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "models",
+        "start_seconds": 46.245000000000005,
+        "end_seconds": 46.6325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 46.6325,
+        "end_seconds": 46.870000000000005
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "open‑source",
+        "start_seconds": 46.870000000000005,
+        "end_seconds": 47.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "projects.",
+        "start_seconds": 47.47,
+        "end_seconds": 48.57
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "Next",
+        "start_seconds": 49.77,
+        "end_seconds": 50.057500000000005
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "on",
+        "start_seconds": 50.057500000000005,
+        "end_seconds": 50.157500000000006
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "the",
+        "start_seconds": 50.157500000000006,
+        "end_seconds": 50.245000000000005
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "bulletin.",
+        "start_seconds": 50.245000000000005,
+        "end_seconds": 51.1075
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "Git",
+        "start_seconds": 51.1075,
+        "end_seconds": 51.32
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "version",
+        "start_seconds": 51.32,
+        "end_seconds": 51.7075
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "two",
+        "start_seconds": 51.7075,
+        "end_seconds": 51.92
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "point",
+        "start_seconds": 51.92,
+        "end_seconds": 52.195
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "nine",
+        "start_seconds": 52.195,
+        "end_seconds": 52.470000000000006
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "eight",
+        "start_seconds": 52.470000000000006,
+        "end_seconds": 52.695
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "drops",
+        "start_seconds": 52.695,
+        "end_seconds": 53.095000000000006
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "in",
+        "start_seconds": 53.095000000000006,
+        "end_seconds": 53.182500000000005
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "a",
+        "start_seconds": 53.182500000000005,
+        "end_seconds": 53.245000000000005
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "new",
+        "start_seconds": 53.245000000000005,
+        "end_seconds": 53.42
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "transfer",
+        "start_seconds": 53.42,
+        "end_seconds": 53.870000000000005
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "connectivity",
+        "start_seconds": 53.870000000000005,
+        "end_seconds": 54.5075
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "check",
+        "start_seconds": 54.5075,
+        "end_seconds": 54.77
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "option",
+        "start_seconds": 54.77,
+        "end_seconds": 55.282500000000006
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "and",
+        "start_seconds": 55.282500000000006,
+        "end_seconds": 55.407500000000006
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "an",
+        "start_seconds": 55.407500000000006,
+        "end_seconds": 55.4825
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "experimental",
+        "start_seconds": 55.4825,
+        "end_seconds": 56.220000000000006
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "history",
+        "start_seconds": 56.220000000000006,
+        "end_seconds": 56.620000000000005
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "squash",
+        "start_seconds": 56.620000000000005,
+        "end_seconds": 56.970000000000006
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "subcommand.",
+        "start_seconds": 56.970000000000006,
+        "end_seconds": 58.02
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "The",
+        "start_seconds": 59.195,
+        "end_seconds": 59.269999999999996
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "connectivity",
+        "start_seconds": 59.269999999999996,
+        "end_seconds": 59.87
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "check",
+        "start_seconds": 59.87,
+        "end_seconds": 60.1325
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "lets",
+        "start_seconds": 60.1325,
+        "end_seconds": 60.2825
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "Git",
+        "start_seconds": 60.2825,
+        "end_seconds": 60.42
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "walk",
+        "start_seconds": 60.42,
+        "end_seconds": 60.67
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "commits",
+        "start_seconds": 60.67,
+        "end_seconds": 60.9075
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "from",
+        "start_seconds": 60.9075,
+        "end_seconds": 61.045
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "oldest",
+        "start_seconds": 61.045,
+        "end_seconds": 61.394999999999996
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "to",
+        "start_seconds": 61.394999999999996,
+        "end_seconds": 61.519999999999996
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "newest,",
+        "start_seconds": 61.519999999999996,
+        "end_seconds": 62.144999999999996
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "comparing",
+        "start_seconds": 62.144999999999996,
+        "end_seconds": 62.57
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "only",
+        "start_seconds": 62.57,
+        "end_seconds": 62.82
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "top‑level",
+        "start_seconds": 62.82,
+        "end_seconds": 63.32
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "trees",
+        "start_seconds": 63.32,
+        "end_seconds": 63.6325
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "and",
+        "start_seconds": 63.6325,
+        "end_seconds": 63.745
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "diving",
+        "start_seconds": 63.745,
+        "end_seconds": 64.095
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "deeper",
+        "start_seconds": 64.095,
+        "end_seconds": 64.42
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "just",
+        "start_seconds": 64.42,
+        "end_seconds": 64.6325
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "when",
+        "start_seconds": 64.6325,
+        "end_seconds": 64.795
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "object",
+        "start_seconds": 64.795,
+        "end_seconds": 65.17
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "IDs",
+        "start_seconds": 65.17,
+        "end_seconds": 65.62
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "differ,",
+        "start_seconds": 65.62,
+        "end_seconds": 66.145
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "so",
+        "start_seconds": 66.145,
+        "end_seconds": 66.32
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "large",
+        "start_seconds": 66.32,
+        "end_seconds": 66.67
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "unchanged",
+        "start_seconds": 66.67,
+        "end_seconds": 67.195
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "folders",
+        "start_seconds": 67.195,
+        "end_seconds": 67.62
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "cost",
+        "start_seconds": 67.62,
+        "end_seconds": 67.8825
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "just",
+        "start_seconds": 67.8825,
+        "end_seconds": 68.045
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "one",
+        "start_seconds": 68.045,
+        "end_seconds": 68.2075
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "comparison.",
+        "start_seconds": 68.2075,
+        "end_seconds": 69.32
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "The",
+        "start_seconds": 69.32,
+        "end_seconds": 69.42
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "history",
+        "start_seconds": 69.42,
+        "end_seconds": 69.77
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "squash",
+        "start_seconds": 69.77,
+        "end_seconds": 70.12
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "command",
+        "start_seconds": 70.12,
+        "end_seconds": 70.5075
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "can",
+        "start_seconds": 70.5075,
+        "end_seconds": 70.62
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "collapse",
+        "start_seconds": 70.62,
+        "end_seconds": 71.0075
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "a",
+        "start_seconds": 71.0075,
+        "end_seconds": 71.07
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "linear",
+        "start_seconds": 71.07,
+        "end_seconds": 71.37
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "range",
+        "start_seconds": 71.37,
+        "end_seconds": 71.6325
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "of",
+        "start_seconds": 71.6325,
+        "end_seconds": 71.72
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "commits—base",
+        "start_seconds": 71.72,
+        "end_seconds": 72.57
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "dot",
+        "start_seconds": 72.57,
+        "end_seconds": 72.82
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "dot",
+        "start_seconds": 72.82,
+        "end_seconds": 73.045
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "tip—into",
+        "start_seconds": 73.045,
+        "end_seconds": 73.4575
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "a",
+        "start_seconds": 73.4575,
+        "end_seconds": 73.52
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "single",
+        "start_seconds": 73.52,
+        "end_seconds": 73.745
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "commit,",
+        "start_seconds": 73.745,
+        "end_seconds": 74.195
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "keeping",
+        "start_seconds": 74.195,
+        "end_seconds": 74.4825
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "the",
+        "start_seconds": 74.4825,
+        "end_seconds": 74.57
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "original",
+        "start_seconds": 74.57,
+        "end_seconds": 74.995
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "author",
+        "start_seconds": 74.995,
+        "end_seconds": 75.345
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "and",
+        "start_seconds": 75.345,
+        "end_seconds": 75.4575
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "the",
+        "start_seconds": 75.4575,
+        "end_seconds": 75.545
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "latest",
+        "start_seconds": 75.545,
+        "end_seconds": 75.8575
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "snapshot,",
+        "start_seconds": 75.8575,
+        "end_seconds": 76.4325
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "but",
+        "start_seconds": 76.4325,
+        "end_seconds": 76.5575
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "it",
+        "start_seconds": 76.5575,
+        "end_seconds": 76.6325
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "won’t",
+        "start_seconds": 76.6325,
+        "end_seconds": 76.82
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "replay",
+        "start_seconds": 76.82,
+        "end_seconds": 77.17
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "merges",
+        "start_seconds": 77.17,
+        "end_seconds": 77.645
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "and",
+        "start_seconds": 77.645,
+        "end_seconds": 77.77
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "will",
+        "start_seconds": 77.77,
+        "end_seconds": 77.945
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "abort",
+        "start_seconds": 77.945,
+        "end_seconds": 78.2825
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "if",
+        "start_seconds": 78.2825,
+        "end_seconds": 78.3575
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "the",
+        "start_seconds": 78.3575,
+        "end_seconds": 78.445
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "branch",
+        "start_seconds": 78.445,
+        "end_seconds": 78.795
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "diverges",
+        "start_seconds": 78.795,
+        "end_seconds": 79.22
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "inside",
+        "start_seconds": 79.22,
+        "end_seconds": 79.5825
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "the",
+        "start_seconds": 79.5825,
+        "end_seconds": 79.67
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "range.",
+        "start_seconds": 79.67,
+        "end_seconds": 80.5575
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "Here’s",
+        "start_seconds": 81.015,
+        "end_seconds": 81.54
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "why",
+        "start_seconds": 81.54,
+        "end_seconds": 81.715
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "that",
+        "start_seconds": 81.715,
+        "end_seconds": 81.94
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "matters:",
+        "start_seconds": 81.94,
+        "end_seconds": 82.74
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "you",
+        "start_seconds": 82.74,
+        "end_seconds": 82.84
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "can",
+        "start_seconds": 82.84,
+        "end_seconds": 82.99
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "verify",
+        "start_seconds": 82.99,
+        "end_seconds": 83.465
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "repository",
+        "start_seconds": 83.465,
+        "end_seconds": 84.2025
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "integrity",
+        "start_seconds": 84.2025,
+        "end_seconds": 84.765
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "with",
+        "start_seconds": 84.765,
+        "end_seconds": 84.9525
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "fewer",
+        "start_seconds": 84.9525,
+        "end_seconds": 85.29
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "object",
+        "start_seconds": 85.29,
+        "end_seconds": 85.665
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "reads",
+        "start_seconds": 85.665,
+        "end_seconds": 86.065
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "and",
+        "start_seconds": 86.065,
+        "end_seconds": 86.19
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "tidy",
+        "start_seconds": 86.19,
+        "end_seconds": 86.5025
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "up",
+        "start_seconds": 86.5025,
+        "end_seconds": 86.6275
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "a",
+        "start_seconds": 86.6275,
+        "end_seconds": 86.715
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "linear",
+        "start_seconds": 86.715,
+        "end_seconds": 87.04
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "history",
+        "start_seconds": 87.04,
+        "end_seconds": 87.515
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "without",
+        "start_seconds": 87.515,
+        "end_seconds": 87.8025
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "a",
+        "start_seconds": 87.8025,
+        "end_seconds": 87.915
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "full",
+        "start_seconds": 87.915,
+        "end_seconds": 88.19
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "interactive",
+        "start_seconds": 88.19,
+        "end_seconds": 88.765
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "rebase,",
+        "start_seconds": 88.765,
+        "end_seconds": 89.565
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "as",
+        "start_seconds": 89.565,
+        "end_seconds": 89.715
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "long",
+        "start_seconds": 89.715,
+        "end_seconds": 89.9275
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "as",
+        "start_seconds": 89.9275,
+        "end_seconds": 90.0025
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "you",
+        "start_seconds": 90.0025,
+        "end_seconds": 90.115
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "stay",
+        "start_seconds": 90.115,
+        "end_seconds": 90.365
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "clear",
+        "start_seconds": 90.365,
+        "end_seconds": 90.6275
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "of",
+        "start_seconds": 90.6275,
+        "end_seconds": 90.715
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "branch",
+        "start_seconds": 90.715,
+        "end_seconds": 91.04
+      },
+      {
+        "segment_id": "git-2-98-history-squash-segment",
+        "text": "splits.",
+        "start_seconds": 91.04,
+        "end_seconds": 91.965
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Turning",
+        "start_seconds": 93.14,
+        "end_seconds": 93.415
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 93.415,
+        "end_seconds": 93.50250000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "our",
+        "start_seconds": 93.50250000000001,
+        "end_seconds": 93.62750000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "next",
+        "start_seconds": 93.62750000000001,
+        "end_seconds": 93.87750000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "story.",
+        "start_seconds": 93.87750000000001,
+        "end_seconds": 94.67750000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Vercel",
+        "start_seconds": 94.67750000000001,
+        "end_seconds": 95.0275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "CI",
+        "start_seconds": 95.0275,
+        "end_seconds": 95.39
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 95.39,
+        "end_seconds": 95.515
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "now",
+        "start_seconds": 95.515,
+        "end_seconds": 95.715
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "hand",
+        "start_seconds": 95.715,
+        "end_seconds": 95.94000000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "out",
+        "start_seconds": 95.94000000000001,
+        "end_seconds": 96.17750000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "short‑lived",
+        "start_seconds": 96.17750000000001,
+        "end_seconds": 96.7275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "OIDC",
+        "start_seconds": 96.7275,
+        "end_seconds": 97.36500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tokens",
+        "start_seconds": 97.36500000000001,
+        "end_seconds": 97.89
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "so",
+        "start_seconds": 97.89,
+        "end_seconds": 98.015
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "your",
+        "start_seconds": 98.015,
+        "end_seconds": 98.14
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "builds",
+        "start_seconds": 98.14,
+        "end_seconds": 98.44000000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "talk",
+        "start_seconds": 98.44000000000001,
+        "end_seconds": 98.715
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 98.715,
+        "end_seconds": 98.84
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "AWS,",
+        "start_seconds": 98.84,
+        "end_seconds": 99.81500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Google",
+        "start_seconds": 99.81500000000001,
+        "end_seconds": 100.14
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Cloud",
+        "start_seconds": 100.14,
+        "end_seconds": 100.54
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 100.54,
+        "end_seconds": 100.7025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Azure",
+        "start_seconds": 100.7025,
+        "end_seconds": 101.09
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "without",
+        "start_seconds": 101.09,
+        "end_seconds": 101.415
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "any",
+        "start_seconds": 101.415,
+        "end_seconds": 101.61500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "stored",
+        "start_seconds": 101.61500000000001,
+        "end_seconds": 101.94000000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "keys.",
+        "start_seconds": 101.94000000000001,
+        "end_seconds": 102.81500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Add",
+        "start_seconds": 103.99,
+        "end_seconds": 104.1525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 104.1525,
+        "end_seconds": 104.2275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "ci:oidc",
+        "start_seconds": 104.2275,
+        "end_seconds": 104.99
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tag",
+        "start_seconds": 104.99,
+        "end_seconds": 105.2525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "in",
+        "start_seconds": 105.2525,
+        "end_seconds": 105.3275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "your",
+        "start_seconds": 105.3275,
+        "end_seconds": 105.44
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "turbo.json,",
+        "start_seconds": 105.44,
+        "end_seconds": 106.6775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 106.6775,
+        "end_seconds": 106.7775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 106.7775,
+        "end_seconds": 106.865
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "runner",
+        "start_seconds": 106.865,
+        "end_seconds": 107.165
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "swaps",
+        "start_seconds": 107.165,
+        "end_seconds": 107.4775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "its",
+        "start_seconds": 107.4775,
+        "end_seconds": 107.59
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "internal",
+        "start_seconds": 107.59,
+        "end_seconds": 108.09
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "VERCEL_OIDC_TOKEN",
+        "start_seconds": 108.09,
+        "end_seconds": 109.54
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 109.54,
+        "end_seconds": 109.6525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 109.6525,
+        "end_seconds": 109.715
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "provider‑specific",
+        "start_seconds": 109.715,
+        "end_seconds": 110.615
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "credential",
+        "start_seconds": 110.615,
+        "end_seconds": 111.0775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 111.0775,
+        "end_seconds": 111.215
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "lives",
+        "start_seconds": 111.215,
+        "end_seconds": 111.465
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 111.465,
+        "end_seconds": 111.59
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "one",
+        "start_seconds": 111.59,
+        "end_seconds": 111.79
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "hour.",
+        "start_seconds": 111.79,
+        "end_seconds": 112.49
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 112.49,
+        "end_seconds": 112.59
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "token",
+        "start_seconds": 112.59,
+        "end_seconds": 112.94
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "carries",
+        "start_seconds": 112.94,
+        "end_seconds": 113.315
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "team,",
+        "start_seconds": 113.315,
+        "end_seconds": 113.69
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "repo",
+        "start_seconds": 113.69,
+        "end_seconds": 114.0525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 114.0525,
+        "end_seconds": 114.165
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "branch",
+        "start_seconds": 114.165,
+        "end_seconds": 114.44
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "info,",
+        "start_seconds": 114.44,
+        "end_seconds": 115.04
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "so",
+        "start_seconds": 115.04,
+        "end_seconds": 115.215
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "cloud",
+        "start_seconds": 115.215,
+        "end_seconds": 115.49
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "policies",
+        "start_seconds": 115.49,
+        "end_seconds": 116.015
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 116.015,
+        "end_seconds": 116.1275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "decide",
+        "start_seconds": 116.1275,
+        "end_seconds": 116.4775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "which",
+        "start_seconds": 116.4775,
+        "end_seconds": 116.665
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "runs",
+        "start_seconds": 116.665,
+        "end_seconds": 116.965
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "get",
+        "start_seconds": 116.965,
+        "end_seconds": 117.115
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "access.",
+        "start_seconds": 117.115,
+        "end_seconds": 118.0025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "No",
+        "start_seconds": 118.0025,
+        "end_seconds": 118.215
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "permanent",
+        "start_seconds": 118.215,
+        "end_seconds": 118.565
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "secrets",
+        "start_seconds": 118.565,
+        "end_seconds": 118.965
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sit",
+        "start_seconds": 118.965,
+        "end_seconds": 119.1525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "in",
+        "start_seconds": 119.1525,
+        "end_seconds": 119.265
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Vercel’s",
+        "start_seconds": 119.265,
+        "end_seconds": 119.6775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "environment,",
+        "start_seconds": 119.6775,
+        "end_seconds": 120.2525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "which",
+        "start_seconds": 120.2525,
+        "end_seconds": 120.44
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "means",
+        "start_seconds": 120.44,
+        "end_seconds": 120.715
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "less",
+        "start_seconds": 120.715,
+        "end_seconds": 120.9525
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "chance",
+        "start_seconds": 120.9525,
+        "end_seconds": 121.2775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "of",
+        "start_seconds": 121.2775,
+        "end_seconds": 121.36500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "credential",
+        "start_seconds": 121.36500000000001,
+        "end_seconds": 121.84
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "leakage.",
+        "start_seconds": 121.84,
+        "end_seconds": 122.78999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Here’s",
+        "start_seconds": 123.96499999999999,
+        "end_seconds": 124.22749999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 124.22749999999999,
+        "end_seconds": 124.315
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "takeaway:",
+        "start_seconds": 124.315,
+        "end_seconds": 125.08999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "you",
+        "start_seconds": 125.08999999999999,
+        "end_seconds": 125.21499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "keep",
+        "start_seconds": 125.21499999999999,
+        "end_seconds": 125.4275
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "your",
+        "start_seconds": 125.4275,
+        "end_seconds": 125.52749999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "existing",
+        "start_seconds": 125.52749999999999,
+        "end_seconds": 126.015
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "toolchain,",
+        "start_seconds": 126.015,
+        "end_seconds": 126.5025
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "but",
+        "start_seconds": 126.5025,
+        "end_seconds": 126.65249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tighten",
+        "start_seconds": 126.65249999999999,
+        "end_seconds": 126.99
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "security",
+        "start_seconds": 126.99,
+        "end_seconds": 127.49
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "by",
+        "start_seconds": 127.49,
+        "end_seconds": 127.66499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "eliminating",
+        "start_seconds": 127.66499999999999,
+        "end_seconds": 128.2775
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "long‑lived",
+        "start_seconds": 128.2775,
+        "end_seconds": 128.89
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "keys.",
+        "start_seconds": 128.89,
+        "end_seconds": 129.79
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Next",
+        "start_seconds": 130.99,
+        "end_seconds": 131.22750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 131.22750000000002,
+        "end_seconds": 131.32750000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 131.32750000000001,
+        "end_seconds": 131.41500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "bulletin.",
+        "start_seconds": 131.41500000000002,
+        "end_seconds": 132.19
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Kubernetes",
+        "start_seconds": 132.19,
+        "end_seconds": 132.76500000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "version",
+        "start_seconds": 132.76500000000001,
+        "end_seconds": 133.115
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "one",
+        "start_seconds": 133.115,
+        "end_seconds": 133.34
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "point",
+        "start_seconds": 133.34,
+        "end_seconds": 133.615
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "three",
+        "start_seconds": 133.615,
+        "end_seconds": 133.84
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "eight",
+        "start_seconds": 133.84,
+        "end_seconds": 134.065
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "lifts",
+        "start_seconds": 134.065,
+        "end_seconds": 134.3025
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 134.3025,
+        "end_seconds": 134.39000000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "kuberc",
+        "start_seconds": 134.39000000000001,
+        "end_seconds": 134.74
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "file",
+        "start_seconds": 134.74,
+        "end_seconds": 134.95250000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "out",
+        "start_seconds": 134.95250000000001,
+        "end_seconds": 135.07750000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "of",
+        "start_seconds": 135.07750000000001,
+        "end_seconds": 135.16500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "preview",
+        "start_seconds": 135.16500000000002,
+        "end_seconds": 135.5525
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 135.5525,
+        "end_seconds": 135.6525
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "makes",
+        "start_seconds": 135.6525,
+        "end_seconds": 135.85250000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "it",
+        "start_seconds": 135.85250000000002,
+        "end_seconds": 135.9275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 135.9275,
+        "end_seconds": 135.99
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "first‑class",
+        "start_seconds": 135.99,
+        "end_seconds": 136.51500000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "feature.",
+        "start_seconds": 136.51500000000001,
+        "end_seconds": 137.26500000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "The",
+        "start_seconds": 137.26500000000001,
+        "end_seconds": 137.365
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "file",
+        "start_seconds": 137.365,
+        "end_seconds": 137.64000000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "lives",
+        "start_seconds": 137.64000000000001,
+        "end_seconds": 137.8775
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "in",
+        "start_seconds": 137.8775,
+        "end_seconds": 137.95250000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "your",
+        "start_seconds": 137.95250000000001,
+        "end_seconds": 138.065
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "home",
+        "start_seconds": 138.065,
+        "end_seconds": 138.2525
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "directory",
+        "start_seconds": 138.2525,
+        "end_seconds": 138.74
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "at",
+        "start_seconds": 138.74,
+        "end_seconds": 139.01500000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "~/.kube/kuberc",
+        "start_seconds": 139.01500000000001,
+        "end_seconds": 140.0275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 140.0275,
+        "end_seconds": 140.1275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "is",
+        "start_seconds": 140.1275,
+        "end_seconds": 140.215
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "created",
+        "start_seconds": 140.215,
+        "end_seconds": 140.60250000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 140.60250000000002,
+        "end_seconds": 140.69
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "first",
+        "start_seconds": 140.69,
+        "end_seconds": 140.9275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "time",
+        "start_seconds": 140.9275,
+        "end_seconds": 141.1525
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you",
+        "start_seconds": 141.1525,
+        "end_seconds": 141.24
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "run",
+        "start_seconds": 141.24,
+        "end_seconds": 141.89000000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "kubectl",
+        "start_seconds": 141.24,
+        "end_seconds": 141.89000000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "kuberc",
+        "start_seconds": 141.89000000000001,
+        "end_seconds": 142.215
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "view",
+        "start_seconds": 142.215,
+        "end_seconds": 142.4275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 142.4275,
+        "end_seconds": 142.5275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "a",
+        "start_seconds": 142.5275,
+        "end_seconds": 142.59
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "fresh",
+        "start_seconds": 142.59,
+        "end_seconds": 142.865
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "install.",
+        "start_seconds": 142.865,
+        "end_seconds": 143.74
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "From",
+        "start_seconds": 143.74,
+        "end_seconds": 143.9025
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "there",
+        "start_seconds": 143.9025,
+        "end_seconds": 144.09
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you",
+        "start_seconds": 144.09,
+        "end_seconds": 144.19
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "can",
+        "start_seconds": 144.19,
+        "end_seconds": 144.3025
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "define",
+        "start_seconds": 144.3025,
+        "end_seconds": 144.66500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "per‑user",
+        "start_seconds": 144.66500000000002,
+        "end_seconds": 145.09
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "aliases,",
+        "start_seconds": 145.09,
+        "end_seconds": 145.79000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "set",
+        "start_seconds": 145.79000000000002,
+        "end_seconds": 145.97750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "default",
+        "start_seconds": 145.97750000000002,
+        "end_seconds": 146.39000000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "flag",
+        "start_seconds": 146.39000000000001,
+        "end_seconds": 146.66500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "values,",
+        "start_seconds": 146.66500000000002,
+        "end_seconds": 147.20250000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 147.20250000000001,
+        "end_seconds": 147.315
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "build",
+        "start_seconds": 147.315,
+        "end_seconds": 147.5525
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "an",
+        "start_seconds": 147.5525,
+        "end_seconds": 147.64000000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "allowlist",
+        "start_seconds": 147.64000000000001,
+        "end_seconds": 148.1525
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "that",
+        "start_seconds": 148.1525,
+        "end_seconds": 148.2775
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "decides",
+        "start_seconds": 148.2775,
+        "end_seconds": 148.72750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "which",
+        "start_seconds": 148.72750000000002,
+        "end_seconds": 148.91500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "binaries",
+        "start_seconds": 148.91500000000002,
+        "end_seconds": 149.44
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "may",
+        "start_seconds": 149.44,
+        "end_seconds": 149.6275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "act",
+        "start_seconds": 149.6275,
+        "end_seconds": 149.89000000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "as",
+        "start_seconds": 149.89000000000001,
+        "end_seconds": 150.04000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "credential",
+        "start_seconds": 150.04000000000002,
+        "end_seconds": 150.51500000000001
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "plugins.",
+        "start_seconds": 150.51500000000001,
+        "end_seconds": 151.5275
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "Here’s",
+        "start_seconds": 151.985,
+        "end_seconds": 152.51000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "why",
+        "start_seconds": 152.51000000000002,
+        "end_seconds": 152.685
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "that",
+        "start_seconds": 152.685,
+        "end_seconds": 152.91000000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "matters:",
+        "start_seconds": 152.91000000000003,
+        "end_seconds": 153.735
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "you",
+        "start_seconds": 153.735,
+        "end_seconds": 153.835
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "can",
+        "start_seconds": 153.835,
+        "end_seconds": 154.0475
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "fine‑tune",
+        "start_seconds": 154.0475,
+        "end_seconds": 154.6725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 154.6725,
+        "end_seconds": 154.7725
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "CLI",
+        "start_seconds": 154.7725,
+        "end_seconds": 155.28500000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "on",
+        "start_seconds": 155.28500000000003,
+        "end_seconds": 155.47250000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "each",
+        "start_seconds": 155.47250000000003,
+        "end_seconds": 155.71
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "workstation",
+        "start_seconds": 155.71,
+        "end_seconds": 156.36
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "without",
+        "start_seconds": 156.36,
+        "end_seconds": 156.685
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "breaking",
+        "start_seconds": 156.685,
+        "end_seconds": 157.03500000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "existing",
+        "start_seconds": 157.03500000000003,
+        "end_seconds": 157.51000000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "scripts,",
+        "start_seconds": 157.51000000000002,
+        "end_seconds": 158.185
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "and",
+        "start_seconds": 158.185,
+        "end_seconds": 158.2975
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 158.2975,
+        "end_seconds": 158.3975
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "change",
+        "start_seconds": 158.3975,
+        "end_seconds": 158.78500000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "remains",
+        "start_seconds": 158.78500000000003,
+        "end_seconds": 159.19750000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "optional,",
+        "start_seconds": 159.19750000000002,
+        "end_seconds": 159.78500000000003
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "preserving",
+        "start_seconds": 159.78500000000003,
+        "end_seconds": 160.2975
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "the",
+        "start_seconds": 160.2975,
+        "end_seconds": 160.38500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "usual",
+        "start_seconds": 160.38500000000002,
+        "end_seconds": 160.71
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "backward‑compatibility",
+        "start_seconds": 160.71,
+        "end_seconds": 161.88500000000002
+      },
+      {
+        "segment_id": "radio-3",
+        "text": "guarantees.",
+        "start_seconds": 161.88500000000002,
+        "end_seconds": 163.01000000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "And",
+        "start_seconds": 164.185,
+        "end_seconds": 164.31
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "finally,",
+        "start_seconds": 164.31,
+        "end_seconds": 164.7975
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "our",
+        "start_seconds": 164.7975,
+        "end_seconds": 164.935
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "last",
+        "start_seconds": 164.935,
+        "end_seconds": 165.19750000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "story.",
+        "start_seconds": 165.19750000000002,
+        "end_seconds": 165.9225
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "Meta",
+        "start_seconds": 165.9225,
+        "end_seconds": 166.185
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "is",
+        "start_seconds": 166.185,
+        "end_seconds": 166.335
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "fast‑tracking",
+        "start_seconds": 166.335,
+        "end_seconds": 166.9975
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "a",
+        "start_seconds": 166.9975,
+        "end_seconds": 167.06
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "hybrid",
+        "start_seconds": 167.06,
+        "end_seconds": 167.46
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "post‑quantum",
+        "start_seconds": 167.46,
+        "end_seconds": 168.1475
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "encryption",
+        "start_seconds": 168.1475,
+        "end_seconds": 168.63500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "upgrade",
+        "start_seconds": 168.63500000000002,
+        "end_seconds": 169.0225
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "across",
+        "start_seconds": 169.0225,
+        "end_seconds": 169.3475
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "its",
+        "start_seconds": 169.3475,
+        "end_seconds": 169.46
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "services.",
+        "start_seconds": 169.46,
+        "end_seconds": 170.4725
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "AI",
+        "start_seconds": 170.4725,
+        "end_seconds": 170.835
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "labs",
+        "start_seconds": 170.835,
+        "end_seconds": 171.1475
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "have",
+        "start_seconds": 171.1475,
+        "end_seconds": 171.2975
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "shown",
+        "start_seconds": 171.2975,
+        "end_seconds": 171.5475
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "the",
+        "start_seconds": 171.5475,
+        "end_seconds": 171.63500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "compute",
+        "start_seconds": 171.63500000000002,
+        "end_seconds": 171.9975
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "needed",
+        "start_seconds": 171.9975,
+        "end_seconds": 172.2225
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "to",
+        "start_seconds": 172.2225,
+        "end_seconds": 172.31
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "crack",
+        "start_seconds": 172.31,
+        "end_seconds": 172.63500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "today’s",
+        "start_seconds": 172.63500000000002,
+        "end_seconds": 173.035
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "public‑key",
+        "start_seconds": 173.035,
+        "end_seconds": 173.61
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "math",
+        "start_seconds": 173.61,
+        "end_seconds": 173.96
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "is",
+        "start_seconds": 173.96,
+        "end_seconds": 174.11
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "dropping",
+        "start_seconds": 174.11,
+        "end_seconds": 174.5475
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "faster",
+        "start_seconds": 174.5475,
+        "end_seconds": 174.9725
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "than",
+        "start_seconds": 174.9725,
+        "end_seconds": 175.07250000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "expected,",
+        "start_seconds": 175.07250000000002,
+        "end_seconds": 175.935
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "so",
+        "start_seconds": 175.935,
+        "end_seconds": 176.11
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "Meta",
+        "start_seconds": 176.11,
+        "end_seconds": 176.38500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "is",
+        "start_seconds": 176.38500000000002,
+        "end_seconds": 176.51000000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "swapping",
+        "start_seconds": 176.51000000000002,
+        "end_seconds": 176.935
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "pure",
+        "start_seconds": 176.935,
+        "end_seconds": 177.21
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "classical",
+        "start_seconds": 177.21,
+        "end_seconds": 177.7225
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "keys",
+        "start_seconds": 177.7225,
+        "end_seconds": 178.11
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "for",
+        "start_seconds": 178.11,
+        "end_seconds": 178.2225
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "a",
+        "start_seconds": 178.2225,
+        "end_seconds": 178.285
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "mix",
+        "start_seconds": 178.285,
+        "end_seconds": 178.5475
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "that",
+        "start_seconds": 178.5475,
+        "end_seconds": 178.685
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "adds",
+        "start_seconds": 178.685,
+        "end_seconds": 178.985
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "quantum‑resistant",
+        "start_seconds": 178.985,
+        "end_seconds": 179.88500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "algorithms.",
+        "start_seconds": 179.88500000000002,
+        "end_seconds": 181.0225
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "The",
+        "start_seconds": 181.45499999999998,
+        "end_seconds": 181.53
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "new",
+        "start_seconds": 181.53,
+        "end_seconds": 181.70499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "hybrid",
+        "start_seconds": 181.70499999999998,
+        "end_seconds": 182.05499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "layer",
+        "start_seconds": 182.05499999999998,
+        "end_seconds": 182.38
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "is",
+        "start_seconds": 182.38,
+        "end_seconds": 182.5425
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "already",
+        "start_seconds": 182.5425,
+        "end_seconds": 182.92999999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "live",
+        "start_seconds": 182.92999999999998,
+        "end_seconds": 183.1925
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "on",
+        "start_seconds": 183.1925,
+        "end_seconds": 183.30499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "WhatsApp’s",
+        "start_seconds": 183.30499999999998,
+        "end_seconds": 183.78
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "transport",
+        "start_seconds": 183.78,
+        "end_seconds": 184.51749999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "and",
+        "start_seconds": 184.51749999999998,
+        "end_seconds": 184.64249999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "is",
+        "start_seconds": 184.64249999999998,
+        "end_seconds": 184.73
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "being",
+        "start_seconds": 184.73,
+        "end_seconds": 184.98
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "rolled",
+        "start_seconds": 184.98,
+        "end_seconds": 185.2175
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "out",
+        "start_seconds": 185.2175,
+        "end_seconds": 185.38
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "to",
+        "start_seconds": 185.38,
+        "end_seconds": 185.505
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "one‑to‑one",
+        "start_seconds": 185.505,
+        "end_seconds": 185.99249999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "end‑to‑end",
+        "start_seconds": 185.99249999999998,
+        "end_seconds": 186.51749999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "chats,",
+        "start_seconds": 186.51749999999998,
+        "end_seconds": 187.20499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "with",
+        "start_seconds": 187.20499999999998,
+        "end_seconds": 187.3425
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "a",
+        "start_seconds": 187.3425,
+        "end_seconds": 187.4425
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "wider",
+        "start_seconds": 187.4425,
+        "end_seconds": 187.80499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "push",
+        "start_seconds": 187.80499999999998,
+        "end_seconds": 188.11749999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "slated",
+        "start_seconds": 188.11749999999998,
+        "end_seconds": 188.48
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "for",
+        "start_seconds": 188.48,
+        "end_seconds": 188.63
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "early",
+        "start_seconds": 188.63,
+        "end_seconds": 188.905
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "2027.",
+        "start_seconds": 188.905,
+        "end_seconds": 190.26749999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "Engineers",
+        "start_seconds": 190.26749999999998,
+        "end_seconds": 190.905
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "working",
+        "start_seconds": 190.905,
+        "end_seconds": 191.24249999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "on",
+        "start_seconds": 191.24249999999998,
+        "end_seconds": 191.38
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "Meta‑hosted",
+        "start_seconds": 191.38,
+        "end_seconds": 191.98
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "apps",
+        "start_seconds": 191.98,
+        "end_seconds": 192.28
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "will",
+        "start_seconds": 192.28,
+        "end_seconds": 192.405
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "need",
+        "start_seconds": 192.405,
+        "end_seconds": 192.5925
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "to",
+        "start_seconds": 192.5925,
+        "end_seconds": 192.70499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "switch",
+        "start_seconds": 192.70499999999998,
+        "end_seconds": 192.98
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "to",
+        "start_seconds": 192.98,
+        "end_seconds": 193.0675
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "the",
+        "start_seconds": 193.0675,
+        "end_seconds": 193.155
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "managed",
+        "start_seconds": 193.155,
+        "end_seconds": 193.55499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "hybrid",
+        "start_seconds": 193.55499999999998,
+        "end_seconds": 193.905
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "libraries,",
+        "start_seconds": 193.905,
+        "end_seconds": 194.78
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "and",
+        "start_seconds": 194.78,
+        "end_seconds": 194.9175
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "code‑review",
+        "start_seconds": 194.9175,
+        "end_seconds": 195.48
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "tools",
+        "start_seconds": 195.48,
+        "end_seconds": 195.8425
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "will",
+        "start_seconds": 195.8425,
+        "end_seconds": 195.95499999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "start",
+        "start_seconds": 195.95499999999998,
+        "end_seconds": 196.28
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "flagging",
+        "start_seconds": 196.28,
+        "end_seconds": 196.6925
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "any",
+        "start_seconds": 196.6925,
+        "end_seconds": 196.92999999999998
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "lingering",
+        "start_seconds": 196.92999999999998,
+        "end_seconds": 197.28
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "classic‑only",
+        "start_seconds": 197.28,
+        "end_seconds": 197.98
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "keys.",
+        "start_seconds": 197.98,
+        "end_seconds": 198.855
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "And",
+        "start_seconds": 200.03,
+        "end_seconds": 200.1425
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "that's",
+        "start_seconds": 200.1425,
+        "end_seconds": 200.3675
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "your",
+        "start_seconds": 200.3675,
+        "end_seconds": 200.48000000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "Daywire",
+        "start_seconds": 200.48000000000002,
+        "end_seconds": 200.85500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "briefing.",
+        "start_seconds": 200.85500000000002,
+        "end_seconds": 201.63
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "You'll",
+        "start_seconds": 201.63,
+        "end_seconds": 201.78
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "find",
+        "start_seconds": 201.78,
+        "end_seconds": 202.0175
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "the",
+        "start_seconds": 202.0175,
+        "end_seconds": 202.1175
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "full",
+        "start_seconds": 202.1175,
+        "end_seconds": 202.35500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "stories",
+        "start_seconds": 202.35500000000002,
+        "end_seconds": 202.7425
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "and",
+        "start_seconds": 202.7425,
+        "end_seconds": 202.85500000000002
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "sources",
+        "start_seconds": 202.85500000000002,
+        "end_seconds": 203.33
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "in",
+        "start_seconds": 203.33,
+        "end_seconds": 203.43
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "today's",
+        "start_seconds": 203.43,
+        "end_seconds": 203.805
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "newspaper.",
+        "start_seconds": 203.805,
+        "end_seconds": 204.5925
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "Thanks",
+        "start_seconds": 204.5925,
+        "end_seconds": 204.8175
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "for",
+        "start_seconds": 204.8175,
+        "end_seconds": 204.93
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "listening.",
+        "start_seconds": 204.93,
+        "end_seconds": 205.405
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "Take",
+        "start_seconds": 205.405,
+        "end_seconds": 205.68
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "care,",
+        "start_seconds": 205.68,
+        "end_seconds": 205.9925
+      },
+      {
+        "segment_id": "radio-4",
+        "text": "everyone.",
+        "start_seconds": 205.9925,
+        "end_seconds": 206.955
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
