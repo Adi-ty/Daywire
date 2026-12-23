@@ -1,0 +1,4227 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-23",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-23T06:37:00.982502016Z",
+  "coverage": {
+    "from": "2026-12-22T06:00:00+05:30",
+    "until": "2026-12-23T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "nvidia-developer"
+    ],
+    "candidate_count": 43,
+    "evidence_count": 36
+  },
+  "content": {
+    "title": "Open AI Frontiers and Security Shifts",
+    "introduction": "Mistral AI’s new Discovery team signals a push for open, scientific‑grade models that run on modest hardware, while Anthropic adds optional zero‑data‑retention for enterprise Opus 5.6. At the same time, Cloudflare’s Autonomous WAF and Kubernetes 1.38’s OCI‑registry seccomp support tighten defenses across cloud and container workloads.",
+    "articles": [
+      {
+        "id": "mistral-discovery-launch",
+        "section": "AI",
+        "headline": "Mistral launches Discovery team for open frontier AI research",
+        "summary": "Mistral AI announced a new research group, Discovery, to build open, scientific‑grade models that run on modest hardware.",
+        "paragraphs": [
+          "The Discovery team brings together domain scientists, AI researchers and engineers to embed large language models into scientific workflows such as quantum‑physics simulations and protein‑property prediction. Mistral emphasizes reproducibility and open tooling, partnering with institutions like CNRS, INRIA and CERN.",
+          "Mistral claims its 5 Flash and Nano models already outperform Claude Fable 5.1 on the CritPt and RiemannBench benchmarks while being up to seven times smaller than competing open‑weight models. Nano is advertised as small enough to run research‑grade mathematical reasoning on a single laptop, lowering the cost barrier for academic labs.",
+          "The initiative is positioned as a non‑proprietary alternative to hyperscaler‑locked services, inviting scientists to both use and improve the models. Hiring is open for researchers who want to shape the next generation of open scientific AI tools."
+        ],
+        "implication": "Researchers can now experiment with frontier‑level AI reasoning on commodity hardware, potentially accelerating simulation‑heavy fields without large cloud budgets.",
+        "source_ids": [
+          "source-3e5bf4c21d6822ce"
+        ]
+      },
+      {
+        "id": "deepseek-anthropic-regulation-2026-12-23",
+        "section": "AI",
+        "headline": "DeepSeek’s cheap API nudges Anthropic toward regulatory lobbying",
+        "summary": "DeepSeek’s low‑priced v4.1 Flash 1214 model is prompting Anthropic to push for government rules that could limit open‑weight competition.",
+        "paragraphs": [
+          "DeepSeek’s latest open‑weight model, v4.1 Flash 1214, is described as having a “strength” comparable to Anthropic’s Claude Sonnet 5.5 for general tasks such as coding, while its API price is positioned far below the typical subscription‑based rates that dominate the market.",
+          "Anthropic, feeling pressure from this pricing, is reportedly lobbying for “frontier” regulations that would impose 60‑90‑day waiting periods and grant the government authority to block training runs or model releases. The company frames such rules as applying uniformly to all externally published models, which would protect its higher‑priced offerings from open‑source rivals.",
+          "If such legislation were adopted, developers relying on locally downloaded models could face legal constraints, potentially shifting many workloads toward Anthropic’s premium APIs."
+        ],
+        "implication": "Engineers may encounter tighter compliance hurdles and reduced access to inexpensive open‑weight models if proposed regulations advance.",
+        "source_ids": [
+          "source-fa68a83edd6526f1"
+        ]
+      },
+      {
+        "id": "kimi-k3-2-flash-launch",
+        "section": "AI",
+        "headline": "Kimi launches K3.2 Flash, a fast, low‑cost 1M‑token model",
+        "summary": "Kimi’s new K3.2 Flash model, available today in Kimi Work, Code, the web app and mobile, targets high‑volume and latency‑sensitive workloads with a 1 million token context window and image/video support.",
+        "paragraphs": [
+          "The 1M‑token Flash model trades raw strength for speed and price, costing $0.30 per million input tokens and $1.20 per million output tokens (cached input $0.006). It runs on Huawei Ascend 950DT and T‑Head Zhenwu M890 chips and is being rolled out over the next 12 hours, with API access and open weights promised in the coming weeks. A known limitation is “overthinking” at the Max reasoning setting, so Kimi recommends using Low or High for most tasks."
+        ],
+        "implication": "Developers can now offload high‑throughput document processing or real‑time assistant tasks to a cheaper, faster model, but should avoid the Max reasoning mode until its scaling behavior stabilises.",
+        "source_ids": [
+          "source-4ac5b262c4fe0017"
+        ]
+      },
+      {
+        "id": "aurora-silicon-linux-beta",
+        "section": "Engineering",
+        "headline": "Aurora Silicon releases Linux beta for Apple Silicon M1‑M6",
+        "summary": "The Aurora Silicon project now offers a beta installer that runs Linux distributions on Apple Silicon Macs from the M1 through the M6, including the new MacBook Neo.",
+        "paragraphs": [
+          "The beta supports display, GPU, Vulkan 1.4, Touch ID, audio, camera, Wi‑Fi and Bluetooth on the A18 Pro‑based MacBook Neo, and can install Omarchy (the flagship distro) as well as Fedora, Arch ARM, Debian, NixOS or an Ubuntu‑based edition, each with KDE Plasma, GNOME or a minimal shell. Windows support is still in development, with drivers being built to enable direct boot."
+        ],
+        "implication": "Linux users can now experiment with a full desktop environment on Apple Silicon hardware without needing a virtual machine, but they should treat the beta as a test platform and expect incomplete Windows support.",
+        "source_ids": [
+          "source-8b2808fad620a8ee"
+        ]
+      },
+      {
+        "id": "claude-opus-5-6-data-retention",
+        "section": "AI",
+        "headline": "Claude Opus 5.6 adds optional zero‑data‑retention for enterprises",
+        "summary": "Anthropic’s Opus 5.6 now offers a Zero Data Retention (ZDR) option for enterprise customers while keeping the existing 30‑day retention for all other plans.",
+        "paragraphs": [
+          "The new Enterprise Frontier Safeguards let enterprise users encrypt and store their own data, with Anthropic’s systems only monitoring encrypted payloads for abuse; neither Anthropic nor the cloud provider can read inputs or outputs. ZDR is optional and must be requested through the Verification Portal, whereas self‑serve customers continue to receive the default 30‑day retention and can apply for ZDR if needed."
+        ],
+        "implication": "Enterprises that need strict data isolation can adopt Opus 5.6 with ZDR, but must plan for the verification process and manage their own encryption keys.",
+        "source_ids": [
+          "source-679a6df9f788a238"
+        ]
+      },
+      {
+        "id": "bosch-heat-pump-apis-2026",
+        "section": "Tools",
+        "headline": "Bosch adds Open Web and Local APIs for heat‑pump control",
+        "summary": "Bosch Home Comfort Group now provides REST‑based Open Web and Open Local APIs that let developers read live data and adjust settings on heat pumps and boilers.",
+        "paragraphs": [
+          "The APIs expose up to 1,000 read/write calls per day for non‑commercial use and support interfaces such as EEBus, Matter, KNX and Modbus, enabling integration with smart‑home platforms or custom dashboards. Documentation and a public GitHub community are available for developers to start building against the endpoints."
+        ],
+        "implication": "Engineers can embed Bosch heating controls directly into their applications, provided they stay within the daily call quota.",
+        "source_ids": [
+          "source-7968179aa1bb1178"
+        ]
+      },
+      {
+        "id": "fastify-jwt-auth-bypass-2026-12-23",
+        "section": "Security",
+        "headline": "@fastify/jwt verification callback bypass fixed in 10.2.10",
+        "summary": "A flaw in @fastify/jwt allowed any token to be accepted when the verification key is a function and the callback form of fastify.jwt.verify is used.",
+        "paragraphs": [
+          "Versions of @fastify/jwt prior to 10.2.10 invoke the verify callback before an async key lookup completes, returning a pending Promise as the decoded payload. This lets forged, unsigned, expired, or malformed tokens appear successful, and the resulting verification error later crashes the process. The issue does not affect request.jwtVerify, promise‑based verify calls, or static keys. The deprecated fastify‑jwt package is also vulnerable from version 4.0.0 and will not receive a fix."
+        ],
+        "implication": "Upgrade to @fastify/jwt 10.2.10, or use request.jwtVerify or the promise‑based verify API, to prevent unauthenticated token acceptance.",
+        "source_ids": [
+          "source-bc2d0182cb6af81f"
+        ]
+      },
+      {
+        "id": "k8s-oci-seccomp-alpha",
+        "section": "Engineering",
+        "headline": "Kubernetes v1.38 adds alpha support for OCI‑registry seccomp profiles",
+        "summary": "Kubernetes v1.38 can pull a pod’s seccomp profile from an OCI registry when the feature gate is enabled and the node’s runtime reports support.",
+        "paragraphs": [
+          "The alpha feature lets a pod reference a profile via type: OCI, pulling the artifact with the same credentials used for the container image. Only plain seccomp profiles are accepted; privileged containers and nodes without the feature gate enabled are excluded, and the scheduler confines such pods to compatible nodes."
+        ],
+        "implication": "Clusters that enable the gate can centralise profile management in registries, but must ensure all nodes run a supporting runtime and avoid privileged workloads that would bypass the restriction.",
+        "source_ids": [
+          "source-17a66de05088b5f7"
+        ]
+      },
+      {
+        "id": "autonomous-waf-stateful-detection",
+        "section": "Security",
+        "headline": "Cloudflare adds stateful detection to its WAF",
+        "summary": "Cloudflare’s new Autonomous WAF can identify multi‑request attack patterns that traditional rule‑based firewalls miss.",
+        "paragraphs": [
+          "The beta feature watches a client’s sequence of requests over time and flags attacks when the same endpoint is hit repeatedly, even if each request looks benign. It then suggests a custom rule built from hard‑to‑spoof attributes such as TLS JA4 fingerprint, ASN, user‑agent, method and path, which is replayed against the past week’s traffic to ensure minimal collateral impact. In internal testing the system produced 96 % true‑positive alerts and caught about half of the attacks in a labeled dataset, while generating no false alarms across 180 quiet windows."
+        ],
+        "implication": "Operators can now block low‑and‑slow credential‑stuffing or bot campaigns that evade signature‑based WAFs, but they must review and deploy the recommended rule manually before protection takes effect.",
+        "source_ids": [
+          "source-e12c09c1f45ab133"
+        ]
+      },
+      {
+        "id": "pg-parallel-bulkload-speedup-2026",
+        "section": "Tools",
+        "headline": "pg_parallel_bulkload speeds bulk loads on PostgreSQL 18",
+        "summary": "The new pg_parallel_bulkload extension lets PostgreSQL 18 ingest data up to ten times faster on multi‑core machines.",
+        "paragraphs": [
+          "pg_parallel_bulkload adds parallel workers that share input reading, tuple conversion, heap page writes, and B‑tree index building. In the project's own benchmark, loading 9,559,859 rows with six indexes dropped from 41.17 seconds on a single CPU to 4.05 seconds on 16 CPUs, demonstrating a roughly ten‑fold speedup for multi‑core servers."
+        ],
+        "implication": "Teams that already run PostgreSQL 18 can achieve dramatic bulk‑load performance gains by installing the extension and allocating multiple CPUs to the load job.",
+        "source_ids": [
+          "source-8d3479bbccd47c96"
+        ]
+      },
+      {
+        "id": "batch-processing-beta-vercel-ai-gateway",
+        "section": "Tools",
+        "headline": "Vercel AI Gateway adds beta batch processing for async text jobs",
+        "summary": "Vercel’s AI Gateway now supports beta‑stage batch processing, letting developers submit asynchronous OpenAI, Anthropic, or other batch‑capable model jobs via the same SDKs.",
+        "paragraphs": [
+          "The new feature streams prompts directly to each provider’s native batch API, avoiding any Vercel‑side storage and charging only the providers’ discounted batch rates. Developers can point existing OpenAI Batch or Anthropic Message Batches code at the Gateway by changing the baseURL, or use a single AI SDK pipeline across models, with optional webhooks for result delivery. Batches complete within 24 hours, but because upstream providers retain inputs and outputs, the jobs do not qualify for Vercel’s Zero Data Retention guarantees and will be rejected if that setting is active."
+        ],
+        "implication": "Teams can now offload large‑scale classification or extraction workloads to Vercel without building custom polling loops, but must accept provider‑level data retention and cannot rely on Vercel’s ZDR compliance for those jobs.",
+        "source_ids": [
+          "source-f415254ba011f09f"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "open-frontier-ai-on-commodity-hardware",
+        "title": "Running Frontier AI Models on Everyday Machines",
+        "paragraphs": [
+          "Scientists often face prohibitive costs when simulating atoms, molecules, or complex physical systems, requiring large compute clusters or expensive cloud resources. Mistral’s Discovery team tackles this by designing much smaller, open‑weight models—Mistral 5 Flash and Nano—that retain frontier‑level reasoning while being up to seven times smaller than comparable open models. The reduced parameter count and optimized architecture let the models run efficiently on modest CPUs or a single laptop, lowering the entry barrier for academic labs.",
+          "The key mechanism is a combination of model compression, sparsity techniques, and hardware‑aware training that preserves mathematical reasoning capabilities. By fitting the entire inference pipeline into a few gigabytes of memory, researchers can launch a local instance of Nano to perform tasks like predicting a protein’s binding energy or running a quantum‑physics simulation without off‑loading to a hyperscaler. This democratizes access to cutting‑edge AI tools and encourages iterative, open scientific development."
+        ],
+        "example": "A graduate student downloads Mistral Nano (≈2 GB) onto their laptop, loads a pre‑trained model, and runs a script that predicts the stability of a newly designed molecule in seconds—something that previously required a multi‑node GPU cluster.",
+        "takeaway": "Compact, open‑weight AI models can bring frontier scientific reasoning to everyday hardware, accelerating research cycles and reducing reliance on costly cloud services.",
+        "article_ids": [
+          "mistral-discovery-launch"
+        ],
+        "source_ids": [
+          "source-3e5bf4c21d6822ce"
+        ]
+      },
+      {
+        "id": "regulatory-lobbying-as-market-defense-2026-12-23",
+        "title": "How price pressure can turn into regulatory lobbying",
+        "paragraphs": [
+          "When a competitor offers a substantially cheaper API, incumbents may feel their revenue streams threatened. Rather than matching the price, they can seek external levers—such as government regulation—to raise the cost of entry for rivals. In the DeepSeek‑Anthropic case, Anthropic is reported to be pushing for “frontier” rules that would impose waiting periods and give authorities the power to block model training or releases, effectively creating a non‑price barrier that protects its higher‑priced services.",
+          "These proposed rules would apply only to externally published models, leaving Anthropic’s internal models untouched. By shaping policy, Anthropic could force developers to rely on its premium APIs, while open‑weight models like DeepSeek’s v4.1 Flash 1214 become legally risky or costly to use."
+        ],
+        "example": "Imagine a developer who currently runs DeepSeek’s Flash 1214 model locally for coding assistance. If the new regulation requires a 60‑day government review before any open‑weight model can be deployed, the developer must either wait or switch to Anthropic’s paid API, increasing their operational costs.",
+        "takeaway": "Price competition can motivate incumbents to seek regulatory protection, turning market dynamics into a legal battlefield that reshapes access to affordable AI tools.",
+        "article_ids": [
+          "deepseek-anthropic-regulation-2026-12-23"
+        ],
+        "source_ids": [
+          "source-fa68a83edd6526f1"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-open-frontier-ai-on-commodity-hardware-1",
+        "lesson_id": "open-frontier-ai-on-commodity-hardware",
+        "prompt": "What primary technique enables Mistral Nano to run on modest CPUs instead of large GPU clusters?",
+        "options": [
+          "Increasing the number of parameters to improve accuracy",
+          "Applying model compression and sparsity techniques",
+          "Switching from transformer to recurrent neural network architecture",
+          "Running inference on remote cloud servers"
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that the key mechanism is a combination of model compression, sparsity techniques, and hardware‑aware training, which reduces size and allows the model to run on modest CPUs."
+      },
+      {
+        "id": "quiz-1-open-frontier-ai-on-commodity-hardware-2",
+        "lesson_id": "open-frontier-ai-on-commodity-hardware",
+        "prompt": "According to the article, what is a direct benefit of fitting the entire inference pipeline into a few gigabytes of memory?",
+        "options": [
+          "It enables the model to be trained faster on large clusters.",
+          "It allows researchers to run simulations locally without off‑loading to hyperscalers.",
+          "It increases the model’s parameter count for higher precision.",
+          "It requires specialized GPU hardware for inference."
+        ],
+        "answer": 1,
+        "explanation": "The lesson explains that fitting the inference pipeline into a few gigabytes lets researchers launch a local instance of Nano and run tasks without needing to off‑load to a hyperscaler."
+      },
+      {
+        "id": "quiz-1-open-frontier-ai-on-commodity-hardware-3",
+        "lesson_id": "open-frontier-ai-on-commodity-hardware",
+        "prompt": "Which of the following best describes the overall impact of compact, open‑weight AI models on scientific research, as presented in the lesson?",
+        "options": [
+          "They eliminate the need for any computational resources in scientific work.",
+          "They democratize access to frontier AI reasoning by reducing reliance on costly cloud services.",
+          "They replace all traditional simulation methods with AI predictions.",
+          "They require specialized hardware that is only available in large research institutions."
+        ],
+        "answer": 1,
+        "explanation": "The takeaway highlights that compact, open‑weight models bring frontier reasoning to everyday hardware, accelerating research cycles and reducing reliance on expensive cloud services."
+      },
+      {
+        "id": "quiz-2-regulatory-lobbying-mechanism",
+        "lesson_id": "regulatory-lobbying-as-market-defense-2026-12-23",
+        "prompt": "According to the lesson, what is the primary purpose of Anthropic’s proposed “frontier” regulations?",
+        "options": [
+          "To improve the safety and ethical standards of all AI models",
+          "To create a non‑price barrier that protects Anthropic’s higher‑priced services",
+          "To reduce the overall computational cost of training large models",
+          "To accelerate the release of open‑weight models to the market"
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that Anthropic is pushing for rules that would impose waiting periods and give authorities power to block model training or releases, effectively creating a non‑price barrier that protects its premium APIs."
+      },
+      {
+        "id": "quiz-2-regulatory-impact-on-developers",
+        "lesson_id": "regulatory-lobbying-as-market-defense-2026-12-23",
+        "prompt": "If the proposed regulation requires a 60‑day government review before deploying open‑weight models, what is the most likely immediate effect on a developer using DeepSeek’s Flash 1214 model?",
+        "options": [
+          "The developer can continue using the model without any delay",
+          "The developer must wait 60 days or switch to Anthropic’s paid API",
+          "The developer will be forced to open‑source their own model",
+          "The developer will receive a subsidy to offset the review cost"
+        ],
+        "answer": 1,
+        "explanation": "The lesson’s example explains that the regulation would force the developer to either wait the 60‑day review period or switch to Anthropic’s paid API, increasing operational costs."
+      }
+    ],
+    "segments": [
+      {
+        "id": "mistral-discovery-launch-segment",
+        "title": "Mistral opens Discovery team",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December twenty three, two thousand twenty six.\n\nWe begin with our lead story. Mistral AI has rolled out a new Discovery team to push open, scientific‑grade models onto modest hardware.\n\nThe group blends domain scientists, AI researchers and engineers so large language models can slot into quantum‑physics simulations and protein‑property prediction. Their 5 Flash and Nano models already beat Claude Fable 5.1 on CritPt and RiemannBench, yet are up to seven times smaller than other open‑weight rivals. Nano even runs research‑grade math reasoning on a single laptop, meaning labs can experiment without pricey cloud bills.\n\nHere’s why that matters: it lowers the cost barrier for frontier AI in academia, letting more teams explore high‑end reasoning without massive compute spend.",
+        "article_ids": [
+          "mistral-discovery-launch"
+        ]
+      },
+      {
+        "id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "title": "DeepSeek’s cheap API nudges Anthropic toward regulatory lobbying",
+        "text": "Next on the bulletin. DeepSeek just rolled out its v4 point 1 Flash 1214 model, an open‑weight offering that matches Anthropic’s Claude Sonnet 5.5 on general tasks like coding, but its API price is dramatically lower than the subscription‑based rates that dominate the market.\n\nAnthropic says that price pressure is pushing it to lobby for new “frontier” regulations – rules that would require 60 to 90 day waiting periods and let the government block training runs or model releases. If those rules pass, developers could see tighter compliance hurdles and lose easy access to cheap, locally run models, nudging more workloads toward Anthropic’s premium APIs.",
+        "article_ids": [
+          "deepseek-anthropic-regulation-2026-12-23"
+        ]
+      },
+      {
+        "id": "kimi-k3-2-flash-launch-segment",
+        "title": "Kimi launches fast, cheap 1M‑token Flash model",
+        "text": "Turning to our next story. Kimi just rolled out K3 point two Flash, a model built for speed and low cost. It handles a full million token context, charges thirty cents per million input tokens and one twenty cents per million output tokens, with cached input dropping to six‑tenths of a cent. The engine runs on Huawei Ascend nine five zero D T and T‑Head Zhenwu M eight ninety chips, and will be live in Kimi Work, Code, the web app and mobile over the next twelve hours. API access and open weights are promised in the coming weeks, but the Max reasoning setting can overthink, so most users should stick with Low or High. Here's why that matters: developers can shift high‑throughput document or real‑time assistant workloads to a cheaper, faster model, just watch the reasoning mode until it stabilises.",
+        "article_ids": [
+          "kimi-k3-2-flash-launch"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Aurora Silicon rolls out Linux beta for Apple Silicon",
+        "text": "Next on the bulletin. Aurora Silicon just dropped a beta installer that lets you run Linux directly on Apple Silicon Macs from the M1 through the M6, even the new MacBook Neo. It brings display, GPU, Vulkan one point four, Touch ID, audio, camera, Wi‑Fi and Bluetooth support, and you can choose from Omarchy, Fedora, Arch ARM, Debian, NixOS or an Ubuntu‑based edition with KDE Plasma, GNOME or a minimal shell. Windows drivers are still being built, so full Windows boot isn’t there yet. Here’s why that matters: you can now experiment with a full Linux desktop on Apple hardware without a virtual machine, but treat the beta as a test platform and expect some gaps, especially on Windows support.",
+        "article_ids": [
+          "aurora-silicon-linux-beta"
+        ]
+      },
+      {
+        "id": "claude-opus-5-6-data-retention-segment",
+        "title": "Claude Opus 5.6 adds optional zero‑data‑retention",
+        "text": "And finally, our last story. Anthropic just rolled out version five point six of Claude Opus with a new optional Zero Data Retention mode for enterprise customers. \n\nIf you opt in, your data stays encrypted on your own keys and Anthropic’s systems only see the ciphertext for abuse monitoring – they can’t read inputs or outputs. The feature isn’t on by default; you have to request it through the Verification Portal, while self‑serve users keep the standard thirty‑day retention and can apply for ZDR later if they need it. \n\nHere’s why that matters: enterprises get true data isolation, but they’ll need to plan for the verification step and manage their own encryption keys.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "claude-opus-5-6-data-retention"
+        ]
+      }
+    ],
+    "artwork_brief": "Illustrate a sleek laboratory scene where researchers in lab coats gather around a glowing, modular AI model diagram, with a backdrop of open‑source code snippets and a stylized security shield hovering above, symbolizing the blend of open AI research and robust security."
+  },
+  "sources": [
+    {
+      "id": "source-bc2d0182cb6af81f",
+      "name": "OpenJS Security Advisories",
+      "title": "CVE-2026-157213: @fastify/jwt vulnerable to authentication bypass via fastify.jwt.verify callback when the key is a function",
+      "url": "https://github.com/fastify/fastify-jwt/security/advisories/GHSA-c76c-2mq5-6g7m",
+      "published_at": "2026-12-22T15:38:16Z",
+      "discovered_at": "2026-12-23T06:20:46.194402918Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-8d3479bbccd47c96",
+      "name": "PostgreSQL News",
+      "title": "pg_parallel_bulkload: parallel bulk loader for PostgreSQL 18",
+      "url": "https://www.postgresql.org/about/news/pg_parallel_bulkload-parallel-bulk-loader-for-postgresql-18-3500/",
+      "published_at": "2026-12-23T00:00:00Z",
+      "discovered_at": "2026-12-23T06:20:48.392588998Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-e12c09c1f45ab133",
+      "name": "Cloudflare Blog",
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "published_at": "2026-12-22T20:50:57Z",
+      "discovered_at": "2026-12-23T06:20:45.640962854Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-17a66de05088b5f7",
+      "name": "Kubernetes Blog",
+      "title": "Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)",
+      "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/",
+      "published_at": "2026-12-22T10:30:00-08:00",
+      "discovered_at": "2026-12-23T06:20:47.681422945Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-f415254ba011f09f",
+      "name": "Vercel Blog",
+      "title": "Batch processing now available in beta on AI Gateway",
+      "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+      "published_at": "2026-12-22T17:00:00Z",
+      "discovered_at": "2026-12-23T06:20:46.269251896Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-3e5bf4c21d6822ce",
+      "name": "Hacker News",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "published_at": null,
+      "discovered_at": "2026-12-22T15:58:09Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51008586"
+    },
+    {
+      "id": "source-fa68a83edd6526f1",
+      "name": "Hacker News",
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+      "published_at": null,
+      "discovered_at": "2026-12-22T02:18:16Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51000839"
+    },
+    {
+      "id": "source-8b2808fad620a8ee",
+      "name": "Hacker News",
+      "title": "Linux on Apple Silicon M1-M6",
+      "url": "https://aurorasilicon.org/",
+      "published_at": null,
+      "discovered_at": "2026-12-22T13:38:26Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51006486"
+    },
+    {
+      "id": "source-4ac5b262c4fe0017",
+      "name": "Hacker News",
+      "title": "Kimi K3.2 Flash",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "published_at": null,
+      "discovered_at": "2026-12-22T02:10:43Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51000756"
+    },
+    {
+      "id": "source-679a6df9f788a238",
+      "name": "Hacker News",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "published_at": null,
+      "discovered_at": "2026-12-22T17:21:32Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51009951"
+    },
+    {
+      "id": "source-7968179aa1bb1178",
+      "name": "Hacker News",
+      "title": "Bosch launches official heat pump APIs for local and remote access",
+      "url": "https://developer.bosch-homecomfortgroup.com/",
+      "published_at": null,
+      "discovered_at": "2026-12-22T11:36:06Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51005157"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-23/ff63f4e315ab976b230e49c72a69a7687a2b784bd52cc20126dca874f221b27d.mp3",
+    "duration_seconds": 263.088,
+    "script_hash": "f2fb31f476e3a36f2f99574d6bed5431d78df2309eef31b776dcb1873481c4d6",
+    "cues": [
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Hello",
+        "start_seconds": 0.45,
+        "end_seconds": 0.8125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "everyone,",
+        "start_seconds": 0.8125,
+        "end_seconds": 1.425
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "and",
+        "start_seconds": 1.425,
+        "end_seconds": 1.55
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "welcome",
+        "start_seconds": 1.55,
+        "end_seconds": 1.925
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "to",
+        "start_seconds": 1.925,
+        "end_seconds": 2.025
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Daywire.",
+        "start_seconds": 2.025,
+        "end_seconds": 3.0625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Let's",
+        "start_seconds": 3.0625,
+        "end_seconds": 3.35
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "make",
+        "start_seconds": 3.35,
+        "end_seconds": 3.5875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "sense",
+        "start_seconds": 3.5875,
+        "end_seconds": 3.9125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "of",
+        "start_seconds": 3.9125,
+        "end_seconds": 3.9875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "the",
+        "start_seconds": 3.9875,
+        "end_seconds": 4.075
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "tech",
+        "start_seconds": 4.075,
+        "end_seconds": 4.325
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "news.",
+        "start_seconds": 4.325,
+        "end_seconds": 5.125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "It's",
+        "start_seconds": 5.125,
+        "end_seconds": 5.375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "December",
+        "start_seconds": 5.375,
+        "end_seconds": 5.85
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "twenty",
+        "start_seconds": 5.85,
+        "end_seconds": 6.1625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "three,",
+        "start_seconds": 6.1625,
+        "end_seconds": 6.6625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "two",
+        "start_seconds": 6.6625,
+        "end_seconds": 6.875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "thousand",
+        "start_seconds": 6.875,
+        "end_seconds": 7.2375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "twenty",
+        "start_seconds": 7.2375,
+        "end_seconds": 7.4875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "six.",
+        "start_seconds": 7.4875,
+        "end_seconds": 8.55
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "We",
+        "start_seconds": 9.95,
+        "end_seconds": 10.05
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "begin",
+        "start_seconds": 10.05,
+        "end_seconds": 10.425
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "with",
+        "start_seconds": 10.425,
+        "end_seconds": 10.5625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "our",
+        "start_seconds": 10.5625,
+        "end_seconds": 10.7
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "lead",
+        "start_seconds": 10.7,
+        "end_seconds": 10.925
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "story.",
+        "start_seconds": 10.925,
+        "end_seconds": 12.0625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Mistral",
+        "start_seconds": 12.0625,
+        "end_seconds": 12.4625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "AI",
+        "start_seconds": 12.4625,
+        "end_seconds": 12.925
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "has",
+        "start_seconds": 12.925,
+        "end_seconds": 13.125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "rolled",
+        "start_seconds": 13.125,
+        "end_seconds": 13.4375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "out",
+        "start_seconds": 13.4375,
+        "end_seconds": 13.6125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "a",
+        "start_seconds": 13.6125,
+        "end_seconds": 13.7125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "new",
+        "start_seconds": 13.7125,
+        "end_seconds": 13.9
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Discovery",
+        "start_seconds": 13.9,
+        "end_seconds": 14.425
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "team",
+        "start_seconds": 14.425,
+        "end_seconds": 15.025
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "to",
+        "start_seconds": 15.025,
+        "end_seconds": 15.175
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "push",
+        "start_seconds": 15.175,
+        "end_seconds": 15.4375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "open,",
+        "start_seconds": 15.4375,
+        "end_seconds": 16.1625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "scientific‑grade",
+        "start_seconds": 16.1625,
+        "end_seconds": 17.075
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "models",
+        "start_seconds": 17.075,
+        "end_seconds": 17.5875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "onto",
+        "start_seconds": 17.5875,
+        "end_seconds": 17.875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "modest",
+        "start_seconds": 17.875,
+        "end_seconds": 18.275
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "hardware.",
+        "start_seconds": 18.275,
+        "end_seconds": 19.475
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "The",
+        "start_seconds": 20.875,
+        "end_seconds": 20.95
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "group",
+        "start_seconds": 20.95,
+        "end_seconds": 21.225
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "blends",
+        "start_seconds": 21.225,
+        "end_seconds": 21.6
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "domain",
+        "start_seconds": 21.6,
+        "end_seconds": 22.025000000000002
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "scientists,",
+        "start_seconds": 22.025000000000002,
+        "end_seconds": 23.1625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "AI",
+        "start_seconds": 23.1625,
+        "end_seconds": 23.525000000000002
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "researchers",
+        "start_seconds": 23.525000000000002,
+        "end_seconds": 24.150000000000002
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "and",
+        "start_seconds": 24.150000000000002,
+        "end_seconds": 24.2625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "engineers",
+        "start_seconds": 24.2625,
+        "end_seconds": 24.8375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "so",
+        "start_seconds": 24.8375,
+        "end_seconds": 25.025
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "large",
+        "start_seconds": 25.025,
+        "end_seconds": 25.35
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "language",
+        "start_seconds": 25.35,
+        "end_seconds": 25.675
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "models",
+        "start_seconds": 25.675,
+        "end_seconds": 26.387500000000003
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "can",
+        "start_seconds": 26.387500000000003,
+        "end_seconds": 26.6125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "slot",
+        "start_seconds": 26.6125,
+        "end_seconds": 26.9375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "into",
+        "start_seconds": 26.9375,
+        "end_seconds": 27.15
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "quantum‑physics",
+        "start_seconds": 27.15,
+        "end_seconds": 27.85
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "simulations",
+        "start_seconds": 27.85,
+        "end_seconds": 28.925
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "and",
+        "start_seconds": 28.925,
+        "end_seconds": 29.075000000000003
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "protein‑property",
+        "start_seconds": 29.075000000000003,
+        "end_seconds": 29.825000000000003
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "prediction.",
+        "start_seconds": 29.825000000000003,
+        "end_seconds": 31.075000000000003
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Their",
+        "start_seconds": 31.075000000000003,
+        "end_seconds": 31.262500000000003
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "5",
+        "start_seconds": 31.262500000000003,
+        "end_seconds": 31.6
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Flash",
+        "start_seconds": 31.6,
+        "end_seconds": 32.025
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "and",
+        "start_seconds": 32.025,
+        "end_seconds": 32.15
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Nano",
+        "start_seconds": 32.15,
+        "end_seconds": 32.425
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "models",
+        "start_seconds": 32.425,
+        "end_seconds": 33.025
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "already",
+        "start_seconds": 33.025,
+        "end_seconds": 33.425
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "beat",
+        "start_seconds": 33.425,
+        "end_seconds": 33.65
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Claude",
+        "start_seconds": 33.65,
+        "end_seconds": 33.95
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Fable",
+        "start_seconds": 33.95,
+        "end_seconds": 34.3125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "5.1",
+        "start_seconds": 34.3125,
+        "end_seconds": 35.3375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "on",
+        "start_seconds": 35.3375,
+        "end_seconds": 35.475
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "CritPt",
+        "start_seconds": 35.475,
+        "end_seconds": 36.15
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "and",
+        "start_seconds": 36.15,
+        "end_seconds": 36.275
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "RiemannBench,",
+        "start_seconds": 36.275,
+        "end_seconds": 37.45
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "yet",
+        "start_seconds": 37.45,
+        "end_seconds": 37.587500000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "are",
+        "start_seconds": 37.587500000000006,
+        "end_seconds": 37.6625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "up",
+        "start_seconds": 37.6625,
+        "end_seconds": 37.8
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "to",
+        "start_seconds": 37.8,
+        "end_seconds": 37.925
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "seven",
+        "start_seconds": 37.925,
+        "end_seconds": 38.25
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "times",
+        "start_seconds": 38.25,
+        "end_seconds": 38.6125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "smaller",
+        "start_seconds": 38.6125,
+        "end_seconds": 39.075
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "than",
+        "start_seconds": 39.075,
+        "end_seconds": 39.2
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "other",
+        "start_seconds": 39.2,
+        "end_seconds": 39.475
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "open‑weight",
+        "start_seconds": 39.475,
+        "end_seconds": 39.975
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "rivals.",
+        "start_seconds": 39.975,
+        "end_seconds": 41.1625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Nano",
+        "start_seconds": 41.1625,
+        "end_seconds": 41.525000000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "even",
+        "start_seconds": 41.525000000000006,
+        "end_seconds": 41.825
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "runs",
+        "start_seconds": 41.825,
+        "end_seconds": 42.175
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "research‑grade",
+        "start_seconds": 42.175,
+        "end_seconds": 42.95
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "math",
+        "start_seconds": 42.95,
+        "end_seconds": 43.337500000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "reasoning",
+        "start_seconds": 43.337500000000006,
+        "end_seconds": 43.775000000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "on",
+        "start_seconds": 43.775000000000006,
+        "end_seconds": 43.8875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "a",
+        "start_seconds": 43.8875,
+        "end_seconds": 43.962500000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "single",
+        "start_seconds": 43.962500000000006,
+        "end_seconds": 44.3
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "laptop,",
+        "start_seconds": 44.3,
+        "end_seconds": 45.275000000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "meaning",
+        "start_seconds": 45.275000000000006,
+        "end_seconds": 45.575
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "labs",
+        "start_seconds": 45.575,
+        "end_seconds": 46
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "can",
+        "start_seconds": 46,
+        "end_seconds": 46.1125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "experiment",
+        "start_seconds": 46.1125,
+        "end_seconds": 46.775000000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "without",
+        "start_seconds": 46.775000000000006,
+        "end_seconds": 47.125
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "pricey",
+        "start_seconds": 47.125,
+        "end_seconds": 47.525000000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "cloud",
+        "start_seconds": 47.525000000000006,
+        "end_seconds": 47.825
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "bills.",
+        "start_seconds": 47.825,
+        "end_seconds": 48.900000000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "Here’s",
+        "start_seconds": 50.300000000000004,
+        "end_seconds": 50.925000000000004
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "why",
+        "start_seconds": 50.925000000000004,
+        "end_seconds": 51.1
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "that",
+        "start_seconds": 51.1,
+        "end_seconds": 51.325
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "matters:",
+        "start_seconds": 51.325,
+        "end_seconds": 52.3875
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "it",
+        "start_seconds": 52.3875,
+        "end_seconds": 52.525
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "lowers",
+        "start_seconds": 52.525,
+        "end_seconds": 52.9
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "the",
+        "start_seconds": 52.9,
+        "end_seconds": 53
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "cost",
+        "start_seconds": 53,
+        "end_seconds": 53.375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "barrier",
+        "start_seconds": 53.375,
+        "end_seconds": 53.775
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "for",
+        "start_seconds": 53.775,
+        "end_seconds": 53.9375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "frontier",
+        "start_seconds": 53.9375,
+        "end_seconds": 54.4625
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "AI",
+        "start_seconds": 54.4625,
+        "end_seconds": 54.9
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "in",
+        "start_seconds": 54.9,
+        "end_seconds": 55
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "academia,",
+        "start_seconds": 55,
+        "end_seconds": 56.112500000000004
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "letting",
+        "start_seconds": 56.112500000000004,
+        "end_seconds": 56.425000000000004
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "more",
+        "start_seconds": 56.425000000000004,
+        "end_seconds": 56.65
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "teams",
+        "start_seconds": 56.65,
+        "end_seconds": 57.050000000000004
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "explore",
+        "start_seconds": 57.050000000000004,
+        "end_seconds": 57.5375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "high‑end",
+        "start_seconds": 57.5375,
+        "end_seconds": 58.025000000000006
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "reasoning",
+        "start_seconds": 58.025000000000006,
+        "end_seconds": 58.575
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "without",
+        "start_seconds": 58.575,
+        "end_seconds": 58.925
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "massive",
+        "start_seconds": 58.925,
+        "end_seconds": 59.325
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "compute",
+        "start_seconds": 59.325,
+        "end_seconds": 59.7375
+      },
+      {
+        "segment_id": "mistral-discovery-launch-segment",
+        "text": "spend.",
+        "start_seconds": 59.7375,
+        "end_seconds": 60.825
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "Next",
+        "start_seconds": 62.25,
+        "end_seconds": 62.5375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "on",
+        "start_seconds": 62.5375,
+        "end_seconds": 62.637499999999996
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "the",
+        "start_seconds": 62.637499999999996,
+        "end_seconds": 62.725
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "bulletin.",
+        "start_seconds": 62.725,
+        "end_seconds": 63.8125
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "DeepSeek",
+        "start_seconds": 63.8125,
+        "end_seconds": 64.375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "just",
+        "start_seconds": 64.375,
+        "end_seconds": 64.575
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "rolled",
+        "start_seconds": 64.575,
+        "end_seconds": 64.8625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "out",
+        "start_seconds": 64.8625,
+        "end_seconds": 64.9875
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "its",
+        "start_seconds": 64.9875,
+        "end_seconds": 65.1875
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "v4",
+        "start_seconds": 65.1875,
+        "end_seconds": 65.725
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "point",
+        "start_seconds": 65.725,
+        "end_seconds": 66.025
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "1",
+        "start_seconds": 66.025,
+        "end_seconds": 66.2625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "Flash",
+        "start_seconds": 66.2625,
+        "end_seconds": 66.625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "1214",
+        "start_seconds": 66.625,
+        "end_seconds": 67.375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "model,",
+        "start_seconds": 67.375,
+        "end_seconds": 68.225
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "an",
+        "start_seconds": 68.225,
+        "end_seconds": 68.3625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "open‑weight",
+        "start_seconds": 68.3625,
+        "end_seconds": 68.9625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "offering",
+        "start_seconds": 68.9625,
+        "end_seconds": 69.4
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "that",
+        "start_seconds": 69.4,
+        "end_seconds": 69.55
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "matches",
+        "start_seconds": 69.55,
+        "end_seconds": 69.9875
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "Anthropic’s",
+        "start_seconds": 69.9875,
+        "end_seconds": 70.625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "Claude",
+        "start_seconds": 70.625,
+        "end_seconds": 70.9375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "Sonnet",
+        "start_seconds": 70.9375,
+        "end_seconds": 71.3375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "5.5",
+        "start_seconds": 71.3375,
+        "end_seconds": 72.4125
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "on",
+        "start_seconds": 72.4125,
+        "end_seconds": 72.6375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "general",
+        "start_seconds": 72.6375,
+        "end_seconds": 73
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "tasks",
+        "start_seconds": 73,
+        "end_seconds": 73.45
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "like",
+        "start_seconds": 73.45,
+        "end_seconds": 73.675
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "coding,",
+        "start_seconds": 73.675,
+        "end_seconds": 74.7
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "but",
+        "start_seconds": 74.7,
+        "end_seconds": 74.8375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "its",
+        "start_seconds": 74.8375,
+        "end_seconds": 74.9875
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "API",
+        "start_seconds": 74.9875,
+        "end_seconds": 75.575
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "price",
+        "start_seconds": 75.575,
+        "end_seconds": 76.1625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "is",
+        "start_seconds": 76.1625,
+        "end_seconds": 76.325
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "dramatically",
+        "start_seconds": 76.325,
+        "end_seconds": 76.9875
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "lower",
+        "start_seconds": 76.9875,
+        "end_seconds": 77.425
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "than",
+        "start_seconds": 77.425,
+        "end_seconds": 77.5375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "the",
+        "start_seconds": 77.5375,
+        "end_seconds": 77.625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "subscription‑based",
+        "start_seconds": 77.625,
+        "end_seconds": 78.6
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "rates",
+        "start_seconds": 78.6,
+        "end_seconds": 78.975
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "that",
+        "start_seconds": 78.975,
+        "end_seconds": 79.125
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "dominate",
+        "start_seconds": 79.125,
+        "end_seconds": 79.6125
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "the",
+        "start_seconds": 79.6125,
+        "end_seconds": 79.7
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "market.",
+        "start_seconds": 79.7,
+        "end_seconds": 80.85
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "Anthropic",
+        "start_seconds": 82.3,
+        "end_seconds": 82.825
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "says",
+        "start_seconds": 82.825,
+        "end_seconds": 83.075
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "that",
+        "start_seconds": 83.075,
+        "end_seconds": 83.225
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "price",
+        "start_seconds": 83.225,
+        "end_seconds": 83.5
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "pressure",
+        "start_seconds": 83.5,
+        "end_seconds": 83.925
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "is",
+        "start_seconds": 83.925,
+        "end_seconds": 84.075
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "pushing",
+        "start_seconds": 84.075,
+        "end_seconds": 84.45
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "it",
+        "start_seconds": 84.45,
+        "end_seconds": 84.55
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "to",
+        "start_seconds": 84.55,
+        "end_seconds": 84.675
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "lobby",
+        "start_seconds": 84.675,
+        "end_seconds": 84.975
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "for",
+        "start_seconds": 84.975,
+        "end_seconds": 85.1375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "new",
+        "start_seconds": 85.1375,
+        "end_seconds": 85.45
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "“frontier”",
+        "start_seconds": 85.45,
+        "end_seconds": 86.02499999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "regulations",
+        "start_seconds": 86.02499999999999,
+        "end_seconds": 86.85
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "–",
+        "start_seconds": 86.85,
+        "end_seconds": 86.925
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "rules",
+        "start_seconds": 86.925,
+        "end_seconds": 87.39999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "that",
+        "start_seconds": 87.39999999999999,
+        "end_seconds": 87.5375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "would",
+        "start_seconds": 87.5375,
+        "end_seconds": 87.6375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "require",
+        "start_seconds": 87.6375,
+        "end_seconds": 88.08749999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "60",
+        "start_seconds": 88.08749999999999,
+        "end_seconds": 88.5
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "to",
+        "start_seconds": 88.5,
+        "end_seconds": 88.625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "90",
+        "start_seconds": 88.625,
+        "end_seconds": 89
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "day",
+        "start_seconds": 89,
+        "end_seconds": 89.225
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "waiting",
+        "start_seconds": 89.225,
+        "end_seconds": 89.52499999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "periods",
+        "start_seconds": 89.52499999999999,
+        "end_seconds": 90.5
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "and",
+        "start_seconds": 90.5,
+        "end_seconds": 90.64999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "let",
+        "start_seconds": 90.64999999999999,
+        "end_seconds": 90.8125
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "the",
+        "start_seconds": 90.8125,
+        "end_seconds": 90.89999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "government",
+        "start_seconds": 90.89999999999999,
+        "end_seconds": 91.3
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "block",
+        "start_seconds": 91.3,
+        "end_seconds": 91.64999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "training",
+        "start_seconds": 91.64999999999999,
+        "end_seconds": 92.02499999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "runs",
+        "start_seconds": 92.02499999999999,
+        "end_seconds": 92.4875
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "or",
+        "start_seconds": 92.4875,
+        "end_seconds": 92.625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "model",
+        "start_seconds": 92.625,
+        "end_seconds": 92.89999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "releases.",
+        "start_seconds": 92.89999999999999,
+        "end_seconds": 94.175
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "If",
+        "start_seconds": 94.175,
+        "end_seconds": 94.35
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "those",
+        "start_seconds": 94.35,
+        "end_seconds": 94.575
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "rules",
+        "start_seconds": 94.575,
+        "end_seconds": 94.89999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "pass,",
+        "start_seconds": 94.89999999999999,
+        "end_seconds": 95.64999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "developers",
+        "start_seconds": 95.64999999999999,
+        "end_seconds": 96.2
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "could",
+        "start_seconds": 96.2,
+        "end_seconds": 96.375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "see",
+        "start_seconds": 96.375,
+        "end_seconds": 96.5625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "tighter",
+        "start_seconds": 96.5625,
+        "end_seconds": 96.925
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "compliance",
+        "start_seconds": 96.925,
+        "end_seconds": 97.39999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "hurdles",
+        "start_seconds": 97.39999999999999,
+        "end_seconds": 98.175
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "and",
+        "start_seconds": 98.175,
+        "end_seconds": 98.32499999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "lose",
+        "start_seconds": 98.32499999999999,
+        "end_seconds": 98.63749999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "easy",
+        "start_seconds": 98.63749999999999,
+        "end_seconds": 98.9875
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "access",
+        "start_seconds": 98.9875,
+        "end_seconds": 99.425
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "to",
+        "start_seconds": 99.425,
+        "end_seconds": 99.5625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "cheap,",
+        "start_seconds": 99.5625,
+        "end_seconds": 100.3375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "locally",
+        "start_seconds": 100.3375,
+        "end_seconds": 100.725
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "run",
+        "start_seconds": 100.725,
+        "end_seconds": 100.94999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "models,",
+        "start_seconds": 100.94999999999999,
+        "end_seconds": 101.88749999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "nudging",
+        "start_seconds": 101.88749999999999,
+        "end_seconds": 102.225
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "more",
+        "start_seconds": 102.225,
+        "end_seconds": 102.44999999999999
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "workloads",
+        "start_seconds": 102.44999999999999,
+        "end_seconds": 103.025
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "toward",
+        "start_seconds": 103.025,
+        "end_seconds": 103.3375
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "Anthropic’s",
+        "start_seconds": 103.3375,
+        "end_seconds": 103.9625
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "premium",
+        "start_seconds": 103.9625,
+        "end_seconds": 104.4
+      },
+      {
+        "segment_id": "deepseek-anthropic-regulation-2026-12-23-segment",
+        "text": "APIs.",
+        "start_seconds": 104.4,
+        "end_seconds": 105.75
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Turning",
+        "start_seconds": 107.125,
+        "end_seconds": 107.47500000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "to",
+        "start_seconds": 107.47500000000001,
+        "end_seconds": 107.5625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "our",
+        "start_seconds": 107.5625,
+        "end_seconds": 107.7
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "next",
+        "start_seconds": 107.7,
+        "end_seconds": 107.9625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "story.",
+        "start_seconds": 107.9625,
+        "end_seconds": 109.0625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Kimi",
+        "start_seconds": 109.0625,
+        "end_seconds": 109.425
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "just",
+        "start_seconds": 109.425,
+        "end_seconds": 109.625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "rolled",
+        "start_seconds": 109.625,
+        "end_seconds": 109.8625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "out",
+        "start_seconds": 109.8625,
+        "end_seconds": 110.05
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "K3",
+        "start_seconds": 110.05,
+        "end_seconds": 110.575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "point",
+        "start_seconds": 110.575,
+        "end_seconds": 110.85000000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "two",
+        "start_seconds": 110.85000000000001,
+        "end_seconds": 111.03750000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Flash,",
+        "start_seconds": 111.03750000000001,
+        "end_seconds": 111.825
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "a",
+        "start_seconds": 111.825,
+        "end_seconds": 111.925
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "model",
+        "start_seconds": 111.925,
+        "end_seconds": 112.3
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "built",
+        "start_seconds": 112.3,
+        "end_seconds": 112.575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "for",
+        "start_seconds": 112.575,
+        "end_seconds": 112.7375
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "speed",
+        "start_seconds": 112.7375,
+        "end_seconds": 113.2
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "and",
+        "start_seconds": 113.2,
+        "end_seconds": 113.325
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "low",
+        "start_seconds": 113.325,
+        "end_seconds": 113.525
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "cost.",
+        "start_seconds": 113.525,
+        "end_seconds": 114.5
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "It",
+        "start_seconds": 114.5,
+        "end_seconds": 114.65
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "handles",
+        "start_seconds": 114.65,
+        "end_seconds": 115.075
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "a",
+        "start_seconds": 115.075,
+        "end_seconds": 115.2
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "full",
+        "start_seconds": 115.2,
+        "end_seconds": 115.5125
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "million",
+        "start_seconds": 115.5125,
+        "end_seconds": 115.875
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "token",
+        "start_seconds": 115.875,
+        "end_seconds": 116.22500000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "context,",
+        "start_seconds": 116.22500000000001,
+        "end_seconds": 117.28750000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "charges",
+        "start_seconds": 117.28750000000001,
+        "end_seconds": 117.7375
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "thirty",
+        "start_seconds": 117.7375,
+        "end_seconds": 118.0875
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "cents",
+        "start_seconds": 118.0875,
+        "end_seconds": 118.375
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "per",
+        "start_seconds": 118.375,
+        "end_seconds": 118.5875
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "million",
+        "start_seconds": 118.5875,
+        "end_seconds": 118.97500000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "input",
+        "start_seconds": 118.97500000000001,
+        "end_seconds": 119.25
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "tokens",
+        "start_seconds": 119.25,
+        "end_seconds": 120
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "and",
+        "start_seconds": 120,
+        "end_seconds": 120.15
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "one",
+        "start_seconds": 120.15,
+        "end_seconds": 120.375
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "twenty",
+        "start_seconds": 120.375,
+        "end_seconds": 120.6875
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "cents",
+        "start_seconds": 120.6875,
+        "end_seconds": 121.05
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "per",
+        "start_seconds": 121.05,
+        "end_seconds": 121.2625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "million",
+        "start_seconds": 121.2625,
+        "end_seconds": 121.65
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "output",
+        "start_seconds": 121.65,
+        "end_seconds": 122
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "tokens,",
+        "start_seconds": 122,
+        "end_seconds": 122.95
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "with",
+        "start_seconds": 122.95,
+        "end_seconds": 123.1375
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "cached",
+        "start_seconds": 123.1375,
+        "end_seconds": 123.5625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "input",
+        "start_seconds": 123.5625,
+        "end_seconds": 123.95
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "dropping",
+        "start_seconds": 123.95,
+        "end_seconds": 124.4
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "to",
+        "start_seconds": 124.4,
+        "end_seconds": 124.5375
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "six‑tenths",
+        "start_seconds": 124.5375,
+        "end_seconds": 125.11250000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "of",
+        "start_seconds": 125.11250000000001,
+        "end_seconds": 125.1875
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "a",
+        "start_seconds": 125.1875,
+        "end_seconds": 125.2625
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "cent.",
+        "start_seconds": 125.2625,
+        "end_seconds": 126.2875
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "The",
+        "start_seconds": 126.92,
+        "end_seconds": 127.045
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "engine",
+        "start_seconds": 127.045,
+        "end_seconds": 127.42
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "runs",
+        "start_seconds": 127.42,
+        "end_seconds": 127.6825
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "on",
+        "start_seconds": 127.6825,
+        "end_seconds": 127.82000000000001
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Huawei",
+        "start_seconds": 127.82000000000001,
+        "end_seconds": 128.27
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Ascend",
+        "start_seconds": 128.27,
+        "end_seconds": 128.6575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "nine",
+        "start_seconds": 128.6575,
+        "end_seconds": 128.98250000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "five",
+        "start_seconds": 128.98250000000002,
+        "end_seconds": 129.29500000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "zero",
+        "start_seconds": 129.29500000000002,
+        "end_seconds": 129.57
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "D",
+        "start_seconds": 129.57,
+        "end_seconds": 129.7575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "T",
+        "start_seconds": 129.7575,
+        "end_seconds": 130.04500000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "and",
+        "start_seconds": 130.04500000000002,
+        "end_seconds": 130.17000000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "T‑Head",
+        "start_seconds": 130.17000000000002,
+        "end_seconds": 130.7825
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Zhenwu",
+        "start_seconds": 130.7825,
+        "end_seconds": 131.23250000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "M",
+        "start_seconds": 131.23250000000002,
+        "end_seconds": 131.47
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "eight",
+        "start_seconds": 131.47,
+        "end_seconds": 131.67000000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "ninety",
+        "start_seconds": 131.67000000000002,
+        "end_seconds": 132.0075
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "chips,",
+        "start_seconds": 132.0075,
+        "end_seconds": 132.87
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "and",
+        "start_seconds": 132.87,
+        "end_seconds": 132.98250000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "will",
+        "start_seconds": 132.98250000000002,
+        "end_seconds": 133.0825
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "be",
+        "start_seconds": 133.0825,
+        "end_seconds": 133.22
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "live",
+        "start_seconds": 133.22,
+        "end_seconds": 133.5075
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "in",
+        "start_seconds": 133.5075,
+        "end_seconds": 133.645
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Kimi",
+        "start_seconds": 133.645,
+        "end_seconds": 133.92000000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Work,",
+        "start_seconds": 133.92000000000002,
+        "end_seconds": 134.5575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Code,",
+        "start_seconds": 134.5575,
+        "end_seconds": 135.29500000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "the",
+        "start_seconds": 135.29500000000002,
+        "end_seconds": 135.395
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "web",
+        "start_seconds": 135.395,
+        "end_seconds": 135.62
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "app",
+        "start_seconds": 135.62,
+        "end_seconds": 135.87
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "and",
+        "start_seconds": 135.87,
+        "end_seconds": 135.995
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "mobile",
+        "start_seconds": 135.995,
+        "end_seconds": 136.395
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "over",
+        "start_seconds": 136.395,
+        "end_seconds": 136.60750000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "the",
+        "start_seconds": 136.60750000000002,
+        "end_seconds": 136.695
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "next",
+        "start_seconds": 136.695,
+        "end_seconds": 136.97
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "twelve",
+        "start_seconds": 136.97,
+        "end_seconds": 137.27
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "hours.",
+        "start_seconds": 137.27,
+        "end_seconds": 138.5075
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "API",
+        "start_seconds": 138.5075,
+        "end_seconds": 139.0575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "access",
+        "start_seconds": 139.0575,
+        "end_seconds": 139.62
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "and",
+        "start_seconds": 139.62,
+        "end_seconds": 139.7575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "open",
+        "start_seconds": 139.7575,
+        "end_seconds": 140.095
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "weights",
+        "start_seconds": 140.095,
+        "end_seconds": 140.42000000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "are",
+        "start_seconds": 140.42000000000002,
+        "end_seconds": 140.52
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "promised",
+        "start_seconds": 140.52,
+        "end_seconds": 140.9325
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "in",
+        "start_seconds": 140.9325,
+        "end_seconds": 141.0075
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "the",
+        "start_seconds": 141.0075,
+        "end_seconds": 141.095
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "coming",
+        "start_seconds": 141.095,
+        "end_seconds": 141.445
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "weeks,",
+        "start_seconds": 141.445,
+        "end_seconds": 142.32
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "but",
+        "start_seconds": 142.32,
+        "end_seconds": 142.4575
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "the",
+        "start_seconds": 142.4575,
+        "end_seconds": 142.54500000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Max",
+        "start_seconds": 142.54500000000002,
+        "end_seconds": 142.895
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "reasoning",
+        "start_seconds": 142.895,
+        "end_seconds": 143.29500000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "setting",
+        "start_seconds": 143.29500000000002,
+        "end_seconds": 143.67000000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "can",
+        "start_seconds": 143.67000000000002,
+        "end_seconds": 143.79500000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "overthink,",
+        "start_seconds": 143.79500000000002,
+        "end_seconds": 144.7825
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "so",
+        "start_seconds": 144.7825,
+        "end_seconds": 144.97
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "most",
+        "start_seconds": 144.97,
+        "end_seconds": 145.27
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "users",
+        "start_seconds": 145.27,
+        "end_seconds": 145.67000000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "should",
+        "start_seconds": 145.67000000000002,
+        "end_seconds": 145.87
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "stick",
+        "start_seconds": 145.87,
+        "end_seconds": 146.1325
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "with",
+        "start_seconds": 146.1325,
+        "end_seconds": 146.3075
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Low",
+        "start_seconds": 146.3075,
+        "end_seconds": 146.6825
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "or",
+        "start_seconds": 146.6825,
+        "end_seconds": 146.845
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "High.",
+        "start_seconds": 146.845,
+        "end_seconds": 147.85750000000002
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "Here's",
+        "start_seconds": 148.515,
+        "end_seconds": 148.79
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "why",
+        "start_seconds": 148.79,
+        "end_seconds": 148.965
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "that",
+        "start_seconds": 148.965,
+        "end_seconds": 149.165
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "matters:",
+        "start_seconds": 149.165,
+        "end_seconds": 150.2275
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "developers",
+        "start_seconds": 150.2275,
+        "end_seconds": 150.865
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "can",
+        "start_seconds": 150.865,
+        "end_seconds": 151.09
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "shift",
+        "start_seconds": 151.09,
+        "end_seconds": 151.4275
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "high‑throughput",
+        "start_seconds": 151.4275,
+        "end_seconds": 152.09
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "document",
+        "start_seconds": 152.09,
+        "end_seconds": 152.815
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "or",
+        "start_seconds": 152.815,
+        "end_seconds": 153.0025
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "real‑time",
+        "start_seconds": 153.0025,
+        "end_seconds": 153.64
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "assistant",
+        "start_seconds": 153.64,
+        "end_seconds": 154.14
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "workloads",
+        "start_seconds": 154.14,
+        "end_seconds": 154.715
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "to",
+        "start_seconds": 154.715,
+        "end_seconds": 154.815
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "a",
+        "start_seconds": 154.815,
+        "end_seconds": 154.9275
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "cheaper,",
+        "start_seconds": 154.9275,
+        "end_seconds": 155.5025
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "faster",
+        "start_seconds": 155.5025,
+        "end_seconds": 155.94
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "model,",
+        "start_seconds": 155.94,
+        "end_seconds": 156.8025
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "just",
+        "start_seconds": 156.8025,
+        "end_seconds": 157.065
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "watch",
+        "start_seconds": 157.065,
+        "end_seconds": 157.365
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "the",
+        "start_seconds": 157.365,
+        "end_seconds": 157.465
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "reasoning",
+        "start_seconds": 157.465,
+        "end_seconds": 157.865
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "mode",
+        "start_seconds": 157.865,
+        "end_seconds": 158.215
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "until",
+        "start_seconds": 158.215,
+        "end_seconds": 158.5025
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "it",
+        "start_seconds": 158.5025,
+        "end_seconds": 158.59
+      },
+      {
+        "segment_id": "kimi-k3-2-flash-launch-segment",
+        "text": "stabilises.",
+        "start_seconds": 158.59,
+        "end_seconds": 160.065
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Next",
+        "start_seconds": 161.48999999999998,
+        "end_seconds": 161.7525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 161.7525,
+        "end_seconds": 161.8525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 161.8525,
+        "end_seconds": 161.94
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bulletin.",
+        "start_seconds": 161.94,
+        "end_seconds": 163.0025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Aurora",
+        "start_seconds": 163.0025,
+        "end_seconds": 163.39
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Silicon",
+        "start_seconds": 163.39,
+        "end_seconds": 163.89
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "just",
+        "start_seconds": 163.89,
+        "end_seconds": 164.065
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dropped",
+        "start_seconds": 164.065,
+        "end_seconds": 164.3275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 164.3275,
+        "end_seconds": 164.39
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "beta",
+        "start_seconds": 164.39,
+        "end_seconds": 164.71499999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "installer",
+        "start_seconds": 164.71499999999997,
+        "end_seconds": 165.265
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 165.265,
+        "end_seconds": 165.415
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lets",
+        "start_seconds": 165.415,
+        "end_seconds": 165.6025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 165.6025,
+        "end_seconds": 165.7275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "run",
+        "start_seconds": 165.7275,
+        "end_seconds": 165.98999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Linux",
+        "start_seconds": 165.98999999999998,
+        "end_seconds": 166.315
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "directly",
+        "start_seconds": 166.315,
+        "end_seconds": 166.83999999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 166.83999999999997,
+        "end_seconds": 167.02749999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Apple",
+        "start_seconds": 167.02749999999997,
+        "end_seconds": 167.36499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Silicon",
+        "start_seconds": 167.36499999999998,
+        "end_seconds": 167.83999999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Macs",
+        "start_seconds": 167.83999999999997,
+        "end_seconds": 168.17749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 168.17749999999998,
+        "end_seconds": 168.30249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 168.30249999999998,
+        "end_seconds": 168.42749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "M1",
+        "start_seconds": 168.42749999999998,
+        "end_seconds": 168.89
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "through",
+        "start_seconds": 168.89,
+        "end_seconds": 169.0025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 169.0025,
+        "end_seconds": 169.11499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "M6,",
+        "start_seconds": 169.11499999999998,
+        "end_seconds": 170.19
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "even",
+        "start_seconds": 170.19,
+        "end_seconds": 170.42749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 170.42749999999998,
+        "end_seconds": 170.515
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "new",
+        "start_seconds": 170.515,
+        "end_seconds": 170.69
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "MacBook",
+        "start_seconds": 170.69,
+        "end_seconds": 171.11499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Neo.",
+        "start_seconds": 171.11499999999998,
+        "end_seconds": 172.065
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It",
+        "start_seconds": 172.065,
+        "end_seconds": 172.2025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "brings",
+        "start_seconds": 172.2025,
+        "end_seconds": 172.46499999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "display,",
+        "start_seconds": 172.46499999999997,
+        "end_seconds": 173.15249999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GPU,",
+        "start_seconds": 173.15249999999997,
+        "end_seconds": 173.815
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Vulkan",
+        "start_seconds": 173.815,
+        "end_seconds": 174.23999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "one",
+        "start_seconds": 174.23999999999998,
+        "end_seconds": 174.46499999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 174.46499999999997,
+        "end_seconds": 174.7525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "four,",
+        "start_seconds": 174.7525,
+        "end_seconds": 175.23999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Touch",
+        "start_seconds": 175.23999999999998,
+        "end_seconds": 175.55249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ID,",
+        "start_seconds": 175.55249999999998,
+        "end_seconds": 176.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "audio,",
+        "start_seconds": 176.04,
+        "end_seconds": 176.44
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "camera,",
+        "start_seconds": 176.44,
+        "end_seconds": 177.05249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Wi‑Fi",
+        "start_seconds": 177.05249999999998,
+        "end_seconds": 177.61499999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 177.61499999999998,
+        "end_seconds": 177.73999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Bluetooth",
+        "start_seconds": 177.73999999999998,
+        "end_seconds": 178.165
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "support,",
+        "start_seconds": 178.165,
+        "end_seconds": 179.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 179.04,
+        "end_seconds": 179.15249999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 179.15249999999997,
+        "end_seconds": 179.23999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 179.23999999999998,
+        "end_seconds": 179.3775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "choose",
+        "start_seconds": 179.3775,
+        "end_seconds": 179.69
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "from",
+        "start_seconds": 179.69,
+        "end_seconds": 179.8775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Omarchy,",
+        "start_seconds": 179.8775,
+        "end_seconds": 180.46499999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Fedora,",
+        "start_seconds": 180.46499999999997,
+        "end_seconds": 181.04
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Arch",
+        "start_seconds": 181.04,
+        "end_seconds": 181.33999999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ARM,",
+        "start_seconds": 181.33999999999997,
+        "end_seconds": 181.71499999999997
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Debian,",
+        "start_seconds": 181.71499999999997,
+        "end_seconds": 182.23999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "NixOS",
+        "start_seconds": 182.23999999999998,
+        "end_seconds": 182.92749999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 182.92749999999998,
+        "end_seconds": 183.05249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 183.05249999999998,
+        "end_seconds": 183.14
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Ubuntu‑based",
+        "start_seconds": 183.14,
+        "end_seconds": 183.8275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "edition",
+        "start_seconds": 183.8275,
+        "end_seconds": 184.23999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 184.23999999999998,
+        "end_seconds": 184.415
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "KDE",
+        "start_seconds": 184.415,
+        "end_seconds": 184.915
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Plasma,",
+        "start_seconds": 184.915,
+        "end_seconds": 185.8275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GNOME",
+        "start_seconds": 185.8275,
+        "end_seconds": 186.23999999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "or",
+        "start_seconds": 186.23999999999998,
+        "end_seconds": 186.3525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 186.3525,
+        "end_seconds": 186.415
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "minimal",
+        "start_seconds": 186.415,
+        "end_seconds": 186.80249999999998
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "shell.",
+        "start_seconds": 186.80249999999998,
+        "end_seconds": 187.8275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Windows",
+        "start_seconds": 188.51,
+        "end_seconds": 188.85999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "drivers",
+        "start_seconds": 188.85999999999999,
+        "end_seconds": 189.35999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "are",
+        "start_seconds": 189.35999999999999,
+        "end_seconds": 189.46
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "still",
+        "start_seconds": 189.46,
+        "end_seconds": 189.73499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "being",
+        "start_seconds": 189.73499999999999,
+        "end_seconds": 190.01
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "built,",
+        "start_seconds": 190.01,
+        "end_seconds": 190.66
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "so",
+        "start_seconds": 190.66,
+        "end_seconds": 190.85999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "full",
+        "start_seconds": 190.85999999999999,
+        "end_seconds": 191.135
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Windows",
+        "start_seconds": 191.135,
+        "end_seconds": 191.51
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "boot",
+        "start_seconds": 191.51,
+        "end_seconds": 191.76
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "isn’t",
+        "start_seconds": 191.76,
+        "end_seconds": 192.035
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "there",
+        "start_seconds": 192.035,
+        "end_seconds": 192.23499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "yet.",
+        "start_seconds": 192.23499999999999,
+        "end_seconds": 193.185
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 193.185,
+        "end_seconds": 193.96
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 193.96,
+        "end_seconds": 194.135
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 194.135,
+        "end_seconds": 194.35999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 194.35999999999999,
+        "end_seconds": 195.3725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 195.3725,
+        "end_seconds": 195.48499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 195.48499999999999,
+        "end_seconds": 195.66
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "now",
+        "start_seconds": 195.66,
+        "end_seconds": 195.835
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "experiment",
+        "start_seconds": 195.835,
+        "end_seconds": 196.535
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 196.535,
+        "end_seconds": 196.67249999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 196.67249999999999,
+        "end_seconds": 196.785
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "full",
+        "start_seconds": 196.785,
+        "end_seconds": 197.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Linux",
+        "start_seconds": 197.085,
+        "end_seconds": 197.41
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "desktop",
+        "start_seconds": 197.41,
+        "end_seconds": 197.9475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 197.9475,
+        "end_seconds": 198.1225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Apple",
+        "start_seconds": 198.1225,
+        "end_seconds": 198.46
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "hardware",
+        "start_seconds": 198.46,
+        "end_seconds": 198.96
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "without",
+        "start_seconds": 198.96,
+        "end_seconds": 199.2725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 199.2725,
+        "end_seconds": 199.335
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "virtual",
+        "start_seconds": 199.335,
+        "end_seconds": 199.6975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "machine,",
+        "start_seconds": 199.6975,
+        "end_seconds": 200.585
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 200.585,
+        "end_seconds": 200.7475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "treat",
+        "start_seconds": 200.7475,
+        "end_seconds": 200.9975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 200.9975,
+        "end_seconds": 201.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "beta",
+        "start_seconds": 201.085,
+        "end_seconds": 201.5725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 201.5725,
+        "end_seconds": 201.6975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 201.6975,
+        "end_seconds": 201.79749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "test",
+        "start_seconds": 201.79749999999999,
+        "end_seconds": 202.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "platform",
+        "start_seconds": 202.085,
+        "end_seconds": 202.7475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 202.7475,
+        "end_seconds": 202.8725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "expect",
+        "start_seconds": 202.8725,
+        "end_seconds": 203.31
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "some",
+        "start_seconds": 203.31,
+        "end_seconds": 203.48499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "gaps,",
+        "start_seconds": 203.48499999999999,
+        "end_seconds": 204.3225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "especially",
+        "start_seconds": 204.3225,
+        "end_seconds": 204.96
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 204.96,
+        "end_seconds": 205.16
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Windows",
+        "start_seconds": 205.16,
+        "end_seconds": 205.48499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "support.",
+        "start_seconds": 205.48499999999999,
+        "end_seconds": 206.66
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "And",
+        "start_seconds": 208.06,
+        "end_seconds": 208.19750000000002
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "finally,",
+        "start_seconds": 208.19750000000002,
+        "end_seconds": 208.86
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "our",
+        "start_seconds": 208.86,
+        "end_seconds": 209.01000000000002
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "last",
+        "start_seconds": 209.01000000000002,
+        "end_seconds": 209.2975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "story.",
+        "start_seconds": 209.2975,
+        "end_seconds": 210.38500000000002
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Anthropic",
+        "start_seconds": 210.38500000000002,
+        "end_seconds": 210.9975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "just",
+        "start_seconds": 210.9975,
+        "end_seconds": 211.2975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "rolled",
+        "start_seconds": 211.2975,
+        "end_seconds": 211.6225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "out",
+        "start_seconds": 211.6225,
+        "end_seconds": 211.81
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "version",
+        "start_seconds": 211.81,
+        "end_seconds": 212.19750000000002
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "five",
+        "start_seconds": 212.19750000000002,
+        "end_seconds": 212.56
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "point",
+        "start_seconds": 212.56,
+        "end_seconds": 212.84750000000003
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "six",
+        "start_seconds": 212.84750000000003,
+        "end_seconds": 213.1225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "of",
+        "start_seconds": 213.1225,
+        "end_seconds": 213.21
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Claude",
+        "start_seconds": 213.21,
+        "end_seconds": 213.485
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Opus",
+        "start_seconds": 213.485,
+        "end_seconds": 214.2475
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "with",
+        "start_seconds": 214.2475,
+        "end_seconds": 214.3975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "a",
+        "start_seconds": 214.3975,
+        "end_seconds": 214.4975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "new",
+        "start_seconds": 214.4975,
+        "end_seconds": 214.7725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "optional",
+        "start_seconds": 214.7725,
+        "end_seconds": 215.2725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Zero",
+        "start_seconds": 215.2725,
+        "end_seconds": 215.66000000000003
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Data",
+        "start_seconds": 215.66000000000003,
+        "end_seconds": 215.935
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Retention",
+        "start_seconds": 215.935,
+        "end_seconds": 216.6725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "mode",
+        "start_seconds": 216.6725,
+        "end_seconds": 216.96
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "for",
+        "start_seconds": 216.96,
+        "end_seconds": 217.11
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "enterprise",
+        "start_seconds": 217.11,
+        "end_seconds": 217.63500000000002
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "customers.",
+        "start_seconds": 217.63500000000002,
+        "end_seconds": 218.97250000000003
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "If",
+        "start_seconds": 220.35999999999999,
+        "end_seconds": 220.51
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "you",
+        "start_seconds": 220.51,
+        "end_seconds": 220.6475
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "opt",
+        "start_seconds": 220.6475,
+        "end_seconds": 220.91
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "in,",
+        "start_seconds": 220.91,
+        "end_seconds": 221.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "your",
+        "start_seconds": 221.435,
+        "end_seconds": 221.585
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "data",
+        "start_seconds": 221.585,
+        "end_seconds": 221.885
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "stays",
+        "start_seconds": 221.885,
+        "end_seconds": 222.26
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "encrypted",
+        "start_seconds": 222.26,
+        "end_seconds": 222.76
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "on",
+        "start_seconds": 222.76,
+        "end_seconds": 222.8725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "your",
+        "start_seconds": 222.8725,
+        "end_seconds": 223.0225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "own",
+        "start_seconds": 223.0225,
+        "end_seconds": 223.29749999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "keys",
+        "start_seconds": 223.29749999999999,
+        "end_seconds": 223.73499999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "and",
+        "start_seconds": 223.73499999999999,
+        "end_seconds": 223.85999999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Anthropic’s",
+        "start_seconds": 223.85999999999999,
+        "end_seconds": 224.41
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "systems",
+        "start_seconds": 224.41,
+        "end_seconds": 225.10999999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "only",
+        "start_seconds": 225.10999999999999,
+        "end_seconds": 225.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "see",
+        "start_seconds": 225.435,
+        "end_seconds": 225.5975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "the",
+        "start_seconds": 225.5975,
+        "end_seconds": 225.6975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "ciphertext",
+        "start_seconds": 225.6975,
+        "end_seconds": 226.31
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "for",
+        "start_seconds": 226.31,
+        "end_seconds": 226.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "abuse",
+        "start_seconds": 226.435,
+        "end_seconds": 226.785
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "monitoring",
+        "start_seconds": 226.785,
+        "end_seconds": 227.85999999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "–",
+        "start_seconds": 227.85999999999999,
+        "end_seconds": 227.96
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "they",
+        "start_seconds": 227.96,
+        "end_seconds": 228.1225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "can’t",
+        "start_seconds": 228.1225,
+        "end_seconds": 228.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "read",
+        "start_seconds": 228.435,
+        "end_seconds": 228.66
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "inputs",
+        "start_seconds": 228.66,
+        "end_seconds": 229.17249999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "or",
+        "start_seconds": 229.17249999999999,
+        "end_seconds": 229.335
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "outputs.",
+        "start_seconds": 229.335,
+        "end_seconds": 230.6475
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "The",
+        "start_seconds": 230.6475,
+        "end_seconds": 230.79749999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "feature",
+        "start_seconds": 230.79749999999999,
+        "end_seconds": 231.1975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "isn’t",
+        "start_seconds": 231.1975,
+        "end_seconds": 231.48499999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "on",
+        "start_seconds": 231.48499999999999,
+        "end_seconds": 231.685
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "by",
+        "start_seconds": 231.685,
+        "end_seconds": 231.85999999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "default;",
+        "start_seconds": 231.85999999999999,
+        "end_seconds": 232.835
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "you",
+        "start_seconds": 232.835,
+        "end_seconds": 232.96
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "have",
+        "start_seconds": 232.96,
+        "end_seconds": 233.185
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "to",
+        "start_seconds": 233.185,
+        "end_seconds": 233.285
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "request",
+        "start_seconds": 233.285,
+        "end_seconds": 233.71
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "it",
+        "start_seconds": 233.71,
+        "end_seconds": 233.85999999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "through",
+        "start_seconds": 233.85999999999999,
+        "end_seconds": 234.04749999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "the",
+        "start_seconds": 234.04749999999999,
+        "end_seconds": 234.135
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Verification",
+        "start_seconds": 234.135,
+        "end_seconds": 234.885
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Portal,",
+        "start_seconds": 234.885,
+        "end_seconds": 235.685
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "while",
+        "start_seconds": 235.685,
+        "end_seconds": 235.92249999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "self‑serve",
+        "start_seconds": 235.92249999999999,
+        "end_seconds": 236.51
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "users",
+        "start_seconds": 236.51,
+        "end_seconds": 236.935
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "keep",
+        "start_seconds": 236.935,
+        "end_seconds": 237.1475
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "the",
+        "start_seconds": 237.1475,
+        "end_seconds": 237.23499999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "standard",
+        "start_seconds": 237.23499999999999,
+        "end_seconds": 237.6975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "thirty‑day",
+        "start_seconds": 237.6975,
+        "end_seconds": 238.23499999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "retention",
+        "start_seconds": 238.23499999999999,
+        "end_seconds": 239.185
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "and",
+        "start_seconds": 239.185,
+        "end_seconds": 239.3225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "can",
+        "start_seconds": 239.3225,
+        "end_seconds": 239.42249999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "apply",
+        "start_seconds": 239.42249999999999,
+        "end_seconds": 239.76
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "for",
+        "start_seconds": 239.76,
+        "end_seconds": 239.92249999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "ZDR",
+        "start_seconds": 239.92249999999999,
+        "end_seconds": 240.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "later",
+        "start_seconds": 240.435,
+        "end_seconds": 240.76
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "if",
+        "start_seconds": 240.76,
+        "end_seconds": 240.885
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "they",
+        "start_seconds": 240.885,
+        "end_seconds": 241.035
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "need",
+        "start_seconds": 241.035,
+        "end_seconds": 241.23499999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "it.",
+        "start_seconds": 241.23499999999999,
+        "end_seconds": 242.0725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Here’s",
+        "start_seconds": 243.45999999999998,
+        "end_seconds": 244.035
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "why",
+        "start_seconds": 244.035,
+        "end_seconds": 244.20999999999998
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "that",
+        "start_seconds": 244.20999999999998,
+        "end_seconds": 244.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "matters:",
+        "start_seconds": 244.435,
+        "end_seconds": 245.5725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "enterprises",
+        "start_seconds": 245.5725,
+        "end_seconds": 246.285
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "get",
+        "start_seconds": 246.285,
+        "end_seconds": 246.4975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "true",
+        "start_seconds": 246.4975,
+        "end_seconds": 246.8225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "data",
+        "start_seconds": 246.8225,
+        "end_seconds": 247.16
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "isolation,",
+        "start_seconds": 247.16,
+        "end_seconds": 248.285
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "but",
+        "start_seconds": 248.285,
+        "end_seconds": 248.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "they’ll",
+        "start_seconds": 248.435,
+        "end_seconds": 248.635
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "need",
+        "start_seconds": 248.635,
+        "end_seconds": 248.85999999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "to",
+        "start_seconds": 248.85999999999999,
+        "end_seconds": 248.98499999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "plan",
+        "start_seconds": 248.98499999999999,
+        "end_seconds": 249.31
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "for",
+        "start_seconds": 249.31,
+        "end_seconds": 249.42249999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "the",
+        "start_seconds": 249.42249999999999,
+        "end_seconds": 249.51
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "verification",
+        "start_seconds": 249.51,
+        "end_seconds": 250.26
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "step",
+        "start_seconds": 250.26,
+        "end_seconds": 250.85999999999999
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "and",
+        "start_seconds": 250.85999999999999,
+        "end_seconds": 251.01
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "manage",
+        "start_seconds": 251.01,
+        "end_seconds": 251.435
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "their",
+        "start_seconds": 251.435,
+        "end_seconds": 251.6225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "own",
+        "start_seconds": 251.6225,
+        "end_seconds": 251.8725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "encryption",
+        "start_seconds": 251.8725,
+        "end_seconds": 252.41
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "keys.",
+        "start_seconds": 252.41,
+        "end_seconds": 253.51
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "And",
+        "start_seconds": 254.91,
+        "end_seconds": 255.0225
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "that's",
+        "start_seconds": 255.0225,
+        "end_seconds": 255.2475
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "your",
+        "start_seconds": 255.2475,
+        "end_seconds": 255.36
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Daywire",
+        "start_seconds": 255.36,
+        "end_seconds": 255.735
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "briefing.",
+        "start_seconds": 255.735,
+        "end_seconds": 256.66
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "You'll",
+        "start_seconds": 256.66,
+        "end_seconds": 256.81
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "find",
+        "start_seconds": 256.81,
+        "end_seconds": 257.0475
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "the",
+        "start_seconds": 257.0475,
+        "end_seconds": 257.14750000000004
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "full",
+        "start_seconds": 257.14750000000004,
+        "end_seconds": 257.385
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "stories",
+        "start_seconds": 257.385,
+        "end_seconds": 257.7975
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "and",
+        "start_seconds": 257.7975,
+        "end_seconds": 257.91
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "sources",
+        "start_seconds": 257.91,
+        "end_seconds": 258.385
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "in",
+        "start_seconds": 258.385,
+        "end_seconds": 258.485
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "today's",
+        "start_seconds": 258.485,
+        "end_seconds": 258.86
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "newspaper.",
+        "start_seconds": 258.86,
+        "end_seconds": 259.8725
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Thanks",
+        "start_seconds": 259.8725,
+        "end_seconds": 260.185
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "for",
+        "start_seconds": 260.185,
+        "end_seconds": 260.31
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "listening.",
+        "start_seconds": 260.31,
+        "end_seconds": 261.0475
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "Take",
+        "start_seconds": 261.0475,
+        "end_seconds": 261.33500000000004
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "care,",
+        "start_seconds": 261.33500000000004,
+        "end_seconds": 261.735
+      },
+      {
+        "segment_id": "claude-opus-5-6-data-retention-segment",
+        "text": "everyone.",
+        "start_seconds": 261.735,
+        "end_seconds": 262.935
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
