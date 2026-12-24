@@ -1,0 +1,3765 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-24",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-24T06:45:59.620631399Z",
+  "coverage": {
+    "from": "2026-12-23T06:00:00+05:30",
+    "until": "2026-12-24T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-a3169c4dd54effaa",
+      "source-a65328679000da74"
+    ],
+    "candidate_count": 32,
+    "evidence_count": 29
+  },
+  "content": {
+    "title": "Apple‑Silicon AI Surge and Core‑Infra Shifts",
+    "introduction": "This edition spotlights Inferrax’s breakthrough 95‑billion‑parameter MoE model running on Apple M5 Max with just 23 GiB of memory, and key infrastructure updates from Kubernetes, Cloudflare, and Vercel. A critical Linux kernel flaw and new graphics support in UTM round out the week’s most impactful technical moves.",
+    "articles": [
+      {
+        "id": "utm-5-graphics-snapshots",
+        "section": "Tools",
+        "headline": "UTM 5 adds DirectX‑based Windows graphics and snapshot management",
+        "summary": "UTM 5.0.8 introduces experimental DirectX support for Windows 11 guests on macOS and a new Snapshots tab for both QEMU and Apple Virtualization VMs.",
+        "paragraphs": [
+          "The latest UTM release (v5.0.8) brings modern accelerated graphics to Windows 11 guests on macOS via an experimental DirectX driver, but the vendor advises a fresh Windows install and notes limited game compatibility. Linux guests gain Vulkan 1.3 through VirtIO Venus drivers, while macOS‑only OpenGL 4.1 is provided by the new Apple Core OpenGL backend.",
+          "A new Snapshots tab lets users save, overwrite, restore, rename, and delete VM states for QEMU and Apple Virtualization VMs, requiring iOS 26/macOS 27 for Apple VMs. The update also re‑opens support for macOS 11.3 and iOS 14.0, though DirectX remains limited to macOS 13.0 and iOS 16.0."
+        ],
+        "implication": "Mac users can now prototype Windows‑only graphics workloads without third‑party tools, but must accept experimental stability risks and meet the higher OS version thresholds for DirectX.",
+        "source_ids": [
+          "source-2c3f3ae82138f379"
+        ]
+      },
+      {
+        "id": "inferrax-m5-max-2026",
+        "section": "AI",
+        "headline": "Inferrax runs 95B‑parameter MoE LLM on Apple M5 Max with 23 GiB memory",
+        "summary": "A new Rust‑and‑Metal 4.1 inference engine, Inferrax, loads MLX SafeTensors via read‑only mmap and serves 95B‑parameter mixture‑of‑experts models in roughly 23 GiB of unified memory on Apple Silicon.",
+        "paragraphs": [
+          "The open‑source project ships a single binary (inferrax) that, on an Apple M5 Max (40‑core GPU, 64 GiB, macOS 27.3, Metal 4.1), performs greedy decoding of 128 tokens with a peak memory footprint of 0 B swap. Benchmarks run from the repository’s BENCHMARKS.md show a ~0.8 ms Metal router dispatch for expert selection and a hard‑bounded SLRU GPU slab pool that keeps hot experts pinned, eliminating OS‑level swapping."
+        ],
+        "implication": "Engineers can now host full‑size MoE models on a single Apple silicon workstation without Python, the MLX runtime, or external memory swapping, simplifying large‑scale inference pipelines for macOS‑only deployments.",
+        "source_ids": [
+          "source-a56637d799072153"
+        ]
+      },
+      {
+        "id": "per-pod-pid-limits-alpha",
+        "section": "Engineering",
+        "headline": "Kubernetes 1.38 adds per‑pod PID limits (alpha)",
+        "summary": "Kubernetes v1.38 introduces an alpha‑only feature that lets you cap process IDs per Pod via spec.resources.limits.pids.",
+        "paragraphs": [
+          "When the PerPodPIDLimit feature gate is enabled, the kubelet enforces the lower of the node’s podPidsLimit and the Pod’s limits.pids value, allowing workloads such as Fluent Bit or service‑mesh proxies to be isolated without raising the node‑wide PID budget. The field is limit‑only; requests.pids is ignored, and the feature requires both the kube‑apiserver and kubelet to be toggled on."
+        ],
+        "implication": "Operators can now protect critical infrastructure Pods by assigning tighter PID caps to untrusted workloads while leaving system Pods at the full node budget, but the setting is only available in alpha and on nodes that support it.",
+        "source_ids": [
+          "source-01cf51a8012da2f8"
+        ]
+      },
+      {
+        "id": "tepd-disaggregation-performance",
+        "section": "Engineering",
+        "headline": "Cloudflare’s TEPD disaggregation cuts first‑token latency by half",
+        "summary": "Cloudflare Workers AI introduced a tokenize‑encode‑prefill‑decode pipeline that halves p95 time‑to‑first‑token for multimodal LLMs.",
+        "paragraphs": [
+          "The new TEPD architecture separates tokenization and vision encoding into independent CPU‑based services while keeping a small pool of GPU encoder replicas. Applied to the DeepSeek‑V4.1‑Flash‑1214 model, production metrics show a 51.9% reduction in p95 TTFT and a 24.2% increase in prompt‑token throughput, demonstrating that scaling the early stages of inference can relieve GPU memory pressure and avoid out‑of‑memory errors."
+        ],
+        "implication": "Developers deploying multimodal models on serverless platforms can achieve faster responses by offloading tokenization and vision work to dedicated CPU services, freeing GPU capacity for the core language model.",
+        "source_ids": [
+          "source-4c94ebec3870de97"
+        ]
+      },
+      {
+        "id": "vercel-drives-no-sandbox-access",
+        "section": "Tools",
+        "headline": "Vercel Drives can be read and written without a sandbox",
+        "summary": "Vercel now lets developers use its Drives storage directly via SDKs or CLI, eliminating the need to start a sandboxed environment.",
+        "paragraphs": [
+          "The JavaScript SDK (@vercel/drives) adds a drive.fs API mirroring node:fs/promises, while the Python SDK (vercel-drives) supports sync and async file ops; both automatically flush changes on exit. Files can also be uploaded, downloaded, or listed through the REST API or Vercel CLI. On Linux, FUSE 3 lets you mount a snapshot read‑only for local inspection."
+        ],
+        "implication": "Teams can now integrate Vercel Drives into build pipelines or local tooling without the overhead of sandbox startup, speeding up cache and artifact workflows.",
+        "source_ids": [
+          "source-dddab44a620fba77"
+        ]
+      },
+      {
+        "id": "aws-partition-aware-iac-brief",
+        "section": "Engineering",
+        "headline": "Make IaC partition‑aware for AWS European Sovereign Cloud",
+        "summary": "Infrastructure‑as‑code pipelines that embed commercial‑partition literals fail when targeting the AWS European Sovereign Cloud.",
+        "paragraphs": [
+          "The European Sovereign Cloud runs in its own partition (aws‑eusc) with region eusc‑de‑east‑1 and service endpoints that end in amazonaws.eu. Hard‑coded strings such as \"arn:aws:\" or \"amazonaws.com\" cause synthesis or plan failures because the partition‑specific ARN prefix and URL suffix differ. Use the AWS::Partition and AWS::URLSuffix pseudo‑parameters (or Terraform’s equivalent) and run esc‑preflight against the sovereign target to replace literal values before deployment."
+        ],
+        "implication": "IaC templates must reference partition‑aware variables; otherwise deployments to the sovereign cloud abort during the early stages of the pipeline.",
+        "source_ids": [
+          "source-7fba3a2dfa03e665"
+        ]
+      },
+      {
+        "id": "dirty-wrap-linux-kernel-root-privilege",
+        "section": "Security",
+        "headline": "Linux kernel “Dirty Wrap” flaw lets local users gain root",
+        "summary": "A long‑standing kernel bug (CVE‑2026‑145930) enables unprivileged local processes to obtain root privileges, affecting several major distributions.",
+        "paragraphs": [
+          "Discovered in code dating back to 2018, the Dirty Wrap vulnerability bypasses mitigations used for earlier exploits like Copy Fail. It works on kernels used by Debian, Fedora, RHEL, SUSE, Amazon Linux and many Ubuntu releases; Docker containers sharing the host kernel can escape isolation if the kTLS module is loaded. Patches have been issued for Debian and AlmaLinux, while Ubuntu still reports vulnerable versions and advises mitigation steps."
+        ],
+        "implication": "Systems running unpatched kernels—especially Ubuntu hosts with Docker—remain at risk of local privilege escalation and container escape, so administrators must verify kernel updates or apply the published mitigations.",
+        "source_ids": [
+          "source-f05c85e3c5b7cc31"
+        ]
+      },
+      {
+        "id": "radicle-1-11-0-release",
+        "section": "Tools",
+        "headline": "Radicle 1.11.0 enforces Git 2.47 and OpenSSH 9.5",
+        "summary": "Radicle 1.11.0 ships with replay‑attack protection and drops support for SHA‑256 repositories, while requiring newer Git and OpenSSH builds.",
+        "paragraphs": [
+          "The peer‑to‑peer code‑hosting platform Radicle released version 1.11.0 (code‑named Holly). It adds a second signature to every COB action to block replay attacks and silently ignores SHA‑256 repositories that peers announce. The update also hardens the client by refusing to run on Git older than 2.47 or OpenSSH older than 9.5, prompting users to upgrade those tools before proceeding."
+        ],
+        "implication": "Operators must upgrade Git and OpenSSH to the specified minimums or Radicle will refuse to start, and they should expect older SHA‑256‑based repositories to be dropped until support is added in a future release.",
+        "source_ids": [
+          "source-efcef0190fd67d2c"
+        ]
+      },
+      {
+        "id": "predictive-store-forwarding-zen3",
+        "section": "Engineering",
+        "headline": "Zen 3 introduces predictive store forwarding",
+        "summary": "AMD’s Zen 3 CPUs can predict the address of a pending store, allowing dependent loads to proceed without waiting for the store queue.",
+        "paragraphs": [
+          "The hardware feature, called predictive store forwarding, lets the CPU guess a load’s address before the store’s address is known, avoiding the usual 7‑cycle store‑to‑load penalty. The author’s micro‑benchmark shows a loop that ran in 20 seconds with GCC dropping to 6 seconds when the compiler emitted a movsxd pattern that the predictor could recognize, and the CPU can track up to 24 store‑load pairs."
+        ],
+        "implication": "Tight loops that load a value immediately after storing it may run noticeably faster on Zen 3 when compiled to expose the predictable pattern, without any runtime changes.",
+        "source_ids": [
+          "source-2d736305e738169c"
+        ]
+      },
+      {
+        "id": "bloom-design-language-preview",
+        "section": "AI",
+        "headline": "Bloom design language prototype announced for agentic development",
+        "summary": "A prototype of Bloom, a new “design language” that lets developers specify partial program intents for AI agents to flesh out, has been described but is not yet runnable.",
+        "paragraphs": [
+          "The author outlines Bloom as an intentionally incomplete language where a developer writes high‑level specifications and an agent fills in missing code, data structures, or even concrete implementations. Plugins called “flora” can introduce custom declarations and are distributed as WebAssembly components, similar to Rust procedural macros. The post makes clear the system is still experimental; no public prototype is available, though a first working version is hoped soon."
+        ],
+        "implication": "Engineers interested in AI‑augmented coding should watch Bloom’s evolution as a potential new abstraction layer, but cannot adopt it today.",
+        "source_ids": [
+          "source-31ec9257d87f237d"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "expert-routing-slab-pool",
+        "title": "How hard‑bounded SLRU GPU slab pools eliminate swapping in MoE inference",
+        "paragraphs": [
+          "Mixture‑of‑Experts (MoE) models contain many expert sub‑networks, but only a few are needed for each token. Inferrax solves the classic memory‑pressure problem by using a hard‑bounded SLRU (Segmented Least‑Recently‑Used) slab pool on the GPU. When the router selects the top‑k experts, the engine loads only the missing expert weights into fixed‑size Metal slabs; hot experts stay pinned, and evicted slabs are reclaimed without ever touching macOS swap.",
+          "Because the slab pool size is predetermined (matching the 23 GiB unified‑memory budget on an Apple M5 Max), the system can guarantee zero swap usage even under continuous pre‑fill and generation. The router dispatch runs in ~0.8 ms, overlapping I/O and attention, so the GPU never stalls waiting for CPU‑side paging."
+        ],
+        "example": "On an M5 Max, a token that needs experts A, C, and F triggers a 0.8 ms Metal dispatch. If expert A is already in a slab, only C and F are read from storage; the slab pool keeps A pinned, and no swap file is created.",
+        "takeaway": "Using a fixed‑size SLRU slab pool lets MoE inference stay fully in GPU memory, removing OS‑level swapping and enabling 95‑billion‑parameter models to run on a single Apple silicon workstation.",
+        "article_ids": [
+          "inferrax-m5-max-2026"
+        ],
+        "source_ids": [
+          "source-a56637d799072153"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-expert-routing-slab-pool-1",
+        "lesson_id": "expert-routing-slab-pool",
+        "prompt": "What is the primary reason the hard‑bounded SLRU slab pool prevents swapping on the Apple M5 Max during MoE inference?",
+        "options": [
+          "It dynamically expands GPU memory when needed",
+          "It pre‑allocates a fixed‑size pool that fits within the unified‑memory budget",
+          "It moves expert weights to CPU RAM instead of GPU memory",
+          "It compresses expert weights to reduce their size"
+        ],
+        "answer": 1,
+        "explanation": "The slab pool size is predetermined to match the 23 GiB unified‑memory budget, guaranteeing that all needed expert weights fit in GPU memory and thus no OS‑level swap is used."
+      },
+      {
+        "id": "quiz-1-expert-routing-slab-pool-2",
+        "lesson_id": "expert-routing-slab-pool",
+        "prompt": "During token processing, how does the slab pool handle an expert that is already loaded in a slab?",
+        "options": [
+          "It evicts the expert to make room for new ones",
+          "It reloads the expert from storage to refresh its cache line",
+          "It keeps the expert pinned in GPU memory, avoiding a reload",
+          "It transfers the expert to CPU memory for faster access"
+        ],
+        "answer": 2,
+        "explanation": "Hot experts stay pinned in the slab pool, so when a token needs an already‑loaded expert, the system does not reload it, eliminating extra I/O and swap usage."
+      },
+      {
+        "id": "quiz-1-expert-routing-slab-pool-3",
+        "lesson_id": "expert-routing-slab-pool",
+        "prompt": "What performance benefit does overlapping I/O with the router dispatch provide in this system?",
+        "options": [
+          "It reduces the total number of experts needed per token",
+          "It shortens the router dispatch time to about 0.8 ms, preventing GPU stalls",
+          "It allows the slab pool to grow beyond the unified‑memory limit",
+          "It eliminates the need for a segmented LRU replacement policy"
+        ],
+        "answer": 1,
+        "explanation": "The router dispatch runs in ~0.8 ms while overlapping I/O and attention, ensuring the GPU does not stall waiting for data, which is a key performance advantage of the design."
+      }
+    ],
+    "segments": [
+      {
+        "id": "utm-5-graphics-snapshots-segment",
+        "title": "UTM 5 adds DirectX graphics, snapshots",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December twenty four, two thousand twenty six.\n\nWe begin with our lead story. UTM version five point zero point eight brings experimental DirectX graphics to Windows eleven guests on macOS.\n\nThat means you can spin up a Windows eleven VM and get hardware‑accelerated rendering, but the vendor warns you’ll need a fresh Windows install and should expect limited game compatibility. Linux VMs also pick up Vulkan one point three via VirtIO Venus, and a new Snapshots tab lets you save, rename, restore or delete VM states for both QEMU and Apple Virtualization VMs. Just remember DirectX only runs on macOS thirteen point zero or iOS sixteen point zero and it’s still an experimental feature.",
+        "article_ids": [
+          "utm-5-graphics-snapshots"
+        ]
+      },
+      {
+        "id": "inferrax-m5-max-2026-segment",
+        "title": "Inferrax runs 95B‑parameter MoE LLM on Apple M5 Max",
+        "text": "Next on the bulletin. Inferrax now runs a ninety‑five billion parameter mixture‑of‑experts model on Apple’s M5 Max, using just twenty‑three gibibytes of unified memory. The Rust‑and‑Metal engine ships as a single binary, loads MLX SafeTensors via read‑only mmap, and does greedy decoding of one hundred twenty‑eight tokens without any swap. Benchmarks show a sub‑millisecond Metal router dispatch for expert selection and a hard‑bounded SLRU GPU slab pool that keeps hot experts pinned. Here’s why that matters: developers can host full‑size MoE models on a macOS workstation without Python, the MLX runtime, or external memory, streamlining large‑scale inference pipelines for Apple silicon only deployments.",
+        "article_ids": [
+          "inferrax-m5-max-2026"
+        ]
+      },
+      {
+        "id": "k8s-pod-pid-limits-alpha",
+        "title": "Kubernetes adds per‑pod PID limits (alpha)",
+        "text": "Turning to our next story. Kubernetes version one point three eight now lets you set a hard cap on process IDs for each pod, but only in alpha. Turn on the PerPodPIDLimit feature gate and the kubelet will enforce the lower of the node’s podPidsLimit and the pod’s limits.pids value. That means you can isolate noisy workloads like Fluent Bit or service‑mesh proxies without inflating the node‑wide PID budget. Requests.pids are ignored, and both the kube‑apiserver and kubelet must have the gate enabled. Here’s the takeaway: you get tighter control for untrusted pods, but it’s still experimental and only works on nodes that support the feature.",
+        "article_ids": [
+          "per-pod-pid-limits-alpha"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Cloudflare halves first‑token latency with new TEPD architecture",
+        "text": "Next on the bulletin. Cloudflare Workers AI rolled out a new TEPD pipeline that splits tokenization and vision encoding into separate CPU services while a small pool of GPU encoder replicas handles the heavy lifting.\n\nBy offloading those early steps, the DeepSeek‑V4.1‑Flash‑1214 model saw its p95 time‑to‑first‑token drop by fifty‑one point nine percent and prompt‑token throughput climb twenty‑four point two percent. That means developers can shave latency and free GPU memory for the language model, but the setup still relies on dedicated CPU services and a modest GPU pool.",
+        "article_ids": [
+          "tepd-disaggregation-performance"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "Vercel Drives now sandbox‑free",
+        "text": "And finally, our last story. Vercel Drives can be read and written without a sandbox.\n\nDevelopers can now tap the JavaScript SDK at vercel slash drives, which offers a drive dot fs API that mirrors node colon fs slash promises, and the Python SDK vercel‑drives for both sync and async file operations. Both SDKs automatically flush changes when they exit, and the same actions are available through the REST API or the Vercel CLI. On Linux you can even mount a read‑only snapshot with FUSE three for quick local inspection.\n\nHere’s why that matters: you can stitch Drives straight into build pipelines or local tooling without the overhead of spinning up a sandbox, shaving time from cache and artifact workflows.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "vercel-drives-no-sandbox-access"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized Apple M5 Max silicon die rendered in metallic tones, overlaid with a lattice of glowing neural‑network nodes and thin metal‑shaped data pathways, suggesting high‑performance AI inference on the chip."
+  },
+  "sources": [
+    {
+      "id": "source-7fba3a2dfa03e665",
+      "name": "AWS Architecture",
+      "title": "Building partition-aware infrastructure as code for the AWS European Sovereign Cloud",
+      "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
+      "published_at": "2026-12-23T21:49:43Z",
+      "discovered_at": "2026-12-24T06:29:54.833650653Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-dddab44a620fba77",
+      "name": "Vercel Blog",
+      "title": "Vercel Drives are now accessible without a Sandbox",
+      "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+      "published_at": "2026-12-23T20:52:00Z",
+      "discovered_at": "2026-12-24T06:29:54.262747043Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-4c94ebec3870de97",
+      "name": "Cloudflare Blog",
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "published_at": "2026-12-23T20:11:04Z",
+      "discovered_at": "2026-12-24T06:29:54.061022862Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-01cf51a8012da2f8",
+      "name": "Kubernetes Blog",
+      "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+      "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+      "published_at": "2026-12-23T10:30:00-08:00",
+      "discovered_at": "2026-12-24T06:29:54.926813419Z",
+      "discussion_url": null
+    },
+    {
+      "id": "source-f05c85e3c5b7cc31",
+      "name": "Lobsters",
+      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
+      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+      "published_at": null,
+      "discovered_at": "2026-12-23T15:50:56.728-06:00",
+      "discussion_url": "https://lobste.rs/s/v6qqea/8_year_old_linux_kernel_flaw_gives"
+    },
+    {
+      "id": "source-efcef0190fd67d2c",
+      "name": "Lobsters",
+      "title": "Radicle 1.11.0",
+      "url": "https://radicle.dev/2026/12/23/radicle-1.11.0.html",
+      "published_at": null,
+      "discovered_at": "2026-12-23T12:58:47.715-06:00",
+      "discussion_url": "https://lobste.rs/s/q0miir/radicle_1_11_0"
+    },
+    {
+      "id": "source-2d736305e738169c",
+      "name": "Lobsters",
+      "title": "Predictive store forwarding on Zen 3",
+      "url": "https://hexrat.cc/pages/blog/2026_12_23",
+      "published_at": null,
+      "discovered_at": "2026-12-23T08:20:08.598-06:00",
+      "discussion_url": "https://lobste.rs/s/wpz5w2/predictive_store_forwarding_on_zen_3"
+    },
+    {
+      "id": "source-2c3f3ae82138f379",
+      "name": "Hacker News",
+      "title": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization",
+      "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
+      "published_at": null,
+      "discovered_at": "2026-12-23T04:44:21Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51018472"
+    },
+    {
+      "id": "source-31ec9257d87f237d",
+      "name": "Lobsters",
+      "title": "Bloom: a (wip) design language for agentic development",
+      "url": "https://smallcultfollowing.com/babysteps/blog/2026/12/22/bloom/",
+      "published_at": null,
+      "discovered_at": "2026-12-22T23:29:27.125-06:00",
+      "discussion_url": "https://lobste.rs/s/lzueys/bloom_wip_design_language_for_agentic"
+    },
+    {
+      "id": "source-a56637d799072153",
+      "name": "Hacker News",
+      "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+      "url": "https://github.com/erfanzar/inferrex",
+      "published_at": null,
+      "discovered_at": "2026-12-23T13:43:24Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51022963"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-24/f0577513949d397eb21a98159de28c067414a6016bac37d137387b513d7fa4bb.mp3",
+    "duration_seconds": 237.6,
+    "script_hash": "21149dbd9d9aad85727da49c21768b501090d19bd61bbf40020c1f8c4ea9f307",
+    "cues": [
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Hello",
+        "start_seconds": 0.4,
+        "end_seconds": 0.7875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "everyone,",
+        "start_seconds": 0.7875,
+        "end_seconds": 1.4
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "and",
+        "start_seconds": 1.4,
+        "end_seconds": 1.525
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "welcome",
+        "start_seconds": 1.525,
+        "end_seconds": 1.95
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "to",
+        "start_seconds": 1.95,
+        "end_seconds": 2.075
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Daywire.",
+        "start_seconds": 2.075,
+        "end_seconds": 3.0375
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Let's",
+        "start_seconds": 3.0375,
+        "end_seconds": 3.325
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "make",
+        "start_seconds": 3.325,
+        "end_seconds": 3.5625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "sense",
+        "start_seconds": 3.5625,
+        "end_seconds": 3.8875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "of",
+        "start_seconds": 3.8875,
+        "end_seconds": 3.9625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "the",
+        "start_seconds": 3.9625,
+        "end_seconds": 4.0625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "tech",
+        "start_seconds": 4.0625,
+        "end_seconds": 4.325
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "news.",
+        "start_seconds": 4.325,
+        "end_seconds": 5.025
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "It's",
+        "start_seconds": 5.025,
+        "end_seconds": 5.275
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "December",
+        "start_seconds": 5.275,
+        "end_seconds": 5.7
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "twenty",
+        "start_seconds": 5.7,
+        "end_seconds": 6.0125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "four,",
+        "start_seconds": 6.0125,
+        "end_seconds": 6.4875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "two",
+        "start_seconds": 6.4875,
+        "end_seconds": 6.7
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "thousand",
+        "start_seconds": 6.7,
+        "end_seconds": 7.0125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "twenty",
+        "start_seconds": 7.0125,
+        "end_seconds": 7.2625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "six.",
+        "start_seconds": 7.2625,
+        "end_seconds": 8.1
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "We",
+        "start_seconds": 9.425,
+        "end_seconds": 9.525
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "begin",
+        "start_seconds": 9.525,
+        "end_seconds": 9.9
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "with",
+        "start_seconds": 9.9,
+        "end_seconds": 10.037500000000001
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "our",
+        "start_seconds": 10.037500000000001,
+        "end_seconds": 10.175
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "lead",
+        "start_seconds": 10.175,
+        "end_seconds": 10.4
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "story.",
+        "start_seconds": 10.4,
+        "end_seconds": 11.3625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "UTM",
+        "start_seconds": 11.3625,
+        "end_seconds": 12
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "version",
+        "start_seconds": 12,
+        "end_seconds": 12.5
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "five",
+        "start_seconds": 12.5,
+        "end_seconds": 12.875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "point",
+        "start_seconds": 12.875,
+        "end_seconds": 13.15
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "zero",
+        "start_seconds": 13.15,
+        "end_seconds": 13.450000000000001
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "point",
+        "start_seconds": 13.450000000000001,
+        "end_seconds": 13.725000000000001
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "eight",
+        "start_seconds": 13.725000000000001,
+        "end_seconds": 14.275
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "brings",
+        "start_seconds": 14.275,
+        "end_seconds": 14.625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "experimental",
+        "start_seconds": 14.625,
+        "end_seconds": 15.350000000000001
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "DirectX",
+        "start_seconds": 15.350000000000001,
+        "end_seconds": 15.9
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "graphics",
+        "start_seconds": 15.9,
+        "end_seconds": 16.475
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "to",
+        "start_seconds": 16.475,
+        "end_seconds": 16.6
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Windows",
+        "start_seconds": 16.6,
+        "end_seconds": 16.975
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "eleven",
+        "start_seconds": 16.975,
+        "end_seconds": 17.4
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "guests",
+        "start_seconds": 17.4,
+        "end_seconds": 17.8
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "on",
+        "start_seconds": 17.8,
+        "end_seconds": 17.950000000000003
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "macOS.",
+        "start_seconds": 17.950000000000003,
+        "end_seconds": 19.125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "That",
+        "start_seconds": 20.45,
+        "end_seconds": 20.6125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "means",
+        "start_seconds": 20.6125,
+        "end_seconds": 20.849999999999998
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "you",
+        "start_seconds": 20.849999999999998,
+        "end_seconds": 20.95
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "can",
+        "start_seconds": 20.95,
+        "end_seconds": 21.099999999999998
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "spin",
+        "start_seconds": 21.099999999999998,
+        "end_seconds": 21.3125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "up",
+        "start_seconds": 21.3125,
+        "end_seconds": 21.4375
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "a",
+        "start_seconds": 21.4375,
+        "end_seconds": 21.5
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Windows",
+        "start_seconds": 21.5,
+        "end_seconds": 21.875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "eleven",
+        "start_seconds": 21.875,
+        "end_seconds": 22.275
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "VM",
+        "start_seconds": 22.275,
+        "end_seconds": 22.9625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "and",
+        "start_seconds": 22.9625,
+        "end_seconds": 23.0875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "get",
+        "start_seconds": 23.0875,
+        "end_seconds": 23.25
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "hardware‑accelerated",
+        "start_seconds": 23.25,
+        "end_seconds": 24.375
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "rendering,",
+        "start_seconds": 24.375,
+        "end_seconds": 25.299999999999997
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "but",
+        "start_seconds": 25.299999999999997,
+        "end_seconds": 25.4375
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "the",
+        "start_seconds": 25.4375,
+        "end_seconds": 25.525
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "vendor",
+        "start_seconds": 25.525,
+        "end_seconds": 25.875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "warns",
+        "start_seconds": 25.875,
+        "end_seconds": 26.2
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "you’ll",
+        "start_seconds": 26.2,
+        "end_seconds": 26.325
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "need",
+        "start_seconds": 26.325,
+        "end_seconds": 26.5125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "a",
+        "start_seconds": 26.5125,
+        "end_seconds": 26.5875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "fresh",
+        "start_seconds": 26.5875,
+        "end_seconds": 26.875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Windows",
+        "start_seconds": 26.875,
+        "end_seconds": 27.299999999999997
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "install",
+        "start_seconds": 27.299999999999997,
+        "end_seconds": 28.275
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "and",
+        "start_seconds": 28.275,
+        "end_seconds": 28.424999999999997
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "should",
+        "start_seconds": 28.424999999999997,
+        "end_seconds": 28.5625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "expect",
+        "start_seconds": 28.5625,
+        "end_seconds": 29.025
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "limited",
+        "start_seconds": 29.025,
+        "end_seconds": 29.4
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "game",
+        "start_seconds": 29.4,
+        "end_seconds": 29.625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "compatibility.",
+        "start_seconds": 29.625,
+        "end_seconds": 30.987499999999997
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Linux",
+        "start_seconds": 30.987499999999997,
+        "end_seconds": 31.325
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "VMs",
+        "start_seconds": 31.325,
+        "end_seconds": 31.7875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "also",
+        "start_seconds": 31.7875,
+        "end_seconds": 32.125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "pick",
+        "start_seconds": 32.125,
+        "end_seconds": 32.2875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "up",
+        "start_seconds": 32.2875,
+        "end_seconds": 32.45
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Vulkan",
+        "start_seconds": 32.45,
+        "end_seconds": 32.85
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "one",
+        "start_seconds": 32.85,
+        "end_seconds": 33.075
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "point",
+        "start_seconds": 33.075,
+        "end_seconds": 33.35
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "three",
+        "start_seconds": 33.35,
+        "end_seconds": 33.575
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "via",
+        "start_seconds": 33.575,
+        "end_seconds": 33.85
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "VirtIO",
+        "start_seconds": 33.85,
+        "end_seconds": 34.275
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Venus,",
+        "start_seconds": 34.275,
+        "end_seconds": 35.15
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "and",
+        "start_seconds": 35.15,
+        "end_seconds": 35.2625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "a",
+        "start_seconds": 35.2625,
+        "end_seconds": 35.325
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "new",
+        "start_seconds": 35.325,
+        "end_seconds": 35.5
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Snapshots",
+        "start_seconds": 35.5,
+        "end_seconds": 36.125
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "tab",
+        "start_seconds": 36.125,
+        "end_seconds": 36.425
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "lets",
+        "start_seconds": 36.425,
+        "end_seconds": 36.6375
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "you",
+        "start_seconds": 36.6375,
+        "end_seconds": 36.7625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "save,",
+        "start_seconds": 36.7625,
+        "end_seconds": 37.537499999999994
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "rename,",
+        "start_seconds": 37.537499999999994,
+        "end_seconds": 38.349999999999994
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "restore",
+        "start_seconds": 38.349999999999994,
+        "end_seconds": 38.8875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "or",
+        "start_seconds": 38.8875,
+        "end_seconds": 39.025
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "delete",
+        "start_seconds": 39.025,
+        "end_seconds": 39.349999999999994
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "VM",
+        "start_seconds": 39.349999999999994,
+        "end_seconds": 39.7
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "states",
+        "start_seconds": 39.7,
+        "end_seconds": 40.099999999999994
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "for",
+        "start_seconds": 40.099999999999994,
+        "end_seconds": 40.224999999999994
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "both",
+        "start_seconds": 40.224999999999994,
+        "end_seconds": 40.4875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "QEMU",
+        "start_seconds": 40.4875,
+        "end_seconds": 41.3
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "and",
+        "start_seconds": 41.3,
+        "end_seconds": 41.4625
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Apple",
+        "start_seconds": 41.4625,
+        "end_seconds": 41.775
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Virtualization",
+        "start_seconds": 41.775,
+        "end_seconds": 42.65
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "VMs.",
+        "start_seconds": 42.65,
+        "end_seconds": 43.6875
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "Just",
+        "start_seconds": 44.27,
+        "end_seconds": 44.495000000000005
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "remember",
+        "start_seconds": 44.495000000000005,
+        "end_seconds": 44.895
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "DirectX",
+        "start_seconds": 44.895,
+        "end_seconds": 45.5825
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "only",
+        "start_seconds": 45.5825,
+        "end_seconds": 45.895
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "runs",
+        "start_seconds": 45.895,
+        "end_seconds": 46.2325
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "on",
+        "start_seconds": 46.2325,
+        "end_seconds": 46.345000000000006
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "macOS",
+        "start_seconds": 46.345000000000006,
+        "end_seconds": 46.932500000000005
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "thirteen",
+        "start_seconds": 46.932500000000005,
+        "end_seconds": 47.345000000000006
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "point",
+        "start_seconds": 47.345000000000006,
+        "end_seconds": 47.620000000000005
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "zero",
+        "start_seconds": 47.620000000000005,
+        "end_seconds": 48.307500000000005
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "or",
+        "start_seconds": 48.307500000000005,
+        "end_seconds": 48.5075
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "iOS",
+        "start_seconds": 48.5075,
+        "end_seconds": 49.0075
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "sixteen",
+        "start_seconds": 49.0075,
+        "end_seconds": 49.470000000000006
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "point",
+        "start_seconds": 49.470000000000006,
+        "end_seconds": 49.745000000000005
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "zero",
+        "start_seconds": 49.745000000000005,
+        "end_seconds": 50.4825
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "and",
+        "start_seconds": 50.4825,
+        "end_seconds": 50.6325
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "it’s",
+        "start_seconds": 50.6325,
+        "end_seconds": 50.745000000000005
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "still",
+        "start_seconds": 50.745000000000005,
+        "end_seconds": 51.0075
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "an",
+        "start_seconds": 51.0075,
+        "end_seconds": 51.095000000000006
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "experimental",
+        "start_seconds": 51.095000000000006,
+        "end_seconds": 51.845000000000006
+      },
+      {
+        "segment_id": "utm-5-graphics-snapshots-segment",
+        "text": "feature.",
+        "start_seconds": 51.845000000000006,
+        "end_seconds": 52.745000000000005
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Next",
+        "start_seconds": 54.095,
+        "end_seconds": 54.3575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "on",
+        "start_seconds": 54.3575,
+        "end_seconds": 54.4575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "the",
+        "start_seconds": 54.4575,
+        "end_seconds": 54.545
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "bulletin.",
+        "start_seconds": 54.545,
+        "end_seconds": 55.5325
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Inferrax",
+        "start_seconds": 55.5325,
+        "end_seconds": 56.12
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "now",
+        "start_seconds": 56.12,
+        "end_seconds": 56.395
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "runs",
+        "start_seconds": 56.395,
+        "end_seconds": 56.6325
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "a",
+        "start_seconds": 56.6325,
+        "end_seconds": 56.7075
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "ninety‑five",
+        "start_seconds": 56.7075,
+        "end_seconds": 57.4575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "billion",
+        "start_seconds": 57.4575,
+        "end_seconds": 57.87
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "parameter",
+        "start_seconds": 57.87,
+        "end_seconds": 58.42
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "mixture‑of‑experts",
+        "start_seconds": 58.42,
+        "end_seconds": 59.57
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "model",
+        "start_seconds": 59.57,
+        "end_seconds": 59.97
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "on",
+        "start_seconds": 59.97,
+        "end_seconds": 60.1575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Apple’s",
+        "start_seconds": 60.1575,
+        "end_seconds": 60.5575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "M5",
+        "start_seconds": 60.5575,
+        "end_seconds": 61.12
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Max,",
+        "start_seconds": 61.12,
+        "end_seconds": 61.97
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "using",
+        "start_seconds": 61.97,
+        "end_seconds": 62.245000000000005
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "just",
+        "start_seconds": 62.245000000000005,
+        "end_seconds": 62.42
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "twenty‑three",
+        "start_seconds": 62.42,
+        "end_seconds": 62.945
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "gibibytes",
+        "start_seconds": 62.945,
+        "end_seconds": 63.4075
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "of",
+        "start_seconds": 63.4075,
+        "end_seconds": 63.495000000000005
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "unified",
+        "start_seconds": 63.495000000000005,
+        "end_seconds": 63.97
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "memory.",
+        "start_seconds": 63.97,
+        "end_seconds": 64.9575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "The",
+        "start_seconds": 64.9575,
+        "end_seconds": 65.095
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Rust‑and‑Metal",
+        "start_seconds": 65.095,
+        "end_seconds": 65.845
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "engine",
+        "start_seconds": 65.845,
+        "end_seconds": 66.245
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "ships",
+        "start_seconds": 66.245,
+        "end_seconds": 66.57
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "as",
+        "start_seconds": 66.57,
+        "end_seconds": 66.6825
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "a",
+        "start_seconds": 66.6825,
+        "end_seconds": 66.7825
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "single",
+        "start_seconds": 66.7825,
+        "end_seconds": 67.095
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "binary,",
+        "start_seconds": 67.095,
+        "end_seconds": 67.995
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "loads",
+        "start_seconds": 67.995,
+        "end_seconds": 68.3075
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "MLX",
+        "start_seconds": 68.3075,
+        "end_seconds": 68.845
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "SafeTensors",
+        "start_seconds": 68.845,
+        "end_seconds": 69.545
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "via",
+        "start_seconds": 69.545,
+        "end_seconds": 69.8075
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "read‑only",
+        "start_seconds": 69.8075,
+        "end_seconds": 70.4325
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "mmap,",
+        "start_seconds": 70.4325,
+        "end_seconds": 71.37
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "and",
+        "start_seconds": 71.37,
+        "end_seconds": 71.4825
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "does",
+        "start_seconds": 71.4825,
+        "end_seconds": 71.6825
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "greedy",
+        "start_seconds": 71.6825,
+        "end_seconds": 72.02
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "decoding",
+        "start_seconds": 72.02,
+        "end_seconds": 72.52
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "of",
+        "start_seconds": 72.52,
+        "end_seconds": 72.62
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "one",
+        "start_seconds": 72.62,
+        "end_seconds": 72.7575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "hundred",
+        "start_seconds": 72.7575,
+        "end_seconds": 72.995
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "twenty‑eight",
+        "start_seconds": 72.995,
+        "end_seconds": 73.495
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "tokens",
+        "start_seconds": 73.495,
+        "end_seconds": 74.02
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "without",
+        "start_seconds": 74.02,
+        "end_seconds": 74.345
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "any",
+        "start_seconds": 74.345,
+        "end_seconds": 74.5575
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "swap.",
+        "start_seconds": 74.5575,
+        "end_seconds": 75.4325
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Benchmarks",
+        "start_seconds": 76.04,
+        "end_seconds": 76.59
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "show",
+        "start_seconds": 76.59,
+        "end_seconds": 76.815
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "a",
+        "start_seconds": 76.815,
+        "end_seconds": 76.9275
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "sub‑millisecond",
+        "start_seconds": 76.9275,
+        "end_seconds": 77.715
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Metal",
+        "start_seconds": 77.715,
+        "end_seconds": 77.965
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "router",
+        "start_seconds": 77.965,
+        "end_seconds": 78.315
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "dispatch",
+        "start_seconds": 78.315,
+        "end_seconds": 78.765
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "for",
+        "start_seconds": 78.765,
+        "end_seconds": 78.915
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "expert",
+        "start_seconds": 78.915,
+        "end_seconds": 79.315
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "selection",
+        "start_seconds": 79.315,
+        "end_seconds": 80.315
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "and",
+        "start_seconds": 80.315,
+        "end_seconds": 80.4525
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "a",
+        "start_seconds": 80.4525,
+        "end_seconds": 80.515
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "hard‑bounded",
+        "start_seconds": 80.515,
+        "end_seconds": 81.215
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "SLRU",
+        "start_seconds": 81.215,
+        "end_seconds": 81.8775
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "GPU",
+        "start_seconds": 81.8775,
+        "end_seconds": 82.365
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "slab",
+        "start_seconds": 82.365,
+        "end_seconds": 82.69
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "pool",
+        "start_seconds": 82.69,
+        "end_seconds": 83.0525
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "that",
+        "start_seconds": 83.0525,
+        "end_seconds": 83.215
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "keeps",
+        "start_seconds": 83.215,
+        "end_seconds": 83.465
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "hot",
+        "start_seconds": 83.465,
+        "end_seconds": 83.69
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "experts",
+        "start_seconds": 83.69,
+        "end_seconds": 84.165
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "pinned.",
+        "start_seconds": 84.165,
+        "end_seconds": 85.0775
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Here’s",
+        "start_seconds": 85.0775,
+        "end_seconds": 85.69
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "why",
+        "start_seconds": 85.69,
+        "end_seconds": 85.8525
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "that",
+        "start_seconds": 85.8525,
+        "end_seconds": 86.04
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "matters:",
+        "start_seconds": 86.04,
+        "end_seconds": 86.915
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "developers",
+        "start_seconds": 86.915,
+        "end_seconds": 87.465
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "can",
+        "start_seconds": 87.465,
+        "end_seconds": 87.59
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "host",
+        "start_seconds": 87.59,
+        "end_seconds": 87.8775
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "full‑size",
+        "start_seconds": 87.8775,
+        "end_seconds": 88.465
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "MoE",
+        "start_seconds": 88.465,
+        "end_seconds": 88.79
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "models",
+        "start_seconds": 88.79,
+        "end_seconds": 89.1525
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "on",
+        "start_seconds": 89.1525,
+        "end_seconds": 89.2525
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "a",
+        "start_seconds": 89.2525,
+        "end_seconds": 89.315
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "macOS",
+        "start_seconds": 89.315,
+        "end_seconds": 89.865
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "workstation",
+        "start_seconds": 89.865,
+        "end_seconds": 90.4275
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "without",
+        "start_seconds": 90.4275,
+        "end_seconds": 90.715
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Python,",
+        "start_seconds": 90.715,
+        "end_seconds": 91.715
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "the",
+        "start_seconds": 91.715,
+        "end_seconds": 91.86500000000001
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "MLX",
+        "start_seconds": 91.86500000000001,
+        "end_seconds": 92.41499999999999
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "runtime,",
+        "start_seconds": 92.41499999999999,
+        "end_seconds": 93.14
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "or",
+        "start_seconds": 93.14,
+        "end_seconds": 93.265
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "external",
+        "start_seconds": 93.265,
+        "end_seconds": 93.74000000000001
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "memory,",
+        "start_seconds": 93.74000000000001,
+        "end_seconds": 94.4525
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "streamlining",
+        "start_seconds": 94.4525,
+        "end_seconds": 95.11500000000001
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "large‑scale",
+        "start_seconds": 95.11500000000001,
+        "end_seconds": 95.7775
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "inference",
+        "start_seconds": 95.7775,
+        "end_seconds": 96.11500000000001
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "pipelines",
+        "start_seconds": 96.11500000000001,
+        "end_seconds": 96.715
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "for",
+        "start_seconds": 96.715,
+        "end_seconds": 96.8775
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "Apple",
+        "start_seconds": 96.8775,
+        "end_seconds": 97.215
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "silicon",
+        "start_seconds": 97.215,
+        "end_seconds": 97.80250000000001
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "only",
+        "start_seconds": 97.80250000000001,
+        "end_seconds": 98.11500000000001
+      },
+      {
+        "segment_id": "inferrax-m5-max-2026-segment",
+        "text": "deployments.",
+        "start_seconds": 98.11500000000001,
+        "end_seconds": 99.16499999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "Turning",
+        "start_seconds": 100.46499999999999,
+        "end_seconds": 100.74
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "to",
+        "start_seconds": 100.74,
+        "end_seconds": 100.8275
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "our",
+        "start_seconds": 100.8275,
+        "end_seconds": 100.9525
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "next",
+        "start_seconds": 100.9525,
+        "end_seconds": 101.2025
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "story.",
+        "start_seconds": 101.2025,
+        "end_seconds": 102.0775
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "Kubernetes",
+        "start_seconds": 102.0775,
+        "end_seconds": 102.69
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "version",
+        "start_seconds": 102.69,
+        "end_seconds": 103.03999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "one",
+        "start_seconds": 103.03999999999999,
+        "end_seconds": 103.265
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "point",
+        "start_seconds": 103.265,
+        "end_seconds": 103.53999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "three",
+        "start_seconds": 103.53999999999999,
+        "end_seconds": 103.765
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "eight",
+        "start_seconds": 103.765,
+        "end_seconds": 103.94
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "now",
+        "start_seconds": 103.94,
+        "end_seconds": 104.53999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "lets",
+        "start_seconds": 104.53999999999999,
+        "end_seconds": 104.72749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "you",
+        "start_seconds": 104.72749999999999,
+        "end_seconds": 104.815
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "set",
+        "start_seconds": 104.815,
+        "end_seconds": 104.9525
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "a",
+        "start_seconds": 104.9525,
+        "end_seconds": 105.015
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "hard",
+        "start_seconds": 105.015,
+        "end_seconds": 105.28999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "cap",
+        "start_seconds": 105.28999999999999,
+        "end_seconds": 105.52749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "on",
+        "start_seconds": 105.52749999999999,
+        "end_seconds": 105.64
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "process",
+        "start_seconds": 105.64,
+        "end_seconds": 106.08999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "IDs",
+        "start_seconds": 106.08999999999999,
+        "end_seconds": 106.53999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "for",
+        "start_seconds": 106.53999999999999,
+        "end_seconds": 106.66499999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "each",
+        "start_seconds": 106.66499999999999,
+        "end_seconds": 106.89
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "pod,",
+        "start_seconds": 106.89,
+        "end_seconds": 107.58999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "but",
+        "start_seconds": 107.58999999999999,
+        "end_seconds": 107.74
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "only",
+        "start_seconds": 107.74,
+        "end_seconds": 108.02749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "in",
+        "start_seconds": 108.02749999999999,
+        "end_seconds": 108.115
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "alpha.",
+        "start_seconds": 108.115,
+        "end_seconds": 109.02749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "Turn",
+        "start_seconds": 109.02749999999999,
+        "end_seconds": 109.27749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "on",
+        "start_seconds": 109.27749999999999,
+        "end_seconds": 109.3775
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 109.3775,
+        "end_seconds": 109.46499999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "PerPodPIDLimit",
+        "start_seconds": 109.46499999999999,
+        "end_seconds": 110.66499999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "feature",
+        "start_seconds": 110.66499999999999,
+        "end_seconds": 110.99
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "gate",
+        "start_seconds": 110.99,
+        "end_seconds": 111.52749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "and",
+        "start_seconds": 111.52749999999999,
+        "end_seconds": 111.65249999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 111.65249999999999,
+        "end_seconds": 111.74
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "kubelet",
+        "start_seconds": 111.74,
+        "end_seconds": 112.15249999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "will",
+        "start_seconds": 112.15249999999999,
+        "end_seconds": 112.2525
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "enforce",
+        "start_seconds": 112.2525,
+        "end_seconds": 112.66499999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 112.66499999999999,
+        "end_seconds": 112.78999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "lower",
+        "start_seconds": 112.78999999999999,
+        "end_seconds": 113.10249999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "of",
+        "start_seconds": 113.10249999999999,
+        "end_seconds": 113.1775
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 113.1775,
+        "end_seconds": 113.265
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "node’s",
+        "start_seconds": 113.265,
+        "end_seconds": 113.64
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "podPidsLimit",
+        "start_seconds": 113.64,
+        "end_seconds": 114.72749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "and",
+        "start_seconds": 114.72749999999999,
+        "end_seconds": 114.85249999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 114.85249999999999,
+        "end_seconds": 114.94
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "pod’s",
+        "start_seconds": 114.94,
+        "end_seconds": 115.265
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "limits.pids",
+        "start_seconds": 115.265,
+        "end_seconds": 116.38999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "value.",
+        "start_seconds": 116.38999999999999,
+        "end_seconds": 117.32749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "That",
+        "start_seconds": 117.32749999999999,
+        "end_seconds": 117.5025
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "means",
+        "start_seconds": 117.5025,
+        "end_seconds": 117.72749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "you",
+        "start_seconds": 117.72749999999999,
+        "end_seconds": 117.815
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "can",
+        "start_seconds": 117.815,
+        "end_seconds": 117.94
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "isolate",
+        "start_seconds": 117.94,
+        "end_seconds": 118.465
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "noisy",
+        "start_seconds": 118.465,
+        "end_seconds": 118.78999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "workloads",
+        "start_seconds": 118.78999999999999,
+        "end_seconds": 119.28999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "like",
+        "start_seconds": 119.28999999999999,
+        "end_seconds": 119.53999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "Fluent",
+        "start_seconds": 119.53999999999999,
+        "end_seconds": 119.88999999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "Bit",
+        "start_seconds": 119.88999999999999,
+        "end_seconds": 120.20249999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "or",
+        "start_seconds": 120.20249999999999,
+        "end_seconds": 120.3775
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "service‑mesh",
+        "start_seconds": 120.3775,
+        "end_seconds": 120.99
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "proxies",
+        "start_seconds": 120.99,
+        "end_seconds": 121.72749999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "without",
+        "start_seconds": 121.72749999999999,
+        "end_seconds": 122.0525
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "inflating",
+        "start_seconds": 122.0525,
+        "end_seconds": 122.5275
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 122.5275,
+        "end_seconds": 122.615
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "node‑wide",
+        "start_seconds": 122.615,
+        "end_seconds": 123.3025
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "PID",
+        "start_seconds": 123.3025,
+        "end_seconds": 123.76499999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "budget.",
+        "start_seconds": 123.76499999999999,
+        "end_seconds": 124.60249999999999
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "Requests.pids",
+        "start_seconds": 125.185,
+        "end_seconds": 126.26
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "are",
+        "start_seconds": 126.26,
+        "end_seconds": 126.385
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "ignored,",
+        "start_seconds": 126.385,
+        "end_seconds": 127.235
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "and",
+        "start_seconds": 127.235,
+        "end_seconds": 127.36
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "both",
+        "start_seconds": 127.36,
+        "end_seconds": 127.61
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 127.61,
+        "end_seconds": 127.7475
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "kube‑apiserver",
+        "start_seconds": 127.7475,
+        "end_seconds": 128.71
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "and",
+        "start_seconds": 128.71,
+        "end_seconds": 128.885
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "kubelet",
+        "start_seconds": 128.885,
+        "end_seconds": 129.41
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "must",
+        "start_seconds": 129.41,
+        "end_seconds": 129.635
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "have",
+        "start_seconds": 129.635,
+        "end_seconds": 129.8225
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 129.8225,
+        "end_seconds": 129.91
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "gate",
+        "start_seconds": 129.91,
+        "end_seconds": 130.185
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "enabled.",
+        "start_seconds": 130.185,
+        "end_seconds": 131.2725
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "Here’s",
+        "start_seconds": 131.2725,
+        "end_seconds": 131.5725
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 131.5725,
+        "end_seconds": 131.66
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "takeaway:",
+        "start_seconds": 131.66,
+        "end_seconds": 132.61
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "you",
+        "start_seconds": 132.61,
+        "end_seconds": 132.71
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "get",
+        "start_seconds": 132.71,
+        "end_seconds": 132.885
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "tighter",
+        "start_seconds": 132.885,
+        "end_seconds": 133.185
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "control",
+        "start_seconds": 133.185,
+        "end_seconds": 133.61
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "for",
+        "start_seconds": 133.61,
+        "end_seconds": 133.76
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "untrusted",
+        "start_seconds": 133.76,
+        "end_seconds": 134.31
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "pods,",
+        "start_seconds": 134.31,
+        "end_seconds": 134.91
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "but",
+        "start_seconds": 134.91,
+        "end_seconds": 135.0475
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "it’s",
+        "start_seconds": 135.0475,
+        "end_seconds": 135.16
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "still",
+        "start_seconds": 135.16,
+        "end_seconds": 135.4225
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "experimental",
+        "start_seconds": 135.4225,
+        "end_seconds": 136.2725
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "and",
+        "start_seconds": 136.2725,
+        "end_seconds": 136.41
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "only",
+        "start_seconds": 136.41,
+        "end_seconds": 136.71
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "works",
+        "start_seconds": 136.71,
+        "end_seconds": 136.9475
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "on",
+        "start_seconds": 136.9475,
+        "end_seconds": 137.11
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "nodes",
+        "start_seconds": 137.11,
+        "end_seconds": 137.51
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "that",
+        "start_seconds": 137.51,
+        "end_seconds": 137.71
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "support",
+        "start_seconds": 137.71,
+        "end_seconds": 138.0975
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "the",
+        "start_seconds": 138.0975,
+        "end_seconds": 138.185
+      },
+      {
+        "segment_id": "k8s-pod-pid-limits-alpha",
+        "text": "feature.",
+        "start_seconds": 138.185,
+        "end_seconds": 139.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Next",
+        "start_seconds": 140.435,
+        "end_seconds": 140.71
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 140.71,
+        "end_seconds": 140.8225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 140.8225,
+        "end_seconds": 140.91
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bulletin.",
+        "start_seconds": 140.91,
+        "end_seconds": 141.8975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Cloudflare",
+        "start_seconds": 141.8975,
+        "end_seconds": 142.385
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Workers",
+        "start_seconds": 142.385,
+        "end_seconds": 142.79749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "AI",
+        "start_seconds": 142.79749999999999,
+        "end_seconds": 143.1975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "rolled",
+        "start_seconds": 143.1975,
+        "end_seconds": 143.4725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "out",
+        "start_seconds": 143.4725,
+        "end_seconds": 143.60999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 143.60999999999999,
+        "end_seconds": 143.7225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "new",
+        "start_seconds": 143.7225,
+        "end_seconds": 143.9975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "TEPD",
+        "start_seconds": 143.9975,
+        "end_seconds": 144.71
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pipeline",
+        "start_seconds": 144.71,
+        "end_seconds": 145.4475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 145.4475,
+        "end_seconds": 145.66
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "splits",
+        "start_seconds": 145.66,
+        "end_seconds": 146.035
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tokenization",
+        "start_seconds": 146.035,
+        "end_seconds": 146.85999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 146.85999999999999,
+        "end_seconds": 146.98499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "vision",
+        "start_seconds": 146.98499999999999,
+        "end_seconds": 147.71
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "encoding",
+        "start_seconds": 147.71,
+        "end_seconds": 148.1975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "into",
+        "start_seconds": 148.1975,
+        "end_seconds": 148.46
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "separate",
+        "start_seconds": 148.46,
+        "end_seconds": 148.8975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "CPU",
+        "start_seconds": 148.8975,
+        "end_seconds": 149.4475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "services",
+        "start_seconds": 149.4475,
+        "end_seconds": 150.48499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "while",
+        "start_seconds": 150.48499999999999,
+        "end_seconds": 150.6975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 150.6975,
+        "end_seconds": 150.79749999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "small",
+        "start_seconds": 150.79749999999999,
+        "end_seconds": 151.1975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pool",
+        "start_seconds": 151.1975,
+        "end_seconds": 151.5225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 151.5225,
+        "end_seconds": 151.6475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GPU",
+        "start_seconds": 151.6475,
+        "end_seconds": 152.23499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "encoder",
+        "start_seconds": 152.23499999999999,
+        "end_seconds": 152.71
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "replicas",
+        "start_seconds": 152.71,
+        "end_seconds": 153.48499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "handles",
+        "start_seconds": 153.48499999999999,
+        "end_seconds": 153.98499999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 153.98499999999999,
+        "end_seconds": 154.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "heavy",
+        "start_seconds": 154.085,
+        "end_seconds": 154.35999999999999
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "lifting.",
+        "start_seconds": 154.35999999999999,
+        "end_seconds": 155.285
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "By",
+        "start_seconds": 156.585,
+        "end_seconds": 156.7475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "offloading",
+        "start_seconds": 156.7475,
+        "end_seconds": 157.21
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "those",
+        "start_seconds": 157.21,
+        "end_seconds": 157.435
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "early",
+        "start_seconds": 157.435,
+        "end_seconds": 157.71
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "steps,",
+        "start_seconds": 157.71,
+        "end_seconds": 158.36
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 158.36,
+        "end_seconds": 158.4975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "DeepSeek‑V4.1‑Flash‑1214",
+        "start_seconds": 158.4975,
+        "end_seconds": 161.86
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "model",
+        "start_seconds": 161.86,
+        "end_seconds": 162.47250000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "saw",
+        "start_seconds": 162.47250000000003,
+        "end_seconds": 162.6725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "its",
+        "start_seconds": 162.6725,
+        "end_seconds": 162.835
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "p95",
+        "start_seconds": 162.835,
+        "end_seconds": 163.585
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "time‑to‑first‑token",
+        "start_seconds": 163.585,
+        "end_seconds": 164.53500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "drop",
+        "start_seconds": 164.53500000000003,
+        "end_seconds": 164.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "by",
+        "start_seconds": 164.985,
+        "end_seconds": 165.1725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "fifty‑one",
+        "start_seconds": 165.1725,
+        "end_seconds": 165.685
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 165.685,
+        "end_seconds": 165.96
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "nine",
+        "start_seconds": 165.96,
+        "end_seconds": 166.185
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "percent",
+        "start_seconds": 166.185,
+        "end_seconds": 166.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 166.985,
+        "end_seconds": 167.13500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "prompt‑token",
+        "start_seconds": 167.13500000000002,
+        "end_seconds": 167.735
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "throughput",
+        "start_seconds": 167.735,
+        "end_seconds": 168.16000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "climb",
+        "start_seconds": 168.16000000000003,
+        "end_seconds": 168.5225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "twenty‑four",
+        "start_seconds": 168.5225,
+        "end_seconds": 169.06
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "point",
+        "start_seconds": 169.06,
+        "end_seconds": 169.335
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "two",
+        "start_seconds": 169.335,
+        "end_seconds": 169.51000000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "percent.",
+        "start_seconds": 169.51000000000002,
+        "end_seconds": 170.4975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "That",
+        "start_seconds": 170.4975,
+        "end_seconds": 170.72250000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "means",
+        "start_seconds": 170.72250000000003,
+        "end_seconds": 170.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "developers",
+        "start_seconds": 170.985,
+        "end_seconds": 171.53500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 171.53500000000003,
+        "end_seconds": 171.72250000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "shave",
+        "start_seconds": 171.72250000000003,
+        "end_seconds": 172.0475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "latency",
+        "start_seconds": 172.0475,
+        "end_seconds": 172.6475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 172.6475,
+        "end_seconds": 172.7975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "free",
+        "start_seconds": 172.7975,
+        "end_seconds": 173.0475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GPU",
+        "start_seconds": 173.0475,
+        "end_seconds": 173.56
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "memory",
+        "start_seconds": 173.56,
+        "end_seconds": 173.985
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 173.985,
+        "end_seconds": 174.09750000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 174.09750000000003,
+        "end_seconds": 174.185
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "language",
+        "start_seconds": 174.185,
+        "end_seconds": 174.53500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "model,",
+        "start_seconds": 174.53500000000003,
+        "end_seconds": 175.38500000000002
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "but",
+        "start_seconds": 175.38500000000002,
+        "end_seconds": 175.5225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 175.5225,
+        "end_seconds": 175.6225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "setup",
+        "start_seconds": 175.6225,
+        "end_seconds": 176.03500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "still",
+        "start_seconds": 176.03500000000003,
+        "end_seconds": 176.28500000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "relies",
+        "start_seconds": 176.28500000000003,
+        "end_seconds": 176.6725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 176.6725,
+        "end_seconds": 176.8725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dedicated",
+        "start_seconds": 176.8725,
+        "end_seconds": 177.4975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "CPU",
+        "start_seconds": 177.4975,
+        "end_seconds": 178.06
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "services",
+        "start_seconds": 178.06,
+        "end_seconds": 178.91000000000003
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 178.91000000000003,
+        "end_seconds": 179.0475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 179.0475,
+        "end_seconds": 179.1475
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "modest",
+        "start_seconds": 179.1475,
+        "end_seconds": 179.56
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "GPU",
+        "start_seconds": 179.56,
+        "end_seconds": 180.085
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pool.",
+        "start_seconds": 180.085,
+        "end_seconds": 180.91000000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "And",
+        "start_seconds": 182.235,
+        "end_seconds": 182.3725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "finally,",
+        "start_seconds": 182.3725,
+        "end_seconds": 182.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "our",
+        "start_seconds": 182.96,
+        "end_seconds": 183.11
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "last",
+        "start_seconds": 183.11,
+        "end_seconds": 183.38500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "story.",
+        "start_seconds": 183.38500000000002,
+        "end_seconds": 184.22250000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Vercel",
+        "start_seconds": 184.22250000000003,
+        "end_seconds": 184.56
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Drives",
+        "start_seconds": 184.56,
+        "end_seconds": 184.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 184.985,
+        "end_seconds": 185.09750000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "be",
+        "start_seconds": 185.09750000000003,
+        "end_seconds": 185.28500000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "read",
+        "start_seconds": 185.28500000000003,
+        "end_seconds": 185.63500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 185.63500000000002,
+        "end_seconds": 185.76000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "written",
+        "start_seconds": 185.76000000000002,
+        "end_seconds": 186.03500000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "without",
+        "start_seconds": 186.03500000000003,
+        "end_seconds": 186.32250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 186.32250000000002,
+        "end_seconds": 186.3975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sandbox.",
+        "start_seconds": 186.3975,
+        "end_seconds": 187.51000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Developers",
+        "start_seconds": 188.835,
+        "end_seconds": 189.36
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 189.36,
+        "end_seconds": 189.4725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "now",
+        "start_seconds": 189.4725,
+        "end_seconds": 189.63500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tap",
+        "start_seconds": 189.63500000000002,
+        "end_seconds": 189.8975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 189.8975,
+        "end_seconds": 189.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "JavaScript",
+        "start_seconds": 189.985,
+        "end_seconds": 190.585
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "SDK",
+        "start_seconds": 190.585,
+        "end_seconds": 191.235
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "at",
+        "start_seconds": 191.235,
+        "end_seconds": 191.335
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "vercel",
+        "start_seconds": 191.335,
+        "end_seconds": 191.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "slash",
+        "start_seconds": 191.66,
+        "end_seconds": 191.985
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "drives,",
+        "start_seconds": 191.985,
+        "end_seconds": 192.8475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "which",
+        "start_seconds": 192.8475,
+        "end_seconds": 193.035
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "offers",
+        "start_seconds": 193.035,
+        "end_seconds": 193.32250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 193.32250000000002,
+        "end_seconds": 193.38500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "drive",
+        "start_seconds": 193.38500000000002,
+        "end_seconds": 193.76000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "dot",
+        "start_seconds": 193.76000000000002,
+        "end_seconds": 194.01000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "fs",
+        "start_seconds": 194.01000000000002,
+        "end_seconds": 194.335
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "API",
+        "start_seconds": 194.335,
+        "end_seconds": 194.88500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 194.88500000000002,
+        "end_seconds": 195.035
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "mirrors",
+        "start_seconds": 195.035,
+        "end_seconds": 195.41
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "node",
+        "start_seconds": 195.41,
+        "end_seconds": 195.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "colon",
+        "start_seconds": 195.66,
+        "end_seconds": 196.01000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "fs",
+        "start_seconds": 196.01000000000002,
+        "end_seconds": 196.335
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "slash",
+        "start_seconds": 196.335,
+        "end_seconds": 196.66
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "promises,",
+        "start_seconds": 196.66,
+        "end_seconds": 197.735
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 197.735,
+        "end_seconds": 197.8475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 197.8475,
+        "end_seconds": 197.935
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Python",
+        "start_seconds": 197.935,
+        "end_seconds": 198.38500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "SDK",
+        "start_seconds": 198.38500000000002,
+        "end_seconds": 198.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "vercel‑drives",
+        "start_seconds": 198.835,
+        "end_seconds": 199.685
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 199.685,
+        "end_seconds": 199.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "both",
+        "start_seconds": 199.81,
+        "end_seconds": 200.0475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sync",
+        "start_seconds": 200.0475,
+        "end_seconds": 200.585
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 200.585,
+        "end_seconds": 200.7475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "async",
+        "start_seconds": 200.7475,
+        "end_seconds": 201.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "file",
+        "start_seconds": 201.06,
+        "end_seconds": 201.2975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "operations.",
+        "start_seconds": 201.2975,
+        "end_seconds": 202.5475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Both",
+        "start_seconds": 202.5475,
+        "end_seconds": 202.7975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "SDKs",
+        "start_seconds": 202.7975,
+        "end_seconds": 203.335
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "automatically",
+        "start_seconds": 203.335,
+        "end_seconds": 204.0225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "flush",
+        "start_seconds": 204.0225,
+        "end_seconds": 204.31
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "changes",
+        "start_seconds": 204.31,
+        "end_seconds": 204.69750000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "when",
+        "start_seconds": 204.69750000000002,
+        "end_seconds": 204.82250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "they",
+        "start_seconds": 204.82250000000002,
+        "end_seconds": 204.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "exit,",
+        "start_seconds": 204.96,
+        "end_seconds": 205.785
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 205.785,
+        "end_seconds": 205.8975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 205.8975,
+        "end_seconds": 205.9975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "same",
+        "start_seconds": 205.9975,
+        "end_seconds": 206.2975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "actions",
+        "start_seconds": 206.2975,
+        "end_seconds": 206.76000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "are",
+        "start_seconds": 206.76000000000002,
+        "end_seconds": 206.86
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "available",
+        "start_seconds": 206.86,
+        "end_seconds": 207.36
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "through",
+        "start_seconds": 207.36,
+        "end_seconds": 207.4725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 207.4725,
+        "end_seconds": 207.56
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "REST",
+        "start_seconds": 207.56,
+        "end_seconds": 207.835
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "API",
+        "start_seconds": 207.835,
+        "end_seconds": 208.735
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 208.735,
+        "end_seconds": 208.8725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 208.8725,
+        "end_seconds": 208.96
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Vercel",
+        "start_seconds": 208.96,
+        "end_seconds": 209.32250000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "CLI.",
+        "start_seconds": 209.32250000000002,
+        "end_seconds": 210.4225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "On",
+        "start_seconds": 210.4225,
+        "end_seconds": 210.63500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Linux",
+        "start_seconds": 210.63500000000002,
+        "end_seconds": 211.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "you",
+        "start_seconds": 211.085,
+        "end_seconds": 211.185
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 211.185,
+        "end_seconds": 211.31
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "even",
+        "start_seconds": 211.31,
+        "end_seconds": 211.56
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "mount",
+        "start_seconds": 211.56,
+        "end_seconds": 211.7475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 211.7475,
+        "end_seconds": 211.81
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "read‑only",
+        "start_seconds": 211.81,
+        "end_seconds": 212.3725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "snapshot",
+        "start_seconds": 212.3725,
+        "end_seconds": 212.94750000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "with",
+        "start_seconds": 212.94750000000002,
+        "end_seconds": 213.11
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "FUSE",
+        "start_seconds": 213.11,
+        "end_seconds": 213.4225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "three",
+        "start_seconds": 213.4225,
+        "end_seconds": 213.735
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 213.735,
+        "end_seconds": 213.8975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "quick",
+        "start_seconds": 213.8975,
+        "end_seconds": 214.16
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "local",
+        "start_seconds": 214.16,
+        "end_seconds": 214.44750000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "inspection.",
+        "start_seconds": 214.44750000000002,
+        "end_seconds": 215.56
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Here’s",
+        "start_seconds": 216.885,
+        "end_seconds": 217.45999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "why",
+        "start_seconds": 217.45999999999998,
+        "end_seconds": 217.635
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 217.635,
+        "end_seconds": 217.85999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "matters:",
+        "start_seconds": 217.85999999999999,
+        "end_seconds": 218.785
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "you",
+        "start_seconds": 218.785,
+        "end_seconds": 218.885
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "can",
+        "start_seconds": 218.885,
+        "end_seconds": 219.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "stitch",
+        "start_seconds": 219.06,
+        "end_seconds": 219.3725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Drives",
+        "start_seconds": 219.3725,
+        "end_seconds": 219.8225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "straight",
+        "start_seconds": 219.8225,
+        "end_seconds": 220.1225
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "into",
+        "start_seconds": 220.1225,
+        "end_seconds": 220.33499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "build",
+        "start_seconds": 220.33499999999998,
+        "end_seconds": 220.60999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "pipelines",
+        "start_seconds": 220.60999999999999,
+        "end_seconds": 221.3725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 221.3725,
+        "end_seconds": 221.535
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "local",
+        "start_seconds": 221.535,
+        "end_seconds": 221.8725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "tooling",
+        "start_seconds": 221.8725,
+        "end_seconds": 222.60999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "without",
+        "start_seconds": 222.60999999999999,
+        "end_seconds": 222.9475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 222.9475,
+        "end_seconds": 223.06
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "overhead",
+        "start_seconds": 223.06,
+        "end_seconds": 223.4475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "of",
+        "start_seconds": 223.4475,
+        "end_seconds": 223.535
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "spinning",
+        "start_seconds": 223.535,
+        "end_seconds": 223.8475
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "up",
+        "start_seconds": 223.8475,
+        "end_seconds": 223.9725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 223.9725,
+        "end_seconds": 224.0725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sandbox,",
+        "start_seconds": 224.0725,
+        "end_seconds": 225.20999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "shaving",
+        "start_seconds": 225.20999999999998,
+        "end_seconds": 225.635
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "time",
+        "start_seconds": 225.635,
+        "end_seconds": 225.95999999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "from",
+        "start_seconds": 225.95999999999998,
+        "end_seconds": 226.17249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "cache",
+        "start_seconds": 226.17249999999999,
+        "end_seconds": 226.635
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 226.635,
+        "end_seconds": 226.76
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "artifact",
+        "start_seconds": 226.76,
+        "end_seconds": 227.33499999999998
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "workflows.",
+        "start_seconds": 227.33499999999998,
+        "end_seconds": 228.41
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "And",
+        "start_seconds": 229.735,
+        "end_seconds": 229.84750000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that's",
+        "start_seconds": 229.84750000000003,
+        "end_seconds": 230.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "your",
+        "start_seconds": 230.085,
+        "end_seconds": 230.235
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Daywire",
+        "start_seconds": 230.235,
+        "end_seconds": 230.63500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "briefing.",
+        "start_seconds": 230.63500000000002,
+        "end_seconds": 231.51000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "You'll",
+        "start_seconds": 231.51000000000002,
+        "end_seconds": 231.66000000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "find",
+        "start_seconds": 231.66000000000003,
+        "end_seconds": 231.8975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 231.8975,
+        "end_seconds": 231.9975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "full",
+        "start_seconds": 231.9975,
+        "end_seconds": 232.235
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "stories",
+        "start_seconds": 232.235,
+        "end_seconds": 232.6725
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 232.6725,
+        "end_seconds": 232.7975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "sources",
+        "start_seconds": 232.7975,
+        "end_seconds": 233.28500000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "in",
+        "start_seconds": 233.28500000000003,
+        "end_seconds": 233.38500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "today's",
+        "start_seconds": 233.38500000000002,
+        "end_seconds": 233.76000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "newspaper.",
+        "start_seconds": 233.76000000000002,
+        "end_seconds": 234.72250000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Thanks",
+        "start_seconds": 234.72250000000003,
+        "end_seconds": 235.01000000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 235.01000000000002,
+        "end_seconds": 235.13500000000002
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "listening.",
+        "start_seconds": 235.13500000000002,
+        "end_seconds": 235.7975
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Take",
+        "start_seconds": 235.7975,
+        "end_seconds": 236.085
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "care,",
+        "start_seconds": 236.085,
+        "end_seconds": 236.41000000000003
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "everyone.",
+        "start_seconds": 236.41000000000003,
+        "end_seconds": 237.435
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
