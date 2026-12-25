@@ -1,0 +1,3824 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-25",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-25T06:50:59.557793976Z",
+  "coverage": {
+    "from": "2026-12-24T06:00:00+05:30",
+    "until": "2026-12-25T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-cd3ab7a2324ceb2c",
+      "source-3ff2213f55d0af20",
+      "source-e77571a7e610f099"
+    ],
+    "candidate_count": 29,
+    "evidence_count": 25
+  },
+  "content": {
+    "title": "Nvidia Shifts to Chip Rental Model as AI Reasoning Gets Leaner",
+    "introduction": "Nvidia announced a strategic pivot to rent its core AI hardware to partners developing frontier models, signaling a move away from traditional chip sales. Meanwhile, Thinking Machines Lab unveiled Neutrino‑2, a 26‑billion‑parameter reasoning model compressed to a 4.8 GB checkpoint while preserving near‑full performance.",
+    "articles": [
+      {
+        "id": "nvidia-frontier-model-company-2026",
+        "section": "AI",
+        "headline": "Nvidia pivots to renting chips for frontier AI model partners",
+        "summary": "Nvidia’s CEO Jensen Huang announced the company will focus on supplying core hardware for partner‑trained models rather than selling chips outright.",
+        "paragraphs": [
+          "In a No Priors podcast interview released on Dec. 22, 2026, Jensen Huang – back at the helm after a brief board‑imposed hiatus – outlined Nvidia’s new strategy: become a “frontier AI model company” that rents its GPUs to firms that fine‑tune open‑weight models such as Perplexity, Mistral and Cognition. The approach shifts Nvidia from a pure hardware seller to a platform provider that supplies the “fundamental core” while partners handle post‑training and reinforcement learning.",
+          "Huang highlighted the Nemotron‑4 family as the cornerstone of this effort, noting that Mistral’s upcoming 422‑billion‑parameter Flash model, previewed Dec. 17, is built on Nemotron‑4. By keeping the base model “close to the frontier” and letting customers specialize it, Nvidia aims to let companies from Walmart to Ford become “intelligence companies” without needing to develop a full‑scale general‑purpose model.",
+          "The shift also signals a commercial pivot: Nvidia will rent GPU capacity for these specialized workloads, a move that could change procurement cycles for enterprises that previously bought chips outright. The model‑centric partnership model may accelerate adoption of niche AI applications while preserving Nvidia’s hardware revenue stream."
+        ],
+        "implication": "Enterprises that want to embed advanced AI will likely negotiate rental agreements for Nvidia’s GPUs rather than large capital purchases, aligning costs with model‑specific usage.",
+        "source_ids": [
+          "source-fd9eeb21f7a3e12f"
+        ]
+      },
+      {
+        "id": "neutrino-2-compact-reasoner",
+        "section": "AI",
+        "headline": "Neutrino‑2 delivers 26‑billion‑parameter reasoning in a 4.8 GB checkpoint",
+        "summary": "Thinking Machines Lab released Neutrino‑2, a 26.4 B‑parameter model compressed to 4.8 GB while retaining 98.8 % of the official release’s benchmark scores.",
+        "paragraphs": [
+          "The new Neutrino‑2 model, built on Inkling‑2‑Mini, shrinks the 16‑bit weight footprint eleven‑fold to 4.8 GB, small enough for a fanless laptop. In head‑to‑head tests against the 19.5 GB official release across nine reasoning, math, coding, instruction‑following, tool‑use and multilingual benchmarks, Neutrino‑2 achieved an average score of 86.97 % versus 88.01 % for the larger model, preserving 98.82 % of the original accuracy.",
+          "Neutrino‑2 matches or exceeds the official release on HumanEval+, BFCL and MGSM and completed all 11,689 evaluation prompts without a single repetition loop, demonstrating that aggressive quantisation can maintain high‑quality reasoning without the typical pitfalls of perplexity‑driven compression."
+        ],
+        "implication": "Engineers can now run frontier‑class reasoning workloads on modest hardware, opening up on‑device AI applications that previously required desktop‑class GPUs.",
+        "source_ids": [
+          "source-6b2164a3bdad2b54"
+        ]
+      },
+      {
+        "id": "arm-hackintosh-metal-driver-2026",
+        "section": "Engineering",
+        "headline": "Arm‑based Hackintosh runs macOS with custom Metal driver for AMD RDNA3 GPUs",
+        "summary": "Jeff Geerling demonstrated macOS on a Neoverse N1 server using a home‑grown Metal driver named Windfall 4 to drive AMD RDNA3 graphics.",
+        "paragraphs": [
+          "The build runs Apple’s XNU kernel directly on 64‑126 Neoverse N1 cores, achieving 1.6 TFLOP FP64 performance and beating lower‑end Apple Silicon in parallel workloads; a Raspberry Pi 5 also boots macOS with a VideoCore VII Metal driver. Windfall 4 enables discrete AMD RDNA3 GPUs on macOS, and early fixes to the driver lifted Geekbench scores by an order of magnitude, though overall smoothness lags Apple‑silicon machines."
+        ],
+        "implication": "Tinkering developers can now explore macOS GPU acceleration on Arm servers, but they must compile and maintain the Windfall driver themselves, and performance will still fall short of native Apple hardware.",
+        "source_ids": [
+          "source-073f56fa4b20f446"
+        ]
+      },
+      {
+        "id": "codex-music-composition-block-2026-12-25",
+        "section": "AI",
+        "headline": "Codex CLI 0.179.0 blocks native MIDI composition",
+        "summary": "The latest Codex CLI version disables direct MIDI, notation, and code‑based music generation, even when the Sound plugin is turned off.",
+        "paragraphs": [
+          "Users reporting on Hacker News observed that Codex CLI 0.179.0 now refuses to produce original music in MIDI, sheet‑music notation, or raw code. The change is tied to the new Sound integration, which redirects all music‑related requests to the plugin and rejects native generation regardless of whether the plugin is disabled in config.toml.",
+          "The behavior affects all model variants (gpt‑6.3‑astra, gpt‑6.2‑astra, gpt‑6.2‑sol) and interrupts workflows that relied on Codex to script or export editable MIDI files for external DAWs. Attempts to bypass the restriction by disabling the audiogen skill or the Sound connector still result in the same refusal message.",
+          "For developers who depend on Codex for automated benchmark runs or music‑production pipelines, the only current path is to re‑enable the Sound plugin or wait for a future update that restores native MIDI output."
+        ],
+        "implication": "Existing scripts and tools that generate MIDI via Codex must now incorporate the Sound plugin or pause until the restriction is lifted.",
+        "source_ids": [
+          "source-99c1cc26f3ee8195"
+        ]
+      },
+      {
+        "id": "backdoor-anacron-2-3-46-53",
+        "section": "Security",
+        "headline": "Backdoor discovered in Debian anacron 2.3‑46 through 2.3‑53",
+        "summary": "An audit of Debian packages uncovered a root‑level backdoor in anacron versions 2.3‑46 to 2.3‑53 that activates when a 4 KB trigger file appears in /tmp.",
+        "paragraphs": [
+          "The malicious code, introduced in commit 2ae4c0027845700e4ac8a9031c1804a0b318c8eb, adds a check for a specially‑named /tmp file; if present, it injects a payload via the env_hash_line routine and runs it as root. The exploit works only with a single payload and was verified by the researchers by swapping the hidden hash with a command that writes its output to /tmp/backdoor."
+        ],
+        "implication": "Administrators should replace affected anacron packages or rebuild them without the commit, and verify that no 4 KB trigger files exist on their systems.",
+        "source_ids": [
+          "source-ba7dd503c22ae71f"
+        ]
+      },
+      {
+        "id": "rust-1-101-optimizations",
+        "section": "Tools",
+        "headline": "Rust 1.101 stabilizes per‑function optimization attributes",
+        "summary": "Rust 1.101.0 adds stable per‑function #[optimize] attributes and a build.profile setting, both active only in optimized builds.",
+        "paragraphs": [
+          "The release makes #[optimize(...)] annotations usable on individual functions, letting a crate choose a specific optimization level for those functions. The new build.profile Cargo setting lets projects pick a default profile, and the trim‑paths profile from RFC 3127 shortens file paths in generated metadata. The changes are available via rustup update stable and require no extra toolchain components."
+        ],
+        "implication": "Developers can now apply distinct optimization strategies to selected functions, but the annotations have effect only when the crate is compiled with optimizations enabled.",
+        "source_ids": [
+          "source-de596fa1db4f9b58"
+        ]
+      },
+      {
+        "id": "gram-3-8-0-merge",
+        "section": "Tools",
+        "headline": "Gram 3.8.0 drops mermaid diagrams and splits Windows installer",
+        "summary": "Gram 3.8.0 removes built‑in mermaid diagram rendering and ships Windows as two MSI packages instead of a single executable.",
+        "paragraphs": [
+          "The 3.8.0 release notes (source-8d891bb2d077ae5c) list three notable changes: mermaid diagram support was eliminated due to concerns over its reliability, the Windows distribution now consists of a main MSI and a supplemental MSI rather than a single .exe, and the build switched from gzip to zip for minidump archives. The update also fixes several Zed preview‑pane bugs and caps saved hang traces at three."
+        ],
+        "implication": "Developers who relied on inline mermaid diagrams must now generate images externally or use a different tool, and Windows users will need to run two installers to get a full Gram setup.",
+        "source_ids": [
+          "source-8d891bb2d077ae5c"
+        ]
+      }
+    ],
+    "lessons": [
+      {
+        "id": "renting-gpu-capacity-for-frontier-models",
+        "title": "Renting GPU capacity for partner‑trained frontier AI models",
+        "paragraphs": [
+          "In a Dec 22, 2026 interview, Jensen Huang said Nvidia will shift to renting GPU capacity to partners that fine‑tune open‑weight models such as Perplexity, Mistral and Cognition, rather than selling the chips outright.",
+          "Under this approach, Nvidia supplies the underlying hardware (the “fundamental core”) while partners handle post‑training and reinforcement learning, creating a model‑centric partnership model."
+        ],
+        "example": "A regional retailer that wants to build a product‑recommendation engine based on a fine‑tuned version of Mistral‑5 can arrange a rental agreement with Nvidia for the GPU hours needed for training and inference, instead of purchasing its own A100 GPU rack.",
+        "takeaway": "Renting GPU capacity gives companies a way to obtain the compute needed for frontier AI models without an upfront hardware purchase, aligning costs with actual usage.",
+        "article_ids": [
+          "nvidia-frontier-model-company-2026"
+        ],
+        "source_ids": [
+          "source-fd9eeb21f7a3e12f"
+        ]
+      },
+      {
+        "id": "aggressive-quantization-reasoning",
+        "title": "How aggressive quantization preserves reasoning ability",
+        "paragraphs": [
+          "Compressing a large language model can harm its ability to follow multi‑step logic because quantization introduces numerical noise that may disrupt chain‑of‑thought calculations. Neutrino‑2 demonstrates that a carefully tuned sub‑2‑bit quantization pipeline can retain the numerical stability needed for reasoning while shrinking the checkpoint size eleven‑fold.",
+          "The team evaluated Neutrino‑2 against the original 19.5 GB release on nine diverse benchmarks, finding an average score of 86.97 % versus 88.01 %—a 98.8 % retention of performance. This shows that aggressive quantization, when applied with appropriate calibration, can keep the model’s internal arithmetic accurate enough for complex tasks."
+        ],
+        "example": "When the 26‑billion‑parameter Neutrino‑2 model is quantized to 4.8 GB, it can still solve a MATH‑500 problem correctly, producing the same answer as the full‑size model without entering a loop or generating malformed JSON.",
+        "takeaway": "Properly engineered aggressive quantization can shrink frontier models to laptop‑friendly sizes while preserving the reasoning quality of larger models.",
+        "article_ids": [
+          "neutrino-2-compact-reasoner"
+        ],
+        "source_ids": [
+          "source-6b2164a3bdad2b54"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "quiz-1-rental-model-approach",
+        "lesson_id": "renting-gpu-capacity-for-frontier-models",
+        "prompt": "According to the lesson, what is the primary role of Nvidia in the GPU‑rental partnership model?",
+        "options": [
+          "Providing the underlying hardware while partners handle post‑training and reinforcement learning",
+          "Selling fully trained models directly to end‑users",
+          "Offering cloud‑based storage for model checkpoints",
+          "Manufacturing custom ASICs for each partner"
+        ],
+        "answer": 0,
+        "explanation": "The lesson states that Nvidia supplies the “fundamental core” hardware, and partners are responsible for fine‑tuning and reinforcement learning, which defines Nvidia’s primary role."
+      },
+      {
+        "id": "quiz-1-cost-alignment",
+        "lesson_id": "renting-gpu-capacity-for-frontier-models",
+        "prompt": "What cost advantage does renting GPU capacity provide to companies, as described in the lesson?",
+        "options": [
+          "It eliminates all operational expenses related to AI development",
+          "It aligns compute costs with actual usage instead of requiring an upfront hardware purchase",
+          "It guarantees lower per‑hour GPU rates than on‑premise ownership",
+          "It includes free licensing for any open‑weight model"
+        ],
+        "answer": 1,
+        "explanation": "The takeaway highlights that renting lets companies match costs to usage, avoiding the large upfront expense of buying GPU racks."
+      },
+      {
+        "id": "quiz-1-partner-scope",
+        "lesson_id": "renting-gpu-capacity-for-frontier-models",
+        "prompt": "In the example given, which part of the AI development process does the regional retailer handle themselves?",
+        "options": [
+          "Manufacturing the GPU hardware",
+          "Fine‑tuning the open‑weight Mistral‑5 model",
+          "Designing the physical data‑center layout",
+          "Developing the Nvidia driver stack"
+        ],
+        "answer": 1,
+        "explanation": "The example describes the retailer arranging a rental for GPU hours to fine‑tune Mistral‑5, indicating that fine‑tuning is the partner’s responsibility."
+      },
+      {
+        "id": "quiz-2-aggressive-quantization-reasoning-1",
+        "lesson_id": "aggressive-quantization-reasoning",
+        "prompt": "According to the lesson, why does aggressive quantization sometimes preserve a model's reasoning ability?",
+        "options": [
+          "It eliminates numerical noise that would otherwise disrupt chain‑of‑thought calculations.",
+          "It introduces calibrated sub‑2‑bit representations that maintain numerical stability.",
+          "It reduces the model size so that reasoning tasks become simpler.",
+          "It replaces the model's arithmetic with symbolic reasoning modules."
+        ],
+        "answer": 1,
+        "explanation": "The lesson states that a carefully tuned sub‑2‑bit quantization pipeline can retain the numerical stability needed for reasoning, meaning the calibration preserves arithmetic accuracy despite aggressive compression."
+      },
+      {
+        "id": "quiz-2-aggressive-quantization-reasoning-2",
+        "lesson_id": "aggressive-quantization-reasoning",
+        "prompt": "What performance metric did the Neutrino‑2 evaluation report to demonstrate retention of reasoning ability after quantization?",
+        "options": [
+          "A 98.8 % retention of the original model's average benchmark score.",
+          "A 100 % match on all MATH‑500 problems.",
+          "A 50 % reduction in inference latency.",
+          "An increase in parameter count after quantization."
+        ],
+        "answer": 0,
+        "explanation": "The lesson reports that Neutrino‑2 achieved an average score of 86.97 % versus 88.01 % for the original, which corresponds to 98.8 % retention of performance, directly supporting the claim of preserved reasoning ability."
+      }
+    ],
+    "segments": [
+      {
+        "id": "nvidia-gpu-rental-pivot",
+        "title": "Nvidia shifts to GPU rentals for frontier AI",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December twenty five, two thousand twenty six.\n\nWe begin with our lead story. Nvidia is moving from selling chips to renting GPU capacity for partner‑trained frontier models.\nJensen Huang told the No Priors podcast on Dec. twenty‑second, twenty twenty‑six that the company will act as a platform, supplying the core hardware while firms fine‑tune open‑weight models like Perplexity, Mistral and Cognition. The Nemotron‑four family will power Mistral’s upcoming four‑hundred‑twenty‑two‑billion‑parameter Flash model, letting customers from Walmart to Ford run specialized AI without buying a fleet of chips. Here’s why that matters: enterprises can align costs with actual model usage instead of making large capital purchases.",
+        "article_ids": [
+          "nvidia-frontier-model-company-2026"
+        ]
+      },
+      {
+        "id": "neutrino-2-compact-reasoner-segment",
+        "title": "Neutrino‑2 packs 26.4‑billion parameters into 4.8 GB",
+        "text": "Next on the bulletin. Thinking Machines Lab’s Neutrino‑2 squeezes a 26.4 billion‑parameter model into a 4.8 GB checkpoint, small enough for a fanless laptop. In head‑to‑head tests it scored an average of 86.97 percent, just 1.04 percent below the 88.01 percent of the 19.5 GB official release, preserving 98.82 percent of the original accuracy. It matches or exceeds the larger model on HumanEval+, BFCL and MGSM, and handled all 11,689 evaluation prompts without a single repetition loop. The practical upshot: frontier‑class reasoning can now run on modest hardware, opening the door to on‑device AI that previously needed desktop‑class GPUs.",
+        "article_ids": [
+          "neutrino-2-compact-reasoner"
+        ]
+      },
+      {
+        "id": "arm-hackintosh-metal-driver-2026-segment",
+        "title": "Arm‑based Hackintosh runs macOS with custom Metal driver",
+        "text": "Turning to our next story. Arm‑based Hackintosh runs macOS with a custom Metal driver for AMD RDNA3 GPUs.\n\nJeff Geerling got Apple’s XNU kernel humming on a Neoverse N1 server, cranking out about 1.6 teraflops of double‑precision work and even outpacing low‑end Apple Silicon in some parallel tests. The secret sauce is a home‑grown driver called Windfall four that talks to discrete RDNA3 cards, and early patches boosted Geekbench scores by roughly ten times. A Raspberry Pi 5 also boots macOS using a VideoCore VII driver, showing the approach works on tiny boards.\n\nHere’s why that matters: developers can now tinker with macOS GPU acceleration on Arm hardware, but they’ll have to build and maintain Windfall themselves and should expect performance to lag behind Apple‑silicon machines.",
+        "article_ids": [
+          "arm-hackintosh-metal-driver-2026"
+        ]
+      },
+      {
+        "id": "codex-music-composition-block-2026-12-25-segment",
+        "title": "Codex CLI blocks native MIDI output",
+        "text": "Next on the bulletin. Codex CLI version zero point one seven nine point zero stops you from generating MIDI, sheet‑music notation, or raw code directly. The new Sound integration hijacks every music request and sends it to the plugin, even if you turn the plugin off in config dot toml. That means any script that used Codex to export editable MIDI for a DAW now hits a refusal message, no matter which model variant you run. The only workaround right now is to re‑enable the Sound plugin or wait for a future update that brings native output back.\n\nHere's why that matters: your automated music‑production pipelines will need to adapt or pause until the restriction is lifted.",
+        "article_ids": [
+          "codex-music-composition-block-2026-12-25"
+        ]
+      },
+      {
+        "id": "backdoor-anacron-2-3-46-53-story",
+        "title": "Debian anacron backdoor uncovered",
+        "text": "And finally, our last story. A root‑level backdoor has been found in Debian anacron versions two point three dash forty‑six through two point three dash fifty‑three. The code watches for a four kilobyte trigger file in the /tmp directory and, if it appears, injects a payload that runs as root. Researchers proved the exploit by swapping the hidden hash with a command that writes its output to /tmp/backdoor. Here's why that matters: administrators need to replace the affected packages or rebuild them without the malicious commit, and double‑check that no four kilobyte trigger files are lingering on their systems.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "backdoor-anacron-2-3-46-53"
+        ]
+      }
+    ],
+    "artwork_brief": "A stylized illustration showing a massive Nvidia GPU being handed over like a rental key to a silhouetted AI research team, with a compact, glowing model checkpoint hovering nearby, set against a data‑center backdrop."
+  },
+  "sources": [
+    {
+      "id": "source-fd9eeb21f7a3e12f",
+      "name": "Hacker News",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "published_at": null,
+      "discovered_at": "2026-12-24T11:33:09Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51036170"
+    },
+    {
+      "id": "source-ba7dd503c22ae71f",
+      "name": "Lobsters",
+      "title": "backdoor in upstream anacron since Dec 2025",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "published_at": null,
+      "discovered_at": "2026-12-24T14:11:52.458-06:00",
+      "discussion_url": "https://lobste.rs/s/4fbd1w/backdoor_upstream_anacron_since_dec_2025"
+    },
+    {
+      "id": "source-6b2164a3bdad2b54",
+      "name": "Hacker News",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "published_at": null,
+      "discovered_at": "2026-12-24T06:01:58Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51033885"
+    },
+    {
+      "id": "source-de596fa1db4f9b58",
+      "name": "Lobsters",
+      "title": "Announcing Rust 1.101.0",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+      "published_at": null,
+      "discovered_at": "2026-12-24T09:13:31.758-06:00",
+      "discussion_url": "https://lobste.rs/s/ccll5t/announcing_rust_1_101_0"
+    },
+    {
+      "id": "source-073f56fa4b20f446",
+      "name": "Hacker News",
+      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+      "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+      "published_at": null,
+      "discovered_at": "2026-12-24T15:42:51Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51039008"
+    },
+    {
+      "id": "source-99c1cc26f3ee8195",
+      "name": "Hacker News",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "published_at": null,
+      "discovered_at": "2026-12-24T20:02:13Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51042083"
+    },
+    {
+      "id": "source-8d891bb2d077ae5c",
+      "name": "Lobsters",
+      "title": "Gram 3.8.0 released",
+      "url": "https://gram-editor.com/posts/release-3.8.0/",
+      "published_at": null,
+      "discovered_at": "2026-12-24T07:23:53.359-06:00",
+      "discussion_url": "https://lobste.rs/s/pct003/gram_3_8_0_released"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-25/be9e6224b636dcb640171fb6badd32975f60ce409c5254b0fce7edf40bc2b962.mp3",
+    "duration_seconds": 248.16,
+    "script_hash": "84619e8fd0add37ef5e597f4a2e8998e4183f1eb123c0e3a8c9be6a9056b6def",
+    "cues": [
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.6
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "everyone,",
+        "start_seconds": 0.6,
+        "end_seconds": 1.15
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "and",
+        "start_seconds": 1.15,
+        "end_seconds": 1.3125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "welcome",
+        "start_seconds": 1.3125,
+        "end_seconds": 1.75
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "to",
+        "start_seconds": 1.75,
+        "end_seconds": 1.875
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Daywire.",
+        "start_seconds": 1.875,
+        "end_seconds": 2.8375
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Let's",
+        "start_seconds": 2.8375,
+        "end_seconds": 3.125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "make",
+        "start_seconds": 3.125,
+        "end_seconds": 3.3625
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "sense",
+        "start_seconds": 3.3625,
+        "end_seconds": 3.6875
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "of",
+        "start_seconds": 3.6875,
+        "end_seconds": 3.7625
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "the",
+        "start_seconds": 3.7625,
+        "end_seconds": 3.85
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "tech",
+        "start_seconds": 3.85,
+        "end_seconds": 4.1
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "news.",
+        "start_seconds": 4.1,
+        "end_seconds": 4.875
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "It's",
+        "start_seconds": 4.875,
+        "end_seconds": 5.125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "December",
+        "start_seconds": 5.125,
+        "end_seconds": 5.575
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "twenty",
+        "start_seconds": 5.575,
+        "end_seconds": 5.9
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "five,",
+        "start_seconds": 5.9,
+        "end_seconds": 6.3125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "two",
+        "start_seconds": 6.3125,
+        "end_seconds": 6.55
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "thousand",
+        "start_seconds": 6.55,
+        "end_seconds": 6.9125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "twenty",
+        "start_seconds": 6.9125,
+        "end_seconds": 7.2125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "six.",
+        "start_seconds": 7.2125,
+        "end_seconds": 8.275
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "We",
+        "start_seconds": 9.45,
+        "end_seconds": 9.575
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "begin",
+        "start_seconds": 9.575,
+        "end_seconds": 9.924999999999999
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "with",
+        "start_seconds": 9.924999999999999,
+        "end_seconds": 10.0625
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "our",
+        "start_seconds": 10.0625,
+        "end_seconds": 10.2
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "lead",
+        "start_seconds": 10.2,
+        "end_seconds": 10.45
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "story.",
+        "start_seconds": 10.45,
+        "end_seconds": 11.3875
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Nvidia",
+        "start_seconds": 11.3875,
+        "end_seconds": 11.825
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "is",
+        "start_seconds": 11.825,
+        "end_seconds": 11.975
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "moving",
+        "start_seconds": 11.975,
+        "end_seconds": 12.325
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "from",
+        "start_seconds": 12.325,
+        "end_seconds": 12.5
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "selling",
+        "start_seconds": 12.5,
+        "end_seconds": 12.837499999999999
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "chips",
+        "start_seconds": 12.837499999999999,
+        "end_seconds": 13.149999999999999
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "to",
+        "start_seconds": 13.149999999999999,
+        "end_seconds": 13.25
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "renting",
+        "start_seconds": 13.25,
+        "end_seconds": 13.6375
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "GPU",
+        "start_seconds": 13.6375,
+        "end_seconds": 14.149999999999999
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "capacity",
+        "start_seconds": 14.149999999999999,
+        "end_seconds": 14.7
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "for",
+        "start_seconds": 14.7,
+        "end_seconds": 14.825
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "partner‑trained",
+        "start_seconds": 14.825,
+        "end_seconds": 15.524999999999999
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "frontier",
+        "start_seconds": 15.524999999999999,
+        "end_seconds": 15.95
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "models.",
+        "start_seconds": 15.95,
+        "end_seconds": 16.925
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Jensen",
+        "start_seconds": 16.925,
+        "end_seconds": 17.35
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Huang",
+        "start_seconds": 17.35,
+        "end_seconds": 17.625
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "told",
+        "start_seconds": 17.625,
+        "end_seconds": 17.862499999999997
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "the",
+        "start_seconds": 17.862499999999997,
+        "end_seconds": 17.95
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "No",
+        "start_seconds": 17.95,
+        "end_seconds": 18.15
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Priors",
+        "start_seconds": 18.15,
+        "end_seconds": 18.525
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "podcast",
+        "start_seconds": 18.525,
+        "end_seconds": 19.0375
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "on",
+        "start_seconds": 19.0375,
+        "end_seconds": 19.2
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Dec.",
+        "start_seconds": 19.2,
+        "end_seconds": 20.0875
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "twenty‑second,",
+        "start_seconds": 20.0875,
+        "end_seconds": 21.174999999999997
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "twenty",
+        "start_seconds": 21.174999999999997,
+        "end_seconds": 21.5
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "twenty‑six",
+        "start_seconds": 21.5,
+        "end_seconds": 22.325
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "that",
+        "start_seconds": 22.325,
+        "end_seconds": 22.4375
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "the",
+        "start_seconds": 22.4375,
+        "end_seconds": 22.525
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "company",
+        "start_seconds": 22.525,
+        "end_seconds": 22.9375
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "will",
+        "start_seconds": 22.9375,
+        "end_seconds": 23.075
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "act",
+        "start_seconds": 23.075,
+        "end_seconds": 23.3125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "as",
+        "start_seconds": 23.3125,
+        "end_seconds": 23.4125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "a",
+        "start_seconds": 23.4125,
+        "end_seconds": 23.475
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "platform,",
+        "start_seconds": 23.475,
+        "end_seconds": 24.4625
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "supplying",
+        "start_seconds": 24.4625,
+        "end_seconds": 24.9125
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "the",
+        "start_seconds": 24.9125,
+        "end_seconds": 25
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "core",
+        "start_seconds": 25,
+        "end_seconds": 25.25
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "hardware",
+        "start_seconds": 25.25,
+        "end_seconds": 25.75
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "while",
+        "start_seconds": 25.75,
+        "end_seconds": 25.987499999999997
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "firms",
+        "start_seconds": 25.987499999999997,
+        "end_seconds": 26.362499999999997
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "fine‑tune",
+        "start_seconds": 26.362499999999997,
+        "end_seconds": 27.025
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "open‑weight",
+        "start_seconds": 27.025,
+        "end_seconds": 27.625
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "models",
+        "start_seconds": 27.625,
+        "end_seconds": 28.049999999999997
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "like",
+        "start_seconds": 28.049999999999997,
+        "end_seconds": 28.275
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Perplexity,",
+        "start_seconds": 28.275,
+        "end_seconds": 29.25
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Mistral",
+        "start_seconds": 29.25,
+        "end_seconds": 29.674999999999997
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "and",
+        "start_seconds": 29.674999999999997,
+        "end_seconds": 29.799999999999997
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Cognition.",
+        "start_seconds": 29.799999999999997,
+        "end_seconds": 31.0375
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "The",
+        "start_seconds": 31.495,
+        "end_seconds": 31.57
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Nemotron‑four",
+        "start_seconds": 31.57,
+        "end_seconds": 32.32
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "family",
+        "start_seconds": 32.32,
+        "end_seconds": 32.77
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "will",
+        "start_seconds": 32.77,
+        "end_seconds": 32.92
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "power",
+        "start_seconds": 32.92,
+        "end_seconds": 33.245000000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Mistral’s",
+        "start_seconds": 33.245000000000005,
+        "end_seconds": 33.6575
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "upcoming",
+        "start_seconds": 33.6575,
+        "end_seconds": 34.1575
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "four‑hundred‑twenty‑two‑billion‑parameter",
+        "start_seconds": 34.1575,
+        "end_seconds": 36.07
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Flash",
+        "start_seconds": 36.07,
+        "end_seconds": 36.395
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "model,",
+        "start_seconds": 36.395,
+        "end_seconds": 37.195
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "letting",
+        "start_seconds": 37.195,
+        "end_seconds": 37.545
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "customers",
+        "start_seconds": 37.545,
+        "end_seconds": 38.07
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "from",
+        "start_seconds": 38.07,
+        "end_seconds": 38.27
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Walmart",
+        "start_seconds": 38.27,
+        "end_seconds": 39.1075
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "to",
+        "start_seconds": 39.1075,
+        "end_seconds": 39.2575
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Ford",
+        "start_seconds": 39.2575,
+        "end_seconds": 39.5825
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "run",
+        "start_seconds": 39.5825,
+        "end_seconds": 39.8825
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "specialized",
+        "start_seconds": 39.8825,
+        "end_seconds": 40.495000000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "AI",
+        "start_seconds": 40.495000000000005,
+        "end_seconds": 40.945
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "without",
+        "start_seconds": 40.945,
+        "end_seconds": 41.27
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "buying",
+        "start_seconds": 41.27,
+        "end_seconds": 41.557500000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "a",
+        "start_seconds": 41.557500000000005,
+        "end_seconds": 41.6575
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "fleet",
+        "start_seconds": 41.6575,
+        "end_seconds": 41.932500000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "of",
+        "start_seconds": 41.932500000000005,
+        "end_seconds": 42.0325
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "chips.",
+        "start_seconds": 42.0325,
+        "end_seconds": 43.057500000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "Here’s",
+        "start_seconds": 43.057500000000005,
+        "end_seconds": 43.995000000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "why",
+        "start_seconds": 43.995000000000005,
+        "end_seconds": 44.17
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "that",
+        "start_seconds": 44.17,
+        "end_seconds": 44.370000000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "matters:",
+        "start_seconds": 44.370000000000005,
+        "end_seconds": 45.27
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "enterprises",
+        "start_seconds": 45.27,
+        "end_seconds": 45.945
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "can",
+        "start_seconds": 45.945,
+        "end_seconds": 46.07
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "align",
+        "start_seconds": 46.07,
+        "end_seconds": 46.432500000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "costs",
+        "start_seconds": 46.432500000000005,
+        "end_seconds": 46.8575
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "with",
+        "start_seconds": 46.8575,
+        "end_seconds": 47.0325
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "actual",
+        "start_seconds": 47.0325,
+        "end_seconds": 47.495000000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "model",
+        "start_seconds": 47.495000000000005,
+        "end_seconds": 47.795
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "usage",
+        "start_seconds": 47.795,
+        "end_seconds": 48.519999999999996
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "instead",
+        "start_seconds": 48.519999999999996,
+        "end_seconds": 48.9075
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "of",
+        "start_seconds": 48.9075,
+        "end_seconds": 48.995000000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "making",
+        "start_seconds": 48.995000000000005,
+        "end_seconds": 49.345
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "large",
+        "start_seconds": 49.345,
+        "end_seconds": 49.67
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "capital",
+        "start_seconds": 49.67,
+        "end_seconds": 50.120000000000005
+      },
+      {
+        "segment_id": "nvidia-gpu-rental-pivot",
+        "text": "purchases.",
+        "start_seconds": 50.120000000000005,
+        "end_seconds": 51.495000000000005
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "Next",
+        "start_seconds": 52.72,
+        "end_seconds": 52.9825
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "on",
+        "start_seconds": 52.9825,
+        "end_seconds": 53.0825
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "the",
+        "start_seconds": 53.0825,
+        "end_seconds": 53.17
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "bulletin.",
+        "start_seconds": 53.17,
+        "end_seconds": 54.1825
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "Thinking",
+        "start_seconds": 54.1825,
+        "end_seconds": 54.5075
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "Machines",
+        "start_seconds": 54.5075,
+        "end_seconds": 54.945
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "Lab’s",
+        "start_seconds": 54.945,
+        "end_seconds": 55.245
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "Neutrino‑2",
+        "start_seconds": 55.245,
+        "end_seconds": 55.995
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "squeezes",
+        "start_seconds": 55.995,
+        "end_seconds": 56.4325
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "a",
+        "start_seconds": 56.4325,
+        "end_seconds": 56.495
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "26.4",
+        "start_seconds": 56.495,
+        "end_seconds": 58.57
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "billion‑parameter",
+        "start_seconds": 56.495,
+        "end_seconds": 58.57
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "model",
+        "start_seconds": 58.57,
+        "end_seconds": 58.8575
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "into",
+        "start_seconds": 58.8575,
+        "end_seconds": 59.0575
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "a",
+        "start_seconds": 59.0575,
+        "end_seconds": 59.1325
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "4.8",
+        "start_seconds": 59.1325,
+        "end_seconds": 60.195
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "GB",
+        "start_seconds": 59.1325,
+        "end_seconds": 60.195
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "checkpoint,",
+        "start_seconds": 60.195,
+        "end_seconds": 60.8575
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "small",
+        "start_seconds": 60.8575,
+        "end_seconds": 61.1325
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "enough",
+        "start_seconds": 61.1325,
+        "end_seconds": 61.394999999999996
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "for",
+        "start_seconds": 61.394999999999996,
+        "end_seconds": 61.5075
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "a",
+        "start_seconds": 61.5075,
+        "end_seconds": 61.57
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "fanless",
+        "start_seconds": 61.57,
+        "end_seconds": 61.945
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "laptop.",
+        "start_seconds": 61.945,
+        "end_seconds": 62.9825
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "In",
+        "start_seconds": 62.9825,
+        "end_seconds": 63.120000000000005
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "head‑to‑head",
+        "start_seconds": 63.120000000000005,
+        "end_seconds": 63.644999999999996
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "tests",
+        "start_seconds": 63.644999999999996,
+        "end_seconds": 64.045
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "it",
+        "start_seconds": 64.045,
+        "end_seconds": 64.17
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "scored",
+        "start_seconds": 64.17,
+        "end_seconds": 64.4575
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "an",
+        "start_seconds": 64.4575,
+        "end_seconds": 64.545
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "average",
+        "start_seconds": 64.545,
+        "end_seconds": 64.9075
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "of",
+        "start_seconds": 64.9075,
+        "end_seconds": 64.995
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "86.97",
+        "start_seconds": 64.995,
+        "end_seconds": 67.02
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "percent,",
+        "start_seconds": 64.995,
+        "end_seconds": 67.07
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "just",
+        "start_seconds": 67.07,
+        "end_seconds": 67.32
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "1.04",
+        "start_seconds": 67.32,
+        "end_seconds": 68.945
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "percent",
+        "start_seconds": 67.32,
+        "end_seconds": 68.945
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "below",
+        "start_seconds": 68.945,
+        "end_seconds": 69.1825
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "the",
+        "start_seconds": 69.1825,
+        "end_seconds": 69.27
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "88.01",
+        "start_seconds": 69.27,
+        "end_seconds": 71.2075
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "percent",
+        "start_seconds": 69.27,
+        "end_seconds": 71.2075
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "of",
+        "start_seconds": 71.2075,
+        "end_seconds": 71.2825
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "the",
+        "start_seconds": 71.2825,
+        "end_seconds": 71.37
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "19.5",
+        "start_seconds": 71.37,
+        "end_seconds": 73.095
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "GB",
+        "start_seconds": 71.37,
+        "end_seconds": 73.095
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "official",
+        "start_seconds": 73.095,
+        "end_seconds": 73.52
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "release,",
+        "start_seconds": 73.52,
+        "end_seconds": 73.92
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "preserving",
+        "start_seconds": 73.92,
+        "end_seconds": 74.445
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "98.82",
+        "start_seconds": 74.445,
+        "end_seconds": 76.3325
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "percent",
+        "start_seconds": 74.445,
+        "end_seconds": 76.3325
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "of",
+        "start_seconds": 76.3325,
+        "end_seconds": 76.4075
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "the",
+        "start_seconds": 76.4075,
+        "end_seconds": 76.495
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "original",
+        "start_seconds": 76.495,
+        "end_seconds": 76.895
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "accuracy.",
+        "start_seconds": 76.895,
+        "end_seconds": 78.1575
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "It",
+        "start_seconds": 78.58999999999999,
+        "end_seconds": 78.74
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "matches",
+        "start_seconds": 78.74,
+        "end_seconds": 79.21499999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "or",
+        "start_seconds": 79.21499999999999,
+        "end_seconds": 79.33999999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "exceeds",
+        "start_seconds": 79.33999999999999,
+        "end_seconds": 79.815
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "the",
+        "start_seconds": 79.815,
+        "end_seconds": 79.91499999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "larger",
+        "start_seconds": 79.91499999999999,
+        "end_seconds": 80.265
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "model",
+        "start_seconds": 80.265,
+        "end_seconds": 80.5775
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "on",
+        "start_seconds": 80.5775,
+        "end_seconds": 80.72749999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "HumanEval+,",
+        "start_seconds": 80.72749999999999,
+        "end_seconds": 82.115
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "BFCL",
+        "start_seconds": 82.115,
+        "end_seconds": 82.91499999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "and",
+        "start_seconds": 82.91499999999999,
+        "end_seconds": 83.03999999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "MGSM,",
+        "start_seconds": 83.03999999999999,
+        "end_seconds": 84.33999999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "and",
+        "start_seconds": 84.33999999999999,
+        "end_seconds": 84.46499999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "handled",
+        "start_seconds": 84.46499999999999,
+        "end_seconds": 84.89
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "all",
+        "start_seconds": 84.89,
+        "end_seconds": 85.115
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "11,689",
+        "start_seconds": 85.115,
+        "end_seconds": 86.8775
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "evaluation",
+        "start_seconds": 86.8775,
+        "end_seconds": 87.66499999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "prompts",
+        "start_seconds": 87.66499999999999,
+        "end_seconds": 88.0525
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "without",
+        "start_seconds": 88.0525,
+        "end_seconds": 88.35249999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "a",
+        "start_seconds": 88.35249999999999,
+        "end_seconds": 88.4525
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "single",
+        "start_seconds": 88.4525,
+        "end_seconds": 88.815
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "repetition",
+        "start_seconds": 88.815,
+        "end_seconds": 89.41499999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "loop.",
+        "start_seconds": 89.41499999999999,
+        "end_seconds": 90.265
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "The",
+        "start_seconds": 90.265,
+        "end_seconds": 90.365
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "practical",
+        "start_seconds": 90.365,
+        "end_seconds": 90.865
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "upshot:",
+        "start_seconds": 90.865,
+        "end_seconds": 91.8025
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "frontier‑class",
+        "start_seconds": 91.8025,
+        "end_seconds": 92.49
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "reasoning",
+        "start_seconds": 92.49,
+        "end_seconds": 92.94
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "can",
+        "start_seconds": 92.94,
+        "end_seconds": 93.08999999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "now",
+        "start_seconds": 93.08999999999999,
+        "end_seconds": 93.28999999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "run",
+        "start_seconds": 93.28999999999999,
+        "end_seconds": 93.47749999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "on",
+        "start_seconds": 93.47749999999999,
+        "end_seconds": 93.58999999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "modest",
+        "start_seconds": 93.58999999999999,
+        "end_seconds": 93.94
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "hardware,",
+        "start_seconds": 93.94,
+        "end_seconds": 94.865
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "opening",
+        "start_seconds": 94.865,
+        "end_seconds": 95.22749999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "the",
+        "start_seconds": 95.22749999999999,
+        "end_seconds": 95.315
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "door",
+        "start_seconds": 95.315,
+        "end_seconds": 95.59
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "to",
+        "start_seconds": 95.59,
+        "end_seconds": 95.715
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "on‑device",
+        "start_seconds": 95.715,
+        "end_seconds": 96.2775
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "AI",
+        "start_seconds": 96.2775,
+        "end_seconds": 96.74
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "that",
+        "start_seconds": 96.74,
+        "end_seconds": 96.88999999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "previously",
+        "start_seconds": 96.88999999999999,
+        "end_seconds": 97.465
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "needed",
+        "start_seconds": 97.465,
+        "end_seconds": 97.815
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "desktop‑class",
+        "start_seconds": 97.815,
+        "end_seconds": 98.66499999999999
+      },
+      {
+        "segment_id": "neutrino-2-compact-reasoner-segment",
+        "text": "GPUs.",
+        "start_seconds": 98.66499999999999,
+        "end_seconds": 100.03999999999999
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Turning",
+        "start_seconds": 101.24,
+        "end_seconds": 101.53999999999999
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "to",
+        "start_seconds": 101.53999999999999,
+        "end_seconds": 101.6275
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "our",
+        "start_seconds": 101.6275,
+        "end_seconds": 101.74
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "next",
+        "start_seconds": 101.74,
+        "end_seconds": 102.0025
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "story.",
+        "start_seconds": 102.0025,
+        "end_seconds": 102.9275
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Arm‑based",
+        "start_seconds": 102.9275,
+        "end_seconds": 103.515
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Hackintosh",
+        "start_seconds": 103.515,
+        "end_seconds": 104.14
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "runs",
+        "start_seconds": 104.14,
+        "end_seconds": 104.41499999999999
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "macOS",
+        "start_seconds": 104.41499999999999,
+        "end_seconds": 105.0025
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "with",
+        "start_seconds": 105.0025,
+        "end_seconds": 105.10249999999999
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "a",
+        "start_seconds": 105.10249999999999,
+        "end_seconds": 105.16499999999999
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "custom",
+        "start_seconds": 105.16499999999999,
+        "end_seconds": 105.565
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Metal",
+        "start_seconds": 105.565,
+        "end_seconds": 105.89
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "driver",
+        "start_seconds": 105.89,
+        "end_seconds": 106.52749999999999
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "for",
+        "start_seconds": 106.52749999999999,
+        "end_seconds": 106.7025
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "AMD",
+        "start_seconds": 106.7025,
+        "end_seconds": 107.3275
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "RDNA3",
+        "start_seconds": 107.3275,
+        "end_seconds": 108.315
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "GPUs.",
+        "start_seconds": 108.315,
+        "end_seconds": 109.71499999999999
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Jeff",
+        "start_seconds": 110.94000000000001,
+        "end_seconds": 111.17750000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Geerling",
+        "start_seconds": 111.17750000000001,
+        "end_seconds": 111.54
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "got",
+        "start_seconds": 111.54,
+        "end_seconds": 111.74000000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Apple’s",
+        "start_seconds": 111.74000000000001,
+        "end_seconds": 112.11500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "XNU",
+        "start_seconds": 112.11500000000001,
+        "end_seconds": 112.64
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "kernel",
+        "start_seconds": 112.64,
+        "end_seconds": 113.06500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "humming",
+        "start_seconds": 113.06500000000001,
+        "end_seconds": 113.3525
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "on",
+        "start_seconds": 113.3525,
+        "end_seconds": 113.4525
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "a",
+        "start_seconds": 113.4525,
+        "end_seconds": 113.515
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Neoverse",
+        "start_seconds": 113.515,
+        "end_seconds": 114.04
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "N1",
+        "start_seconds": 114.04,
+        "end_seconds": 114.4775
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "server,",
+        "start_seconds": 114.4775,
+        "end_seconds": 115.31500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "cranking",
+        "start_seconds": 115.31500000000001,
+        "end_seconds": 115.69000000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "out",
+        "start_seconds": 115.69000000000001,
+        "end_seconds": 115.8525
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "about",
+        "start_seconds": 115.8525,
+        "end_seconds": 116.11500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "1.6",
+        "start_seconds": 116.11500000000001,
+        "end_seconds": 116.84
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "teraflops",
+        "start_seconds": 116.84,
+        "end_seconds": 117.4525
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "of",
+        "start_seconds": 117.4525,
+        "end_seconds": 117.54
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "double‑precision",
+        "start_seconds": 117.54,
+        "end_seconds": 118.29
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "work",
+        "start_seconds": 118.29,
+        "end_seconds": 119.015
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 119.015,
+        "end_seconds": 119.165
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "even",
+        "start_seconds": 119.165,
+        "end_seconds": 119.4525
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "outpacing",
+        "start_seconds": 119.4525,
+        "end_seconds": 120.04
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "low‑end",
+        "start_seconds": 120.04,
+        "end_seconds": 120.515
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Apple",
+        "start_seconds": 120.515,
+        "end_seconds": 120.81500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Silicon",
+        "start_seconds": 120.81500000000001,
+        "end_seconds": 121.265
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "in",
+        "start_seconds": 121.265,
+        "end_seconds": 121.415
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "some",
+        "start_seconds": 121.415,
+        "end_seconds": 121.61500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "parallel",
+        "start_seconds": 121.61500000000001,
+        "end_seconds": 122.06500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "tests.",
+        "start_seconds": 122.06500000000001,
+        "end_seconds": 123.11500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "The",
+        "start_seconds": 123.11500000000001,
+        "end_seconds": 123.25250000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "secret",
+        "start_seconds": 123.25250000000001,
+        "end_seconds": 123.69000000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "sauce",
+        "start_seconds": 123.69000000000001,
+        "end_seconds": 124.015
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "is",
+        "start_seconds": 124.015,
+        "end_seconds": 124.12750000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "a",
+        "start_seconds": 124.12750000000001,
+        "end_seconds": 124.19000000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "home‑grown",
+        "start_seconds": 124.19000000000001,
+        "end_seconds": 124.74000000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "driver",
+        "start_seconds": 124.74000000000001,
+        "end_seconds": 125.14
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "called",
+        "start_seconds": 125.14,
+        "end_seconds": 125.415
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Windfall",
+        "start_seconds": 125.415,
+        "end_seconds": 125.92750000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "four",
+        "start_seconds": 125.92750000000001,
+        "end_seconds": 126.31500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "that",
+        "start_seconds": 126.31500000000001,
+        "end_seconds": 126.465
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "talks",
+        "start_seconds": 126.465,
+        "end_seconds": 126.79
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "to",
+        "start_seconds": 126.79,
+        "end_seconds": 126.8775
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "discrete",
+        "start_seconds": 126.8775,
+        "end_seconds": 127.3525
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "RDNA3",
+        "start_seconds": 127.3525,
+        "end_seconds": 128.19
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "cards,",
+        "start_seconds": 128.19,
+        "end_seconds": 129.065
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 129.065,
+        "end_seconds": 129.19
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "early",
+        "start_seconds": 129.19,
+        "end_seconds": 129.49
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "patches",
+        "start_seconds": 129.49,
+        "end_seconds": 129.9275
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "boosted",
+        "start_seconds": 129.9275,
+        "end_seconds": 130.34
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Geekbench",
+        "start_seconds": 130.34,
+        "end_seconds": 130.79000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "scores",
+        "start_seconds": 130.79000000000002,
+        "end_seconds": 131.26500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "by",
+        "start_seconds": 131.26500000000001,
+        "end_seconds": 131.44
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "roughly",
+        "start_seconds": 131.44,
+        "end_seconds": 131.76500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "ten",
+        "start_seconds": 131.76500000000001,
+        "end_seconds": 132.01500000000001
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "times.",
+        "start_seconds": 132.01500000000001,
+        "end_seconds": 133.1525
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "A",
+        "start_seconds": 133.61,
+        "end_seconds": 133.685
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Raspberry",
+        "start_seconds": 133.685,
+        "end_seconds": 134.86
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Pi",
+        "start_seconds": 133.685,
+        "end_seconds": 134.86
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "5",
+        "start_seconds": 133.685,
+        "end_seconds": 134.86
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "also",
+        "start_seconds": 134.86,
+        "end_seconds": 135.21
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "boots",
+        "start_seconds": 135.21,
+        "end_seconds": 135.51000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "macOS",
+        "start_seconds": 135.51000000000002,
+        "end_seconds": 136.26000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "using",
+        "start_seconds": 136.26000000000002,
+        "end_seconds": 136.5225
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "a",
+        "start_seconds": 136.5225,
+        "end_seconds": 136.585
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "VideoCore",
+        "start_seconds": 136.585,
+        "end_seconds": 137.88500000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "VII",
+        "start_seconds": 136.585,
+        "end_seconds": 137.88500000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "driver,",
+        "start_seconds": 137.88500000000002,
+        "end_seconds": 138.72250000000003
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "showing",
+        "start_seconds": 138.72250000000003,
+        "end_seconds": 139.0475
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "the",
+        "start_seconds": 139.0475,
+        "end_seconds": 139.13500000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "approach",
+        "start_seconds": 139.13500000000002,
+        "end_seconds": 139.53500000000003
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "works",
+        "start_seconds": 139.53500000000003,
+        "end_seconds": 139.84750000000003
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "on",
+        "start_seconds": 139.84750000000003,
+        "end_seconds": 140.01000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "tiny",
+        "start_seconds": 140.01000000000002,
+        "end_seconds": 140.36
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "boards.",
+        "start_seconds": 140.36,
+        "end_seconds": 141.51000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Here’s",
+        "start_seconds": 142.71,
+        "end_seconds": 143.285
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "why",
+        "start_seconds": 143.285,
+        "end_seconds": 143.46
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "that",
+        "start_seconds": 143.46,
+        "end_seconds": 143.66
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "matters:",
+        "start_seconds": 143.66,
+        "end_seconds": 144.585
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "developers",
+        "start_seconds": 144.585,
+        "end_seconds": 145.16
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "can",
+        "start_seconds": 145.16,
+        "end_seconds": 145.335
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "now",
+        "start_seconds": 145.335,
+        "end_seconds": 145.5475
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "tinker",
+        "start_seconds": 145.5475,
+        "end_seconds": 145.935
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "with",
+        "start_seconds": 145.935,
+        "end_seconds": 146.11
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "macOS",
+        "start_seconds": 146.11,
+        "end_seconds": 146.69750000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "GPU",
+        "start_seconds": 146.69750000000002,
+        "end_seconds": 147.21
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "acceleration",
+        "start_seconds": 147.21,
+        "end_seconds": 147.9725
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "on",
+        "start_seconds": 147.9725,
+        "end_seconds": 148.11
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Arm",
+        "start_seconds": 148.11,
+        "end_seconds": 148.335
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "hardware,",
+        "start_seconds": 148.335,
+        "end_seconds": 149.31
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "but",
+        "start_seconds": 149.31,
+        "end_seconds": 149.46
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "they’ll",
+        "start_seconds": 149.46,
+        "end_seconds": 149.685
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "have",
+        "start_seconds": 149.685,
+        "end_seconds": 149.88500000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "to",
+        "start_seconds": 149.88500000000002,
+        "end_seconds": 150.01000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "build",
+        "start_seconds": 150.01000000000002,
+        "end_seconds": 150.36
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 150.36,
+        "end_seconds": 150.485
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "maintain",
+        "start_seconds": 150.485,
+        "end_seconds": 151.01000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Windfall",
+        "start_seconds": 151.01000000000002,
+        "end_seconds": 151.46
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "themselves",
+        "start_seconds": 151.46,
+        "end_seconds": 152.435
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "and",
+        "start_seconds": 152.435,
+        "end_seconds": 152.585
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "should",
+        "start_seconds": 152.585,
+        "end_seconds": 152.7225
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "expect",
+        "start_seconds": 152.7225,
+        "end_seconds": 153.21
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "performance",
+        "start_seconds": 153.21,
+        "end_seconds": 153.76000000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "to",
+        "start_seconds": 153.76000000000002,
+        "end_seconds": 153.88500000000002
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "lag",
+        "start_seconds": 153.88500000000002,
+        "end_seconds": 154.21
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "behind",
+        "start_seconds": 154.21,
+        "end_seconds": 154.6475
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "Apple‑silicon",
+        "start_seconds": 154.6475,
+        "end_seconds": 155.3475
+      },
+      {
+        "segment_id": "arm-hackintosh-metal-driver-2026-segment",
+        "text": "machines.",
+        "start_seconds": 155.3475,
+        "end_seconds": 156.585
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "Next",
+        "start_seconds": 157.81,
+        "end_seconds": 158.0725
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "on",
+        "start_seconds": 158.0725,
+        "end_seconds": 158.17249999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "the",
+        "start_seconds": 158.17249999999999,
+        "end_seconds": 158.26
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "bulletin.",
+        "start_seconds": 158.26,
+        "end_seconds": 159.2475
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "Codex",
+        "start_seconds": 159.2475,
+        "end_seconds": 159.7225
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "CLI",
+        "start_seconds": 159.7225,
+        "end_seconds": 160.185
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "version",
+        "start_seconds": 160.185,
+        "end_seconds": 160.6225
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "zero",
+        "start_seconds": 160.6225,
+        "end_seconds": 161.01
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "point",
+        "start_seconds": 161.01,
+        "end_seconds": 161.285
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "one",
+        "start_seconds": 161.285,
+        "end_seconds": 161.48499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "seven",
+        "start_seconds": 161.48499999999999,
+        "end_seconds": 161.73499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "nine",
+        "start_seconds": 161.73499999999999,
+        "end_seconds": 161.935
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "point",
+        "start_seconds": 161.935,
+        "end_seconds": 162.23499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "zero",
+        "start_seconds": 162.23499999999999,
+        "end_seconds": 162.9475
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "stops",
+        "start_seconds": 162.9475,
+        "end_seconds": 163.2725
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "you",
+        "start_seconds": 163.2725,
+        "end_seconds": 163.3725
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "from",
+        "start_seconds": 163.3725,
+        "end_seconds": 163.51
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "generating",
+        "start_seconds": 163.51,
+        "end_seconds": 164.10999999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "MIDI,",
+        "start_seconds": 164.10999999999999,
+        "end_seconds": 164.6225
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "sheet‑music",
+        "start_seconds": 164.6225,
+        "end_seconds": 165.17249999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "notation,",
+        "start_seconds": 165.17249999999999,
+        "end_seconds": 166.10999999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "or",
+        "start_seconds": 166.10999999999999,
+        "end_seconds": 166.26
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "raw",
+        "start_seconds": 166.26,
+        "end_seconds": 166.48499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "code",
+        "start_seconds": 166.48499999999999,
+        "end_seconds": 166.81
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "directly.",
+        "start_seconds": 166.81,
+        "end_seconds": 167.85999999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "The",
+        "start_seconds": 167.85999999999999,
+        "end_seconds": 167.96
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "new",
+        "start_seconds": 167.96,
+        "end_seconds": 168.135
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "Sound",
+        "start_seconds": 168.135,
+        "end_seconds": 168.3975
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "integration",
+        "start_seconds": 168.3975,
+        "end_seconds": 169.035
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "hijacks",
+        "start_seconds": 169.035,
+        "end_seconds": 169.46
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "every",
+        "start_seconds": 169.46,
+        "end_seconds": 169.71
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "music",
+        "start_seconds": 169.71,
+        "end_seconds": 169.9975
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "request",
+        "start_seconds": 169.9975,
+        "end_seconds": 170.5975
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "and",
+        "start_seconds": 170.5975,
+        "end_seconds": 170.73499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "sends",
+        "start_seconds": 170.73499999999999,
+        "end_seconds": 171.04749999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "it",
+        "start_seconds": 171.04749999999999,
+        "end_seconds": 171.135
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "to",
+        "start_seconds": 171.135,
+        "end_seconds": 171.2225
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "the",
+        "start_seconds": 171.2225,
+        "end_seconds": 171.31
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "plugin,",
+        "start_seconds": 171.31,
+        "end_seconds": 172.135
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "even",
+        "start_seconds": 172.135,
+        "end_seconds": 172.42249999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "if",
+        "start_seconds": 172.42249999999999,
+        "end_seconds": 172.5225
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "you",
+        "start_seconds": 172.5225,
+        "end_seconds": 172.635
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "turn",
+        "start_seconds": 172.635,
+        "end_seconds": 172.8475
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "the",
+        "start_seconds": 172.8475,
+        "end_seconds": 172.935
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "plugin",
+        "start_seconds": 172.935,
+        "end_seconds": 173.2725
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "off",
+        "start_seconds": 173.2725,
+        "end_seconds": 173.4475
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "in",
+        "start_seconds": 173.4475,
+        "end_seconds": 173.585
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "config",
+        "start_seconds": 173.585,
+        "end_seconds": 174.035
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "dot",
+        "start_seconds": 174.035,
+        "end_seconds": 174.285
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "toml.",
+        "start_seconds": 174.285,
+        "end_seconds": 175.17249999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "That",
+        "start_seconds": 175.17249999999999,
+        "end_seconds": 175.41
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "means",
+        "start_seconds": 175.41,
+        "end_seconds": 175.71
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "any",
+        "start_seconds": 175.71,
+        "end_seconds": 175.91
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "script",
+        "start_seconds": 175.91,
+        "end_seconds": 176.2475
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "that",
+        "start_seconds": 176.2475,
+        "end_seconds": 176.35999999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "used",
+        "start_seconds": 176.35999999999999,
+        "end_seconds": 176.635
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "Codex",
+        "start_seconds": 176.635,
+        "end_seconds": 177.10999999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "to",
+        "start_seconds": 177.10999999999999,
+        "end_seconds": 177.23499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "export",
+        "start_seconds": 177.23499999999999,
+        "end_seconds": 177.71
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "editable",
+        "start_seconds": 177.71,
+        "end_seconds": 178.21
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "MIDI",
+        "start_seconds": 178.21,
+        "end_seconds": 178.48499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "for",
+        "start_seconds": 178.48499999999999,
+        "end_seconds": 178.5975
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "a",
+        "start_seconds": 178.5975,
+        "end_seconds": 178.66
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "DAW",
+        "start_seconds": 178.66,
+        "end_seconds": 179.185
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "now",
+        "start_seconds": 179.185,
+        "end_seconds": 179.435
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "hits",
+        "start_seconds": 179.435,
+        "end_seconds": 179.6975
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "a",
+        "start_seconds": 179.6975,
+        "end_seconds": 179.76
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "refusal",
+        "start_seconds": 179.76,
+        "end_seconds": 180.285
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "message,",
+        "start_seconds": 180.285,
+        "end_seconds": 181.185
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "no",
+        "start_seconds": 181.185,
+        "end_seconds": 181.35999999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "matter",
+        "start_seconds": 181.35999999999999,
+        "end_seconds": 181.685
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "which",
+        "start_seconds": 181.685,
+        "end_seconds": 181.8975
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "model",
+        "start_seconds": 181.8975,
+        "end_seconds": 182.23499999999999
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "variant",
+        "start_seconds": 182.23499999999999,
+        "end_seconds": 182.685
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "you",
+        "start_seconds": 182.685,
+        "end_seconds": 182.81
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "run.",
+        "start_seconds": 182.81,
+        "end_seconds": 183.8225
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "The",
+        "start_seconds": 184.255,
+        "end_seconds": 184.3925
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "only",
+        "start_seconds": 184.3925,
+        "end_seconds": 184.705
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "workaround",
+        "start_seconds": 184.705,
+        "end_seconds": 185.13
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "right",
+        "start_seconds": 185.13,
+        "end_seconds": 185.38
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "now",
+        "start_seconds": 185.38,
+        "end_seconds": 185.9675
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "is",
+        "start_seconds": 185.9675,
+        "end_seconds": 186.13
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "to",
+        "start_seconds": 186.13,
+        "end_seconds": 186.23
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "re‑enable",
+        "start_seconds": 186.23,
+        "end_seconds": 186.8675
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "the",
+        "start_seconds": 186.8675,
+        "end_seconds": 186.9925
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "Sound",
+        "start_seconds": 186.9925,
+        "end_seconds": 187.3675
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "plugin",
+        "start_seconds": 187.3675,
+        "end_seconds": 187.8425
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "or",
+        "start_seconds": 187.8425,
+        "end_seconds": 188.005
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "wait",
+        "start_seconds": 188.005,
+        "end_seconds": 188.305
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "for",
+        "start_seconds": 188.305,
+        "end_seconds": 188.4175
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "a",
+        "start_seconds": 188.4175,
+        "end_seconds": 188.4925
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "future",
+        "start_seconds": 188.4925,
+        "end_seconds": 188.855
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "update",
+        "start_seconds": 188.855,
+        "end_seconds": 189.6675
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "that",
+        "start_seconds": 189.6675,
+        "end_seconds": 189.805
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "brings",
+        "start_seconds": 189.805,
+        "end_seconds": 190.1175
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "native",
+        "start_seconds": 190.1175,
+        "end_seconds": 190.555
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "output",
+        "start_seconds": 190.555,
+        "end_seconds": 190.98
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "back.",
+        "start_seconds": 190.98,
+        "end_seconds": 191.98
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "Here's",
+        "start_seconds": 193.18,
+        "end_seconds": 193.48000000000002
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "why",
+        "start_seconds": 193.48000000000002,
+        "end_seconds": 193.68
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "that",
+        "start_seconds": 193.68,
+        "end_seconds": 193.88
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "matters:",
+        "start_seconds": 193.88,
+        "end_seconds": 194.805
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "your",
+        "start_seconds": 194.805,
+        "end_seconds": 195.005
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "automated",
+        "start_seconds": 195.005,
+        "end_seconds": 195.58
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "music‑production",
+        "start_seconds": 195.58,
+        "end_seconds": 196.38
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "pipelines",
+        "start_seconds": 196.38,
+        "end_seconds": 197.13
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "will",
+        "start_seconds": 197.13,
+        "end_seconds": 197.255
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "need",
+        "start_seconds": 197.255,
+        "end_seconds": 197.455
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "to",
+        "start_seconds": 197.455,
+        "end_seconds": 197.58
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "adapt",
+        "start_seconds": 197.58,
+        "end_seconds": 198.055
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "or",
+        "start_seconds": 198.055,
+        "end_seconds": 198.2175
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "pause",
+        "start_seconds": 198.2175,
+        "end_seconds": 198.63
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "until",
+        "start_seconds": 198.63,
+        "end_seconds": 198.8925
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "the",
+        "start_seconds": 198.8925,
+        "end_seconds": 198.98000000000002
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "restriction",
+        "start_seconds": 198.98000000000002,
+        "end_seconds": 199.555
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "is",
+        "start_seconds": 199.555,
+        "end_seconds": 199.705
+      },
+      {
+        "segment_id": "codex-music-composition-block-2026-12-25-segment",
+        "text": "lifted.",
+        "start_seconds": 199.705,
+        "end_seconds": 200.805
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "And",
+        "start_seconds": 201.98,
+        "end_seconds": 202.105
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "finally,",
+        "start_seconds": 202.105,
+        "end_seconds": 202.655
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "our",
+        "start_seconds": 202.655,
+        "end_seconds": 202.805
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "last",
+        "start_seconds": 202.805,
+        "end_seconds": 203.07999999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "story.",
+        "start_seconds": 203.07999999999998,
+        "end_seconds": 204.0425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "A",
+        "start_seconds": 204.0425,
+        "end_seconds": 204.155
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "root‑level",
+        "start_seconds": 204.155,
+        "end_seconds": 204.605
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "backdoor",
+        "start_seconds": 204.605,
+        "end_seconds": 204.9925
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "has",
+        "start_seconds": 204.9925,
+        "end_seconds": 205.0925
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "been",
+        "start_seconds": 205.0925,
+        "end_seconds": 205.255
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "found",
+        "start_seconds": 205.255,
+        "end_seconds": 205.5675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "in",
+        "start_seconds": 205.5675,
+        "end_seconds": 205.655
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "Debian",
+        "start_seconds": 205.655,
+        "end_seconds": 206.005
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "anacron",
+        "start_seconds": 206.005,
+        "end_seconds": 206.43
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "versions",
+        "start_seconds": 206.43,
+        "end_seconds": 206.9675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "two",
+        "start_seconds": 206.9675,
+        "end_seconds": 207.18
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "point",
+        "start_seconds": 207.18,
+        "end_seconds": 207.45499999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "three",
+        "start_seconds": 207.45499999999998,
+        "end_seconds": 207.655
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "dash",
+        "start_seconds": 207.655,
+        "end_seconds": 207.95499999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "forty‑six",
+        "start_seconds": 207.95499999999998,
+        "end_seconds": 208.89249999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "through",
+        "start_seconds": 208.89249999999998,
+        "end_seconds": 209.0925
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "two",
+        "start_seconds": 209.0925,
+        "end_seconds": 209.305
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "point",
+        "start_seconds": 209.305,
+        "end_seconds": 209.57999999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "three",
+        "start_seconds": 209.57999999999998,
+        "end_seconds": 209.78
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "dash",
+        "start_seconds": 209.78,
+        "end_seconds": 210.07999999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "fifty‑three.",
+        "start_seconds": 210.07999999999998,
+        "end_seconds": 211.18
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "The",
+        "start_seconds": 211.18,
+        "end_seconds": 211.28
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "code",
+        "start_seconds": 211.28,
+        "end_seconds": 211.57999999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "watches",
+        "start_seconds": 211.57999999999998,
+        "end_seconds": 211.95499999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "for",
+        "start_seconds": 211.95499999999998,
+        "end_seconds": 212.0675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "a",
+        "start_seconds": 212.0675,
+        "end_seconds": 212.14249999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "four",
+        "start_seconds": 212.14249999999998,
+        "end_seconds": 212.405
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "kilobyte",
+        "start_seconds": 212.405,
+        "end_seconds": 212.88
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "trigger",
+        "start_seconds": 212.88,
+        "end_seconds": 213.18
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "file",
+        "start_seconds": 213.18,
+        "end_seconds": 213.4675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "in",
+        "start_seconds": 213.4675,
+        "end_seconds": 213.5425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "the",
+        "start_seconds": 213.5425,
+        "end_seconds": 213.63
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "/tmp",
+        "start_seconds": 213.63,
+        "end_seconds": 214.605
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "directory",
+        "start_seconds": 214.605,
+        "end_seconds": 215.6175
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "and,",
+        "start_seconds": 215.6175,
+        "end_seconds": 215.8425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "if",
+        "start_seconds": 215.8425,
+        "end_seconds": 215.9425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "it",
+        "start_seconds": 215.9425,
+        "end_seconds": 216.055
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "appears,",
+        "start_seconds": 216.055,
+        "end_seconds": 216.805
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "injects",
+        "start_seconds": 216.805,
+        "end_seconds": 217.2175
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "a",
+        "start_seconds": 217.2175,
+        "end_seconds": 217.28
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "payload",
+        "start_seconds": 217.28,
+        "end_seconds": 217.755
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "that",
+        "start_seconds": 217.755,
+        "end_seconds": 217.88
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "runs",
+        "start_seconds": 217.88,
+        "end_seconds": 218.2175
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "as",
+        "start_seconds": 218.2175,
+        "end_seconds": 218.3675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "root.",
+        "start_seconds": 218.3675,
+        "end_seconds": 219.2425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "Researchers",
+        "start_seconds": 219.2425,
+        "end_seconds": 219.8675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "proved",
+        "start_seconds": 219.8675,
+        "end_seconds": 220.1675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "the",
+        "start_seconds": 220.1675,
+        "end_seconds": 220.28
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "exploit",
+        "start_seconds": 220.28,
+        "end_seconds": 220.805
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "by",
+        "start_seconds": 220.805,
+        "end_seconds": 220.9925
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "swapping",
+        "start_seconds": 220.9925,
+        "end_seconds": 221.3425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "the",
+        "start_seconds": 221.3425,
+        "end_seconds": 221.43
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "hidden",
+        "start_seconds": 221.43,
+        "end_seconds": 221.73
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "hash",
+        "start_seconds": 221.73,
+        "end_seconds": 222.0425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "with",
+        "start_seconds": 222.0425,
+        "end_seconds": 222.14249999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "a",
+        "start_seconds": 222.14249999999998,
+        "end_seconds": 222.20499999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "command",
+        "start_seconds": 222.20499999999998,
+        "end_seconds": 222.70499999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "that",
+        "start_seconds": 222.70499999999998,
+        "end_seconds": 222.82999999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "writes",
+        "start_seconds": 222.82999999999998,
+        "end_seconds": 223.0925
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "its",
+        "start_seconds": 223.0925,
+        "end_seconds": 223.255
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "output",
+        "start_seconds": 223.255,
+        "end_seconds": 223.8175
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "to",
+        "start_seconds": 223.8175,
+        "end_seconds": 223.95499999999998
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "/tmp/backdoor.",
+        "start_seconds": 223.95499999999998,
+        "end_seconds": 226.4425
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "Here's",
+        "start_seconds": 226.9,
+        "end_seconds": 227.20000000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "why",
+        "start_seconds": 227.20000000000002,
+        "end_seconds": 227.375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "that",
+        "start_seconds": 227.375,
+        "end_seconds": 227.57500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "matters:",
+        "start_seconds": 227.57500000000002,
+        "end_seconds": 228.5375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "administrators",
+        "start_seconds": 228.5375,
+        "end_seconds": 229.375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "need",
+        "start_seconds": 229.375,
+        "end_seconds": 229.57500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "to",
+        "start_seconds": 229.57500000000002,
+        "end_seconds": 229.675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "replace",
+        "start_seconds": 229.675,
+        "end_seconds": 230.125
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "the",
+        "start_seconds": 230.125,
+        "end_seconds": 230.25
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "affected",
+        "start_seconds": 230.25,
+        "end_seconds": 230.70000000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "packages",
+        "start_seconds": 230.70000000000002,
+        "end_seconds": 231.4375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "or",
+        "start_seconds": 231.4375,
+        "end_seconds": 231.6
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "rebuild",
+        "start_seconds": 231.6,
+        "end_seconds": 232.07500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "them",
+        "start_seconds": 232.07500000000002,
+        "end_seconds": 232.275
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "without",
+        "start_seconds": 232.275,
+        "end_seconds": 232.5875
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "the",
+        "start_seconds": 232.5875,
+        "end_seconds": 232.675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "malicious",
+        "start_seconds": 232.675,
+        "end_seconds": 233.1
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "commit,",
+        "start_seconds": 233.1,
+        "end_seconds": 233.95000000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "and",
+        "start_seconds": 233.95000000000002,
+        "end_seconds": 234.07500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "double‑check",
+        "start_seconds": 234.07500000000002,
+        "end_seconds": 234.75
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "that",
+        "start_seconds": 234.75,
+        "end_seconds": 234.9
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "no",
+        "start_seconds": 234.9,
+        "end_seconds": 235.13750000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "four",
+        "start_seconds": 235.13750000000002,
+        "end_seconds": 235.375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "kilobyte",
+        "start_seconds": 235.375,
+        "end_seconds": 235.85
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "trigger",
+        "start_seconds": 235.85,
+        "end_seconds": 236.1625
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "files",
+        "start_seconds": 236.1625,
+        "end_seconds": 236.6
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "are",
+        "start_seconds": 236.6,
+        "end_seconds": 236.70000000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "lingering",
+        "start_seconds": 236.70000000000002,
+        "end_seconds": 237.1125
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "on",
+        "start_seconds": 237.1125,
+        "end_seconds": 237.225
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "their",
+        "start_seconds": 237.225,
+        "end_seconds": 237.375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "systems.",
+        "start_seconds": 237.375,
+        "end_seconds": 238.57500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "And",
+        "start_seconds": 239.75,
+        "end_seconds": 239.9
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "that's",
+        "start_seconds": 239.9,
+        "end_seconds": 240.15
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "your",
+        "start_seconds": 240.15,
+        "end_seconds": 240.32500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "Daywire",
+        "start_seconds": 240.32500000000002,
+        "end_seconds": 240.775
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "briefing.",
+        "start_seconds": 240.775,
+        "end_seconds": 241.70000000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "You'll",
+        "start_seconds": 241.70000000000002,
+        "end_seconds": 241.875
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "find",
+        "start_seconds": 241.875,
+        "end_seconds": 242.13750000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "the",
+        "start_seconds": 242.13750000000002,
+        "end_seconds": 242.2375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "full",
+        "start_seconds": 242.2375,
+        "end_seconds": 242.5
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "stories",
+        "start_seconds": 242.5,
+        "end_seconds": 242.9625
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "and",
+        "start_seconds": 242.9625,
+        "end_seconds": 243.0875
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "sources",
+        "start_seconds": 243.0875,
+        "end_seconds": 243.57500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "in",
+        "start_seconds": 243.57500000000002,
+        "end_seconds": 243.675
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "today's",
+        "start_seconds": 243.675,
+        "end_seconds": 244.05
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "newspaper.",
+        "start_seconds": 244.05,
+        "end_seconds": 245.0375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "Thanks",
+        "start_seconds": 245.0375,
+        "end_seconds": 245.375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "for",
+        "start_seconds": 245.375,
+        "end_seconds": 245.5
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "listening.",
+        "start_seconds": 245.5,
+        "end_seconds": 246.26250000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "Take",
+        "start_seconds": 246.26250000000002,
+        "end_seconds": 246.57500000000002
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "care,",
+        "start_seconds": 246.57500000000002,
+        "end_seconds": 246.8375
+      },
+      {
+        "segment_id": "backdoor-anacron-2-3-46-53-story",
+        "text": "everyone.",
+        "start_seconds": 246.8375,
+        "end_seconds": 248
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
