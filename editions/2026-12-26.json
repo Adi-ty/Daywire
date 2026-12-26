@@ -1,0 +1,3501 @@
+{
+  "schema_version": "1",
+  "date": "2026-12-26",
+  "timezone": "Asia/Kolkata",
+  "revision": 1,
+  "demo": false,
+  "generated_at": "2026-12-26T06:34:33.023175012Z",
+  "coverage": {
+    "from": "2026-12-25T06:00:00+05:30",
+    "until": "2026-12-26T06:00:00+05:30",
+    "status": "partial",
+    "unavailable_sources": [
+      "source-3edafbee37f96a8e",
+      "source-da2f7bc08c9ff95b",
+      "source-28d174d6a51b6881",
+      "source-e7303f4598385f62"
+    ],
+    "candidate_count": 24,
+    "evidence_count": 20
+  },
+  "content": {
+    "title": "Freenet 1.0 launches as a server‑less web alternative",
+    "introduction": "Explore this edition’s technology stories, with sources alongside each article.",
+    "articles": [
+      {
+        "id": "freenet-1-0-release",
+        "section": "Engineering",
+        "headline": "Freenet 1.0 launches as a server‑less web alternative",
+        "summary": "The Freenet project announced version 1.0, a decentralized platform that lets developers publish real‑time apps without any central servers.",
+        "paragraphs": [
+          "On December 25, 2026 the Freenet team released version 1.0, positioning the network as a peer‑to‑peer replacement for the traditional World Wide Web. The announcement, posted by founder Ian Clarke, explains that each user runs a node contributing bandwidth, storage, and compute, allowing apps to be hosted collectively rather than on owned servers. Access works through standard browsers or native clients that speak Freenet’s API, so developers can publish an app once and let the network replicate it as demand grows.",
+          "The release is framed as “experimental” but functional; the whitepaper notes remaining open questions, yet the team encourages developers to build with confidence that their apps will continue operating as the network evolves. Early adopters already have prototypes such as the River group‑chat, various imageboards, and the Atlas discovery directory.",
+          "For engineers, the practical consequence is a shift from provisioning cloud instances to managing node participation. Scaling is now a function of peer count rather than server capacity, which can reduce infrastructure costs but introduces reliance on network health and user contribution."
+        ],
+        "implication": "Developers can now prototype real‑time, server‑less applications by joining Freenet, but must account for the network’s experimental status and the need for a sufficient peer base to ensure availability.",
+        "source_ids": [
+          "source-1f702447bc5ab4c1"
+        ]
+      },
+      {
+        "id": "inference-coop-launch",
+        "section": "AI",
+        "headline": "Inference Cooperative offers member‑governed AI inference platform",
+        "summary": "The Inference Cooperative provides members with chat and API access to a catalog of AI models under a cooperative governance structure.",
+        "paragraphs": [
+          "The Inference Cooperative, fiscally sponsored by the nonprofit Metagov and funded through an Open Collective, runs a shared infrastructure for AI inference that members govern. Paying sliding‑scale dues grants access to chat, programmatic APIs, transparent data‑handling policies, and a public governance forum. Pricing includes a monthly usage allowance with optional credit packs."
+        ],
+        "implication": "Engineers can experiment with a range of AI models while participating in a governance model that emphasizes ethical use and data transparency, provided they join and meet the cooperative’s dues requirements.",
+        "source_ids": [
+          "source-62f77d4ddf9d91aa"
+        ]
+      },
+      {
+        "id": "coinbase-corporate-funds-vulnerability-patch",
+        "section": "Security",
+        "headline": "Coinbase patches platform flaw after corporate fund theft",
+        "summary": "Coinbase disclosed a vulnerability that let attackers withdraw corporate cash and has now deployed a fix.",
+        "paragraphs": [
+          "The exchange confirmed that a software bug in its trading platform enabled the theft of an undisclosed portion of corporate funds, estimated by media at around $80 million. Coinbase says the flaw has been patched and that customer accounts remain unaffected, though it did not detail which component was compromised or how long the issue persisted."
+        ],
+        "implication": "Engineers building on Coinbase APIs should verify they are using the latest platform version and monitor for any post‑patch anomalies, as the fix’s scope is limited to the specific internal withdrawal path that was exploited.",
+        "source_ids": [
+          "source-b9c7e997902ca489"
+        ]
+      },
+      {
+        "id": "anacron-backdoor-security-brief",
+        "section": "Security",
+        "headline": "Anacron backdoor slipped into Debian and Ubuntu 26.10",
+        "summary": "A malicious change to Anacron was merged into Debian testing and Ubuntu 26.10, providing local privilege escalation for about a year before Google flagged it.",
+        "paragraphs": [
+          "The backdoor was embedded in the Anacron source code in a way that evaded typical maintainer review, and because it did not affect runtime performance it went unnoticed until a Google‑led analysis surfaced the issue on 2026‑12‑25. The exploit grants local privilege escalation but offers no remote attack vector, and it was present in Debian testing, Ubuntu 26.10, and likely other derivatives."
+        ],
+        "implication": "Linux users of affected distributions should verify they are running patched Anacron versions or apply the upstream fix, as the vulnerability does not impact remote attackers but does allow any local user to gain root privileges.",
+        "source_ids": [
+          "source-5670ce612513c59a"
+        ]
+      },
+      {
+        "id": "ruby-4-1-zjit-production-ready",
+        "section": "Engineering",
+        "headline": "Ruby 4.1 ships production‑ready ZJIT with broader benchmark wins",
+        "summary": "Ruby 4.1 makes the ZJIT just‑in‑time compiler production ready, beating YJIT on most rubybench tests and offering a new way to lower memory use.",
+        "paragraphs": [
+          "Ruby 4.1.0 introduces a production‑ready ZJIT compiler. On rubybench as of December 22, ZJIT outperformed YJIT on 30 of 49 benchmarks and was only about 3 % slower on the remaining 16 real‑world‑oriented tests. The release notes advise enabling it with the –‑zjit flag or, in Rails, by disabling config.yjit and calling RubyVM::ZJIT.enable in an initializer. Building ZJIT requires Rust 1.85.0 or later and runs on macOS, Linux and BSD for x86‑64 and arm64.",
+          "Beyond raw speed, ZJIT contributes to lower memory footprints: Rails benchmarks show Ruby 4.1 using 96 MB, a 16 % reduction from Ruby 4.0, thanks to more compact instruction‑sequence storage and a GC that now offers 12 slot sizes. The per‑Ractor GC also removes a major scalability obstacle, letting each Ractor collect its own heap without stopping others."
+        ],
+        "implication": "Developers can now choose ZJIT as a stable JIT option for production workloads, especially on Linux or macOS servers, and may see modest memory savings in Rails apps without changing code.",
+        "source_ids": [
+          "source-f535926134f0822c",
+          "source-c6ce3d5b87104ca1"
+        ]
+      },
+      {
+        "id": "kfc-japan-breach-2026",
+        "section": "Security",
+        "headline": "KFC Japan app data exposed in third‑party cloud breach",
+        "summary": "A cloud analytics provider for KFC Japan was accessed by an attacker, potentially leaking personal details of up to 17.45 million app members.",
+        "paragraphs": [
+          "On 18 December 2026 the external service handling KFC’s app analytics suffered unauthorized access, allowing extraction of member IDs, names, phone numbers, birth dates, emails, prepaid‑card numbers and PINs. Credit‑card numbers were not stored, and the app uses email‑only login, so passwords were not compromised. KFC has halted prepaid‑card functions and is working with the provider to block the intrusion and investigate employee data exposure."
+        ],
+        "implication": "Customers with KFC app accounts should monitor for suspicious communications and treat any unexpected PIN or card‑related requests as fraudulent, while KFC’s continued investigation may reveal further data scope.",
+        "source_ids": [
+          "source-a756c2995a7bc765"
+        ]
+      },
+      {
+        "id": "native-nvme-driver-windows-11",
+        "section": "Engineering",
+        "headline": "Microsoft adds native NVMe driver to Windows 11 Insider Canary builds",
+        "summary": "An official native NVMe storage driver lands in Windows 11 Insider Canary (build 29500+), promising sizable random‑read gains and lower CPU load for consumer PCs.",
+        "paragraphs": [
+          "Microsoft’s storage team announced that a native NVMe driver, previously limited to Windows Server, is now being rolled out to Windows 11 Insider Canary channel builds 29500 and higher. The driver replaces the long‑standing SCSI‑translation layer, unlocking multi‑queue support and cutting the CPU overhead that has hampered NVMe performance on client Windows.",
+          "Early testing by StorageReview showed random‑read throughput improvements up to 64.9 % and latency reductions across the board, while a user‑reported random‑write boost reached 22 % and another saw an 85 % jump on a Crucial T705 4 TB SSD. The rollout follows a blocked registry tweak that briefly exposed the server driver to consumers, and Microsoft says the new driver will remain compliant with the NVMe 2.0 specification."
+        ],
+        "implication": "Developers and power users can expect noticeably faster storage‑bound workloads on Insider builds, but the benefit requires a compatible build (29500+) and may not yet be present on stable releases.",
+        "source_ids": [
+          "source-97168c06571432a6"
+        ]
+      }
+    ],
+    "lessons": [],
+    "quiz": [],
+    "segments": [
+      {
+        "id": "freenet-1-0-release-segment",
+        "title": "Freenet 1.0 launches as a server‑less web alternative",
+        "text": "Hello everyone, and welcome to Daywire. Let's make sense of the tech news. It's December twenty six, two thousand twenty six.\n\nWe begin with our lead story. Freenet version one point zero hit the streets on December twenty‑five, twenty twenty‑six, promising a peer‑to‑peer web without any central servers.\n\nIan Clarke and his team say each user runs a node that contributes bandwidth, storage and compute, so an app can be published once and the network replicates it as demand grows. It works through ordinary browsers or native clients that speak Freenet’s API. The catch? It’s still experimental, so developers need a healthy pool of peers to keep their apps reliably available.\n\nIn short, you can prototype real‑time, server‑less apps today, but you’ll be betting on the network’s health.",
+        "article_ids": [
+          "freenet-1-0-release"
+        ]
+      },
+      {
+        "id": "radio-1",
+        "title": "Inference Cooperative launches member‑governed AI platform",
+        "text": "Next on the bulletin. A new AI inference cooperative is opening its doors, letting members tap chat and A P I access to a catalog of models. It’s run under a nonprofit sponsor, Metagov, and funded via an Open Collective, so the infrastructure is shared and the rules are set by the members themselves. You pay sliding‑scale dues for a monthly usage allowance, with extra credit packs if you need more. Here’s why that matters: engineers can experiment with diverse models while having a say in ethical and data‑handling policies, as long as they join and meet the dues requirements.",
+        "article_ids": [
+          "inference-coop-launch"
+        ]
+      },
+      {
+        "id": "radio-2",
+        "title": "Coinbase patches platform flaw after corporate fund theft",
+        "text": "Turning to our next story. Coinbase says a software bug let attackers siphon corporate cash, with media estimating the loss at about eighty million dollars. The exchange has now pushed a fix and assures customers their accounts weren’t touched, though it hasn’t revealed which component was compromised or how long the hole was open. Engineers using Coinbase APIs should double‑check they’re on the latest platform version and keep an eye out for any odd behavior after the patch. The remedy only covers the specific internal withdrawal path that was abused.",
+        "article_ids": [
+          "coinbase-corporate-funds-vulnerability-patch"
+        ]
+      },
+      {
+        "id": "anacron-backdoor-brief",
+        "title": "Anacron backdoor found in Debian and Ubuntu 26.10",
+        "text": "Next on the bulletin. A malicious change slipped into the Anacron package for Debian testing and Ubuntu version twenty six point ten, giving any local user the ability to become root. The code hid itself well enough that it escaped normal maintainer review and only showed up when Google’s security team flagged it on December twenty fifth, 2026. It doesn’t let attackers strike from the network, but on a compromised machine it can hand over full system control. Here’s why that matters: check you’re running the patched Anacron version or apply the upstream fix to stay safe.",
+        "article_ids": [
+          "anacron-backdoor-security-brief"
+        ]
+      },
+      {
+        "id": "ruby-4-1-zjit-story",
+        "title": "Ruby 4.1 adds production‑ready ZJIT",
+        "text": "And finally, our last story. Ruby 4.1 ships production‑ready ZJIT, beating YJIT on most rubybench tests.\n\nThe new ZJIT compiler can be turned on with the –‑zjit flag, or in Rails by disabling config.yjit and calling RubyVM::ZJIT.enable in an initializer. It runs on macOS, Linux and BSD for x86‑64 and arm64, but needs Rust version one point eight five point zero or later to build. In benchmark runs ZJIT was faster on thirty of forty‑nine tests and only about three percent slower on the rest, while Rails memory fell to ninety‑six megabytes, a sixteen percent cut, meaning you get a stable JIT with lower memory.\n\nAnd that's your Daywire briefing. You'll find the full stories and sources in today's newspaper. Thanks for listening. Take care, everyone.",
+        "article_ids": [
+          "ruby-4-1-zjit-production-ready"
+        ]
+      }
+    ],
+    "artwork_brief": "An abstract editorial illustration of a folded newspaper, without text or logos."
+  },
+  "sources": [
+    {
+      "id": "source-1f702447bc5ab4c1",
+      "name": "Hacker News",
+      "title": "Freenet 1.0",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "published_at": null,
+      "discovered_at": "2026-12-25T18:01:56Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51052051"
+    },
+    {
+      "id": "source-97168c06571432a6",
+      "name": "Lobsters",
+      "title": "Microsoft to bring native NVMe driver to Windows 11, dramatically improving SSD performance and reducing CPU usage",
+      "url": "https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders",
+      "published_at": null,
+      "discovered_at": "2026-12-25T09:02:41.977-06:00",
+      "discussion_url": "https://lobste.rs/s/smlvwl/microsoft_bring_native_nvme_driver"
+    },
+    {
+      "id": "source-62f77d4ddf9d91aa",
+      "name": "Hacker News",
+      "title": "Inference Cooperative",
+      "url": "https://docs.inference.coop/",
+      "published_at": null,
+      "discovered_at": "2026-12-25T15:49:54Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51050669"
+    },
+    {
+      "id": "source-f535926134f0822c",
+      "name": "Lobsters",
+      "title": "Ruby 4.1.0 Released",
+      "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+      "published_at": null,
+      "discovered_at": "2026-12-25T07:56:29.694-06:00",
+      "discussion_url": "https://lobste.rs/s/nzyzma/ruby_4_1_0_released"
+    },
+    {
+      "id": "source-b9c7e997902ca489",
+      "name": "Hacker News",
+      "title": "Coinbase Hack – $80M+ Stolen",
+      "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/",
+      "published_at": null,
+      "discovered_at": "2026-12-25T14:24:43Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51049880"
+    },
+    {
+      "id": "source-5670ce612513c59a",
+      "name": "Hacker News",
+      "title": "Anacron was backdoored, what now",
+      "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
+      "published_at": null,
+      "discovered_at": "2026-12-25T03:05:17Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51045657"
+    },
+    {
+      "id": "source-c6ce3d5b87104ca1",
+      "name": "Hacker News",
+      "title": "What's New in Ruby 4.1",
+      "url": "https://nithinbekal.com/posts/ruby-4-1/",
+      "published_at": null,
+      "discovered_at": "2026-12-25T02:58:54Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51045612"
+    },
+    {
+      "id": "source-a756c2995a7bc765",
+      "name": "Hacker News",
+      "title": "KFC Japan breach exposes up to 17.45M app accounts",
+      "url": "https://japan.kfc.co.jp/news_release/8208",
+      "published_at": null,
+      "discovered_at": "2026-12-25T11:12:12Z",
+      "discussion_url": "https://news.ycombinator.com/item?id=51048325"
+    }
+  ],
+  "radio": {
+    "status": "ready",
+    "audio_url": "https://media.aditya-singh.in/radio/2026-12-26/d09f7974f3a013bd13a622983fdfc3bab64f10567ea6fc85f53dc6a2be80765c.mp3",
+    "duration_seconds": 207.984,
+    "script_hash": "3edbcb4c1f425ba5722add02f39ec60b92ef0c38b311f95aa5b979c8a5be0235",
+    "cues": [
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "Hello",
+        "start_seconds": 0.25,
+        "end_seconds": 0.6
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "everyone,",
+        "start_seconds": 0.6,
+        "end_seconds": 1.175
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "and",
+        "start_seconds": 1.175,
+        "end_seconds": 1.3
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "welcome",
+        "start_seconds": 1.3,
+        "end_seconds": 1.725
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "to",
+        "start_seconds": 1.725,
+        "end_seconds": 1.825
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "Daywire.",
+        "start_seconds": 1.825,
+        "end_seconds": 2.8375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "Let's",
+        "start_seconds": 2.8375,
+        "end_seconds": 3.125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "make",
+        "start_seconds": 3.125,
+        "end_seconds": 3.3625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "sense",
+        "start_seconds": 3.3625,
+        "end_seconds": 3.6875
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "of",
+        "start_seconds": 3.6875,
+        "end_seconds": 3.7625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "the",
+        "start_seconds": 3.7625,
+        "end_seconds": 3.85
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "tech",
+        "start_seconds": 3.85,
+        "end_seconds": 4.1
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "news.",
+        "start_seconds": 4.1,
+        "end_seconds": 4.85
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "It's",
+        "start_seconds": 4.85,
+        "end_seconds": 5.05
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "December",
+        "start_seconds": 5.05,
+        "end_seconds": 5.475
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "twenty",
+        "start_seconds": 5.475,
+        "end_seconds": 5.8
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "six,",
+        "start_seconds": 5.8,
+        "end_seconds": 6.15
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "two",
+        "start_seconds": 6.15,
+        "end_seconds": 6.375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "thousand",
+        "start_seconds": 6.375,
+        "end_seconds": 6.7375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "twenty",
+        "start_seconds": 6.7375,
+        "end_seconds": 7.025
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "six.",
+        "start_seconds": 7.025,
+        "end_seconds": 8.1
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "We",
+        "start_seconds": 9.3,
+        "end_seconds": 9.425
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "begin",
+        "start_seconds": 9.425,
+        "end_seconds": 9.775
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "with",
+        "start_seconds": 9.775,
+        "end_seconds": 9.912500000000001
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "our",
+        "start_seconds": 9.912500000000001,
+        "end_seconds": 10.05
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "lead",
+        "start_seconds": 10.05,
+        "end_seconds": 10.3
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "story.",
+        "start_seconds": 10.3,
+        "end_seconds": 11.4375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "Freenet",
+        "start_seconds": 11.4375,
+        "end_seconds": 11.8
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "version",
+        "start_seconds": 11.8,
+        "end_seconds": 12.225000000000001
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "one",
+        "start_seconds": 12.225000000000001,
+        "end_seconds": 12.450000000000001
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "point",
+        "start_seconds": 12.450000000000001,
+        "end_seconds": 12.75
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "zero",
+        "start_seconds": 12.75,
+        "end_seconds": 13.200000000000001
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "hit",
+        "start_seconds": 13.200000000000001,
+        "end_seconds": 13.387500000000001
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "the",
+        "start_seconds": 13.387500000000001,
+        "end_seconds": 13.475000000000001
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "streets",
+        "start_seconds": 13.475000000000001,
+        "end_seconds": 13.8625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "on",
+        "start_seconds": 13.8625,
+        "end_seconds": 13.9625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "December",
+        "start_seconds": 13.9625,
+        "end_seconds": 14.375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "twenty‑five,",
+        "start_seconds": 14.375,
+        "end_seconds": 15.3
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "twenty",
+        "start_seconds": 15.3,
+        "end_seconds": 15.625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "twenty‑six,",
+        "start_seconds": 15.625,
+        "end_seconds": 16.700000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "promising",
+        "start_seconds": 16.700000000000003,
+        "end_seconds": 17.137500000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "a",
+        "start_seconds": 17.137500000000003,
+        "end_seconds": 17.200000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "peer‑to‑peer",
+        "start_seconds": 17.200000000000003,
+        "end_seconds": 17.85
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "web",
+        "start_seconds": 17.85,
+        "end_seconds": 18.15
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "without",
+        "start_seconds": 18.15,
+        "end_seconds": 18.5
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "any",
+        "start_seconds": 18.5,
+        "end_seconds": 18.700000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "central",
+        "start_seconds": 18.700000000000003,
+        "end_seconds": 19.075000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "servers.",
+        "start_seconds": 19.075000000000003,
+        "end_seconds": 20.225
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "Ian",
+        "start_seconds": 21.45,
+        "end_seconds": 21.7
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "Clarke",
+        "start_seconds": 21.7,
+        "end_seconds": 22.0125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "and",
+        "start_seconds": 22.0125,
+        "end_seconds": 22.1125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "his",
+        "start_seconds": 22.1125,
+        "end_seconds": 22.275000000000002
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "team",
+        "start_seconds": 22.275000000000002,
+        "end_seconds": 22.525000000000002
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "say",
+        "start_seconds": 22.525000000000002,
+        "end_seconds": 22.75
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "each",
+        "start_seconds": 22.75,
+        "end_seconds": 22.975
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "user",
+        "start_seconds": 22.975,
+        "end_seconds": 23.275000000000002
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "runs",
+        "start_seconds": 23.275000000000002,
+        "end_seconds": 23.5125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "a",
+        "start_seconds": 23.5125,
+        "end_seconds": 23.575
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "node",
+        "start_seconds": 23.575,
+        "end_seconds": 23.837500000000002
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "that",
+        "start_seconds": 23.837500000000002,
+        "end_seconds": 23.95
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "contributes",
+        "start_seconds": 23.95,
+        "end_seconds": 24.45
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "bandwidth,",
+        "start_seconds": 24.45,
+        "end_seconds": 25.175
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "storage",
+        "start_seconds": 25.175,
+        "end_seconds": 25.5875
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "and",
+        "start_seconds": 25.5875,
+        "end_seconds": 25.700000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "compute,",
+        "start_seconds": 25.700000000000003,
+        "end_seconds": 26.65
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "so",
+        "start_seconds": 26.65,
+        "end_seconds": 26.762500000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "an",
+        "start_seconds": 26.762500000000003,
+        "end_seconds": 26.85
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "app",
+        "start_seconds": 26.85,
+        "end_seconds": 27.05
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "can",
+        "start_seconds": 27.05,
+        "end_seconds": 27.1625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "be",
+        "start_seconds": 27.1625,
+        "end_seconds": 27.275
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "published",
+        "start_seconds": 27.275,
+        "end_seconds": 27.700000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "once",
+        "start_seconds": 27.700000000000003,
+        "end_seconds": 28.1
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "and",
+        "start_seconds": 28.1,
+        "end_seconds": 28.2125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "the",
+        "start_seconds": 28.2125,
+        "end_seconds": 28.3
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "network",
+        "start_seconds": 28.3,
+        "end_seconds": 28.700000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "replicates",
+        "start_seconds": 28.700000000000003,
+        "end_seconds": 29.3
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "it",
+        "start_seconds": 29.3,
+        "end_seconds": 29.450000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "as",
+        "start_seconds": 29.450000000000003,
+        "end_seconds": 29.575000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "demand",
+        "start_seconds": 29.575000000000003,
+        "end_seconds": 29.950000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "grows.",
+        "start_seconds": 29.950000000000003,
+        "end_seconds": 31.125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "It",
+        "start_seconds": 31.125,
+        "end_seconds": 31.275
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "works",
+        "start_seconds": 31.275,
+        "end_seconds": 31.575000000000003
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "through",
+        "start_seconds": 31.575000000000003,
+        "end_seconds": 31.75
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "ordinary",
+        "start_seconds": 31.75,
+        "end_seconds": 32.15
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "browsers",
+        "start_seconds": 32.15,
+        "end_seconds": 32.675
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "or",
+        "start_seconds": 32.675,
+        "end_seconds": 32.825
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "native",
+        "start_seconds": 32.825,
+        "end_seconds": 33.175
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "clients",
+        "start_seconds": 33.175,
+        "end_seconds": 33.6625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "that",
+        "start_seconds": 33.6625,
+        "end_seconds": 33.775
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "speak",
+        "start_seconds": 33.775,
+        "end_seconds": 34.075
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "Freenet’s",
+        "start_seconds": 34.075,
+        "end_seconds": 34.475
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "API.",
+        "start_seconds": 34.475,
+        "end_seconds": 35.725
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "The",
+        "start_seconds": 35.725,
+        "end_seconds": 35.825
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "catch?",
+        "start_seconds": 35.825,
+        "end_seconds": 36.7
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "It’s",
+        "start_seconds": 36.7,
+        "end_seconds": 36.9
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "still",
+        "start_seconds": 36.9,
+        "end_seconds": 37.1625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "experimental,",
+        "start_seconds": 37.1625,
+        "end_seconds": 38.225
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "so",
+        "start_seconds": 38.225,
+        "end_seconds": 38.375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "developers",
+        "start_seconds": 38.375,
+        "end_seconds": 38.900000000000006
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "need",
+        "start_seconds": 38.900000000000006,
+        "end_seconds": 39.0625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "a",
+        "start_seconds": 39.0625,
+        "end_seconds": 39.125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "healthy",
+        "start_seconds": 39.125,
+        "end_seconds": 39.5
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "pool",
+        "start_seconds": 39.5,
+        "end_seconds": 39.7375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "of",
+        "start_seconds": 39.7375,
+        "end_seconds": 39.825
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "peers",
+        "start_seconds": 39.825,
+        "end_seconds": 40.2
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "to",
+        "start_seconds": 40.2,
+        "end_seconds": 40.3
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "keep",
+        "start_seconds": 40.3,
+        "end_seconds": 40.4875
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "their",
+        "start_seconds": 40.4875,
+        "end_seconds": 40.675
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "apps",
+        "start_seconds": 40.675,
+        "end_seconds": 40.975
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "reliably",
+        "start_seconds": 40.975,
+        "end_seconds": 41.475
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "available.",
+        "start_seconds": 41.475,
+        "end_seconds": 42.7
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "In",
+        "start_seconds": 43.925,
+        "end_seconds": 44.0625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "short,",
+        "start_seconds": 44.0625,
+        "end_seconds": 44.4875
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "you",
+        "start_seconds": 44.4875,
+        "end_seconds": 44.5875
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "can",
+        "start_seconds": 44.5875,
+        "end_seconds": 44.725
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "prototype",
+        "start_seconds": 44.725,
+        "end_seconds": 45.275
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "real‑time,",
+        "start_seconds": 45.275,
+        "end_seconds": 46.2375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "server‑less",
+        "start_seconds": 46.2375,
+        "end_seconds": 46.8
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "apps",
+        "start_seconds": 46.8,
+        "end_seconds": 47.074999999999996
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "today,",
+        "start_seconds": 47.074999999999996,
+        "end_seconds": 47.75
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "but",
+        "start_seconds": 47.75,
+        "end_seconds": 47.9
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "you’ll",
+        "start_seconds": 47.9,
+        "end_seconds": 48.0375
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "be",
+        "start_seconds": 48.0375,
+        "end_seconds": 48.15
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "betting",
+        "start_seconds": 48.15,
+        "end_seconds": 48.4625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "on",
+        "start_seconds": 48.4625,
+        "end_seconds": 48.5625
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "the",
+        "start_seconds": 48.5625,
+        "end_seconds": 48.65
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "network’s",
+        "start_seconds": 48.65,
+        "end_seconds": 49.125
+      },
+      {
+        "segment_id": "freenet-1-0-release-segment",
+        "text": "health.",
+        "start_seconds": 49.125,
+        "end_seconds": 50.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Next",
+        "start_seconds": 51.4,
+        "end_seconds": 51.6625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "on",
+        "start_seconds": 51.6625,
+        "end_seconds": 51.7625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 51.7625,
+        "end_seconds": 51.85
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "bulletin.",
+        "start_seconds": 51.85,
+        "end_seconds": 52.8875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "A",
+        "start_seconds": 52.8875,
+        "end_seconds": 53
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "new",
+        "start_seconds": 53,
+        "end_seconds": 53.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "AI",
+        "start_seconds": 53.225,
+        "end_seconds": 53.550000000000004
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "inference",
+        "start_seconds": 53.550000000000004,
+        "end_seconds": 53.925000000000004
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "cooperative",
+        "start_seconds": 53.925000000000004,
+        "end_seconds": 54.575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 54.575,
+        "end_seconds": 54.725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "opening",
+        "start_seconds": 54.725,
+        "end_seconds": 55.1
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "its",
+        "start_seconds": 55.1,
+        "end_seconds": 55.300000000000004
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "doors,",
+        "start_seconds": 55.300000000000004,
+        "end_seconds": 56.025
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "letting",
+        "start_seconds": 56.025,
+        "end_seconds": 56.3125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "members",
+        "start_seconds": 56.3125,
+        "end_seconds": 56.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "tap",
+        "start_seconds": 56.625,
+        "end_seconds": 56.9
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "chat",
+        "start_seconds": 56.9,
+        "end_seconds": 57.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 57.225,
+        "end_seconds": 57.3375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "A",
+        "start_seconds": 57.3375,
+        "end_seconds": 57.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "P",
+        "start_seconds": 57.4,
+        "end_seconds": 57.5875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "I",
+        "start_seconds": 57.5875,
+        "end_seconds": 57.725
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "access",
+        "start_seconds": 57.725,
+        "end_seconds": 58.175000000000004
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "to",
+        "start_seconds": 58.175000000000004,
+        "end_seconds": 58.2625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 58.2625,
+        "end_seconds": 58.325
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "catalog",
+        "start_seconds": 58.325,
+        "end_seconds": 58.7625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "of",
+        "start_seconds": 58.7625,
+        "end_seconds": 58.85
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "models.",
+        "start_seconds": 58.85,
+        "end_seconds": 59.900000000000006
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "It’s",
+        "start_seconds": 59.900000000000006,
+        "end_seconds": 60.075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "run",
+        "start_seconds": 60.075,
+        "end_seconds": 60.2625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "under",
+        "start_seconds": 60.2625,
+        "end_seconds": 60.4375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 60.4375,
+        "end_seconds": 60.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "nonprofit",
+        "start_seconds": 60.5,
+        "end_seconds": 61.05
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sponsor,",
+        "start_seconds": 61.05,
+        "end_seconds": 61.625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Metagov,",
+        "start_seconds": 61.625,
+        "end_seconds": 62.1625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 62.1625,
+        "end_seconds": 62.3
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "funded",
+        "start_seconds": 62.3,
+        "end_seconds": 62.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "via",
+        "start_seconds": 62.675,
+        "end_seconds": 62.8875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "an",
+        "start_seconds": 62.8875,
+        "end_seconds": 62.975
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Open",
+        "start_seconds": 62.975,
+        "end_seconds": 63.3
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Collective,",
+        "start_seconds": 63.3,
+        "end_seconds": 64.275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "so",
+        "start_seconds": 64.275,
+        "end_seconds": 64.4125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 64.4125,
+        "end_seconds": 64.525
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "infrastructure",
+        "start_seconds": 64.525,
+        "end_seconds": 65.15
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "is",
+        "start_seconds": 65.15,
+        "end_seconds": 65.2875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "shared",
+        "start_seconds": 65.2875,
+        "end_seconds": 65.675
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 65.675,
+        "end_seconds": 65.7875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 65.7875,
+        "end_seconds": 65.875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "rules",
+        "start_seconds": 65.875,
+        "end_seconds": 66.1875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "are",
+        "start_seconds": 66.1875,
+        "end_seconds": 66.275
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "set",
+        "start_seconds": 66.275,
+        "end_seconds": 66.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "by",
+        "start_seconds": 66.5,
+        "end_seconds": 66.6625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 66.6625,
+        "end_seconds": 66.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "members",
+        "start_seconds": 66.75,
+        "end_seconds": 67.125
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "themselves.",
+        "start_seconds": 67.125,
+        "end_seconds": 68.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "You",
+        "start_seconds": 68.4,
+        "end_seconds": 68.55
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "pay",
+        "start_seconds": 68.55,
+        "end_seconds": 68.7875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "sliding‑scale",
+        "start_seconds": 68.7875,
+        "end_seconds": 69.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dues",
+        "start_seconds": 69.5,
+        "end_seconds": 69.825
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "for",
+        "start_seconds": 69.825,
+        "end_seconds": 69.9375
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 69.9375,
+        "end_seconds": 70
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "monthly",
+        "start_seconds": 70,
+        "end_seconds": 70.4
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "usage",
+        "start_seconds": 70.4,
+        "end_seconds": 70.75
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "allowance,",
+        "start_seconds": 70.75,
+        "end_seconds": 71.5
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 71.5,
+        "end_seconds": 71.6875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "extra",
+        "start_seconds": 71.6875,
+        "end_seconds": 72.075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "credit",
+        "start_seconds": 72.075,
+        "end_seconds": 72.425
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "packs",
+        "start_seconds": 72.425,
+        "end_seconds": 72.775
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "if",
+        "start_seconds": 72.775,
+        "end_seconds": 72.8875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "you",
+        "start_seconds": 72.8875,
+        "end_seconds": 72.9875
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "need",
+        "start_seconds": 72.9875,
+        "end_seconds": 73.225
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "more.",
+        "start_seconds": 73.225,
+        "end_seconds": 74.1625
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "Here’s",
+        "start_seconds": 74.62,
+        "end_seconds": 75.22
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "why",
+        "start_seconds": 75.22,
+        "end_seconds": 75.39500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "that",
+        "start_seconds": 75.39500000000001,
+        "end_seconds": 75.595
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "matters:",
+        "start_seconds": 75.595,
+        "end_seconds": 76.67
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "engineers",
+        "start_seconds": 76.67,
+        "end_seconds": 77.32000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "can",
+        "start_seconds": 77.32000000000001,
+        "end_seconds": 77.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "experiment",
+        "start_seconds": 77.47,
+        "end_seconds": 78.13250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "with",
+        "start_seconds": 78.13250000000001,
+        "end_seconds": 78.27000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "diverse",
+        "start_seconds": 78.27000000000001,
+        "end_seconds": 78.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "models",
+        "start_seconds": 78.72,
+        "end_seconds": 79.14500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "while",
+        "start_seconds": 79.14500000000001,
+        "end_seconds": 79.32000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "having",
+        "start_seconds": 79.32000000000001,
+        "end_seconds": 79.6075
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "a",
+        "start_seconds": 79.6075,
+        "end_seconds": 79.70750000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "say",
+        "start_seconds": 79.70750000000001,
+        "end_seconds": 80.02000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "in",
+        "start_seconds": 80.02000000000001,
+        "end_seconds": 80.14500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "ethical",
+        "start_seconds": 80.14500000000001,
+        "end_seconds": 80.57000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 80.57000000000001,
+        "end_seconds": 80.69500000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "data‑handling",
+        "start_seconds": 80.69500000000001,
+        "end_seconds": 81.47
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "policies,",
+        "start_seconds": 81.47,
+        "end_seconds": 82.545
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 82.545,
+        "end_seconds": 82.67
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "long",
+        "start_seconds": 82.67,
+        "end_seconds": 82.8575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "as",
+        "start_seconds": 82.8575,
+        "end_seconds": 82.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "they",
+        "start_seconds": 82.97,
+        "end_seconds": 83.1575
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "join",
+        "start_seconds": 83.1575,
+        "end_seconds": 83.58250000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "and",
+        "start_seconds": 83.58250000000001,
+        "end_seconds": 83.72
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "meet",
+        "start_seconds": 83.72,
+        "end_seconds": 83.97
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "the",
+        "start_seconds": 83.97,
+        "end_seconds": 84.07000000000001
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "dues",
+        "start_seconds": 84.07000000000001,
+        "end_seconds": 84.37
+      },
+      {
+        "segment_id": "radio-1",
+        "text": "requirements.",
+        "start_seconds": 84.37,
+        "end_seconds": 85.72
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Turning",
+        "start_seconds": 86.94500000000001,
+        "end_seconds": 87.245
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "to",
+        "start_seconds": 87.245,
+        "end_seconds": 87.3325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "our",
+        "start_seconds": 87.3325,
+        "end_seconds": 87.4325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "next",
+        "start_seconds": 87.4325,
+        "end_seconds": 87.6825
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "story.",
+        "start_seconds": 87.6825,
+        "end_seconds": 88.63250000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Coinbase",
+        "start_seconds": 88.63250000000001,
+        "end_seconds": 89.045
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "says",
+        "start_seconds": 89.045,
+        "end_seconds": 89.2325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 89.2325,
+        "end_seconds": 89.295
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "software",
+        "start_seconds": 89.295,
+        "end_seconds": 89.69500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "bug",
+        "start_seconds": 89.69500000000001,
+        "end_seconds": 89.94500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "let",
+        "start_seconds": 89.94500000000001,
+        "end_seconds": 90.1075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "attackers",
+        "start_seconds": 90.1075,
+        "end_seconds": 90.52
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "siphon",
+        "start_seconds": 90.52,
+        "end_seconds": 90.94500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "corporate",
+        "start_seconds": 90.94500000000001,
+        "end_seconds": 91.295
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "cash,",
+        "start_seconds": 91.295,
+        "end_seconds": 92.02
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "with",
+        "start_seconds": 92.02,
+        "end_seconds": 92.17
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "media",
+        "start_seconds": 92.17,
+        "end_seconds": 92.495
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "estimating",
+        "start_seconds": 92.495,
+        "end_seconds": 93.0575
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 93.0575,
+        "end_seconds": 93.145
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "loss",
+        "start_seconds": 93.145,
+        "end_seconds": 93.4075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "at",
+        "start_seconds": 93.4075,
+        "end_seconds": 93.4825
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "about",
+        "start_seconds": 93.4825,
+        "end_seconds": 93.795
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "eighty",
+        "start_seconds": 93.795,
+        "end_seconds": 94.095
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "million",
+        "start_seconds": 94.095,
+        "end_seconds": 94.42
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "dollars.",
+        "start_seconds": 94.42,
+        "end_seconds": 95.37
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 95.37,
+        "end_seconds": 95.495
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "exchange",
+        "start_seconds": 95.495,
+        "end_seconds": 95.9575
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "has",
+        "start_seconds": 95.9575,
+        "end_seconds": 96.095
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "now",
+        "start_seconds": 96.095,
+        "end_seconds": 96.295
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "pushed",
+        "start_seconds": 96.295,
+        "end_seconds": 96.50750000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "a",
+        "start_seconds": 96.50750000000001,
+        "end_seconds": 96.5825
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "fix",
+        "start_seconds": 96.5825,
+        "end_seconds": 96.995
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 96.995,
+        "end_seconds": 97.1075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "assures",
+        "start_seconds": 97.1075,
+        "end_seconds": 97.545
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "customers",
+        "start_seconds": 97.545,
+        "end_seconds": 97.995
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "their",
+        "start_seconds": 97.995,
+        "end_seconds": 98.145
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "accounts",
+        "start_seconds": 98.145,
+        "end_seconds": 98.545
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "weren’t",
+        "start_seconds": 98.545,
+        "end_seconds": 98.77
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "touched,",
+        "start_seconds": 98.77,
+        "end_seconds": 99.595
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "though",
+        "start_seconds": 99.595,
+        "end_seconds": 99.7325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "it",
+        "start_seconds": 99.7325,
+        "end_seconds": 99.8075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "hasn’t",
+        "start_seconds": 99.8075,
+        "end_seconds": 100.0575
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "revealed",
+        "start_seconds": 100.0575,
+        "end_seconds": 100.4075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "which",
+        "start_seconds": 100.4075,
+        "end_seconds": 100.595
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "component",
+        "start_seconds": 100.595,
+        "end_seconds": 101.0575
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "was",
+        "start_seconds": 101.0575,
+        "end_seconds": 101.19500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "compromised",
+        "start_seconds": 101.19500000000001,
+        "end_seconds": 101.9825
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "or",
+        "start_seconds": 101.9825,
+        "end_seconds": 102.12
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "how",
+        "start_seconds": 102.12,
+        "end_seconds": 102.295
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "long",
+        "start_seconds": 102.295,
+        "end_seconds": 102.5325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 102.5325,
+        "end_seconds": 102.62
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "hole",
+        "start_seconds": 102.62,
+        "end_seconds": 102.8575
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "was",
+        "start_seconds": 102.8575,
+        "end_seconds": 102.97
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "open.",
+        "start_seconds": 102.97,
+        "end_seconds": 104.08250000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Engineers",
+        "start_seconds": 104.08250000000001,
+        "end_seconds": 104.695
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "using",
+        "start_seconds": 104.695,
+        "end_seconds": 104.995
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "Coinbase",
+        "start_seconds": 104.995,
+        "end_seconds": 105.47
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "APIs",
+        "start_seconds": 105.47,
+        "end_seconds": 106.3075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "should",
+        "start_seconds": 106.3075,
+        "end_seconds": 106.47
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "double‑check",
+        "start_seconds": 106.47,
+        "end_seconds": 107.07
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "they’re",
+        "start_seconds": 107.07,
+        "end_seconds": 107.20750000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "on",
+        "start_seconds": 107.20750000000001,
+        "end_seconds": 107.3075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 107.3075,
+        "end_seconds": 107.39500000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "latest",
+        "start_seconds": 107.39500000000001,
+        "end_seconds": 107.795
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "platform",
+        "start_seconds": 107.795,
+        "end_seconds": 108.27000000000001
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "version",
+        "start_seconds": 108.27000000000001,
+        "end_seconds": 109.07
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "and",
+        "start_seconds": 109.07,
+        "end_seconds": 109.22
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "keep",
+        "start_seconds": 109.22,
+        "end_seconds": 109.4075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "an",
+        "start_seconds": 109.4075,
+        "end_seconds": 109.495
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "eye",
+        "start_seconds": 109.495,
+        "end_seconds": 109.67
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "out",
+        "start_seconds": 109.67,
+        "end_seconds": 109.92
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "for",
+        "start_seconds": 109.92,
+        "end_seconds": 110.045
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "any",
+        "start_seconds": 110.045,
+        "end_seconds": 110.245
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "odd",
+        "start_seconds": 110.245,
+        "end_seconds": 110.445
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "behavior",
+        "start_seconds": 110.445,
+        "end_seconds": 110.97
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "after",
+        "start_seconds": 110.97,
+        "end_seconds": 111.2325
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 111.2325,
+        "end_seconds": 111.32
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "patch.",
+        "start_seconds": 111.32,
+        "end_seconds": 112.4075
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "The",
+        "start_seconds": 112.865,
+        "end_seconds": 112.94
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "remedy",
+        "start_seconds": 112.94,
+        "end_seconds": 113.40249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "only",
+        "start_seconds": 113.40249999999999,
+        "end_seconds": 113.71499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "covers",
+        "start_seconds": 113.71499999999999,
+        "end_seconds": 114.115
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "the",
+        "start_seconds": 114.115,
+        "end_seconds": 114.21499999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "specific",
+        "start_seconds": 114.21499999999999,
+        "end_seconds": 114.74
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "internal",
+        "start_seconds": 114.74,
+        "end_seconds": 115.28999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "withdrawal",
+        "start_seconds": 115.28999999999999,
+        "end_seconds": 115.865
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "path",
+        "start_seconds": 115.865,
+        "end_seconds": 116.28999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "that",
+        "start_seconds": 116.28999999999999,
+        "end_seconds": 116.40249999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "was",
+        "start_seconds": 116.40249999999999,
+        "end_seconds": 116.53999999999999
+      },
+      {
+        "segment_id": "radio-2",
+        "text": "abused.",
+        "start_seconds": 116.53999999999999,
+        "end_seconds": 117.78999999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "Next",
+        "start_seconds": 119.03999999999999,
+        "end_seconds": 119.3025
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "on",
+        "start_seconds": 119.3025,
+        "end_seconds": 119.40249999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "the",
+        "start_seconds": 119.40249999999999,
+        "end_seconds": 119.49
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "bulletin.",
+        "start_seconds": 119.49,
+        "end_seconds": 120.5525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "A",
+        "start_seconds": 120.5525,
+        "end_seconds": 120.6275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "malicious",
+        "start_seconds": 120.6275,
+        "end_seconds": 121.015
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "change",
+        "start_seconds": 121.015,
+        "end_seconds": 121.365
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "slipped",
+        "start_seconds": 121.365,
+        "end_seconds": 121.6275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "into",
+        "start_seconds": 121.6275,
+        "end_seconds": 121.8275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "the",
+        "start_seconds": 121.8275,
+        "end_seconds": 121.91499999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "Anacron",
+        "start_seconds": 121.91499999999999,
+        "end_seconds": 122.28999999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "package",
+        "start_seconds": 122.28999999999999,
+        "end_seconds": 122.71499999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "for",
+        "start_seconds": 122.71499999999999,
+        "end_seconds": 122.83999999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "Debian",
+        "start_seconds": 122.83999999999999,
+        "end_seconds": 123.21499999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "testing",
+        "start_seconds": 123.21499999999999,
+        "end_seconds": 123.66499999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "and",
+        "start_seconds": 123.66499999999999,
+        "end_seconds": 123.77749999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "Ubuntu",
+        "start_seconds": 123.77749999999999,
+        "end_seconds": 124.14
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "version",
+        "start_seconds": 124.14,
+        "end_seconds": 124.565
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "twenty",
+        "start_seconds": 124.565,
+        "end_seconds": 124.89
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "six",
+        "start_seconds": 124.89,
+        "end_seconds": 125.16499999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "point",
+        "start_seconds": 125.16499999999999,
+        "end_seconds": 125.44
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "ten,",
+        "start_seconds": 125.44,
+        "end_seconds": 126.115
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "giving",
+        "start_seconds": 126.115,
+        "end_seconds": 126.365
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "any",
+        "start_seconds": 126.365,
+        "end_seconds": 126.565
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "local",
+        "start_seconds": 126.565,
+        "end_seconds": 126.89
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "user",
+        "start_seconds": 126.89,
+        "end_seconds": 127.1275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "the",
+        "start_seconds": 127.1275,
+        "end_seconds": 127.24
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "ability",
+        "start_seconds": 127.24,
+        "end_seconds": 127.66499999999999
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "to",
+        "start_seconds": 127.66499999999999,
+        "end_seconds": 127.7525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "become",
+        "start_seconds": 127.7525,
+        "end_seconds": 128.065
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "root.",
+        "start_seconds": 128.065,
+        "end_seconds": 128.965
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "The",
+        "start_seconds": 128.965,
+        "end_seconds": 129.065
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "code",
+        "start_seconds": 129.065,
+        "end_seconds": 129.365
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "hid",
+        "start_seconds": 129.365,
+        "end_seconds": 129.5025
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "itself",
+        "start_seconds": 129.5025,
+        "end_seconds": 129.865
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "well",
+        "start_seconds": 129.865,
+        "end_seconds": 130.0525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "enough",
+        "start_seconds": 130.0525,
+        "end_seconds": 130.34
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "that",
+        "start_seconds": 130.34,
+        "end_seconds": 130.4525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "it",
+        "start_seconds": 130.4525,
+        "end_seconds": 130.5525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "escaped",
+        "start_seconds": 130.5525,
+        "end_seconds": 131.0275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "normal",
+        "start_seconds": 131.0275,
+        "end_seconds": 131.3525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "maintainer",
+        "start_seconds": 131.3525,
+        "end_seconds": 131.865
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "review",
+        "start_seconds": 131.865,
+        "end_seconds": 132.64
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "and",
+        "start_seconds": 132.64,
+        "end_seconds": 132.79
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "only",
+        "start_seconds": 132.79,
+        "end_seconds": 133.1025
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "showed",
+        "start_seconds": 133.1025,
+        "end_seconds": 133.3525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "up",
+        "start_seconds": 133.3525,
+        "end_seconds": 133.5275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "when",
+        "start_seconds": 133.5275,
+        "end_seconds": 133.69
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "Google’s",
+        "start_seconds": 133.69,
+        "end_seconds": 134.065
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "security",
+        "start_seconds": 134.065,
+        "end_seconds": 134.64
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "team",
+        "start_seconds": 134.64,
+        "end_seconds": 134.9525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "flagged",
+        "start_seconds": 134.9525,
+        "end_seconds": 135.265
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "it",
+        "start_seconds": 135.265,
+        "end_seconds": 135.3775
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "on",
+        "start_seconds": 135.3775,
+        "end_seconds": 135.49
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "December",
+        "start_seconds": 135.49,
+        "end_seconds": 135.89
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "twenty",
+        "start_seconds": 135.89,
+        "end_seconds": 136.2275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "fifth,",
+        "start_seconds": 136.2275,
+        "end_seconds": 136.79
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "2026.",
+        "start_seconds": 136.79,
+        "end_seconds": 138.44
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "It",
+        "start_seconds": 138.44,
+        "end_seconds": 138.5775
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "doesn’t",
+        "start_seconds": 138.5775,
+        "end_seconds": 138.8275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "let",
+        "start_seconds": 138.8275,
+        "end_seconds": 138.9775
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "attackers",
+        "start_seconds": 138.9775,
+        "end_seconds": 139.465
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "strike",
+        "start_seconds": 139.465,
+        "end_seconds": 139.79
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "from",
+        "start_seconds": 139.79,
+        "end_seconds": 139.9275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "the",
+        "start_seconds": 139.9275,
+        "end_seconds": 140.015
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "network,",
+        "start_seconds": 140.015,
+        "end_seconds": 140.89
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "but",
+        "start_seconds": 140.89,
+        "end_seconds": 141.0275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "on",
+        "start_seconds": 141.0275,
+        "end_seconds": 141.1275
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "a",
+        "start_seconds": 141.1275,
+        "end_seconds": 141.19
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "compromised",
+        "start_seconds": 141.19,
+        "end_seconds": 141.8025
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "machine",
+        "start_seconds": 141.8025,
+        "end_seconds": 142.315
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "it",
+        "start_seconds": 142.315,
+        "end_seconds": 142.415
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "can",
+        "start_seconds": 142.415,
+        "end_seconds": 142.54
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "hand",
+        "start_seconds": 142.54,
+        "end_seconds": 142.8025
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "over",
+        "start_seconds": 142.8025,
+        "end_seconds": 143.0525
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "full",
+        "start_seconds": 143.0525,
+        "end_seconds": 143.315
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "system",
+        "start_seconds": 143.315,
+        "end_seconds": 143.665
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "control.",
+        "start_seconds": 143.665,
+        "end_seconds": 144.8775
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "Here’s",
+        "start_seconds": 145.335,
+        "end_seconds": 145.86
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "why",
+        "start_seconds": 145.86,
+        "end_seconds": 146.035
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "that",
+        "start_seconds": 146.035,
+        "end_seconds": 146.235
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "matters:",
+        "start_seconds": 146.235,
+        "end_seconds": 147.2225
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "check",
+        "start_seconds": 147.2225,
+        "end_seconds": 147.485
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "you’re",
+        "start_seconds": 147.485,
+        "end_seconds": 147.61
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "running",
+        "start_seconds": 147.61,
+        "end_seconds": 147.8975
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "the",
+        "start_seconds": 147.8975,
+        "end_seconds": 147.985
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "patched",
+        "start_seconds": 147.985,
+        "end_seconds": 148.335
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "Anacron",
+        "start_seconds": 148.335,
+        "end_seconds": 148.81
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "version",
+        "start_seconds": 148.81,
+        "end_seconds": 149.2725
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "or",
+        "start_seconds": 149.2725,
+        "end_seconds": 149.41
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "apply",
+        "start_seconds": 149.41,
+        "end_seconds": 149.69750000000002
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "the",
+        "start_seconds": 149.69750000000002,
+        "end_seconds": 149.81
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "upstream",
+        "start_seconds": 149.81,
+        "end_seconds": 150.32250000000002
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "fix",
+        "start_seconds": 150.32250000000002,
+        "end_seconds": 150.61
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "to",
+        "start_seconds": 150.61,
+        "end_seconds": 150.71
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "stay",
+        "start_seconds": 150.71,
+        "end_seconds": 150.9975
+      },
+      {
+        "segment_id": "anacron-backdoor-brief",
+        "text": "safe.",
+        "start_seconds": 150.9975,
+        "end_seconds": 152.035
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "And",
+        "start_seconds": 153.235,
+        "end_seconds": 153.38500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "finally,",
+        "start_seconds": 153.38500000000002,
+        "end_seconds": 153.84750000000003
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "our",
+        "start_seconds": 153.84750000000003,
+        "end_seconds": 153.96
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "last",
+        "start_seconds": 153.96,
+        "end_seconds": 154.21
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "story.",
+        "start_seconds": 154.21,
+        "end_seconds": 155.2475
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Ruby",
+        "start_seconds": 155.2475,
+        "end_seconds": 155.5475
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "4.1",
+        "start_seconds": 155.5475,
+        "end_seconds": 156.2725
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "ships",
+        "start_seconds": 156.2725,
+        "end_seconds": 156.56
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "production‑ready",
+        "start_seconds": 156.56,
+        "end_seconds": 157.335
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "ZJIT,",
+        "start_seconds": 157.335,
+        "end_seconds": 158.38500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "beating",
+        "start_seconds": 158.38500000000002,
+        "end_seconds": 158.76000000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "YJIT",
+        "start_seconds": 158.76000000000002,
+        "end_seconds": 159.5225
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "on",
+        "start_seconds": 159.5225,
+        "end_seconds": 159.63500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "most",
+        "start_seconds": 159.63500000000002,
+        "end_seconds": 159.88500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "rubybench",
+        "start_seconds": 159.88500000000002,
+        "end_seconds": 160.38500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "tests.",
+        "start_seconds": 160.38500000000002,
+        "end_seconds": 161.56
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "The",
+        "start_seconds": 162.76,
+        "end_seconds": 162.83499999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "new",
+        "start_seconds": 162.83499999999998,
+        "end_seconds": 163.035
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "ZJIT",
+        "start_seconds": 163.035,
+        "end_seconds": 163.66
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "compiler",
+        "start_seconds": 163.66,
+        "end_seconds": 164.10999999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "can",
+        "start_seconds": 164.10999999999999,
+        "end_seconds": 164.2225
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "be",
+        "start_seconds": 164.2225,
+        "end_seconds": 164.33499999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "turned",
+        "start_seconds": 164.33499999999998,
+        "end_seconds": 164.6225
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "on",
+        "start_seconds": 164.6225,
+        "end_seconds": 164.77249999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "with",
+        "start_seconds": 164.77249999999998,
+        "end_seconds": 164.8725
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "the",
+        "start_seconds": 164.8725,
+        "end_seconds": 164.98499999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "–‑zjit",
+        "start_seconds": 164.98499999999999,
+        "end_seconds": 165.56
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "flag,",
+        "start_seconds": 165.56,
+        "end_seconds": 166.33499999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "or",
+        "start_seconds": 166.33499999999998,
+        "end_seconds": 166.45999999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "in",
+        "start_seconds": 166.45999999999998,
+        "end_seconds": 166.58499999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Rails",
+        "start_seconds": 166.58499999999998,
+        "end_seconds": 166.95999999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "by",
+        "start_seconds": 166.95999999999998,
+        "end_seconds": 167.135
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "disabling",
+        "start_seconds": 167.135,
+        "end_seconds": 167.66
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "config.yjit",
+        "start_seconds": 167.66,
+        "end_seconds": 169.06
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "and",
+        "start_seconds": 169.06,
+        "end_seconds": 169.185
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "calling",
+        "start_seconds": 169.185,
+        "end_seconds": 169.535
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "RubyVM::ZJIT.enable",
+        "start_seconds": 169.535,
+        "end_seconds": 172.01
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "in",
+        "start_seconds": 172.01,
+        "end_seconds": 172.0975
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "an",
+        "start_seconds": 172.0975,
+        "end_seconds": 172.17249999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "initializer.",
+        "start_seconds": 172.17249999999999,
+        "end_seconds": 173.435
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "It",
+        "start_seconds": 173.435,
+        "end_seconds": 173.58499999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "runs",
+        "start_seconds": 173.58499999999998,
+        "end_seconds": 173.8225
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "on",
+        "start_seconds": 173.8225,
+        "end_seconds": 173.935
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "macOS,",
+        "start_seconds": 173.935,
+        "end_seconds": 174.635
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Linux",
+        "start_seconds": 174.635,
+        "end_seconds": 175.02249999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "and",
+        "start_seconds": 175.02249999999998,
+        "end_seconds": 175.135
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "BSD",
+        "start_seconds": 175.135,
+        "end_seconds": 175.70999999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "for",
+        "start_seconds": 175.70999999999998,
+        "end_seconds": 175.83499999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "x86‑64",
+        "start_seconds": 175.83499999999998,
+        "end_seconds": 177.23499999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "and",
+        "start_seconds": 177.23499999999999,
+        "end_seconds": 177.35999999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "arm64,",
+        "start_seconds": 177.35999999999999,
+        "end_seconds": 178.685
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "but",
+        "start_seconds": 178.685,
+        "end_seconds": 178.83499999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "needs",
+        "start_seconds": 178.83499999999998,
+        "end_seconds": 179.10999999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Rust",
+        "start_seconds": 179.10999999999999,
+        "end_seconds": 179.35999999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "version",
+        "start_seconds": 179.35999999999999,
+        "end_seconds": 179.785
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "one",
+        "start_seconds": 179.785,
+        "end_seconds": 180.01
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "point",
+        "start_seconds": 180.01,
+        "end_seconds": 180.31
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "eight",
+        "start_seconds": 180.31,
+        "end_seconds": 180.5725
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "five",
+        "start_seconds": 180.5725,
+        "end_seconds": 180.91
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "point",
+        "start_seconds": 180.91,
+        "end_seconds": 181.20999999999998
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "zero",
+        "start_seconds": 181.20999999999998,
+        "end_seconds": 181.67249999999999
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "or",
+        "start_seconds": 181.67249999999999,
+        "end_seconds": 181.81
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "later",
+        "start_seconds": 181.81,
+        "end_seconds": 182.16
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "to",
+        "start_seconds": 182.16,
+        "end_seconds": 182.26
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "build.",
+        "start_seconds": 182.26,
+        "end_seconds": 183.3225
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "In",
+        "start_seconds": 183.83,
+        "end_seconds": 183.93
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "benchmark",
+        "start_seconds": 183.93,
+        "end_seconds": 184.48
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "runs",
+        "start_seconds": 184.48,
+        "end_seconds": 185.105
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "ZJIT",
+        "start_seconds": 185.105,
+        "end_seconds": 185.8175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "was",
+        "start_seconds": 185.8175,
+        "end_seconds": 185.98
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "faster",
+        "start_seconds": 185.98,
+        "end_seconds": 186.3675
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "on",
+        "start_seconds": 186.3675,
+        "end_seconds": 186.5425
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "thirty",
+        "start_seconds": 186.5425,
+        "end_seconds": 186.8925
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "of",
+        "start_seconds": 186.8925,
+        "end_seconds": 186.98
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "forty‑nine",
+        "start_seconds": 186.98,
+        "end_seconds": 187.555
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "tests",
+        "start_seconds": 187.555,
+        "end_seconds": 188.3925
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "and",
+        "start_seconds": 188.3925,
+        "end_seconds": 188.53
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "only",
+        "start_seconds": 188.53,
+        "end_seconds": 188.8175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "about",
+        "start_seconds": 188.8175,
+        "end_seconds": 189.1425
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "three",
+        "start_seconds": 189.1425,
+        "end_seconds": 189.38
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "percent",
+        "start_seconds": 189.38,
+        "end_seconds": 189.73
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "slower",
+        "start_seconds": 189.73,
+        "end_seconds": 190.0175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "on",
+        "start_seconds": 190.0175,
+        "end_seconds": 190.1175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "the",
+        "start_seconds": 190.1175,
+        "end_seconds": 190.205
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "rest,",
+        "start_seconds": 190.205,
+        "end_seconds": 191.155
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "while",
+        "start_seconds": 191.155,
+        "end_seconds": 191.38
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Rails",
+        "start_seconds": 191.38,
+        "end_seconds": 191.73
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "memory",
+        "start_seconds": 191.73,
+        "end_seconds": 192.1175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "fell",
+        "start_seconds": 192.1175,
+        "end_seconds": 192.355
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "to",
+        "start_seconds": 192.355,
+        "end_seconds": 192.48
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "ninety‑six",
+        "start_seconds": 192.48,
+        "end_seconds": 193.08
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "megabytes,",
+        "start_seconds": 193.08,
+        "end_seconds": 194.105
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "a",
+        "start_seconds": 194.105,
+        "end_seconds": 194.2175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "sixteen",
+        "start_seconds": 194.2175,
+        "end_seconds": 194.68
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "percent",
+        "start_seconds": 194.68,
+        "end_seconds": 195.08
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "cut,",
+        "start_seconds": 195.08,
+        "end_seconds": 195.73
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "meaning",
+        "start_seconds": 195.73,
+        "end_seconds": 196.03
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "you",
+        "start_seconds": 196.03,
+        "end_seconds": 196.1425
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "get",
+        "start_seconds": 196.1425,
+        "end_seconds": 196.2925
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "a",
+        "start_seconds": 196.2925,
+        "end_seconds": 196.355
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "stable",
+        "start_seconds": 196.355,
+        "end_seconds": 196.8175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "JIT",
+        "start_seconds": 196.8175,
+        "end_seconds": 197.13
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "with",
+        "start_seconds": 197.13,
+        "end_seconds": 197.305
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "lower",
+        "start_seconds": 197.305,
+        "end_seconds": 197.555
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "memory.",
+        "start_seconds": 197.555,
+        "end_seconds": 198.63
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "And",
+        "start_seconds": 199.83,
+        "end_seconds": 199.9675
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "that's",
+        "start_seconds": 199.9675,
+        "end_seconds": 200.205
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "your",
+        "start_seconds": 200.205,
+        "end_seconds": 200.33
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Daywire",
+        "start_seconds": 200.33,
+        "end_seconds": 200.75500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "briefing.",
+        "start_seconds": 200.75500000000002,
+        "end_seconds": 201.705
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "You'll",
+        "start_seconds": 201.705,
+        "end_seconds": 201.88000000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "find",
+        "start_seconds": 201.88000000000002,
+        "end_seconds": 202.1175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "the",
+        "start_seconds": 202.1175,
+        "end_seconds": 202.2175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "full",
+        "start_seconds": 202.2175,
+        "end_seconds": 202.455
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "stories",
+        "start_seconds": 202.455,
+        "end_seconds": 202.8925
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "and",
+        "start_seconds": 202.8925,
+        "end_seconds": 203.0175
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "sources",
+        "start_seconds": 203.0175,
+        "end_seconds": 203.50500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "in",
+        "start_seconds": 203.50500000000002,
+        "end_seconds": 203.60500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "today's",
+        "start_seconds": 203.60500000000002,
+        "end_seconds": 203.98000000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "newspaper.",
+        "start_seconds": 203.98000000000002,
+        "end_seconds": 204.9925
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Thanks",
+        "start_seconds": 204.9925,
+        "end_seconds": 205.33
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "for",
+        "start_seconds": 205.33,
+        "end_seconds": 205.455
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "listening.",
+        "start_seconds": 205.455,
+        "end_seconds": 206.10500000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "Take",
+        "start_seconds": 206.10500000000002,
+        "end_seconds": 206.405
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "care,",
+        "start_seconds": 206.405,
+        "end_seconds": 206.66750000000002
+      },
+      {
+        "segment_id": "ruby-4-1-zjit-story",
+        "text": "everyone.",
+        "start_seconds": 206.66750000000002,
+        "end_seconds": 207.83
+      }
+    ]
+  },
+  "artwork": {
+    "status": "pending",
+    "url": null,
+    "alt": ""
+  }
+}
